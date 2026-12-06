@@ -1,0 +1,83 @@
+/**
+ * Promptify Backend API 1.0.0.
+ * Source: http://localhost:3000/api-docs
+ *
+ * Paths that are not in that specification stay `confirmed: false`.
+ * Callers must refuse those requests.
+ */
+export interface EndpointContract {
+  method: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE';
+  path: string;
+  confirmed: boolean;
+}
+
+export const apiContract = {
+  auth: {
+    register: {
+      method: 'POST',
+      path: '/api/v1/auth/register',
+      confirmed: true,
+    },
+    login: { method: 'POST', path: '/api/v1/auth/login', confirmed: true },
+    refresh: { method: 'POST', path: '/api/v1/auth/refresh', confirmed: true },
+    logout: { method: 'POST', path: '/api/v1/auth/logout', confirmed: true },
+    logoutAll: {
+      method: 'POST',
+      path: '/api/v1/auth/logout-all',
+      confirmed: true,
+    },
+    session: { method: 'GET', path: '/api/v1/auth/me', confirmed: true },
+    google: { method: 'GET', path: '/api/v1/auth/google', confirmed: true },
+    googleCallback: {
+      method: 'GET',
+      path: '/api/v1/auth/google/callback',
+      confirmed: true,
+    },
+  },
+  users: {
+    list: { method: 'GET', path: '/api/v1/users', confirmed: true },
+    get: { method: 'GET', path: '/api/v1/users/{id}', confirmed: true },
+    update: { method: 'PATCH', path: '/api/v1/users/{id}', confirmed: true },
+    remove: { method: 'DELETE', path: '/api/v1/users/{id}', confirmed: true },
+    assignRole: {
+      method: 'POST',
+      path: '/api/v1/users/{id}/roles',
+      confirmed: true,
+    },
+    removeRole: {
+      method: 'DELETE',
+      path: '/api/v1/users/{id}/roles/{roleId}',
+      confirmed: true,
+    },
+  },
+  roles: {
+    list: { method: 'GET', path: '/api/v1/roles', confirmed: true },
+  },
+  permissions: {
+    list: { method: 'GET', path: '/api/v1/permissions', confirmed: true },
+  },
+  devices: {
+    registerPushToken: { method: 'POST', path: '', confirmed: false },
+    unregisterPushToken: { method: 'DELETE', path: '', confirmed: false },
+  },
+} as const satisfies Record<string, Record<string, EndpointContract>>;
+
+export function assertConfirmedEndpoint(
+  endpoint: EndpointContract,
+  name: string,
+): string {
+  if (!endpoint.confirmed || endpoint.path.trim().length === 0) {
+    throw new Error(`UNCONFIRMED_ENDPOINT:${name}`);
+  }
+  return endpoint.path;
+}
+
+export function fillPath(path: string, params: Record<string, string>): string {
+  return path.replace(/\{([^}]+)\}/g, (_match, key: string) => {
+    const value = params[key];
+    if (!value) {
+      throw new Error(`MISSING_PATH_PARAM:${key}`);
+    }
+    return encodeURIComponent(value);
+  });
+}

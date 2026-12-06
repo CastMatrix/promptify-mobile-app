@@ -1,0 +1,5 @@
+appId: com.castmatrix.promptify
+---
+- launchApp
+- assertVisible: Promptify
+- assertVisible: Sign in
