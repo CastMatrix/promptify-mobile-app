@@ -13,8 +13,8 @@ import { AppText, Screen } from '../../design-system/components';
 import { useTheme } from '../../design-system/themes/ThemeContext';
 import { useAuthStore } from '../../features/auth/store/authStore';
 import { AuthNavigator } from './AuthNavigator';
+import { CoupleNavigator } from './CoupleNavigator';
 import { linking } from './linking';
-import { MainNavigator } from './MainNavigator';
 
 export function RootNavigator() {
   const status = useAuthStore(state => state.status);
@@ -58,7 +58,7 @@ export function RootNavigator() {
 
   return (
     <NavigationContainer theme={navigationTheme} linking={linking}>
-      {status === 'authenticated' ? <MainNavigator /> : <AuthNavigator />}
+      {status === 'authenticated' ? <CoupleNavigator /> : <AuthNavigator />}
     </NavigationContainer>
   );
 }

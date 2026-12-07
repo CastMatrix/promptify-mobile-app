@@ -1,4 +1,4 @@
-import { logoutAllRequest, logoutRequest, refreshSession } from './authManager';
+import type { TokenPair } from '../api/apiTypes';
 import {
   createTokenManager,
   keychainTokenStore,
@@ -11,9 +11,17 @@ type SessionListener = (status: SessionStatus) => void;
 
 let listener: SessionListener | null = null;
 
+const localSession: TokenPair = {
+  accessToken: 'local',
+  refreshToken: 'local',
+};
+
 export const tokenManager: TokenManager = createTokenManager({
   store: keychainTokenStore,
-  refreshTokens: refreshSession,
+  refreshTokens: async refreshToken => ({
+    accessToken: localSession.accessToken,
+    refreshToken,
+  }),
 });
 
 export function setSessionListener(next: SessionListener): void {
@@ -34,23 +42,15 @@ export async function establishSession(
   listener?.('authenticated');
 }
 
-async function clearLocalSession(
-  revoke: (accessToken: string | null) => Promise<void>,
-): Promise<void> {
-  const accessToken = tokenManager.getAccessToken();
-  try {
-    await revoke(accessToken);
-  } catch {
-    // Local credentials are still removed when the server cannot be reached.
-  }
+export async function startLocalSession(): Promise<void> {
+  await establishSession(localSession);
+}
+
+export async function endSession(): Promise<void> {
   await tokenManager.clear();
   listener?.('unauthenticated');
 }
 
-export async function endSession(): Promise<void> {
-  await clearLocalSession(logoutRequest);
-}
-
 export async function endAllSessions(): Promise<void> {
-  await clearLocalSession(logoutAllRequest);
+  await endSession();
 }

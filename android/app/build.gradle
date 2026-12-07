@@ -92,8 +92,9 @@ android {
         versionName "1.0"
         externalNativeBuild {
             cmake {
-                // Windows MAX_PATH is 260. Gesture Handler codegen object paths exceed it
-                // under a typical user directory. CMake hashes object names above this limit.
+                // Paired with the short drive letter mapped by gradlew.bat.
+                // 240 lets CMake hash the gesture-handler shadow-node path once the
+                // project itself is on a short path. A higher limit keeps the long name.
                 arguments "-DCMAKE_OBJECT_PATH_MAX=240"
             }
         }

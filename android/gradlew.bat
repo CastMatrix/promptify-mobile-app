@@ -40,6 +40,36 @@ set APP_HOME=%DIRNAME%
 @rem Resolve any "." and ".." in APP_HOME to make it shorter.
 for %%i in ("%APP_HOME%") do set APP_HOME=%%~fi
 
+@rem Ninja rejects object paths longer than 260 characters. CMake follows a
+@rem directory junction back to the real path, so map a subst drive instead.
+@rem The relaunched script sees a short root and continues normally.
+for %%i in ("%APP_HOME%\..") do set PROMPTIFY_ROOT=%%~fi
+if not "%PROMPTIFY_ROOT:~40,1%"=="" goto mapShortDrive
+goto shortDriveReady
+
+:mapShortDrive
+set "PROMPTIFY_DRIVE="
+for /f "tokens=1 delims=:" %%A in ('subst ^| findstr /I /C:"%PROMPTIFY_ROOT%"') do set "PROMPTIFY_DRIVE=%%A"
+if not "%PROMPTIFY_DRIVE%"=="" goto launchOnShortDrive
+for %%D in (S T U V W X Y Z) do call :createMappedDrive %%D
+if "%PROMPTIFY_DRIVE%"=="" (
+    echo Could not map a short drive letter for the Android build. 1>&2
+    goto fail
+)
+
+:launchOnShortDrive
+cd /d %PROMPTIFY_DRIVE%:\android
+call gradlew.bat %*
+exit /b %ERRORLEVEL%
+
+:createMappedDrive
+if not "%PROMPTIFY_DRIVE%"=="" goto :eof
+subst %1: "%PROMPTIFY_ROOT%" >nul 2>&1
+if not errorlevel 1 set "PROMPTIFY_DRIVE=%1"
+goto :eof
+
+:shortDriveReady
+
 @rem Add default JVM options here. You can also use JAVA_OPTS and GRADLE_OPTS to pass JVM options to this script.
 set DEFAULT_JVM_OPTS="-Xmx64m" "-Xms64m"
 

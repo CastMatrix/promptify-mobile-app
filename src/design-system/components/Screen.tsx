@@ -10,13 +10,17 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useResponsive } from '../../shared/hooks/useResponsive';
 import { useTheme } from '../themes/ThemeContext';
 
+type ScreenEdge = 'top' | 'bottom' | 'left' | 'right';
+
 interface ScreenProps extends ViewProps {
   scroll?: boolean;
+  edges?: readonly ScreenEdge[];
 }
 
 export function Screen({
   children,
   scroll = true,
+  edges = ['top', 'bottom', 'left', 'right'],
   style,
   ...props
 }: ScreenProps) {
@@ -45,7 +49,7 @@ export function Screen({
   return (
     <SafeAreaView
       style={{ flex: 1, backgroundColor: theme.colors.background }}
-      edges={['bottom', 'left', 'right']}
+      edges={edges}
     >
       <KeyboardAvoidingView
         style={{ flex: 1 }}

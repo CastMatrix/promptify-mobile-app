@@ -15,15 +15,7 @@ cd android
 
 Omit `-PreactNativeArchitectures` to build all ABIs configured in `gradle.properties`.
 
-Windows ninja rejects object paths longer than 260 characters. A directory junction is not enough, because CMake resolves it back to the long path. Map a drive letter and build from there:
-
-```powershell
-subst S: C:\path\to\promptify-mobile-app
-cd S:\android
-.\gradlew.bat assembleDebug -PreactNativeArchitectures=x86_64
-```
-
-The debug APK was produced this way for `x86_64`.
+Windows ninja rejects an object path longer than 260 characters. `android\gradlew.bat` maps the project to a short drive letter such as `S:` before Gradle starts, then builds from there. CMake follows a directory junction back to the real path, so the script uses `subst` instead. Run Gradle through `gradlew.bat` rather than a long project path.
 
 The project uses:
 

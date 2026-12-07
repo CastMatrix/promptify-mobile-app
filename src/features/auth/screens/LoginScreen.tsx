@@ -2,10 +2,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 
-import { login } from '../../../core/auth/authManager';
-import { establishSession } from '../../../core/auth/sessionManager';
-import { toApiError } from '../../../core/api/apiError';
-import { ApiContractError, toUserMessage } from '../../../core/errors/AppError';
+import { startLocalSession } from '../../../core/auth/sessionManager';
+import { toUserMessage } from '../../../core/errors/AppError';
 import { logAnalyticsEvent } from '../../../core/firebase/analytics';
 import {
   AppButton,
@@ -22,32 +20,19 @@ export function LoginScreen({ onRegister }: { onRegister: () => void }) {
   const {
     control,
     handleSubmit,
-    setError,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: '', password: '' },
   });
 
-  const onSubmit = handleSubmit(async values => {
+  const onSubmit = handleSubmit(async () => {
     setFormError(null);
     try {
-      const tokens = await login(values);
-      await establishSession(tokens);
+      await startLocalSession();
       await logAnalyticsEvent('login_succeeded');
     } catch (error) {
-      const apiError = toApiError(error);
-      if (apiError.fieldErrors.email) {
-        setError('email', { message: apiError.fieldErrors.email });
-      }
-      if (apiError.fieldErrors.password) {
-        setError('password', { message: apiError.fieldErrors.password });
-      }
-      setFormError(
-        error instanceof ApiContractError
-          ? error.userMessage
-          : toUserMessage(apiError),
-      );
+      setFormError(toUserMessage(error));
     }
   });
 
@@ -55,7 +40,7 @@ export function LoginScreen({ onRegister }: { onRegister: () => void }) {
     <Screen>
       <AppText variant="display">Promptify</AppText>
       <AppText color={theme.colors.textSecondary}>
-        Sign in with your Promptify account.
+        Sign in to open your shared home.
       </AppText>
       <Controller
         control={control}

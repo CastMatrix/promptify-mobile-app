@@ -1,9 +1,24 @@
 import { logger } from '../logging/logger';
 import type { NotificationPayload } from './firebaseTypes';
 
-export type AppRoute = 'Home' | 'Profile' | 'Settings' | 'Login';
+export type AppRoute =
+  | 'Home'
+  | 'Profile'
+  | 'Settings'
+  | 'Login'
+  | 'Today'
+  | 'Questions'
+  | 'Vault';
 
-const ROUTES = new Set<AppRoute>(['Home', 'Profile', 'Settings', 'Login']);
+const ROUTES = new Set<AppRoute>([
+  'Home',
+  'Profile',
+  'Settings',
+  'Login',
+  'Today',
+  'Questions',
+  'Vault',
+]);
 
 export function resolveNotificationRoute(
   data: Record<string, string | undefined> | undefined,

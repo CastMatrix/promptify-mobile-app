@@ -14,6 +14,7 @@ export interface ThemeColors {
   secondary: string;
   onSecondary: string;
   accent: string;
+  lavender: string;
   background: string;
   surface: string;
   surfaceElevated: string;

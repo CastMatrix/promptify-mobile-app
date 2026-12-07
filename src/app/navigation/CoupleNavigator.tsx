@@ -1,0 +1,89 @@
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+import { useTheme } from '../../design-system/themes/ThemeContext';
+import { CoDrawCanvasModal } from '../../features/couple/components/CoDrawCanvasModal';
+import { ThemeCustomizerSheet } from '../../features/couple/components/ThemeCustomizerSheet';
+import { WatchPartyTimerModal } from '../../features/couple/components/WatchPartyTimerModal';
+import { WrappedRecapModal } from '../../features/couple/components/WrappedRecapModal';
+import { AmbientSyncScreen } from '../../features/couple/screens/AmbientSyncScreen';
+import { DateJarScreen } from '../../features/couple/screens/DateJarScreen';
+import { KeepsakeBookScreen } from '../../features/couple/screens/KeepsakeBookScreen';
+import { MemoryMapScreen } from '../../features/couple/screens/MemoryMapScreen';
+import { MultiWidgetStackScreen } from '../../features/couple/screens/MultiWidgetStackScreen';
+import { OnboardingInviteScreen } from '../../features/couple/screens/OnboardingInviteScreen';
+import { TimeCapsuleScreen } from '../../features/couple/screens/TimeCapsuleScreen';
+import { WishlistScreen } from '../../features/couple/screens/WishlistScreen';
+import { TriviaQuizScreen } from '../../features/couple/screens/TriviaQuizScreen';
+import { ViralLabScreen } from '../../features/couple/screens/ViralLabScreen';
+import { useCoupleStore } from '../../features/couple/store/useCoupleStore';
+import { MainNavigator } from './MainNavigator';
+
+export type CoupleStackParamList = {
+  OnboardingInvite: undefined;
+  MainTabs: undefined;
+  AmbientSync: undefined;
+  CoDraw: undefined;
+  DateJar: undefined;
+  TriviaQuiz: undefined;
+  TimeCapsule: undefined;
+  WatchParty: undefined;
+  Wishlist: undefined;
+  MemoryMap: undefined;
+  WrappedRecap: undefined;
+  KeepsakeBook: undefined;
+  WidgetStack: undefined;
+  ThemeStudio: undefined;
+  ViralLab: undefined;
+};
+
+const Stack = createNativeStackNavigator<CoupleStackParamList>();
+
+export function CoupleNavigator() {
+  const theme = useTheme();
+  const linked = useCoupleStore(state => state.linked);
+
+  return (
+    <Stack.Navigator
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: theme.colors.background },
+      }}
+    >
+      {linked ? (
+        <>
+          <Stack.Screen name="MainTabs" component={MainNavigator} />
+          <Stack.Screen name="AmbientSync" component={AmbientSyncScreen} />
+          <Stack.Screen name="DateJar" component={DateJarScreen} />
+          <Stack.Screen name="TriviaQuiz" component={TriviaQuizScreen} />
+          <Stack.Screen name="TimeCapsule" component={TimeCapsuleScreen} />
+          <Stack.Screen name="Wishlist" component={WishlistScreen} />
+          <Stack.Screen name="MemoryMap" component={MemoryMapScreen} />
+          <Stack.Screen name="KeepsakeBook" component={KeepsakeBookScreen} />
+          <Stack.Screen name="WidgetStack" component={MultiWidgetStackScreen} />
+          <Stack.Screen name="ThemeStudio" component={ThemeCustomizerSheet} />
+          <Stack.Screen name="ViralLab" component={ViralLabScreen} />
+          <Stack.Screen
+            name="WrappedRecap"
+            component={WrappedRecapModal}
+            options={{ presentation: 'modal' }}
+          />
+          <Stack.Screen
+            name="WatchParty"
+            component={WatchPartyTimerModal}
+            options={{ presentation: 'modal' }}
+          />
+          <Stack.Screen
+            name="CoDraw"
+            component={CoDrawCanvasModal}
+            options={{ presentation: 'modal' }}
+          />
+        </>
+      ) : (
+        <Stack.Screen
+          name="OnboardingInvite"
+          component={OnboardingInviteScreen}
+        />
+      )}
+    </Stack.Navigator>
+  );
+}

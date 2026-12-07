@@ -45,7 +45,7 @@ export function AppButton({
         {
           minHeight: height,
           paddingHorizontal: theme.spacing.lg,
-          borderRadius: theme.radius.md,
+          borderRadius: theme.radius.xl,
           alignItems: 'center',
           justifyContent: 'center',
           alignSelf: fullWidth ? 'stretch' : 'flex-start',

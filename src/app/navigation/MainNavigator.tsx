@@ -2,17 +2,17 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 import { AppIcon, type IconName } from '../../design-system/components/AppIcon';
 import { useTheme } from '../../design-system/themes/ThemeContext';
-import { HomeScreen } from '../../features/home/screens/HomeScreen';
-import { ProfileScreen } from '../../features/profile/screens/ProfileScreen';
-import { SettingsScreen } from '../../features/settings/screens/SettingsScreen';
+import { QuestionsScreen } from '../../features/couple/screens/QuestionsScreen';
+import { TodayScreen } from '../../features/couple/screens/TodayScreen';
+import { VaultScreen } from '../../features/couple/screens/VaultScreen';
 import type { MainTabParamList } from './navigationTypes';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
 const ICONS: Record<keyof MainTabParamList, IconName> = {
-  Home: 'home',
-  Profile: 'profile',
-  Settings: 'settings',
+  Today: 'today',
+  Questions: 'questions',
+  Vault: 'vault',
 };
 
 export function MainNavigator() {
@@ -21,10 +21,10 @@ export function MainNavigator() {
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
-        tabBarActiveTintColor: theme.colors.text,
+        tabBarActiveTintColor: theme.colors.primary,
         tabBarInactiveTintColor: theme.colors.textSecondary,
         tabBarStyle: {
-          backgroundColor: theme.colors.background,
+          backgroundColor: theme.colors.surface,
           borderTopColor: theme.colors.border,
         },
         tabBarIcon: ({ color }) => (
@@ -32,9 +32,9 @@ export function MainNavigator() {
         ),
       })}
     >
-      <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Profile" component={ProfileScreen} />
-      <Tab.Screen name="Settings" component={SettingsScreen} />
+      <Tab.Screen name="Today" component={TodayScreen} />
+      <Tab.Screen name="Questions" component={QuestionsScreen} />
+      <Tab.Screen name="Vault" component={VaultScreen} />
     </Tab.Navigator>
   );
 }

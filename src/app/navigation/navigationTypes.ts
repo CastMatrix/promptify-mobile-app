@@ -4,9 +4,9 @@ export type AuthStackParamList = {
 };
 
 export type MainTabParamList = {
-  Home: undefined;
-  Profile: undefined;
-  Settings: undefined;
+  Today: undefined;
+  Questions: undefined;
+  Vault: undefined;
 };
 
 export type RootStackParamList = {
