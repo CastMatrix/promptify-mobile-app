@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 
 import {
   AppButton,
@@ -8,10 +7,10 @@ import {
   AppModal,
   AppText,
   AppTextArea,
-  Screen,
 } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
-import { SoftCard } from '../components/SoftCard';
+import { CapsuleMail } from '../components/CapsuleMail';
+import { PlayFrame } from '../components/PlayFrame';
 import type { CapsuleMedia, TimeCapsule } from '../model/types';
 import { useCoupleStore } from '../store/useCoupleStore';
 
@@ -36,7 +35,7 @@ function mediaLabel(kind: CapsuleMedia): string {
 
 export function TimeCapsuleScreen() {
   const theme = useTheme();
-  const navigation = useNavigation();
+  const partner = useCoupleStore(state => state.partner);
   const capsules = useCoupleStore(state => state.timeCapsules);
   const addTimeCapsule = useCoupleStore(state => state.addTimeCapsule);
   const [creating, setCreating] = useState(false);
@@ -49,23 +48,10 @@ export function TimeCapsuleScreen() {
   const [media, setMedia] = useState<CapsuleMedia>('letter');
   const opened = capsules.find(item => item.id === openId) ?? null;
 
+  const letterWash = theme.mode === 'dark' ? '#2A2440' : '#F6F1FF';
+
   return (
-    <Screen edges={['top', 'left', 'right']}>
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}
-      >
-        <AppText variant="headline">Time capsules</AppText>
-        <AppButton
-          label="Close"
-          variant="ghost"
-          fullWidth={false}
-          onPress={() => navigation.goBack()}
-        />
-      </View>
+    <PlayFrame kicker="Dates" title="Time capsules">
       {capsules.map(item => (
         <Pressable
           key={item.id}
@@ -74,7 +60,11 @@ export function TimeCapsuleScreen() {
           style={{
             padding: theme.spacing.lg,
             borderRadius: theme.radius.xl,
-            backgroundColor: theme.colors.surface,
+            backgroundColor: item.isUnlocked
+              ? theme.mode === 'dark'
+                ? '#3A3020'
+                : '#FFF6DE'
+              : letterWash,
             gap: theme.spacing.xs,
           }}
         >
@@ -153,16 +143,22 @@ export function TimeCapsuleScreen() {
           }}
         />
       </AppModal>
-      <Reveal capsule={opened} onClose={() => setOpenId(null)} />
-    </Screen>
+      <Reveal
+        capsule={opened}
+        partner={partner}
+        onClose={() => setOpenId(null)}
+      />
+    </PlayFrame>
   );
 }
 
 function Reveal({
   capsule,
+  partner,
   onClose,
 }: {
   capsule: TimeCapsule | null;
+  partner: string;
   onClose: () => void;
 }) {
   return (
@@ -171,23 +167,7 @@ function Reveal({
       title={capsule?.title ?? 'Capsule'}
       onClose={onClose}
     >
-      {capsule?.isUnlocked ? (
-        <>
-          <AppText variant="label">{`${mediaLabel(
-            capsule.mediaType,
-          )} · Unlocked`}</AppText>
-          <AppText>{capsule.previewText}</AppText>
-        </>
-      ) : (
-        <SoftCard>
-          <AppText variant="title">🔒 Sealed</AppText>
-          <AppText>
-            {`Unlocks in ${capsule?.daysRemaining ?? 0} days • ${
-              capsule?.unlockDateLabel ?? ''
-            }`}
-          </AppText>
-        </SoftCard>
-      )}
+      {capsule ? <CapsuleMail capsule={capsule} partner={partner} /> : null}
     </AppModal>
   );
 }

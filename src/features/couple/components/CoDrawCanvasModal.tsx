@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Animated, Pressable, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
-import { AppButton, AppText, Screen } from '../../../design-system/components';
+import { AppButton, AppText } from '../../../design-system/components';
 import { useToast } from '../../../design-system/components/AppToast';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { useReducedMotion } from '../../../shared/hooks/useReducedMotion';
 import { useResponsive } from '../../../shared/hooks/useResponsive';
 import { DoodleCanvas } from './DoodleCanvas';
+import { PlayFrame } from './PlayFrame';
 import { DrawTools } from './DrawTools';
 import { DOODLE_COLORS, createStroke } from '../model/doodle';
 import type { Point, Stroke } from '../model/types';
@@ -124,23 +125,7 @@ export function CoDrawCanvasModal() {
   };
 
   return (
-    <Screen edges={['top', 'left', 'right']}>
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: theme.spacing.sm,
-        }}
-      >
-        <AppText variant="headline">Co-Draw Live</AppText>
-        <AppButton
-          label="Close"
-          variant="ghost"
-          fullWidth={false}
-          onPress={() => navigation.goBack()}
-        />
-      </View>
+    <PlayFrame kicker="Sync" title="Co-draw">
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ selected: session.isPartnerActive }}
@@ -155,7 +140,9 @@ export function CoDrawCanvasModal() {
           borderRadius: theme.radius.pill,
           backgroundColor: session.isPartnerActive
             ? theme.colors.secondary
-            : theme.colors.surface,
+            : 'rgba(255,255,255,0.55)',
+          borderWidth: 1,
+          borderColor: 'rgba(255,255,255,0.7)',
         }}
       >
         <Animated.View
@@ -218,6 +205,6 @@ export function CoDrawCanvasModal() {
         onClear={clear}
       />
       <AppButton label="Save Co-Doodle to Vault & Widget" onPress={save} />
-    </Screen>
+    </PlayFrame>
   );
 }

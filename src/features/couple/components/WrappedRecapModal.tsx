@@ -1,14 +1,13 @@
 import { useState } from 'react';
 import { Pressable, Share, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 
-import { AppButton, AppText, Screen } from '../../../design-system/components';
+import { AppButton, AppText } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
+import { PlayFrame } from './PlayFrame';
 import { useCoupleStore } from '../store/useCoupleStore';
 
 export function WrappedRecapModal() {
   const theme = useTheme();
-  const navigation = useNavigation();
   const wrapped = useCoupleStore(state => state.relationshipWrapped);
   const setWrappedPeriod = useCoupleStore(state => state.setWrappedPeriod);
   const [index, setIndex] = useState(0);
@@ -40,22 +39,7 @@ export function WrappedRecapModal() {
   }
 
   return (
-    <Screen edges={['top', 'left', 'right']}>
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}
-      >
-        <AppText variant="headline">{wrapped.periodLabel}</AppText>
-        <AppButton
-          label="Close"
-          variant="ghost"
-          fullWidth={false}
-          onPress={() => navigation.goBack()}
-        />
-      </View>
+    <PlayFrame kicker="Gifts" title={wrapped.periodLabel}>
       <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
         <AppButton
           label="2026 Wrapped"
@@ -148,6 +132,6 @@ export function WrappedRecapModal() {
           void Share.share({ message: summary });
         }}
       />
-    </Screen>
+    </PlayFrame>
   );
 }

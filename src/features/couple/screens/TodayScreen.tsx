@@ -1,58 +1,49 @@
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-
-import type { CoupleStackParamList } from '../../../app/navigation/CoupleNavigator';
+import { Pressable, ScrollView, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
   AppButton,
   AppInput,
   AppText,
-  Screen,
 } from '../../../design-system/components';
 import { useToast } from '../../../design-system/components/AppToast';
 import { Dimensions } from '../../../design-system/tokens/dimensions';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
-import {
-  usePreferencesStore,
-  type ThemePreference,
-} from '../../settings/store/preferencesStore';
 import { useResponsive } from '../../../shared/hooks/useResponsive';
-import { CompanionPetCard } from '../components/CompanionPetCard';
-import { FlightTrackerCard } from '../components/FlightTrackerCard';
+import { CouplePortrait } from '../components/CouplePortrait';
 import { DoodleCanvas } from '../components/DoodleCanvas';
 import { DrawTools } from '../components/DrawTools';
-import { HapticPulseCard } from '../components/HapticPulseCard';
-import { NowPlayingWidgetCard } from '../components/NowPlayingWidgetCard';
 import { VoiceStickerPill } from '../components/VoiceStickerPill';
 import { VoiceStickerRecorder } from '../components/VoiceStickerRecorder';
-import { ThrowbackCard } from '../components/ThrowbackCard';
-import { TimezoneOverlapCard } from '../components/TimezoneOverlapCard';
+import { SkyBackdrop } from '../components/weather/SkyBackdrop';
+import { WeatherEffects } from '../components/weather/WeatherEffects';
+import { WeatherInfoCard } from '../components/weather/WeatherInfoCard';
+import { WidgetBloomPopup } from '../components/WidgetBloomPopup';
 import { WidgetPreviewCard } from '../components/WidgetPreviewCard';
 import { ModeSwitcher, MoodSelector } from '../components/MoodSelector';
 import { ReactionBar } from '../components/ReactionBar';
 import { SnapViewfinder } from '../components/SnapViewfinder';
-import { SoftCard } from '../components/SoftCard';
 import { DOODLE_COLORS } from '../model/doodle';
+import { coupleName, skyScene } from '../model/googleWeather';
 import type { MemoryItem } from '../model/types';
 import { MOOD_CHIPS, useCoupleStore } from '../store/useCoupleStore';
-
-const THEME_CYCLE: ThemePreference[] = ['system', 'light', 'dark'];
 
 export function TodayScreen() {
   const theme = useTheme();
   const toast = useToast();
   const responsive = useResponsive();
-  const preference = usePreferencesStore(state => state.theme);
-  const setPreference = usePreferencesStore(state => state.setTheme);
   const you = useCoupleStore(state => state.you);
   const partner = useCoupleStore(state => state.partner);
+  const portraits = useCoupleStore(state => state.portraits);
   const online = useCoupleStore(state => state.partnerOnline);
   const together = useCoupleStore(state => state.together);
   const setTogether = useCoupleStore(state => state.setTogether);
   const distanceKm = useCoupleStore(state => state.distanceKm);
-  const weatherLabel = useCoupleStore(state => state.weatherLabel);
+  const sky = useCoupleStore(
+    state => state.skies[coupleName(state.partner)] ?? 'LIGHT_RAIN',
+  );
+  const cycleSky = useCoupleStore(state => state.cycleSky);
   const partnerMood = useCoupleStore(state => state.partnerMood);
   const draftMood = useCoupleStore(state => state.draftMood);
   const setDraftMood = useCoupleStore(state => state.setDraftMood);
@@ -73,20 +64,13 @@ export function TodayScreen() {
   const attachVoiceNote = useCoupleStore(state => state.attachVoiceNote);
   const draftVoiceNoteId = useCoupleStore(state => state.draftVoiceNoteId);
   const voiceNotes = useCoupleStore(state => state.voiceNotes);
-  const navigation =
-    useNavigation<NativeStackNavigationProp<CoupleStackParamList>>();
   const [color, setColor] = useState<string>(DOODLE_COLORS[0] ?? '#FF6B6B');
   const [brush, setBrush] = useState(6);
+  const [widgetOpen, setWidgetOpen] = useState(false);
 
   const canvasHeight = responsive.isLandscape
     ? Math.min(260, Math.round(responsive.height * 0.4))
     : Math.min(380, Math.round(responsive.size(280)));
-
-  const cycleTheme = () => {
-    const index = THEME_CYCLE.indexOf(preference);
-    const next = THEME_CYCLE[(index + 1) % THEME_CYCLE.length] ?? 'system';
-    setPreference(next);
-  };
 
   const send = () => {
     if (mode === 'draw' && strokes.length === 0) {
@@ -126,247 +110,269 @@ export function TodayScreen() {
     toast.show(`Sent to ${partner}'s home screen`);
   };
 
-  const openFeature = (
-    screen:
-      | 'CoDraw'
-      | 'AmbientSync'
-      | 'DateJar'
-      | 'TimeCapsule'
-      | 'WatchParty'
-      | 'Wishlist'
-      | 'WidgetStack'
-      | 'ThemeStudio'
-      | 'ViralLab',
-  ) => {
-    const parent =
-      navigation.getParent<NativeStackNavigationProp<CoupleStackParamList>>();
-    (parent ?? navigation).navigate(screen);
-  };
   const draftVoice = voiceNotes.find(note => note.id === draftVoiceNoteId);
+  const scene = skyScene(sky);
+  const onDarkSky = scene.ink === 'light';
+  const glass = {
+    backgroundColor: onDarkSky
+      ? 'rgba(12,16,28,0.38)'
+      : 'rgba(255,255,255,0.55)',
+    borderColor: onDarkSky ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.7)',
+  };
+  const glassInk = onDarkSky ? '#FAF7F2' : '#2C2420';
+  const glassMuted = onDarkSky ? 'rgba(250,247,242,0.76)' : '#5C534C';
 
   return (
-    <Screen edges={['top', 'left', 'right']}>
-      <View
-        style={{
-          flexDirection: 'row',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: theme.spacing.sm,
-        }}
+    <View style={{ flex: 1, backgroundColor: scene.base }}>
+      <SkyBackdrop condition={sky} />
+      <WeatherEffects condition={sky} />
+      <SafeAreaView
+        edges={['top', 'left', 'right']}
+        style={{ flex: 1, backgroundColor: 'transparent' }}
       >
         <View
           style={{
-            flexDirection: 'row',
-            alignItems: 'center',
             gap: theme.spacing.sm,
+            paddingHorizontal: responsive.horizontalPadding,
+            paddingTop: theme.spacing.md,
           }}
         >
           <View
-            accessibilityLabel={
-              online ? 'Partner is online' : 'Partner is offline'
-            }
             style={{
-              width: 10,
-              height: 10,
-              borderRadius: 5,
-              backgroundColor: online
-                ? theme.colors.success
-                : theme.colors.border,
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: theme.spacing.sm,
             }}
-          />
-          <AppText variant="headline">Aarav & Diya</AppText>
-        </View>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={`Appearance ${preference}`}
-          onPress={cycleTheme}
-          style={{
-            minHeight: Dimensions.touchTarget,
-            justifyContent: 'center',
-            paddingHorizontal: theme.spacing.md,
-            borderRadius: theme.radius.pill,
-            backgroundColor: theme.colors.surface,
-          }}
-        >
-          <AppText variant="label">{preference}</AppText>
-        </Pressable>
-      </View>
-      <AppText color={theme.colors.textSecondary}>{`You are ${you}`}</AppText>
-      <View
-        style={{
-          flexDirection: 'row',
-          flexWrap: 'wrap',
-          gap: theme.spacing.sm,
-        }}
-      >
-        <AppButton
-          label="Co-Draw Live"
-          fullWidth={false}
-          onPress={() => openFeature('CoDraw')}
-        />
-        <AppButton
-          label="Ambient"
-          variant="secondary"
-          fullWidth={false}
-          onPress={() => openFeature('AmbientSync')}
-        />
-        <AppButton
-          label="Watch party"
-          variant="outline"
-          fullWidth={false}
-          onPress={() => openFeature('WatchParty')}
-        />
-        <AppButton
-          label="Widget guide"
-          variant="secondary"
-          fullWidth={false}
-          onPress={() => openFeature('WidgetStack')}
-        />
-        <AppButton
-          label="Themes"
-          variant="outline"
-          fullWidth={false}
-          onPress={() => openFeature('ThemeStudio')}
-        />
-        <AppButton
-          label="Viral & Fun"
-          fullWidth={false}
-          onPress={() => openFeature('ViralLab')}
-        />
-      </View>
-      <WidgetPreviewCard
-        strokes={strokes}
-        snap={mode === 'snap' ? snap : null}
-        height={responsive.isLandscape ? 140 : 168}
-        caption="Home screen widget"
-      />
-      <ThrowbackCard />
-      <FlightTrackerCard />
-      <TimezoneOverlapCard />
-      <CompanionPetCard />
-      <NowPlayingWidgetCard />
-      <View
-        style={{
-          flexDirection: 'row',
-          flexWrap: 'wrap',
-          gap: theme.spacing.sm,
-        }}
-      >
-        <Pressable
-          accessibilityRole="button"
-          accessibilityState={{ selected: together }}
-          onPress={() => setTogether(!together)}
-          style={{
-            minHeight: Dimensions.touchTarget,
-            justifyContent: 'center',
-            paddingHorizontal: theme.spacing.lg,
-            borderRadius: theme.radius.pill,
-            backgroundColor: together
-              ? theme.colors.secondary
-              : theme.colors.surface,
-          }}
-        >
-          <AppText
-            color={together ? theme.colors.onSecondary : theme.colors.text}
           >
-            {together ? 'Together now' : `${distanceKm} km apart`}
-          </AppText>
-        </Pressable>
-        <View
-          style={{
-            minHeight: Dimensions.touchTarget,
-            justifyContent: 'center',
-            paddingHorizontal: theme.spacing.lg,
-            borderRadius: theme.radius.pill,
-            backgroundColor: theme.colors.surface,
-          }}
-        >
-          <AppText>{weatherLabel}</AppText>
-        </View>
-      </View>
-      <SoftCard>
-        <AppText>{partnerMood}</AppText>
-      </SoftCard>
-      <View>
-        {mode === 'draw' ? (
-          <DoodleCanvas
-            strokes={strokes}
-            color={color}
-            brush={brush}
-            height={canvasHeight}
-            onStrokeEnd={addStroke}
-          />
-        ) : null}
-        {mode === 'snap' ? (
-          <SnapViewfinder
-            height={canvasHeight}
-            selected={snap}
-            onCapture={setSnap}
-          />
-        ) : null}
-        {mode === 'mood' ? (
-          <SoftCard
-            style={{ minHeight: canvasHeight, justifyContent: 'center' }}
-          >
-            <AppText variant="display" align="center">
-              {draftMood.emoji}
-            </AppText>
-            <AppText variant="title" align="center">
-              {draftMood.label}
-            </AppText>
-            {draftNote ? (
-              <AppText align="center" color={theme.colors.textSecondary}>
-                {draftNote}
+            <CouplePortrait
+              you={you}
+              partner={partner}
+              yourPortrait={portraits[coupleName(you)]}
+              partnerPortrait={portraits[coupleName(partner)]}
+              size={40}
+              ringColor="#FFF8F2"
+            />
+            <Pressable
+              accessibilityRole="button"
+              accessibilityState={{ selected: together }}
+              onPress={() => setTogether(!together)}
+              style={{
+                minHeight: Dimensions.touchTarget,
+                justifyContent: 'center',
+                paddingHorizontal: theme.spacing.lg,
+                borderRadius: theme.radius.pill,
+                borderWidth: 1,
+                borderColor: together
+                  ? theme.colors.secondary
+                  : glass.borderColor,
+                backgroundColor: together
+                  ? theme.colors.secondary
+                  : glass.backgroundColor,
+              }}
+            >
+              <AppText color={together ? theme.colors.onSecondary : glassInk}>
+                {together ? 'Together now' : `${distanceKm} km apart`}
               </AppText>
-            ) : null}
-          </SoftCard>
-        ) : null}
-        {draftVoice && mode !== 'mood' ? (
-          <VoiceStickerPill note={draftVoice} />
-        ) : null}
-        {mode !== 'mood' ? (
-          <ReactionBar
-            onReact={emoji => {
-              addReaction(emoji);
-              toast.show(`Sent ${emoji}`);
+            </Pressable>
+          </View>
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: theme.spacing.sm,
             }}
-          />
-        ) : null}
-      </View>
-      <ModeSwitcher mode={mode} onChange={setMode} />
-      {mode === 'draw' ? (
-        <DrawTools
-          color={color}
-          brush={brush}
-          onColor={setColor}
-          onBrush={setBrush}
-          onUndo={undoStroke}
-          onClear={clearStrokes}
-        />
-      ) : null}
-      {mode !== 'mood' ? (
-        <VoiceStickerRecorder
-          onAttach={note => {
-            addVoiceNote(note);
-            attachVoiceNote(note.id, 'draft');
-          }}
-        />
-      ) : null}
-      <HapticPulseCard />
-      <MoodSelector
-        options={MOOD_CHIPS}
-        value={draftMood}
-        onChange={setDraftMood}
-      />
-      <AppInput
-        label="Micro note"
-        value={draftNote}
-        onChangeText={setDraftNote}
-        maxLength={40}
-        placeholder="A tiny note, 40 characters"
-      />
-      <AppButton label={`Send to ${partner}'s Home Screen`} onPress={send} />
-    </Screen>
+          >
+            <View
+              accessibilityLabel={
+                online ? 'Partner is online' : 'Partner is offline'
+              }
+              style={{
+                width: 10,
+                height: 10,
+                borderRadius: 5,
+                backgroundColor: online
+                  ? theme.colors.success
+                  : theme.colors.border,
+              }}
+            />
+            <AppText variant="headline" color={scene.title} style={{ flex: 1 }}>
+              {`${you} & ${partner}`}
+            </AppText>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={widgetOpen ? 'Close widget' : 'Open widget'}
+              accessibilityState={{ expanded: widgetOpen }}
+              onPress={() => setWidgetOpen(open => !open)}
+              style={{
+                minHeight: Dimensions.touchTarget,
+                justifyContent: 'center',
+                paddingHorizontal: theme.spacing.md,
+                borderRadius: theme.radius.pill,
+                backgroundColor: widgetOpen
+                  ? theme.colors.primary
+                  : theme.colors.surface,
+                zIndex: 2,
+              }}
+            >
+              <AppText
+                variant="label"
+                color={widgetOpen ? theme.colors.onPrimary : theme.colors.text}
+              >
+                {widgetOpen ? 'Close' : 'Widget'}
+              </AppText>
+            </Pressable>
+          </View>
+        </View>
+        <View style={{ flex: 1 }}>
+          <ScrollView
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={{
+              width: '100%',
+              maxWidth: responsive.contentMaxWidth,
+              alignSelf: 'center',
+              paddingHorizontal: responsive.horizontalPadding,
+              paddingVertical: theme.spacing.lg,
+              gap: theme.spacing.lg,
+            }}
+          >
+            <WeatherInfoCard
+              condition={sky}
+              partner={partner}
+              onCycle={cycleSky}
+            />
+            <View
+              style={{
+                borderRadius: theme.radius.xl,
+                borderWidth: 1,
+                padding: theme.spacing.lg,
+                gap: theme.spacing.xs,
+                backgroundColor: glass.backgroundColor,
+                borderColor: glass.borderColor,
+              }}
+            >
+              <AppText variant="caption" color={glassMuted}>
+                {`From ${partner}`}
+              </AppText>
+              <AppText color={glassInk}>{partnerMood}</AppText>
+            </View>
+            <ModeSwitcher mode={mode} onChange={setMode} />
+            <View>
+              {mode === 'draw' ? (
+                <DoodleCanvas
+                  strokes={strokes}
+                  color={color}
+                  brush={brush}
+                  height={canvasHeight}
+                  onStrokeEnd={addStroke}
+                />
+              ) : null}
+              {mode === 'snap' ? (
+                <SnapViewfinder
+                  height={canvasHeight}
+                  selected={snap}
+                  onCapture={setSnap}
+                />
+              ) : null}
+              {mode === 'mood' ? (
+                <View
+                  style={{
+                    minHeight: canvasHeight,
+                    justifyContent: 'center',
+                    borderRadius: theme.radius.xl,
+                    borderWidth: 1,
+                    padding: theme.spacing.lg,
+                    gap: theme.spacing.sm,
+                    backgroundColor: glass.backgroundColor,
+                    borderColor: glass.borderColor,
+                  }}
+                >
+                  <AppText variant="display" align="center">
+                    {draftMood.emoji}
+                  </AppText>
+                  <AppText variant="title" align="center" color={glassInk}>
+                    {draftMood.label}
+                  </AppText>
+                  {draftNote ? (
+                    <AppText align="center" color={glassMuted}>
+                      {draftNote}
+                    </AppText>
+                  ) : null}
+                </View>
+              ) : null}
+              {draftVoice && mode !== 'mood' ? (
+                <VoiceStickerPill note={draftVoice} />
+              ) : null}
+              {mode !== 'mood' ? (
+                <ReactionBar
+                  onReact={emoji => {
+                    addReaction(emoji);
+                    toast.show(`Sent ${emoji}`);
+                  }}
+                />
+              ) : null}
+            </View>
+            {mode === 'draw' ? (
+              <DrawTools
+                color={color}
+                brush={brush}
+                onColor={setColor}
+                onBrush={setBrush}
+                onUndo={undoStroke}
+                onClear={clearStrokes}
+              />
+            ) : null}
+            {mode === 'mood' ? (
+              <MoodSelector
+                options={MOOD_CHIPS}
+                value={draftMood}
+                onChange={setDraftMood}
+              />
+            ) : (
+              <VoiceStickerRecorder
+                onAttach={note => {
+                  addVoiceNote(note);
+                  attachVoiceNote(note.id, 'draft');
+                }}
+              />
+            )}
+            <AppInput
+              label="Micro note"
+              value={draftNote}
+              onChangeText={setDraftNote}
+              maxLength={40}
+              placeholder="A tiny note, 40 characters"
+            />
+          </ScrollView>
+          <View
+            style={{
+              paddingHorizontal: responsive.horizontalPadding,
+              paddingTop: theme.spacing.sm,
+              paddingBottom: theme.spacing.sm,
+              borderTopWidth: 1,
+              backgroundColor: glass.backgroundColor,
+              borderTopColor: glass.borderColor,
+            }}
+          >
+            <AppButton
+              label={`Send to ${partner}'s Home Screen`}
+              onPress={send}
+            />
+          </View>
+          <WidgetBloomPopup
+            visible={widgetOpen}
+            onClose={() => setWidgetOpen(false)}
+          >
+            <WidgetPreviewCard
+              strokes={strokes}
+              snap={mode === 'snap' ? snap : null}
+              popover
+              height={responsive.isLandscape ? 84 : 96}
+              caption="Long-press the phone home screen, then Widgets, then Promptify"
+            />
+          </WidgetBloomPopup>
+        </View>
+      </SafeAreaView>
+    </View>
   );
 }

@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState } from 'react';
-import { Animated, Pressable, View } from 'react-native';
+import { useMemo, useState } from 'react';
+import { Pressable, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
@@ -10,11 +10,10 @@ import {
   AppInput,
   AppModal,
   AppText,
-  Screen,
 } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
-import { SoftCard } from '../components/SoftCard';
-import type { DateJarCategory, DateJarItem } from '../model/types';
+import { PlayFrame } from '../components/PlayFrame';
+import type { DateJarCategory } from '../model/types';
 import { useCoupleStore } from '../store/useCoupleStore';
 
 const FILTERS: { id: 'all' | DateJarCategory; label: string }[] = [
@@ -34,9 +33,6 @@ export function DateJarScreen() {
   const [adding, setAdding] = useState(false);
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState<DateJarCategory>('movie');
-  const [winner, setWinner] = useState<DateJarItem | null>(null);
-  const [spinning, setSpinning] = useState(false);
-  const spin = useRef(new Animated.Value(0)).current;
 
   const visible = useMemo(
     () =>
@@ -45,58 +41,22 @@ export function DateJarScreen() {
       ),
     [filter, items],
   );
-  const pool = visible.filter(item => !item.completed);
 
-  const spinWheel = () => {
-    const choices = pool.length > 0 ? pool : visible;
-    const picked = choices[Math.floor(Math.random() * choices.length)];
-    if (!picked) {
-      return;
-    }
-    setSpinning(true);
-    setWinner(null);
-    spin.setValue(0);
-    Animated.timing(spin, {
-      toValue: 1,
-      duration: 1600,
-      useNativeDriver: true,
-    }).start(() => {
-      setSpinning(false);
-      setWinner(picked);
-    });
-  };
+  const jarWash = theme.mode === 'dark' ? '#2A2440' : '#F6F1FF';
 
   return (
-    <Screen edges={['top', 'left', 'right']}>
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
+    <PlayFrame kicker="Dates" title="Date jar">
+      <AppButton
+        label="Watch party"
+        variant="secondary"
+        onPress={() => {
+          const parent =
+            navigation.getParent<
+              NativeStackNavigationProp<CoupleStackParamList>
+            >();
+          (parent ?? navigation).navigate('WatchParty');
         }}
-      >
-        <AppText variant="headline">Date jar</AppText>
-        <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
-          <AppButton
-            label="Watch party"
-            variant="secondary"
-            fullWidth={false}
-            onPress={() => {
-              const parent =
-                navigation.getParent<
-                  NativeStackNavigationProp<CoupleStackParamList>
-                >();
-              (parent ?? navigation).navigate('WatchParty');
-            }}
-          />
-          <AppButton
-            label="Close"
-            variant="ghost"
-            fullWidth={false}
-            onPress={() => navigation.goBack()}
-          />
-        </View>
-      </View>
+      />
       <View
         style={{
           flexDirection: 'row',
@@ -119,7 +79,11 @@ export function DateJarScreen() {
                 borderRadius: theme.radius.pill,
                 backgroundColor: selected
                   ? theme.colors.lavender
-                  : theme.colors.surface,
+                  : 'rgba(255,255,255,0.55)',
+                borderWidth: 1,
+                borderColor: selected
+                  ? theme.colors.lavender
+                  : 'rgba(255,255,255,0.7)',
               }}
             >
               <AppText color={selected ? '#2C2420' : theme.colors.text}>
@@ -129,51 +93,6 @@ export function DateJarScreen() {
           );
         })}
       </View>
-      <Animated.View
-        style={{
-          alignSelf: 'center',
-          width: 140,
-          height: 140,
-          borderRadius: 70,
-          backgroundColor: theme.colors.secondary,
-          alignItems: 'center',
-          justifyContent: 'center',
-          transform: [
-            {
-              rotate: spin.interpolate({
-                inputRange: [0, 1],
-                outputRange: ['0deg', '1080deg'],
-              }),
-            },
-          ],
-        }}
-      >
-        <AppText variant="title" align="center">
-          Spin
-        </AppText>
-      </Animated.View>
-      <AppButton
-        label={spinning ? 'Spinning…' : 'Spin the Wheel'}
-        disabled={spinning || visible.length === 0}
-        onPress={spinWheel}
-      />
-      {winner ? (
-        <SoftCard>
-          <AppText variant="label">Tonight's pick 🎉</AppText>
-          <AppText variant="title">{winner.title}</AppText>
-          <AppText color={theme.colors.textSecondary}>
-            {`${winner.category} · added by ${winner.addedBy}`}
-          </AppText>
-          <AppButton
-            label="Mark as Tonight's Date"
-            onPress={() => {
-              if (!winner.completed) {
-                toggleDateIdea(winner.id);
-              }
-            }}
-          />
-        </SoftCard>
-      ) : null}
       {visible.map(item => (
         <Pressable
           key={item.id}
@@ -185,7 +104,9 @@ export function DateJarScreen() {
             justifyContent: 'center',
             padding: theme.spacing.md,
             borderRadius: theme.radius.lg,
-            backgroundColor: theme.colors.surface,
+            backgroundColor: item.completed
+              ? 'rgba(255,255,255,0.35)'
+              : jarWash,
           }}
         >
           <AppText
@@ -240,6 +161,6 @@ export function DateJarScreen() {
           }}
         />
       </AppModal>
-    </Screen>
+    </PlayFrame>
   );
 }

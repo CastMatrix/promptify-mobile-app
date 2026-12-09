@@ -1,14 +1,13 @@
 import { useEffect } from 'react';
 import { View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 
 import {
   AppButton,
   AppInput,
   AppText,
-  Screen,
 } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
+import { PlayFrame } from './PlayFrame';
 import type { WatchPlatform } from '../model/types';
 import { useCoupleStore } from '../store/useCoupleStore';
 
@@ -21,7 +20,6 @@ const PLATFORMS: WatchPlatform[] = [
 
 export function WatchPartyTimerModal() {
   const theme = useTheme();
-  const navigation = useNavigation();
   const partner = useCoupleStore(state => state.partner);
   const party = useCoupleStore(state => state.watchParty);
   const setWatchPlatform = useCoupleStore(state => state.setWatchPlatform);
@@ -54,22 +52,7 @@ export function WatchPartyTimerModal() {
       : String(party.countdownValue);
 
   return (
-    <Screen edges={['top', 'left', 'right']}>
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}
-      >
-        <AppText variant="headline">Watch party</AppText>
-        <AppButton
-          label="Close"
-          variant="ghost"
-          fullWidth={false}
-          onPress={() => navigation.goBack()}
-        />
-      </View>
+    <PlayFrame kicker="Trip" title="Watch party">
       <View
         style={{
           flexDirection: 'row',
@@ -109,6 +92,8 @@ export function WatchPartyTimerModal() {
           minHeight: 140,
           borderRadius: theme.radius.xl,
           backgroundColor: theme.colors.primary,
+          borderWidth: 6,
+          borderColor: 'rgba(255,255,255,0.35)',
           alignItems: 'center',
           justifyContent: 'center',
         }}
@@ -128,6 +113,6 @@ export function WatchPartyTimerModal() {
         disabled={party.status === 'counting'}
         onPress={() => setWatchCountdown('idle', null)}
       />
-    </Screen>
+    </PlayFrame>
   );
 }

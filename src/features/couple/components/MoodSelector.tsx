@@ -38,7 +38,7 @@ export function MoodSelector({
               borderRadius: theme.radius.pill,
               backgroundColor: selected
                 ? theme.colors.secondary
-                : theme.colors.surface,
+                : 'rgba(255,255,255,0.45)',
               borderWidth: 1,
               borderColor: selected
                 ? theme.colors.secondary
@@ -88,7 +88,11 @@ export function ModeSwitcher({
               borderRadius: theme.radius.pill,
               backgroundColor: selected
                 ? theme.colors.lavender
-                : theme.colors.surface,
+                : 'rgba(255,255,255,0.45)',
+              borderWidth: 1,
+              borderColor: selected
+                ? theme.colors.lavender
+                : 'rgba(255,255,255,0.55)',
               paddingHorizontal: theme.spacing.sm,
             }}
           >

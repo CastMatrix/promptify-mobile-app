@@ -6,6 +6,7 @@ import { toUserMessage } from '../core/errors/AppError';
 import { ErrorBoundary } from '../core/errors/ErrorBoundary';
 import { AppProviders } from './providers/AppProviders';
 import { initializeApp } from './bootstrap/initializeApp';
+import { useHomeWidgetSync } from '../features/couple/widget/syncHomeWidget';
 import { RootNavigator } from './navigation/RootNavigator';
 
 type BootstrapStatus = 'idle' | 'loading' | 'ready' | 'error';
@@ -42,6 +43,7 @@ function AppGate() {
   useEffect(() => {
     void start();
   }, [start]);
+  useHomeWidgetSync();
 
   if (status === 'error') {
     return (

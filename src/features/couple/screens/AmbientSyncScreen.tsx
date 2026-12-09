@@ -1,13 +1,12 @@
 import { View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 
 import {
   AppButton,
   AppSwitch,
   AppText,
-  Screen,
 } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
+import { PlayFrame } from '../components/PlayFrame';
 import { SoftCard } from '../components/SoftCard';
 import { formatMemoryDate } from '../model/time';
 import { useCoupleStore } from '../store/useCoupleStore';
@@ -18,7 +17,6 @@ function formatSteps(value: number): string {
 
 export function AmbientSyncScreen() {
   const theme = useTheme();
-  const navigation = useNavigation();
   const partner = useCoupleStore(state => state.partner);
   const telemetry = useCoupleStore(state => state.partnerTelemetry);
   const sleep = useCoupleStore(state => state.sleepState);
@@ -40,24 +38,12 @@ export function AmbientSyncScreen() {
       ? 'Awake & Up ☀️'
       : 'Awake';
 
+  const syncWash = theme.mode === 'dark' ? '#1E2A3A' : '#F3F7FF';
+  const sleepWash = theme.mode === 'dark' ? '#2A2440' : '#F6F1FF';
+
   return (
-    <Screen edges={['top', 'left', 'right']}>
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}
-      >
-        <AppText variant="headline">Ambient sync</AppText>
-        <AppButton
-          label="Close"
-          variant="ghost"
-          fullWidth={false}
-          onPress={() => navigation.goBack()}
-        />
-      </View>
-      <SoftCard>
+    <PlayFrame kicker="Sync" title="Ambient">
+      <SoftCard style={{ backgroundColor: syncWash }}>
         <AppText variant="title">{`${partner}'s battery and steps`}</AppText>
         <View
           style={{
@@ -131,7 +117,7 @@ export function AmbientSyncScreen() {
           onPress={() => setPartnerCharging(!telemetry.isCharging)}
         />
       </SoftCard>
-      <SoftCard>
+      <SoftCard style={{ backgroundColor: sleepWash }}>
         <AppText variant="title">Sleep and wake</AppText>
         <AppText variant="headline">{sleepLabel}</AppText>
         <AppButton
@@ -167,6 +153,6 @@ export function AmbientSyncScreen() {
           )} · Last wake ${formatMemoryDate(sleep.lastWakeAt)}`}
         </AppText>
       </SoftCard>
-    </Screen>
+    </PlayFrame>
   );
 }

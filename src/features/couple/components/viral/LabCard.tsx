@@ -17,7 +17,7 @@ export function LabCard({
     <View
       style={{
         gap: theme.spacing.md,
-        backgroundColor: theme.colors.surface,
+        backgroundColor: theme.mode === 'dark' ? '#3A2428' : '#FFF1F0',
         borderRadius: theme.radius.xl,
         padding: theme.spacing.lg,
         ...theme.shadows.sm,

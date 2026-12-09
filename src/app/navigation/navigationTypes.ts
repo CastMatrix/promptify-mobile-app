@@ -7,6 +7,8 @@ export type MainTabParamList = {
   Today: undefined;
   Questions: undefined;
   Vault: undefined;
+  Play: undefined;
+  Settings: undefined;
 };
 
 export type RootStackParamList = {

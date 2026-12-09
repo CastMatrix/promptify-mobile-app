@@ -1,6 +1,12 @@
 import { create } from 'zustand';
 
 import { seedHeart } from '../model/doodle';
+import {
+  coupleName,
+  nextSky,
+  type CoupleName,
+  type GoogleWeatherId,
+} from '../model/googleWeather';
 import { daysAgo } from '../model/time';
 import { moodToWeather, RED_HANDED_BADGES } from '../model/viralCopy';
 import type {
@@ -28,8 +34,10 @@ import type {
   NowPlaying,
   RedHandedBadge,
   RelationshipWrapped,
+  RouletteIdea,
   PartnerRole,
   PartnerTelemetry,
+  PortraitId,
   PetHealth,
   PetSuitcase,
   ProximityRadar,
@@ -151,6 +159,8 @@ interface CoupleState {
   partnerOnline: boolean;
   together: boolean;
   distanceKm: number;
+  skies: Record<CoupleName, GoogleWeatherId>;
+  portraits: Record<CoupleName, PortraitId>;
   weatherLabel: string;
   partnerMood: string;
   draftMood: MoodChip;
@@ -179,6 +189,11 @@ interface CoupleState {
   sleepState: SleepState;
   companionPet: CompanionPet;
   dateJarItems: DateJarItem[];
+  rouletteIdeas: RouletteIdea[];
+  rouletteAskedBy: string | null;
+  rouletteAskKind: 'spin' | 'reset' | null;
+  rouletteAccepted: boolean;
+  revealedRouletteIds: string[];
   triviaSession: TriviaSession;
   timeCapsules: TimeCapsule[];
   nowPlaying: NowPlaying;
@@ -207,6 +222,8 @@ interface CoupleState {
   dinnerTable: DinnerTable;
   setRole: (role: PartnerRole) => void;
   setTogether: (together: boolean) => void;
+  setOwnPortrait: (portrait: PortraitId) => void;
+  cycleSky: () => void;
   publishMood: (partnerMood: string) => void;
   setMode: (mode: CanvasMode) => void;
   setDraftMood: (mood: MoodChip) => void;
@@ -236,10 +253,18 @@ interface CoupleState {
   checkInCompanion: (who: 'you' | 'partner') => void;
   setPetHealth: (health: PetHealth) => void;
   addDateIdea: (title: string, category: DateJarCategory) => void;
+  addRouletteIdea: (title: string) => void;
+  askRouletteSpin: () => void;
+  askRouletteReset: () => void;
+  acceptRouletteSpin: () => void;
+  clearRouletteAsk: () => void;
+  revealRouletteIdea: (id: string) => void;
   toggleDateIdea: (id: string) => void;
   answerTrivia: (questionId: string, optionIndex: number) => void;
   resetTrivia: () => void;
-  addTimeCapsule: (capsule: Omit<TimeCapsule, 'id' | 'isUnlocked'>) => void;
+  addTimeCapsule: (
+    capsule: Omit<TimeCapsule, 'id' | 'isUnlocked' | 'authoredByYou'>,
+  ) => void;
   togglePreview: (playing: boolean) => void;
   tickPreview: () => void;
   addToSharedPlaylist: () => void;
@@ -312,7 +337,9 @@ export const useCoupleStore = create<CoupleState>(set => ({
   partnerOnline: true,
   together: false,
   distanceKm: 340,
-  weatherLabel: '22°C 🌧️',
+  skies: { Aarav: 'CLEAR', Diya: 'LIGHT_RAIN' },
+  portraits: { Aarav: 'coral', Diya: 'lavender' },
+  weatherLabel: '22°C 🌦️',
   partnerMood: '☕ Missing you • Busy until 7 PM',
   draftMood: MOOD_CHIPS[0] ?? { emoji: '🥰', label: 'Miss u' },
   draftNote: '',
@@ -378,6 +405,16 @@ export const useCoupleStore = create<CoupleState>(set => ({
     partnerCheckedInToday: false,
     userCheckedInToday: false,
   },
+  rouletteIdeas: [
+    { id: 'roulette-1', title: 'Cook at home', addedBy: 'Aarav' },
+    { id: 'roulette-2', title: 'Night walk', addedBy: 'Diya' },
+    { id: 'roulette-3', title: 'Board game', addedBy: 'Aarav' },
+    { id: 'roulette-4', title: 'Long call', addedBy: 'Diya' },
+  ],
+  rouletteAskedBy: null,
+  rouletteAskKind: null,
+  rouletteAccepted: false,
+  revealedRouletteIds: [],
   dateJarItems: [
     {
       id: 'date-1',
@@ -410,6 +447,7 @@ export const useCoupleStore = create<CoupleState>(set => ({
       daysRemaining: 42,
       mediaType: 'letter',
       isUnlocked: false,
+      authoredByYou: true,
       previewText: 'Open me when we have been us for another year.',
     },
     {
@@ -419,7 +457,18 @@ export const useCoupleStore = create<CoupleState>(set => ({
       daysRemaining: 0,
       mediaType: 'photo',
       isUnlocked: true,
+      authoredByYou: false,
       previewText: 'The window light, your cup, and the note you left.',
+    },
+    {
+      id: 'cap-3',
+      title: 'Birthday tape',
+      unlockDateLabel: 'Birthday',
+      daysRemaining: 18,
+      mediaType: 'video',
+      isUnlocked: false,
+      authoredByYou: true,
+      previewText: 'I saved this for the morning of your birthday.',
     },
   ],
   nowPlaying: {
@@ -673,6 +722,19 @@ export const useCoupleStore = create<CoupleState>(set => ({
       partner: role === 'creator' ? 'Diya' : 'Aarav',
     }),
   setTogether: together => set({ together }),
+  setOwnPortrait: portrait =>
+    set(state => {
+      const name = coupleName(state.you);
+      return { portraits: { ...state.portraits, [name]: portrait } };
+    }),
+  cycleSky: () =>
+    set(state => {
+      const name = coupleName(state.partner);
+      const current = state.skies[name] ?? 'CLEAR';
+      return {
+        skies: { ...state.skies, [name]: nextSky(current) },
+      };
+    }),
   publishMood: partnerMood => set({ partnerMood }),
   setMode: mode => set({ mode }),
   setDraftMood: draftMood =>
@@ -817,6 +879,58 @@ export const useCoupleStore = create<CoupleState>(set => ({
     set(state => ({
       companionPet: { ...state.companionPet, healthState },
     })),
+  addRouletteIdea: title =>
+    set(state => ({
+      rouletteIdeas: [
+        {
+          id: `roulette-${Date.now()}`,
+          title: title.trim(),
+          addedBy: state.you,
+        },
+        ...state.rouletteIdeas,
+      ],
+    })),
+  askRouletteSpin: () =>
+    set(state => {
+      if (state.rouletteAskKind !== null) {
+        return state;
+      }
+      return {
+        rouletteAskedBy: state.you,
+        rouletteAskKind: 'spin',
+        rouletteAccepted: false,
+      };
+    }),
+  askRouletteReset: () =>
+    set(state => {
+      if (state.rouletteAskKind === 'reset') {
+        return state;
+      }
+      return {
+        rouletteAskedBy: state.you,
+        rouletteAskKind: 'reset',
+        rouletteAccepted: false,
+      };
+    }),
+  acceptRouletteSpin: () =>
+    set(state => {
+      if (state.rouletteAskedBy === null || state.rouletteAccepted) {
+        return state;
+      }
+      return { rouletteAccepted: true };
+    }),
+  clearRouletteAsk: () =>
+    set({
+      rouletteAskedBy: null,
+      rouletteAskKind: null,
+      rouletteAccepted: false,
+    }),
+  revealRouletteIdea: id =>
+    set(state => ({
+      revealedRouletteIds: state.revealedRouletteIds.includes(id)
+        ? state.revealedRouletteIds
+        : [...state.revealedRouletteIds, id],
+    })),
   addDateIdea: (title, category) =>
     set(state => ({
       dateJarItems: [
@@ -868,6 +982,7 @@ export const useCoupleStore = create<CoupleState>(set => ({
           ...capsule,
           id: `cap-${Date.now()}`,
           isUnlocked: capsule.daysRemaining <= 0,
+          authoredByYou: true,
         },
         ...state.timeCapsules,
       ],

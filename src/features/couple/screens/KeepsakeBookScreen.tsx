@@ -1,8 +1,9 @@
 import { View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 
-import { AppButton, AppText, Screen } from '../../../design-system/components';
+import { AppButton, AppText } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
+import { PlayFrame } from '../components/PlayFrame';
+import { SoftCard } from '../components/SoftCard';
 import type { KeepsakeFormat } from '../model/types';
 import { useCoupleStore } from '../store/useCoupleStore';
 
@@ -11,29 +12,13 @@ const COUNTS = [12, 24, 48];
 
 export function KeepsakeBookScreen() {
   const theme = useTheme();
-  const navigation = useNavigation();
   const book = useCoupleStore(state => state.keepsakeBook);
   const setKeepsakeFormat = useCoupleStore(state => state.setKeepsakeFormat);
   const setKeepsakeCount = useCoupleStore(state => state.setKeepsakeCount);
   const reserveKeepsake = useCoupleStore(state => state.reserveKeepsake);
 
   return (
-    <Screen edges={['top', 'left', 'right']}>
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}
-      >
-        <AppText variant="headline">Keepsake book</AppText>
-        <AppButton
-          label="Close"
-          variant="ghost"
-          fullWidth={false}
-          onPress={() => navigation.goBack()}
-        />
-      </View>
+    <PlayFrame kicker="Gifts" title="Keepsake book">
       <View
         style={{
           minHeight: 220,
@@ -87,18 +72,15 @@ export function KeepsakeBookScreen() {
       <AppText color={theme.colors.textSecondary}>
         {`Hardcover uses two pages per memory. Mini uses one. About ${book.totalPages} pages.`}
       </AppText>
-      <View
+      <SoftCard
         style={{
-          gap: theme.spacing.xs,
-          padding: theme.spacing.lg,
-          borderRadius: theme.radius.xl,
-          backgroundColor: theme.colors.surface,
+          backgroundColor: theme.mode === 'dark' ? '#3A2A24' : '#FFF4EA',
         }}
       >
         <AppText variant="label">Ships to</AppText>
         <AppText variant="title">{book.recipientName}</AppText>
         <AppText>{book.citySummary}</AppText>
-      </View>
+      </SoftCard>
       {book.orderSubmitted ? (
         <AppText variant="title">
           {`Reserved for ${book.recipientName} · ${book.citySummary}`}
@@ -106,6 +88,6 @@ export function KeepsakeBookScreen() {
       ) : (
         <AppButton label="Preview Order & Reserve" onPress={reserveKeepsake} />
       )}
-    </Screen>
+    </PlayFrame>
   );
 }

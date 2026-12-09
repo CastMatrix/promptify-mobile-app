@@ -31,7 +31,7 @@ export function ThrowbackCard() {
     <View
       style={{
         gap: theme.spacing.md,
-        backgroundColor: theme.colors.surface,
+        backgroundColor: theme.mode === 'dark' ? '#1E2A3A' : '#F3F7FF',
         borderRadius: theme.radius.xl,
         padding: theme.spacing.lg,
         ...theme.shadows.sm,

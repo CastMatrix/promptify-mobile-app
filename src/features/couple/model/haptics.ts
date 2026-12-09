@@ -28,6 +28,25 @@ export function hapticTitle(pattern: HapticPattern): string {
   return 'Gentle Wave';
 }
 
+let iosPulses: ReturnType<typeof setTimeout>[] = [];
+
+function playIosPattern(sequence: number[]): void {
+  iosPulses.forEach(clearTimeout);
+  iosPulses = [];
+  let elapsed = 0;
+  sequence.forEach((step, index) => {
+    if (index % 2 === 1) {
+      const at = elapsed;
+      iosPulses.push(
+        setTimeout(() => {
+          Vibration.vibrate(step);
+        }, at),
+      );
+    }
+    elapsed += step;
+  });
+}
+
 export function playHapticPattern(pattern: HapticPattern): void {
   const sequence = SEQUENCES[pattern];
   try {
@@ -36,7 +55,7 @@ export function playHapticPattern(pattern: HapticPattern): void {
       return;
     }
     if (Platform.OS === 'ios') {
-      Vibration.vibrate(sequence[1] ?? 40);
+      playIosPattern(sequence);
     }
   } catch {
     // Devices without a vibrator, including web, ignore the tap.

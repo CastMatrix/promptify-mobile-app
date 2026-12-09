@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 
-import { AppButton, AppText, Screen } from '../../../design-system/components';
+import { AppButton, AppText } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
+import { PlayFrame } from '../components/PlayFrame';
 import type { MemoryPin, MemoryPinKind } from '../model/types';
 import { useCoupleStore } from '../store/useCoupleStore';
 
@@ -22,7 +22,6 @@ const PIN_LAYOUT: Record<string, { top: `${number}%`; left: `${number}%` }> = {
 
 export function MemoryMapScreen() {
   const theme = useTheme();
-  const navigation = useNavigation();
   const pins = useCoupleStore(state => state.memoryPins);
   const [kind, setKind] = useState<'all' | MemoryPinKind>('all');
   const [city, setCity] = useState('All cities');
@@ -36,23 +35,10 @@ export function MemoryMapScreen() {
   const selected =
     visible.find(pin => pin.id === selectedId) ?? visible[0] ?? null;
 
+  const mapWash = theme.mode === 'dark' ? '#3A3020' : '#FFF6DE';
+
   return (
-    <Screen edges={['top', 'left', 'right']}>
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}
-      >
-        <AppText variant="headline">Memory map</AppText>
-        <AppButton
-          label="Close"
-          variant="ghost"
-          fullWidth={false}
-          onPress={() => navigation.goBack()}
-        />
-      </View>
+    <PlayFrame kicker="Gifts" title="Memory map">
       <View
         style={{
           flexDirection: 'row',
@@ -91,7 +77,7 @@ export function MemoryMapScreen() {
         style={{
           height: 280,
           borderRadius: theme.radius.xl,
-          backgroundColor: theme.colors.surface,
+          backgroundColor: mapWash,
           overflow: 'hidden',
         }}
       >
@@ -130,7 +116,7 @@ export function MemoryMapScreen() {
             gap: theme.spacing.xs,
             padding: theme.spacing.lg,
             borderRadius: theme.radius.xl,
-            backgroundColor: theme.colors.surface,
+            backgroundColor: theme.mode === 'dark' ? '#3A2A24' : '#FFF4EA',
             ...theme.shadows.sm,
           }}
         >
@@ -151,7 +137,7 @@ export function MemoryMapScreen() {
           No pins in this filter.
         </AppText>
       )}
-    </Screen>
+    </PlayFrame>
   );
 }
 

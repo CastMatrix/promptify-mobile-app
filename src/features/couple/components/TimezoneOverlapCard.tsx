@@ -20,7 +20,7 @@ export function TimezoneOverlapCard() {
     <View
       style={{
         gap: theme.spacing.md,
-        backgroundColor: theme.colors.surface,
+        backgroundColor: theme.mode === 'dark' ? '#3A3020' : '#FFF6DE',
         borderRadius: theme.radius.xl,
         padding: theme.spacing.lg,
         ...theme.shadows.sm,

@@ -1,9 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-
-import type { CoupleStackParamList } from '../../../app/navigation/CoupleNavigator';
 
 import {
   AppButton,
@@ -12,6 +8,7 @@ import {
   Screen,
 } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
+import { QaBackdrop } from '../components/QaBackdrop';
 import { SoftCard } from '../components/SoftCard';
 import { useCoupleStore } from '../store/useCoupleStore';
 
@@ -27,8 +24,6 @@ export function QuestionsScreen() {
   const answerSubmitted = useCoupleStore(state => state.answerSubmitted);
   const submitAnswer = useCoupleStore(state => state.submitAnswer);
   const addMemory = useCoupleStore(state => state.addMemory);
-  const navigation =
-    useNavigation<NativeStackNavigationProp<CoupleStackParamList>>();
   const [draft, setDraft] = useState(yourAnswer);
   const reveal = useRef(new Animated.Value(answerSubmitted ? 1 : 0)).current;
 
@@ -58,18 +53,26 @@ export function QuestionsScreen() {
     });
   };
 
+  const promptWash = theme.mode === 'dark' ? '#2A2440' : '#F6F1FF';
+  const partnerWash = theme.mode === 'dark' ? '#2A2440' : '#F6F1FF';
+  const yoursWash = theme.mode === 'dark' ? '#3A2428' : '#FFF1F0';
+
   return (
-    <Screen edges={['top', 'left', 'right']}>
+    <Screen edges={['top', 'left', 'right']} backdrop={<QaBackdrop />}>
       <View
         style={{
           flexDirection: 'row',
-          flexWrap: 'wrap',
+          alignItems: 'flex-start',
           justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: theme.spacing.sm,
+          gap: theme.spacing.md,
         }}
       >
-        <AppText variant="headline">{`Daily Question #${questionNumber}`}</AppText>
+        <View style={{ flex: 1, gap: theme.spacing.xs }}>
+          <AppText variant="caption" color={theme.colors.textSecondary}>
+            Q&A
+          </AppText>
+          <AppText variant="headline">{`Question ${questionNumber}`}</AppText>
+        </View>
         <View
           style={{
             backgroundColor: theme.colors.secondary,
@@ -79,30 +82,22 @@ export function QuestionsScreen() {
           }}
         >
           <AppText variant="label" color={theme.colors.onSecondary}>
-            {`🔥 ${streak} Day Streak`}
+            {`🔥 ${streak} days`}
           </AppText>
         </View>
       </View>
-      <AppButton
-        label="Weekly Couple Trivia"
-        variant="secondary"
-        onPress={() => {
-          const parent =
-            navigation.getParent<
-              NativeStackNavigationProp<CoupleStackParamList>
-            >();
-          (parent ?? navigation).navigate('TriviaQuiz');
-        }}
-      />
-      <SoftCard
-        style={{
-          backgroundColor:
-            theme.mode === 'dark' ? theme.colors.surfaceElevated : '#F3EEFF',
-        }}
-      >
+      <SoftCard style={{ backgroundColor: promptWash }}>
+        <AppText variant="caption" color={theme.colors.lavender}>
+          For both of you
+        </AppText>
         <AppText variant="title">{prompt}</AppText>
       </SoftCard>
-      <AppText variant="title">Your answer</AppText>
+      <View style={{ gap: theme.spacing.xs }}>
+        <AppText variant="title">Your answer</AppText>
+        <AppText variant="caption" color={theme.colors.textSecondary}>
+          {`Sending it unlocks what ${partner} wrote.`}
+        </AppText>
+      </View>
       <AppTextArea
         label={`What ${you} wants to say`}
         value={draft}
@@ -111,48 +106,53 @@ export function QuestionsScreen() {
         placeholder="Write the small thing you noticed"
       />
       <AppButton
-        label="Submit & Unlock Answer"
+        label={answerSubmitted ? 'Answer unlocked' : 'Submit & unlock'}
         disabled={answerSubmitted || draft.trim().length === 0}
         onPress={submit}
       />
-      <View style={{ minHeight: 160 }}>
-        {answerSubmitted ? (
-          <Animated.View style={{ opacity: reveal, gap: theme.spacing.md }}>
-            <SoftCard>
-              <AppText variant="label" color={theme.colors.lavender}>
-                {`${partner}'s answer`}
-              </AppText>
-              <AppText>{partnerAnswer}</AppText>
-            </SoftCard>
-            <SoftCard>
-              <AppText variant="label">{`${you}'s answer`}</AppText>
-              <AppText>{yourAnswer || draft}</AppText>
-            </SoftCard>
-          </Animated.View>
-        ) : (
-          <SoftCard style={{ minHeight: 150, justifyContent: 'center' }}>
-            <View style={{ opacity: 0.2 }}>
-              <AppText>{partnerAnswer}</AppText>
-            </View>
-            <View
-              style={{
-                position: 'absolute',
-                top: 0,
-                right: 0,
-                bottom: 0,
-                left: 0,
-                margin: theme.spacing.lg,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <AppText variant="title" align="center">
-                {`🔒 ${partner} already answered! Submit yours to unlock.`}
-              </AppText>
-            </View>
+      {answerSubmitted ? (
+        <Animated.View style={{ opacity: reveal, gap: theme.spacing.md }}>
+          <SoftCard style={{ backgroundColor: partnerWash }}>
+            <AppText variant="label" color={theme.colors.lavender}>
+              {partner}
+            </AppText>
+            <AppText>{partnerAnswer}</AppText>
           </SoftCard>
-        )}
-      </View>
+          <SoftCard style={{ backgroundColor: yoursWash }}>
+            <AppText variant="label" color={theme.colors.primary}>
+              {you}
+            </AppText>
+            <AppText>{yourAnswer || draft}</AppText>
+          </SoftCard>
+        </Animated.View>
+      ) : (
+        <SoftCard
+          style={{
+            minHeight: 180,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <View
+            style={{
+              width: 56,
+              height: 56,
+              borderRadius: 28,
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: theme.colors.secondary,
+            }}
+          >
+            <AppText variant="title">🔒</AppText>
+          </View>
+          <AppText variant="title" align="center">
+            {`${partner} already answered`}
+          </AppText>
+          <AppText align="center" color={theme.colors.textSecondary}>
+            Submit yours to read their reply.
+          </AppText>
+        </SoftCard>
+      )}
     </Screen>
   );
 }

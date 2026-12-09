@@ -1,4 +1,4 @@
-import { Animated, View } from 'react-native';
+import { Animated, ScrollView, View } from 'react-native';
 import { useEffect, useRef } from 'react';
 
 import { useTheme } from '../../../design-system/themes/ThemeContext';
@@ -19,6 +19,7 @@ interface WidgetPreviewCardProps {
   moodLabel?: string | null;
   height: number;
   caption?: string;
+  popover?: boolean;
 }
 
 export function WidgetPreviewCard({
@@ -27,6 +28,7 @@ export function WidgetPreviewCard({
   moodLabel,
   height,
   caption,
+  popover = false,
 }: WidgetPreviewCardProps) {
   const theme = useTheme();
   const reducedMotion = useReducedMotion();
@@ -106,22 +108,64 @@ export function WidgetPreviewCard({
     return () => animation.stop();
   }, [incoming, reducedMotion, ripple]);
 
-  return (
-    <View style={{ gap: theme.spacing.sm }}>
-      <View
-        style={{
-          height: 8,
-          borderRadius: theme.radius.pill,
-          backgroundColor: weatherLook.wash,
-        }}
-      />
+  const details = (
+    <>
+      <AppText variant="caption">
+        {`${petTitle(pet)} · ${petStageLabel(pet.level)} · 🔥 ${
+          pet.streakDays
+        }d`}
+      </AppText>
+      <AppText variant="caption">
+        {`🎵 ${track.trackTitle} · ${track.artist}`}
+      </AppText>
+      <AppText variant="caption" style={captionFont}>
+        {`✈ ${flight.flightNumber} ${flight.originCode} → ${flight.destinationCode} · ${flight.progressPercent}%`}
+      </AppText>
+      {pinned ? (
+        <AppText variant="caption" style={captionFont}>
+          {`On this day · ${pinned.title}`}
+        </AppText>
+      ) : null}
+      <AppText variant="caption" style={captionFont} color={weatherLook.accent}>
+        {`${weatherLook.label} · ${viralBits.join(' · ')}`}
+      </AppText>
+      {caption ? (
+        <AppText
+          variant="caption"
+          color={theme.colors.textSecondary}
+          style={captionFont}
+        >
+          {caption}
+        </AppText>
+      ) : null}
+    </>
+  );
+
+  const preview = (
+    <View style={{ gap: popover ? 0 : theme.spacing.sm }}>
+      {popover ? null : (
+        <View
+          style={{
+            height: 8,
+            borderRadius: theme.radius.pill,
+            backgroundColor: weatherLook.wash,
+          }}
+        />
+      )}
       <View
         style={{
           height,
           overflow: 'hidden',
           backgroundColor: snap?.color ?? theme.colors.surface,
-          ...frameChrome(widgetTheme.activeFrame, theme.colors.border),
-          ...theme.shadows.md,
+          ...(popover
+            ? {
+                borderTopLeftRadius: theme.radius.xl,
+                borderTopRightRadius: theme.radius.xl,
+              }
+            : {
+                ...frameChrome(widgetTheme.activeFrame, theme.colors.border),
+                ...theme.shadows.md,
+              }),
         }}
       >
         {showSnap && snap ? (
@@ -268,61 +312,56 @@ export function WidgetPreviewCard({
           </View>
         ) : null}
       </View>
-      <View
-        style={{
-          flexDirection: 'row',
-          flexWrap: 'wrap',
-          gap: theme.spacing.xs,
-        }}
-      >
-        <View
-          style={{
-            borderRadius: theme.radius.pill,
-            paddingHorizontal: theme.spacing.sm,
-            paddingVertical: theme.spacing.xs,
-            backgroundColor:
-              pet.healthState === 'wilting'
-                ? theme.colors.primary
-                : theme.colors.surface,
+      {popover ? (
+        <ScrollView
+          nestedScrollEnabled
+          showsVerticalScrollIndicator={false}
+          style={{ maxHeight: 120 }}
+          contentContainerStyle={{
+            gap: theme.spacing.xs,
+            paddingHorizontal: theme.spacing.md,
+            paddingVertical: theme.spacing.sm,
           }}
         >
-          <AppText
-            variant="caption"
-            color={
-              pet.healthState === 'wilting'
-                ? theme.colors.onPrimary
-                : theme.colors.text
-            }
-          >
-            {`${petTitle(pet)} · ${petStageLabel(pet.level)} · 🔥 ${
-              pet.streakDays
-            }d`}
-          </AppText>
-        </View>
+          {details}
+        </ScrollView>
+      ) : (
+        details
+      )}
+    </View>
+  );
+
+  if (!popover) {
+    return preview;
+  }
+
+  return (
+    <View>
+      <View
+        style={{
+          alignSelf: 'flex-end',
+          marginRight: 18,
+          marginBottom: -1,
+          width: 0,
+          height: 0,
+          borderLeftWidth: 8,
+          borderRightWidth: 8,
+          borderBottomWidth: 10,
+          borderLeftColor: 'transparent',
+          borderRightColor: 'transparent',
+          borderBottomColor: theme.colors.surface,
+        }}
+      />
+      <View
+        style={{
+          backgroundColor: theme.colors.surface,
+          borderRadius: theme.radius.xl,
+          overflow: 'hidden',
+          ...theme.shadows.md,
+        }}
+      >
+        {preview}
       </View>
-      <AppText variant="caption">
-        {`🎵 ${track.trackTitle} · ${track.artist}`}
-      </AppText>
-      <AppText variant="caption" style={captionFont}>
-        {`✈ ${flight.flightNumber} ${flight.originCode} → ${flight.destinationCode} · ${flight.progressPercent}%`}
-      </AppText>
-      {pinned ? (
-        <AppText variant="caption" style={captionFont}>
-          {`On this day · ${pinned.title}`}
-        </AppText>
-      ) : null}
-      <AppText variant="caption" style={captionFont} color={weatherLook.accent}>
-        {`${weatherLook.label} · ${viralBits.join(' · ')}`}
-      </AppText>
-      {caption ? (
-        <AppText
-          variant="caption"
-          color={theme.colors.textSecondary}
-          style={captionFont}
-        >
-          {caption}
-        </AppText>
-      ) : null}
     </View>
   );
 }

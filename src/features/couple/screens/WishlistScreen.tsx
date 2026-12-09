@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 
 import {
   AppButton,
@@ -8,9 +7,9 @@ import {
   AppModal,
   AppSwitch,
   AppText,
-  Screen,
 } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
+import { PlayFrame } from '../components/PlayFrame';
 import type { GiftOccasion } from '../model/types';
 import { useCoupleStore } from '../store/useCoupleStore';
 
@@ -18,7 +17,6 @@ const OCCASIONS: GiftOccasion[] = ['Birthday', 'Anniversary', 'Just Because'];
 
 export function WishlistScreen() {
   const theme = useTheme();
-  const navigation = useNavigation();
   const partner = useCoupleStore(state => state.partner);
   const items = useCoupleStore(state => state.wishlistItems);
   const addWishlistItem = useCoupleStore(state => state.addWishlistItem);
@@ -37,23 +35,10 @@ export function WishlistScreen() {
     mine ? item.addedBy === 'Diya' : item.addedBy === 'You',
   );
 
+  const giftWash = theme.mode === 'dark' ? '#3A2A24' : '#FFF4EA';
+
   return (
-    <Screen edges={['top', 'left', 'right']}>
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}
-      >
-        <AppText variant="headline">Wishlists</AppText>
-        <AppButton
-          label="Close"
-          variant="ghost"
-          fullWidth={false}
-          onPress={() => navigation.goBack()}
-        />
-      </View>
+    <PlayFrame kicker="Gifts" title="Wishlists">
       <AppSwitch
         label="Spoiler Shield"
         value={shieldOn}
@@ -97,7 +82,11 @@ export function WishlistScreen() {
               gap: theme.spacing.xs,
               padding: theme.spacing.lg,
               borderRadius: theme.radius.xl,
-              backgroundColor: theme.colors.surface,
+              backgroundColor: hidden
+                ? theme.mode === 'dark'
+                  ? '#2A2440'
+                  : '#F6F1FF'
+                : giftWash,
             }}
           >
             <AppText variant="title">
@@ -174,6 +163,6 @@ export function WishlistScreen() {
           }}
         />
       </AppModal>
-    </Screen>
+    </PlayFrame>
   );
 }

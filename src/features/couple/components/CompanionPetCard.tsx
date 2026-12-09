@@ -40,7 +40,7 @@ export function CompanionPetCard() {
     <View
       style={{
         gap: theme.spacing.md,
-        backgroundColor: theme.colors.surface,
+        backgroundColor: theme.mode === 'dark' ? '#2A2440' : '#F6F1FF',
         borderRadius: theme.radius.xl,
         padding: theme.spacing.lg,
         ...theme.shadows.sm,

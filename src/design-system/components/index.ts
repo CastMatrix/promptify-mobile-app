@@ -2,6 +2,7 @@ export { AppAvatar } from './AppAvatar';
 export { AppButton } from './AppButton';
 export { AppCard } from './AppCard';
 export { AppCheckbox } from './AppCheckbox';
+export { AppCalendar } from './AppCalendar';
 export { AppDatePicker } from './AppDatePicker';
 export { AppDropdown } from './AppDropdown';
 export { AppHeader } from './AppHeader';

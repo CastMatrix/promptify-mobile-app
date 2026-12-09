@@ -4,7 +4,6 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import type { CoupleStackParamList } from '../../../app/navigation/CoupleNavigator';
-
 import {
   AppButton,
   AppDatePicker,
@@ -15,8 +14,8 @@ import {
 } from '../../../design-system/components';
 import { Dimensions } from '../../../design-system/tokens/dimensions';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
-import { useAuthStore } from '../../auth/store/authStore';
 import { useResponsive } from '../../../shared/hooks/useResponsive';
+import { QaBackdrop } from '../components/QaBackdrop';
 import { SoftCard } from '../components/SoftCard';
 import { VoiceStickerPill } from '../components/VoiceStickerPill';
 import { StrokeSketch } from '../components/StrokeSketch';
@@ -35,12 +34,15 @@ const FILTERS: { id: VaultFilter; label: string }[] = [
   { id: 'doodle', label: 'Doodles' },
   { id: 'snap', label: 'Snaps' },
   { id: 'qa', label: 'Q&A' },
+  { id: 'moment', label: 'Moments' },
 ];
 
 export function VaultScreen() {
   const theme = useTheme();
   const responsive = useResponsive();
   const { width } = useWindowDimensions();
+  const navigation =
+    useNavigation<NativeStackNavigationProp<CoupleStackParamList>>();
   const meetupTitle = useCoupleStore(state => state.meetupTitle);
   const meetupAt = useCoupleStore(state => state.meetupAt);
   const setMeetup = useCoupleStore(state => state.setMeetup);
@@ -48,10 +50,6 @@ export function VaultScreen() {
   const milestones = useCoupleStore(state => state.milestones);
   const addMilestone = useCoupleStore(state => state.addMilestone);
   const memories = useCoupleStore(state => state.memories);
-  const unlink = useCoupleStore(state => state.unlink);
-  const logout = useAuthStore(state => state.logout);
-  const navigation =
-    useNavigation<NativeStackNavigationProp<CoupleStackParamList>>();
   const [filter, setFilter] = useState<VaultFilter>('all');
   const [editing, setEditing] = useState(false);
   const [adding, setAdding] = useState(false);
@@ -69,16 +67,45 @@ export function VaultScreen() {
     item => filter === 'all' || item.kind === filter,
   );
 
+  const countdownWash = theme.mode === 'dark' ? '#3A2428' : '#FFF1F0';
+
   return (
-    <Screen edges={['top', 'left', 'right']}>
-      <SoftCard>
-        <AppText variant="label" color={theme.colors.textSecondary}>
+    <Screen edges={['top', 'left', 'right']} backdrop={<QaBackdrop />}>
+      <View
+        style={{
+          flexDirection: 'row',
+          alignItems: 'flex-start',
+          justifyContent: 'space-between',
+          gap: theme.spacing.md,
+        }}
+      >
+        <View style={{ flex: 1, gap: theme.spacing.xs }}>
+          <AppText variant="caption" color={theme.colors.textSecondary}>
+            Kept for both of you
+          </AppText>
+          <AppText variant="headline">Vault</AppText>
+        </View>
+        <View
+          style={{
+            backgroundColor: theme.colors.primary,
+            borderRadius: theme.radius.pill,
+            paddingHorizontal: theme.spacing.md,
+            paddingVertical: theme.spacing.sm,
+          }}
+        >
+          <AppText variant="label" color={theme.colors.onPrimary}>
+            {`❤️ ${togetherDays} days`}
+          </AppText>
+        </View>
+      </View>
+      <SoftCard style={{ backgroundColor: countdownWash }}>
+        <AppText variant="caption" color={theme.colors.primary}>
           Next time together
         </AppText>
         <AppText variant="title">{meetupTitle}</AppText>
         <MeetupCountdown meetupAt={meetupAt} />
         <AppButton
-          label="Edit Date"
+          label="Edit date"
           variant="secondary"
           onPress={() => {
             setDraftTitle(meetupTitle);
@@ -94,26 +121,15 @@ export function VaultScreen() {
           gap: theme.spacing.sm,
         }}
       >
-        <View
-          style={{
-            backgroundColor: theme.colors.primary,
-            borderRadius: theme.radius.pill,
-            paddingHorizontal: theme.spacing.lg,
-            minHeight: Dimensions.touchTarget,
-            justifyContent: 'center',
-          }}
-        >
-          <AppText color={theme.colors.onPrimary}>
-            {`❤️ ${togetherDays} Days Together`}
-          </AppText>
-        </View>
         {milestones
           .filter(item => item.id !== 'together')
           .map(item => (
             <View
               key={item.id}
               style={{
-                backgroundColor: theme.colors.surface,
+                backgroundColor: 'rgba(255,255,255,0.55)',
+                borderWidth: 1,
+                borderColor: theme.colors.border,
                 borderRadius: theme.radius.pill,
                 paddingHorizontal: theme.spacing.lg,
                 minHeight: Dimensions.touchTarget,
@@ -130,42 +146,64 @@ export function VaultScreen() {
           onPress={() => setAdding(true)}
         />
       </View>
-      <View
-        style={{
-          flexDirection: 'row',
-          flexWrap: 'wrap',
-          gap: theme.spacing.sm,
+      <AppButton
+        label="Save a special moment"
+        onPress={() => {
+          const parent =
+            navigation.getParent<
+              NativeStackNavigationProp<CoupleStackParamList>
+            >();
+          (parent ?? navigation).navigate('SpecialMoment');
         }}
-      >
-        {FILTERS.map(option => {
-          const selected = option.id === filter;
-          return (
-            <Pressable
-              key={option.id}
-              accessibilityRole="button"
-              accessibilityState={{ selected }}
-              onPress={() => setFilter(option.id)}
-              style={{
-                minHeight: Dimensions.touchTarget,
-                justifyContent: 'center',
-                paddingHorizontal: theme.spacing.lg,
-                borderRadius: theme.radius.pill,
-                backgroundColor: selected
-                  ? theme.colors.lavender
-                  : theme.colors.surface,
-              }}
-            >
-              <AppText color={selected ? '#2C2420' : theme.colors.text}>
-                {option.label}
-              </AppText>
-            </Pressable>
-          );
-        })}
+      />
+      <View style={{ gap: theme.spacing.sm }}>
+        <AppText variant="title">Memories</AppText>
+        <View
+          style={{
+            flexDirection: 'row',
+            flexWrap: 'wrap',
+            gap: theme.spacing.sm,
+          }}
+        >
+          {FILTERS.map(option => {
+            const selected = option.id === filter;
+            return (
+              <Pressable
+                key={option.id}
+                accessibilityRole="button"
+                accessibilityState={{ selected }}
+                onPress={() => setFilter(option.id)}
+                style={{
+                  minHeight: Dimensions.touchTarget,
+                  justifyContent: 'center',
+                  paddingHorizontal: theme.spacing.lg,
+                  borderRadius: theme.radius.pill,
+                  backgroundColor: selected
+                    ? theme.colors.lavender
+                    : 'rgba(255,255,255,0.55)',
+                  borderWidth: 1,
+                  borderColor: selected
+                    ? theme.colors.lavender
+                    : 'rgba(255,255,255,0.7)',
+                }}
+              >
+                <AppText color={selected ? '#2C2420' : theme.colors.text}>
+                  {option.label}
+                </AppText>
+              </Pressable>
+            );
+          })}
+        </View>
       </View>
       {visible.length === 0 ? (
-        <AppText color={theme.colors.textSecondary}>
-          Nothing in this filter yet. Send something from Today.
-        </AppText>
+        <SoftCard>
+          <AppText variant="title">Nothing in this filter</AppText>
+          <AppText color={theme.colors.textSecondary}>
+            {filter === 'moment'
+              ? 'Save a special moment and it will live here.'
+              : 'Send a doodle, snap, or answer from Today.'}
+          </AppText>
+        </SoftCard>
       ) : (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
           {visible.map(item => (
@@ -173,89 +211,6 @@ export function VaultScreen() {
           ))}
         </View>
       )}
-      <AppButton
-        label="Memory map"
-        onPress={() => {
-          const parent =
-            navigation.getParent<
-              NativeStackNavigationProp<CoupleStackParamList>
-            >();
-          (parent ?? navigation).navigate('MemoryMap');
-        }}
-      />
-      <AppButton
-        label="2026 Wrapped"
-        variant="secondary"
-        onPress={() => {
-          const parent =
-            navigation.getParent<
-              NativeStackNavigationProp<CoupleStackParamList>
-            >();
-          (parent ?? navigation).navigate('WrappedRecap');
-        }}
-      />
-      <AppButton
-        label="Keepsake book"
-        variant="outline"
-        onPress={() => {
-          const parent =
-            navigation.getParent<
-              NativeStackNavigationProp<CoupleStackParamList>
-            >();
-          (parent ?? navigation).navigate('KeepsakeBook');
-        }}
-      />
-      <AppButton
-        label="Themes"
-        variant="ghost"
-        onPress={() => {
-          const parent =
-            navigation.getParent<
-              NativeStackNavigationProp<CoupleStackParamList>
-            >();
-          (parent ?? navigation).navigate('ThemeStudio');
-        }}
-      />
-      <AppButton
-        label="Wishlists"
-        onPress={() => {
-          const parent =
-            navigation.getParent<
-              NativeStackNavigationProp<CoupleStackParamList>
-            >();
-          (parent ?? navigation).navigate('Wishlist');
-        }}
-      />
-      <AppButton
-        label="Date jar"
-        variant="secondary"
-        onPress={() => {
-          const parent =
-            navigation.getParent<
-              NativeStackNavigationProp<CoupleStackParamList>
-            >();
-          (parent ?? navigation).navigate('DateJar');
-        }}
-      />
-      <AppButton
-        label="Time capsules"
-        variant="outline"
-        onPress={() => {
-          const parent =
-            navigation.getParent<
-              NativeStackNavigationProp<CoupleStackParamList>
-            >();
-          (parent ?? navigation).navigate('TimeCapsule');
-        }}
-      />
-      <AppButton
-        label="Sign out"
-        variant="ghost"
-        onPress={() => {
-          unlink();
-          void logout();
-        }}
-      />
       <AppModal
         visible={editing}
         title="Edit meetup"
@@ -317,24 +272,49 @@ function MeetupCountdown({ meetupAt }: { meetupAt: number }) {
   }, []);
 
   const countdown = countdownParts(meetupAt, now);
+  const when = new Date(meetupAt).toLocaleString(undefined, {
+    month: 'long',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+  if (countdown.ended) {
+    return (
+      <AppText variant="title" color={theme.colors.text}>
+        {`Today · ${when}`}
+      </AppText>
+    );
+  }
+  const parts = [
+    { value: String(countdown.days), label: 'Days' },
+    { value: padTime(countdown.hours), label: 'Hours' },
+    { value: padTime(countdown.minutes), label: 'Minutes' },
+  ];
   return (
-    <>
-      <AppText variant="headline">
-        {countdown.ended
-          ? 'Today'
-          : `${countdown.days} Days : ${padTime(
-              countdown.hours,
-            )} Hrs : ${padTime(countdown.minutes)} Mins`}
+    <View style={{ gap: theme.spacing.sm }}>
+      <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
+        {parts.map(part => (
+          <View
+            key={part.label}
+            style={{
+              flex: 1,
+              alignItems: 'center',
+              borderRadius: theme.radius.lg,
+              paddingVertical: theme.spacing.sm,
+              backgroundColor: 'rgba(255,255,255,0.55)',
+            }}
+          >
+            <AppText variant="title">{part.value}</AppText>
+            <AppText variant="caption" color={theme.colors.textSecondary}>
+              {part.label}
+            </AppText>
+          </View>
+        ))}
+      </View>
+      <AppText variant="caption" color={theme.colors.textSecondary}>
+        {when}
       </AppText>
-      <AppText color={theme.colors.textSecondary}>
-        {new Date(meetupAt).toLocaleString(undefined, {
-          month: 'long',
-          day: 'numeric',
-          hour: 'numeric',
-          minute: '2-digit',
-        })}
-      </AppText>
-    </>
+    </View>
   );
 }
 
@@ -367,10 +347,26 @@ function MemoryCard({ item, width }: { item: MemoryItem; width: number }) {
               alignItems: 'center',
               justifyContent: 'center',
               padding: theme.spacing.md,
+              backgroundColor:
+                item.kind === 'moment'
+                  ? theme.mode === 'dark'
+                    ? '#3A2A24'
+                    : '#FFF4EA'
+                  : item.kind === 'qa'
+                  ? theme.mode === 'dark'
+                    ? '#2A2440'
+                    : '#F6F1FF'
+                  : item.kind === 'mood'
+                  ? theme.mode === 'dark'
+                    ? '#3A3020'
+                    : '#FFF6DE'
+                  : 'transparent',
             }}
           >
             <AppText variant="title" align="center">
-              {item.kind === 'qa'
+              {item.kind === 'moment'
+                ? item.emoji ?? '✨'
+                : item.kind === 'qa'
                 ? 'Q&A'
                 : item.kind === 'mood'
                 ? 'Mood'

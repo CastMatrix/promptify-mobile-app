@@ -2,9 +2,17 @@ export type PartnerRole = 'creator' | 'invited';
 
 export type CanvasMode = 'draw' | 'snap' | 'mood';
 
-export type MemoryKind = 'doodle' | 'snap' | 'qa' | 'mood';
+export type MemoryKind = 'doodle' | 'snap' | 'qa' | 'mood' | 'moment';
 
-export type VaultFilter = 'all' | 'doodle' | 'snap' | 'qa';
+export type VaultFilter = 'all' | 'doodle' | 'snap' | 'qa' | 'moment';
+
+export type PortraitId =
+  | 'coral'
+  | 'lavender'
+  | 'butter'
+  | 'peach'
+  | 'ink'
+  | 'sea';
 
 export interface Point {
   x: number;
@@ -31,6 +39,7 @@ export interface MemoryItem {
   createdAt: string;
   reaction?: string;
   note?: string;
+  emoji?: string;
   strokes?: Stroke[];
   snap?: SnapPreset;
   voiceNoteId?: string;
@@ -113,6 +122,12 @@ export interface DateJarItem {
   completed: boolean;
 }
 
+export interface RouletteIdea {
+  id: string;
+  title: string;
+  addedBy: string;
+}
+
 export interface TriviaQuestion {
   id: string;
   prompt: string;
@@ -137,6 +152,7 @@ export interface TimeCapsule {
   daysRemaining: number;
   mediaType: CapsuleMedia;
   isUnlocked: boolean;
+  authoredByYou: boolean;
   previewText: string;
 }
 

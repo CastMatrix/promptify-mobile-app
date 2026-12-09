@@ -3,6 +3,7 @@ export {
   AppBadge,
   AppBottomSheet,
   AppButton,
+  AppCalendar,
   AppCard,
   AppCheckbox,
   AppDatePicker,

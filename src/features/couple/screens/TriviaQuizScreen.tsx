@@ -1,14 +1,13 @@
 import { Pressable, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 
-import { AppButton, AppText, Screen } from '../../../design-system/components';
+import { AppButton, AppText } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
+import { PlayFrame } from '../components/PlayFrame';
 import { SoftCard } from '../components/SoftCard';
 import { useCoupleStore } from '../store/useCoupleStore';
 
 export function TriviaQuizScreen() {
   const theme = useTheme();
-  const navigation = useNavigation();
   const partner = useCoupleStore(state => state.partner);
   const session = useCoupleStore(state => state.triviaSession);
   const answerTrivia = useCoupleStore(state => state.answerTrivia);
@@ -21,24 +20,11 @@ export function TriviaQuizScreen() {
     session.questions[session.questions.length - 1];
   const finished = answered === session.questions.length;
 
+  const quizWash = theme.mode === 'dark' ? '#2A2440' : '#F6F1FF';
+
   return (
-    <Screen edges={['top', 'left', 'right']}>
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}
-      >
-        <AppText variant="headline">Weekly Couple Trivia</AppText>
-        <AppButton
-          label="Close"
-          variant="ghost"
-          fullWidth={false}
-          onPress={() => navigation.goBack()}
-        />
-      </View>
-      <SoftCard>
+    <PlayFrame kicker="Dates" title="Trivia">
+      <SoftCard style={{ backgroundColor: quizWash }}>
         <AppText variant="title">{`${session.compatibilityScore}% Sync`}</AppText>
         <View
           style={{
@@ -64,7 +50,7 @@ export function TriviaQuizScreen() {
         </AppText>
       </SoftCard>
       {current ? (
-        <SoftCard>
+        <SoftCard style={{ backgroundColor: quizWash }}>
           <AppText variant="title">{current.prompt}</AppText>
           {current.options.map((option, index) => {
             const selected = current.selectedOptionIndex === index;
@@ -113,7 +99,7 @@ export function TriviaQuizScreen() {
         </SoftCard>
       ) : null}
       {finished ? (
-        <SoftCard>
+        <SoftCard style={{ backgroundColor: quizWash }}>
           <AppText variant="title">This week</AppText>
           <AppText>
             {`You matched ${session.compatibilityScore}% of ${partner}'s habits and memories.`}
@@ -121,6 +107,6 @@ export function TriviaQuizScreen() {
           <AppButton label="Play Again" onPress={resetTrivia} />
         </SoftCard>
       ) : null}
-    </Screen>
+    </PlayFrame>
   );
 }

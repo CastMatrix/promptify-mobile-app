@@ -33,9 +33,9 @@ export function AppModal({ visible, title, onClose, children }: OverlayProps) {
           padding: theme.spacing.xl,
         }}
       >
-        <Pressable
+        <View
           accessibilityViewIsModal
-          onPress={() => undefined}
+          onStartShouldSetResponder={() => true}
           style={{
             backgroundColor: theme.colors.background,
             borderRadius: theme.radius.lg,
@@ -45,7 +45,7 @@ export function AppModal({ visible, title, onClose, children }: OverlayProps) {
         >
           <AppText variant="title">{title}</AppText>
           {children}
-        </Pressable>
+        </View>
       </Pressable>
     </Modal>
   );
