@@ -14,6 +14,8 @@
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		A1B1C1D11A680F5B00A75B02 /* HomeWidgetModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B1C1D11A680F5B00A75B01 /* HomeWidgetModule.swift */; };
 		A1B1C1D11A680F5B00A75B04 /* HomeWidgetModule.m in Sources */ = {isa = PBXBuildFile; fileRef = A1B1C1D11A680F5B00A75B03 /* HomeWidgetModule.m */; };
+		A1B1C1D11A680F5B00A75B31 /* SpotifyRemoteModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B1C1D11A680F5B00A75B30 /* SpotifyRemoteModule.swift */; };
+		A1B1C1D11A680F5B00A75B33 /* SpotifyRemoteModule.m in Sources */ = {isa = PBXBuildFile; fileRef = A1B1C1D11A680F5B00A75B32 /* SpotifyRemoteModule.m */; };
 		A1B1C1D11A680F5B00A75B11 /* PromptifyWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B1C1D11A680F5B00A75B10 /* PromptifyWidget.swift */; };
 		A1B1C1D11A680F5B00A75B21 /* PromptifyWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A1B1C1D11A680F5B00A75B14 /* PromptifyWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
@@ -31,6 +33,8 @@
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = Promptify/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		A1B1C1D11A680F5B00A75B01 /* HomeWidgetModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = HomeWidgetModule.swift; path = Promptify/HomeWidgetModule.swift; sourceTree = "<group>"; };
 		A1B1C1D11A680F5B00A75B03 /* HomeWidgetModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = HomeWidgetModule.m; path = Promptify/HomeWidgetModule.m; sourceTree = "<group>"; };
+		A1B1C1D11A680F5B00A75B30 /* SpotifyRemoteModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SpotifyRemoteModule.swift; path = Promptify/SpotifyRemoteModule.swift; sourceTree = "<group>"; };
+		A1B1C1D11A680F5B00A75B32 /* SpotifyRemoteModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SpotifyRemoteModule.m; path = Promptify/SpotifyRemoteModule.m; sourceTree = "<group>"; };
 		A1B1C1D11A680F5B00A75B05 /* Promptify.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = Promptify.entitlements; path = Promptify/Promptify.entitlements; sourceTree = "<group>"; };
 		A1B1C1D11A680F5B00A75B10 /* PromptifyWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptifyWidget.swift; sourceTree = "<group>"; };
 		A1B1C1D11A680F5B00A75B12 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -90,6 +94,8 @@
 				761780EE2CA45674006654EF /* SceneDelegate.swift */,
 				A1B1C1D11A680F5B00A75B01 /* HomeWidgetModule.swift */,
 				A1B1C1D11A680F5B00A75B03 /* HomeWidgetModule.m */,
+				A1B1C1D11A680F5B00A75B30 /* SpotifyRemoteModule.swift */,
+				A1B1C1D11A680F5B00A75B32 /* SpotifyRemoteModule.m */,
 				A1B1C1D11A680F5B00A75B05 /* Promptify.entitlements */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
@@ -338,6 +344,8 @@
 				761780EF2CA45674006654EF /* SceneDelegate.swift in Sources */,
 				A1B1C1D11A680F5B00A75B02 /* HomeWidgetModule.swift in Sources */,
 				A1B1C1D11A680F5B00A75B04 /* HomeWidgetModule.m in Sources */,
+				A1B1C1D11A680F5B00A75B31 /* SpotifyRemoteModule.swift in Sources */,
+				A1B1C1D11A680F5B00A75B33 /* SpotifyRemoteModule.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

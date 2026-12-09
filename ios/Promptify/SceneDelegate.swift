@@ -39,6 +39,9 @@ class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate
   }
 
   func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+    if let url = URLContexts.first?.url {
+      SpotifyRemote.handle(url: url)
+    }
     RCTLinkingManager.scene(scene, openURLContexts: URLContexts)
   }
 

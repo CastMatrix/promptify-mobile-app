@@ -8,7 +8,7 @@ import { PlayFrame } from '../components/PlayFrame';
 import { CompanionPetCard } from '../components/CompanionPetCard';
 import { FlightTrackerCard } from '../components/FlightTrackerCard';
 import { HapticPulseCard } from '../components/HapticPulseCard';
-import { NowPlayingWidgetCard } from '../components/NowPlayingWidgetCard';
+import { MixtapeVinyl } from '../components/MixtapeVinyl';
 import { ThrowbackCard } from '../components/ThrowbackCard';
 import { TimezoneOverlapCard } from '../components/TimezoneOverlapCard';
 import { MoodWeatherCard } from '../components/viral/MoodWeatherCard';
@@ -24,7 +24,7 @@ const FEATURE_COPY: Record<FeatureId, { kicker: string; title: string }> = {
   flight: { kicker: 'Trip', title: 'Flight' },
   timezone: { kicker: 'Trip', title: 'Free time' },
   throwback: { kicker: 'Sync', title: 'On this day' },
-  'now-playing': { kicker: 'Sync', title: 'Now playing' },
+  'now-playing': { kicker: 'Sync', title: 'Your mixtape' },
   haptics: { kicker: 'Sync', title: 'Haptics' },
   weather: { kicker: 'Sync', title: 'Mood weather' },
   badges: { kicker: 'Fun', title: 'Badges & dinner' },
@@ -61,7 +61,7 @@ function FeatureBody({ feature }: { feature: FeatureId }) {
     return <ThrowbackCard />;
   }
   if (feature === 'now-playing') {
-    return <NowPlayingWidgetCard />;
+    return <MixtapeVinyl />;
   }
   if (feature === 'haptics') {
     return <HapticPulseCard />;

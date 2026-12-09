@@ -2,6 +2,7 @@ import { apiClient } from './apiClient';
 import { apiContract, fillPath } from './contracts/endpoints';
 import { readPagination, readSuccessData } from './envelope';
 import type { UserAccount, UserListQuery } from './apiTypes';
+import { parsePermission, parseRole, type RoleRecord } from './role';
 import { parseUser } from './user';
 import { ApiContractError } from '../errors/AppError';
 
@@ -56,10 +57,15 @@ export async function deleteUser(id: string): Promise<void> {
   await apiClient.delete(fillPath(apiContract.users.remove.path, { id }));
 }
 
-export async function assignUserRole(id: string, role: string): Promise<void> {
-  await apiClient.post(fillPath(apiContract.users.assignRole.path, { id }), {
-    role,
-  });
+export async function assignUserRole(
+  id: string,
+  role: string,
+): Promise<RoleRecord> {
+  const response = await apiClient.post(
+    fillPath(apiContract.users.assignRole.path, { id }),
+    { role },
+  );
+  return parseRole(readSuccessData(response.data));
 }
 
 export async function removeUserRole(
@@ -71,12 +77,17 @@ export async function removeUserRole(
   );
 }
 
-export async function listRoles(): Promise<unknown[]> {
+export async function listRoles(): Promise<RoleRecord[]> {
   const response = await apiClient.get(apiContract.roles.list.path);
-  return requireArray(readSuccessData(response.data), 'The role list');
+  return requireArray(readSuccessData(response.data), 'The role list').map(
+    parseRole,
+  );
 }
 
-export async function listPermissions(): Promise<unknown[]> {
+export async function listPermissions() {
   const response = await apiClient.get(apiContract.permissions.list.path);
-  return requireArray(readSuccessData(response.data), 'The permission list');
+  return requireArray(
+    readSuccessData(response.data),
+    'The permission list',
+  ).map(parsePermission);
 }

@@ -210,8 +210,8 @@ const TILES: Record<Segment, Tile[]> = {
     },
     {
       icon: 'note',
-      title: 'Now playing',
-      caption: 'Shared song preview',
+      title: 'Mixtape',
+      caption: 'Side A and side B',
       kind: 'feature',
       feature: 'now-playing',
     },

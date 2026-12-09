@@ -49,6 +49,9 @@ apiClient.interceptors.response.use(
     if (__DEV__) {
       logger.warn('API response error', {
         status: error.response?.status,
+        code: error.code,
+        message: error.message,
+        baseURL: config?.baseURL,
         url: config?.url,
       });
     }

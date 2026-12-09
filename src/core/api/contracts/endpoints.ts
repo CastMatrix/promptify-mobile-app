@@ -56,6 +56,53 @@ export const apiContract = {
   permissions: {
     list: { method: 'GET', path: '/api/v1/permissions', confirmed: true },
   },
+  spotify: {
+    connect: {
+      method: 'POST',
+      path: '/api/v1/spotify/connect',
+      confirmed: true,
+    },
+    connection: {
+      method: 'GET',
+      path: '/api/v1/spotify/connection',
+      confirmed: true,
+    },
+    disconnect: {
+      method: 'DELETE',
+      path: '/api/v1/spotify/connection',
+      confirmed: true,
+    },
+    search: {
+      method: 'GET',
+      path: '/api/v1/spotify/search',
+      confirmed: true,
+    },
+    play: {
+      method: 'PUT',
+      path: '/api/v1/spotify/me/player/play',
+      confirmed: true,
+    },
+    pause: {
+      method: 'PUT',
+      path: '/api/v1/spotify/me/player/pause',
+      confirmed: true,
+    },
+    currentlyPlaying: {
+      method: 'GET',
+      path: '/api/v1/spotify/me/player/currently-playing',
+      confirmed: true,
+    },
+    devices: {
+      method: 'GET',
+      path: '/api/v1/spotify/me/player/devices',
+      confirmed: true,
+    },
+    library: {
+      method: 'PUT',
+      path: '/api/v1/spotify/me/library',
+      confirmed: true,
+    },
+  },
   devices: {
     registerPushToken: { method: 'POST', path: '', confirmed: false },
     unregisterPushToken: { method: 'DELETE', path: '', confirmed: false },

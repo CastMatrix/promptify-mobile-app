@@ -9,7 +9,7 @@ const userSchema = z.object({
   name: z.string(),
   status: z.enum(['active', 'suspended', 'deleted']),
   roles: z.array(z.string()),
-  permissions: z.array(z.string()),
+  permissions: z.array(z.string()).optional(),
   lastLoginAt: z.string().nullable().optional(),
   createdAt: z.string(),
   updatedAt: z.string(),
@@ -24,6 +24,7 @@ export function parseUser(payload: unknown): UserAccount {
   }
   return {
     ...parsed.data,
+    permissions: parsed.data.permissions ?? [],
     lastLoginAt: parsed.data.lastLoginAt ?? null,
   };
 }

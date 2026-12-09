@@ -2,7 +2,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 
-import { startLocalSession } from '../../../core/auth/sessionManager';
+import { login } from '../../../core/auth/authManager';
+import { establishSession } from '../../../core/auth/sessionManager';
 import { toUserMessage } from '../../../core/errors/AppError';
 import { logAnalyticsEvent } from '../../../core/firebase/analytics';
 import {
@@ -26,10 +27,14 @@ export function LoginScreen({ onRegister }: { onRegister: () => void }) {
     defaultValues: { email: '', password: '' },
   });
 
-  const onSubmit = handleSubmit(async () => {
+  const onSubmit = handleSubmit(async values => {
     setFormError(null);
     try {
-      await startLocalSession();
+      const tokens = await login({
+        email: values.email,
+        password: values.password,
+      });
+      await establishSession(tokens);
       await logAnalyticsEvent('login_succeeded');
     } catch (error) {
       setFormError(toUserMessage(error));

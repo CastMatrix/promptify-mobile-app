@@ -1,0 +1,126 @@
+import { NativeEventEmitter, NativeModules } from 'react-native';
+
+import { getSpotifyClientId } from '../../../core/config/appConfig';
+import {
+  pauseSpotifyPlayback,
+  startSpotifyPlayback,
+} from '../../../core/api/spotifyApi';
+import { AppError } from '../../../core/errors/AppError';
+
+export const SPOTIFY_REDIRECT_URI = 'promptify://spotify-callback';
+
+export interface SpotifyRemoteState {
+  title: string;
+  artist: string;
+  uri: string;
+  positionMs: number;
+  durationMs: number;
+  paused: boolean;
+}
+
+type NativeSpotify = {
+  play: (clientId: string, redirectUri: string, uri: string) => Promise<void>;
+  pause: () => Promise<void>;
+  addListener: (eventName: string) => void;
+  removeListeners: (count: number) => void;
+};
+
+function readRemoteState(value: Object | undefined): SpotifyRemoteState | null {
+  if (typeof value !== 'object' || value === null) {
+    return null;
+  }
+  const record = value as Record<string, unknown>;
+  if (
+    typeof record.title !== 'string' ||
+    typeof record.artist !== 'string' ||
+    typeof record.uri !== 'string' ||
+    typeof record.positionMs !== 'number' ||
+    typeof record.durationMs !== 'number' ||
+    typeof record.paused !== 'boolean'
+  ) {
+    return null;
+  }
+  return {
+    title: record.title,
+    artist: record.artist,
+    uri: record.uri,
+    positionMs: record.positionMs,
+    durationMs: record.durationMs,
+    paused: record.paused,
+  };
+}
+
+function nativeModule(): NativeSpotify | null {
+  const native = NativeModules.SpotifyRemote as NativeSpotify | undefined;
+  if (!native?.play || !native.pause) {
+    return null;
+  }
+  return native;
+}
+
+export function subscribeSpotifyRemote(
+  listener: (state: SpotifyRemoteState) => void,
+): () => void {
+  const native = nativeModule();
+  if (!native) {
+    return () => undefined;
+  }
+  const emitter = new NativeEventEmitter(NativeModules.SpotifyRemote);
+  const subscription = emitter.addListener(
+    'spotifyPlayerState',
+    (...args: readonly Object[]) => {
+      const state = readRemoteState(args[0]);
+      if (state) {
+        listener(state);
+      }
+    },
+  );
+  return () => subscription.remove();
+}
+
+async function playWithSdk(uri: string): Promise<void> {
+  const native = nativeModule();
+  const clientId = getSpotifyClientId();
+  if (!native || !clientId) {
+    throw new AppError(
+      'spotify_sdk',
+      'The Spotify app controls are not available in this build.',
+    );
+  }
+  await native.play(clientId, SPOTIFY_REDIRECT_URI, uri);
+}
+
+/**
+ * The Spotify app plays the track. The Web API is the fallback when the
+ * phone SDK cannot reach the installed Spotify app.
+ */
+export async function playSpotifyTrack(uri: string): Promise<void> {
+  try {
+    await playWithSdk(uri);
+  } catch (sdkError) {
+    try {
+      await startSpotifyPlayback(uri);
+    } catch (apiError) {
+      if (sdkError instanceof AppError && sdkError.code === 'spotify_sdk') {
+        throw apiError;
+      }
+      throw sdkError;
+    }
+  }
+}
+
+export async function pauseSpotifyTrack(): Promise<void> {
+  const native = nativeModule();
+  if (native && getSpotifyClientId()) {
+    try {
+      await native.pause();
+    } catch {
+      // The Web API pause still stops an active device.
+    }
+  }
+  try {
+    await pauseSpotifyPlayback();
+  } catch {
+    // Lifting the arm should not surface a second error after the SDK pause.
+  }
+}

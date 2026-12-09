@@ -8,11 +8,12 @@ Public client configuration lives in:
 
 Do not put private keys in these files. They are compiled into the app.
 
-| Variable         | Purpose                                   |
-| ---------------- | ----------------------------------------- |
-| `APP_ENV`        | `development`, `staging`, or `production` |
-| `API_BASE_URL`   | Node.js API origin                        |
-| `API_TIMEOUT_MS` | Axios timeout                             |
+| Variable            | Purpose                                                                            |
+| ------------------- | ---------------------------------------------------------------------------------- |
+| `APP_ENV`           | `development`, `staging`, or `production`                                          |
+| `API_BASE_URL`      | Node.js API origin                                                                 |
+| `API_TIMEOUT_MS`    | Axios timeout                                                                      |
+| `SPOTIFY_CLIENT_ID` | Public Spotify client id for the phone SDK. The client secret stays on the server. |
 
 Android Gradle maps the debug build to `.env.development` and the release build to `.env.production` through `react-native-config`.
 

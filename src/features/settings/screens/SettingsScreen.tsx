@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import type { CoupleStackParamList } from '../../../app/navigation/CoupleNavigator';
+import { fetchCurrentUser } from '../../../core/api/usersApi';
+import type { UserAccount } from '../../../core/api/apiTypes';
 import { appConfig } from '../../../core/config/appConfig';
 import { logAnalyticsEvent } from '../../../core/firebase/analytics';
 import {
@@ -44,9 +46,28 @@ export function SettingsScreen() {
   const navigation =
     useNavigation<NativeStackNavigationProp<CoupleStackParamList>>();
   const [busy, setBusy] = useState(false);
+  const [account, setAccount] = useState<UserAccount | null>(null);
   const [choosing, setChoosing] = useState(false);
   const yourPortrait = portraits[coupleName(you)];
   const partnerPortrait = portraits[coupleName(partner)];
+
+  useEffect(() => {
+    let cancel = false;
+    void fetchCurrentUser()
+      .then(user => {
+        if (!cancel) {
+          setAccount(user);
+        }
+      })
+      .catch(() => {
+        if (!cancel) {
+          setAccount(null);
+        }
+      });
+    return () => {
+      cancel = true;
+    };
+  }, []);
 
   const open = (screen: 'ThemeStudio' | 'WidgetStack') => {
     const parent =
@@ -127,9 +148,11 @@ export function SettingsScreen() {
         <AppText variant="caption" color={ui.colors.lavender}>
           Signed in as
         </AppText>
-        <AppText variant="title">{you}</AppText>
+        <AppText variant="title">{account?.name ?? you}</AppText>
         <AppText variant="caption" color={ui.colors.textSecondary}>
-          Account details are not loaded from the server yet.
+          {account
+            ? `${account.email} · ${account.roles.join(', ') || 'No role'}`
+            : 'Account details are not loaded from the server yet.'}
         </AppText>
       </SoftCard>
       <SoftCard>

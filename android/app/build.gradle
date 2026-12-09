@@ -90,6 +90,10 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+        manifestPlaceholders = [
+            redirectSchemeName: "promptify",
+            redirectHostName : "spotify-callback"
+        ]
         externalNativeBuild {
             cmake {
                 // Paired with the short drive letter mapped by gradlew.bat.
@@ -137,6 +141,9 @@ android {
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
+    implementation(files("libs/spotify-app-remote-release-0.8.0.aar"))
+    implementation("com.spotify.android:auth:2.1.0")
+    implementation("com.google.code.gson:gson:2.11.0")
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")

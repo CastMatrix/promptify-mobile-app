@@ -23,6 +23,65 @@ export interface AppEnv {
   API_TIMEOUT_MS: number;
 }
 
+export function isEmulatorBuild(signals: {
+  fingerprint?: string;
+  model?: string;
+  brand?: string;
+  manufacturer?: string;
+}): boolean {
+  const fingerprint = (signals.fingerprint ?? '').toLowerCase();
+  const model = (signals.model ?? '').toLowerCase();
+  const brand = (signals.brand ?? '').toLowerCase();
+  const manufacturer = (signals.manufacturer ?? '').toLowerCase();
+  return (
+    fingerprint.includes('generic') ||
+    fingerprint.includes('emulator') ||
+    fingerprint.includes('ranchu') ||
+    fingerprint.includes('goldfish') ||
+    fingerprint.includes('/sdk_') ||
+    model.includes('sdk_gphone') ||
+    model.includes('emulator') ||
+    model.includes('android sdk built for') ||
+    brand === 'generic' ||
+    manufacturer === 'genymotion' ||
+    (manufacturer === 'google' && model.startsWith('sdk'))
+  );
+}
+
+const EMULATOR_ORIGIN =
+  /^http:\/\/(10\.0\.2\.2|10\.0\.3\.2)(:\d+)?([/?#].*)?$/i;
+
+/**
+ * `10.0.2.2` is the emulator's name for the development machine. A physical
+ * phone uses the same host that is already serving Metro.
+ */
+export function apiBaseUrlForAndroidDevice(
+  baseUrl: string,
+  options: { emulator: boolean; devServerHost?: string | null },
+): string {
+  const match = EMULATOR_ORIGIN.exec(baseUrl.trim());
+  if (!match) {
+    return baseUrl;
+  }
+  const configuredHost = match[1] ?? '';
+  const port = match[2] ?? '';
+  const rest = match[3] && match[3] !== '/' ? match[3] : '';
+  const serverHost =
+    options.devServerHost?.split(':')[0]?.trim().toLowerCase() ?? '';
+  let host = configuredHost;
+  if (serverHost === '10.0.2.2' || serverHost === '10.0.3.2') {
+    host = serverHost;
+  } else if (serverHost.length > 0) {
+    host = serverHost;
+  } else if (!options.emulator) {
+    host = 'localhost';
+  }
+  if (host === configuredHost) {
+    return baseUrl;
+  }
+  return `http://${host}${port}${rest}`;
+}
+
 export function isPlaceholderHost(hostname: string): boolean {
   return (
     hostname === 'localhost' ||

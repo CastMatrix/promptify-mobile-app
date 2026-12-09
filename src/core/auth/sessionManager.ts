@@ -1,4 +1,5 @@
 import type { TokenPair } from '../api/apiTypes';
+import { refreshSession } from './authManager';
 import {
   createTokenManager,
   keychainTokenStore,
@@ -18,10 +19,7 @@ const localSession: TokenPair = {
 
 export const tokenManager: TokenManager = createTokenManager({
   store: keychainTokenStore,
-  refreshTokens: async refreshToken => ({
-    accessToken: localSession.accessToken,
-    refreshToken,
-  }),
+  refreshTokens: refreshToken => refreshSession(refreshToken),
 });
 
 export function setSessionListener(next: SessionListener): void {

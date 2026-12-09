@@ -8,7 +8,8 @@ import {
 } from '../api/envelope';
 import type { TokenPair } from '../api/apiTypes';
 import { getEnv } from '../config/appConfig';
-import { ApiContractError } from '../errors/AppError';
+import { toApiError } from '../api/apiError';
+import { ApiContractError, AppError } from '../errors/AppError';
 
 /**
  * Dedicated client so a failed refresh cannot re-enter the refresh interceptor.
@@ -61,34 +62,46 @@ export function parseTokenResponse(payload: unknown): TokenPair {
 export async function login(credentials: LoginCredentials): Promise<TokenPair> {
   const path = requireEndpoint('auth.login', apiContract.auth.login);
   const env = getEnv();
-  const response = await axios.post(
-    path,
-    { email: credentials.email, password: credentials.password },
-    { baseURL: env.API_BASE_URL, timeout: env.API_TIMEOUT_MS },
-  );
-  return parseTokenResponse(response.data);
+  try {
+    const response = await axios.post(
+      path,
+      { email: credentials.email, password: credentials.password },
+      { baseURL: env.API_BASE_URL, timeout: env.API_TIMEOUT_MS },
+    );
+    return parseTokenResponse(response.data);
+  } catch (error) {
+    throw error instanceof AppError ? error : toApiError(error);
+  }
 }
 
 export async function register(details: RegisterDetails): Promise<TokenPair> {
   const path = requireEndpoint('auth.register', apiContract.auth.register);
   const env = getEnv();
-  const response = await axios.post(
-    path,
-    { name: details.name, email: details.email, password: details.password },
-    { baseURL: env.API_BASE_URL, timeout: env.API_TIMEOUT_MS },
-  );
-  return parseTokenResponse(response.data);
+  try {
+    const response = await axios.post(
+      path,
+      { name: details.name, email: details.email, password: details.password },
+      { baseURL: env.API_BASE_URL, timeout: env.API_TIMEOUT_MS },
+    );
+    return parseTokenResponse(response.data);
+  } catch (error) {
+    throw error instanceof AppError ? error : toApiError(error);
+  }
 }
 
 export async function refreshSession(refreshToken: string): Promise<TokenPair> {
   const path = requireEndpoint('auth.refresh', apiContract.auth.refresh);
   const env = getEnv();
-  const response = await refreshClient.post(
-    path,
-    { refreshToken },
-    { baseURL: env.API_BASE_URL, timeout: env.API_TIMEOUT_MS },
-  );
-  return parseTokenResponse(response.data);
+  try {
+    const response = await refreshClient.post(
+      path,
+      { refreshToken },
+      { baseURL: env.API_BASE_URL, timeout: env.API_TIMEOUT_MS },
+    );
+    return parseTokenResponse(response.data);
+  } catch (error) {
+    throw error instanceof AppError ? error : toApiError(error);
+  }
 }
 
 async function postWithAccessToken(

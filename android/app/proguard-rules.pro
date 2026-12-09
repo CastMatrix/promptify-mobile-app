@@ -5,6 +5,8 @@
 -keep class com.facebook.jni.** { *; }
 -keepattributes SourceFile,LineNumberTable
 -keepattributes *Annotation*
+-keep class com.spotify.** { *; }
+-dontwarn com.spotify.**
 
 # react-native-config exposes env values through BuildConfig.
 -keepclassmembers class com.castmatrix.promptify.BuildConfig {

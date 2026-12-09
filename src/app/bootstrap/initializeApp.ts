@@ -7,7 +7,10 @@ import { useAuthStore } from '../../features/auth/store/authStore';
 
 export async function initializeApp(): Promise<void> {
   const env = getEnv();
-  logger.info('Starting Promptify', { environment: env.APP_ENV });
+  logger.info('Starting Promptify', {
+    environment: env.APP_ENV,
+    api: env.API_BASE_URL,
+  });
   await useAuthStore.getState().restore();
   startNetworkMonitor();
   await refreshRemoteConfig();

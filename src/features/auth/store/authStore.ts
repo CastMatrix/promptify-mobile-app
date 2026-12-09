@@ -1,12 +1,32 @@
 import { create } from 'zustand';
 
 import {
-  endAllSessions,
+  logoutAllRequest,
+  logoutRequest,
+} from '../../../core/auth/authManager';
+import {
   endSession,
   restoreSession,
   setSessionListener,
+  tokenManager,
   type SessionStatus,
 } from '../../../core/auth/sessionManager';
+
+async function endServerSession(everywhere: boolean): Promise<void> {
+  const accessToken = tokenManager.getAccessToken();
+  try {
+    if (accessToken && accessToken !== 'local') {
+      if (everywhere) {
+        await logoutAllRequest(accessToken);
+      } else {
+        await logoutRequest(accessToken);
+      }
+    }
+  } catch {
+    // The phone session still ends when the server cannot be reached.
+  }
+  await endSession();
+}
 
 interface AuthState {
   status: SessionStatus | 'unknown';
@@ -22,11 +42,11 @@ export const useAuthStore = create<AuthState>(set => ({
     set({ status });
   },
   logout: async () => {
-    await endSession();
+    await endServerSession(false);
     set({ status: 'unauthenticated' });
   },
   logoutEverywhere: async () => {
-    await endAllSessions();
+    await endServerSession(true);
     set({ status: 'unauthenticated' });
   },
 }));

@@ -9,6 +9,7 @@ export const loginPasswordSchema = z
 export const registerPasswordSchema = z
   .string()
   .min(12, { error: 'Use at least 12 characters.' })
+  .regex(/[a-z]/, { error: 'Include a lowercase letter.' })
   .regex(/[A-Z]/, { error: 'Include an uppercase letter.' })
   .regex(/[0-9]/, { error: 'Include a number.' })
   .regex(/[^A-Za-z0-9]/, { error: 'Include a symbol.' });
