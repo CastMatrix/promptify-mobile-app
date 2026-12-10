@@ -12,7 +12,8 @@ export type IconName =
   | 'today'
   | 'questions'
   | 'vault'
-  | 'play';
+  | 'play'
+  | 'mixtape';
 
 type IconPart = {
   d: string;
@@ -63,6 +64,13 @@ const GLYPHS: Record<IconName, IconPart[]> = {
       kind: 'shape',
       evenodd: true,
       d: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM10.2 8.5v7l5.4-3.5-5.4-3.5Z',
+    },
+  ],
+  mixtape: [
+    {
+      kind: 'shape',
+      evenodd: true,
+      d: 'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18Zm0-5.2a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6Zm0-2.4a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8Z',
     },
   ],
   settings: [

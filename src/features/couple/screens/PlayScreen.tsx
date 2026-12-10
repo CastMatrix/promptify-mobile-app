@@ -188,6 +188,13 @@ const TILES: Record<Segment, Tile[]> = {
   ],
   sync: [
     {
+      icon: 'chat',
+      title: 'Q&A',
+      caption: "Today's question for two",
+      kind: 'screen',
+      screen: 'Questions',
+    },
+    {
       icon: 'pencil',
       title: 'Co-draw',
       caption: 'Draw on one canvas',
@@ -207,13 +214,6 @@ const TILES: Record<Segment, Tile[]> = {
       caption: 'Send a pulse',
       kind: 'feature',
       feature: 'haptics',
-    },
-    {
-      icon: 'note',
-      title: 'Mixtape',
-      caption: 'Side A and side B',
-      kind: 'feature',
-      feature: 'now-playing',
     },
     {
       icon: 'calendar',

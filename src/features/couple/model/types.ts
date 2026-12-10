@@ -62,7 +62,15 @@ export interface VoiceNote {
   waveform: number[];
 }
 
-export type HapticPattern = 'heartbeat' | 'double_tap' | 'gentle_wave';
+export type HapticPattern =
+  | 'heartbeat'
+  | 'kiss'
+  | 'hug'
+  | 'miss_you'
+  | 'love_you'
+  | 'good_night'
+  | 'gentle_touch'
+  | 'reassurance';
 
 export interface HapticPulses {
   lastSentPattern: HapticPattern;

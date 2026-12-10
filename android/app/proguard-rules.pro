@@ -7,6 +7,7 @@
 -keepattributes *Annotation*
 -keep class com.spotify.** { *; }
 -dontwarn com.spotify.**
+-dontwarn com.chuckerteam.chucker.**
 
 # react-native-config exposes env values through BuildConfig.
 -keepclassmembers class com.castmatrix.promptify.BuildConfig {

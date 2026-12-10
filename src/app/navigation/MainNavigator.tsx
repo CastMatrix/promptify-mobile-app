@@ -3,8 +3,8 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { AppIcon, type IconName } from '../../design-system/components/AppIcon';
 import { FontSize, FontWeight } from '../../design-system/tokens/typography';
 import { useTheme } from '../../design-system/themes/ThemeContext';
+import { MixtapeScreen } from '../../features/couple/screens/MixtapeScreen';
 import { PlayScreen } from '../../features/couple/screens/PlayScreen';
-import { QuestionsScreen } from '../../features/couple/screens/QuestionsScreen';
 import { TodayScreen } from '../../features/couple/screens/TodayScreen';
 import { VaultScreen } from '../../features/couple/screens/VaultScreen';
 import { SettingsScreen } from '../../features/settings/screens/SettingsScreen';
@@ -14,7 +14,7 @@ const Tab = createBottomTabNavigator<MainTabParamList>();
 
 const ICONS: Record<keyof MainTabParamList, IconName> = {
   Today: 'today',
-  Questions: 'questions',
+  Mixtape: 'mixtape',
   Vault: 'vault',
   Play: 'play',
   Settings: 'settings',
@@ -48,11 +48,7 @@ export function MainNavigator() {
       })}
     >
       <Tab.Screen name="Today" component={TodayScreen} />
-      <Tab.Screen
-        name="Questions"
-        component={QuestionsScreen}
-        options={{ tabBarLabel: 'Q&A' }}
-      />
+      <Tab.Screen name="Mixtape" component={MixtapeScreen} />
       <Tab.Screen name="Vault" component={VaultScreen} />
       <Tab.Screen name="Play" component={PlayScreen} />
       <Tab.Screen name="Settings" component={SettingsScreen} />

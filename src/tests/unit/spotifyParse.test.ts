@@ -37,6 +37,7 @@ describe('spotify responses', () => {
       title: 'Holocene',
       artist: 'Bon Iver',
       durationMs: 337000,
+      imageUrl: null,
     });
     expect(
       readSearchTracks({
@@ -53,6 +54,39 @@ describe('spotify responses', () => {
         },
       }),
     ).toHaveLength(1);
+  });
+
+  it('uses the album image that fits the vinyl label', () => {
+    expect(
+      readSearchTrack({
+        tracks: {
+          items: [
+            {
+              uri: 'spotify:track:123',
+              name: 'Holocene',
+              duration_ms: 337000,
+              artists: [{ name: 'Bon Iver' }],
+              album: {
+                images: [
+                  {
+                    url: 'https://i.scdn.co/image/large',
+                    width: 640,
+                  },
+                  {
+                    url: 'https://i.scdn.co/image/label',
+                    width: 300,
+                  },
+                  {
+                    url: 'https://i.scdn.co/image/tiny',
+                    width: 64,
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      })?.imageUrl,
+    ).toBe('https://i.scdn.co/image/label');
   });
 
   it('reads an empty player as nothing playing', () => {

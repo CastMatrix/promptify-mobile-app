@@ -1,8 +1,17 @@
-import type { ReactNode } from 'react';
 import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
+import {
+  Keyboard,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
+  TextInput,
   View,
   type ViewProps,
 } from 'react-native';
@@ -12,6 +21,14 @@ import { useResponsive } from '../../shared/hooks/useResponsive';
 import { useTheme } from '../themes/ThemeContext';
 
 type ScreenEdge = 'top' | 'bottom' | 'left' | 'right';
+
+const ScreenOverlayContext = createContext<(node: ReactNode) => void>(
+  () => undefined,
+);
+
+export function useScreenOverlay(): (node: ReactNode) => void {
+  return useContext(ScreenOverlayContext);
+}
 
 interface ScreenProps extends ViewProps {
   scroll?: boolean;
@@ -29,6 +46,39 @@ export function Screen({
 }: ScreenProps) {
   const theme = useTheme();
   const responsive = useResponsive();
+  const scrollRef = useRef<ScrollView>(null);
+  const scrollY = useRef(0);
+  const [keyboardHeight, setKeyboardHeight] = useState(0);
+  const [overlay, setOverlay] = useState<ReactNode>(null);
+
+  useEffect(() => {
+    const showSub = Keyboard.addListener('keyboardDidShow', event => {
+      const keyboardTop = event.endCoordinates.screenY;
+      setKeyboardHeight(event.endCoordinates.height);
+      const input = TextInput.State.currentlyFocusedInput();
+      if (!input) {
+        return;
+      }
+      setTimeout(() => {
+        input.measureInWindow((_x, y, _width, height) => {
+          const overlap = y + height + theme.spacing.lg - keyboardTop;
+          if (overlap > 0) {
+            scrollRef.current?.scrollTo({
+              y: scrollY.current + overlap,
+              animated: true,
+            });
+          }
+        });
+      }, 60);
+    });
+    const hideSub = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardHeight(0);
+    });
+    return () => {
+      showSub.remove();
+      hideSub.remove();
+    };
+  }, [theme.spacing.lg]);
   const content = (
     <View
       style={[
@@ -50,26 +100,51 @@ export function Screen({
   );
 
   return (
-    <SafeAreaView
-      style={{ flex: 1, backgroundColor: theme.colors.background }}
-      edges={edges}
-    >
-      {backdrop}
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    <ScreenOverlayContext.Provider value={setOverlay}>
+      <SafeAreaView
+        style={{ flex: 1, backgroundColor: theme.colors.background }}
+        edges={edges}
       >
-        {scroll ? (
-          <ScrollView
-            keyboardShouldPersistTaps="handled"
-            contentContainerStyle={{ flexGrow: 1 }}
+        {backdrop}
+        <KeyboardAvoidingView
+          style={{ flex: 1 }}
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        >
+          {scroll ? (
+            <ScrollView
+              ref={scrollRef}
+              automaticallyAdjustKeyboardInsets
+              keyboardShouldPersistTaps="handled"
+              scrollEventThrottle={16}
+              onScroll={event => {
+                scrollY.current = event.nativeEvent.contentOffset.y;
+              }}
+              contentContainerStyle={{
+                flexGrow: 1,
+                paddingBottom: Platform.OS === 'android' ? keyboardHeight : 0,
+              }}
+            >
+              {content}
+            </ScrollView>
+          ) : (
+            content
+          )}
+        </KeyboardAvoidingView>
+        {overlay ? (
+          <View
+            pointerEvents="box-none"
+            style={{
+              position: 'absolute',
+              top: 0,
+              right: 0,
+              bottom: 0,
+              left: 0,
+            }}
           >
-            {content}
-          </ScrollView>
-        ) : (
-          content
-        )}
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+            {overlay}
+          </View>
+        ) : null}
+      </SafeAreaView>
+    </ScreenOverlayContext.Provider>
   );
 }

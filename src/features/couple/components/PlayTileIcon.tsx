@@ -20,6 +20,7 @@ export type PlayIconName =
   | 'battery'
   | 'pulse'
   | 'note'
+  | 'chat'
   | 'calendar'
   | 'weather'
   | 'pin'
@@ -97,6 +98,10 @@ const GLYPHS: Record<PlayIconName, string[]> = {
     'M9.2 17.6a2.2 2.2 0 1 1-2.2-2.2',
     'M18.4 15.6a2.2 2.2 0 1 1-2.2-2.2',
   ],
+  chat: [
+    'M5.2 5.4h8.6a1.8 1.8 0 0 1 1.8 1.8v3.2a1.8 1.8 0 0 1-1.8 1.8H10l-1.4 1.4V12.2H5.2a1.8 1.8 0 0 1-1.8-1.8V7.2a1.8 1.8 0 0 1 1.8-1.8Z',
+    'M10.2 12.8h6.8a1.6 1.6 0 0 1 1.6 1.6v2.6a1.6 1.6 0 0 1-1.6 1.6h-3.2l-1.2 1.2v-1.2H10.2a1.6 1.6 0 0 1-1.6-1.6v-2.6a1.6 1.6 0 0 1 1.6-1.6Z',
+  ],
   calendar: ['M5 5.2h14V20H5V5.2Z', 'M5 9.2h14', 'M8.2 3.4v3.6M15.8 3.4v3.6'],
   weather: [
     'M12 5.2v1.6M12 17.2v1.6M6.2 12H4.6M19.4 12h-1.6',
@@ -144,6 +149,7 @@ const COLORS: Record<PlayIconName, string> = {
   battery: '#3DAA7A',
   pulse: '#FF6B6B',
   note: '#A78BFA',
+  chat: '#7C6BF2',
   calendar: '#E07A5F',
   weather: '#3D9AD1',
   pin: '#FF6B6B',

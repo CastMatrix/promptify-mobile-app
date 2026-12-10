@@ -2,30 +2,88 @@ import { Platform, Vibration } from 'react-native';
 
 import type { HapticPattern } from './types';
 
+/**
+ * Timing patterns for Vibration.vibrate: [delay, vibrate, pause, vibrate, ...].
+ * Longer vibrate steps stand in for stronger intensity on phones without amplitude control.
+ */
 const SEQUENCES: Record<HapticPattern, number[]> = {
-  heartbeat: [0, 90, 70, 120],
-  double_tap: [0, 45, 90, 45],
-  gentle_wave: [0, 30, 50, 30, 50, 30, 70, 30],
+  // Two gentle pulses, short pause, then the pair again.
+  heartbeat: [0, 55, 70, 90, 180, 55, 70, 90],
+  kiss: [0, 22, 55, 22],
+  hug: [0, 90, 45, 220, 70, 70],
+  miss_you: [0, 45, 240, 75, 240, 120],
+  love_you: [0, 40, 110, 40, 110, 40],
+  good_night: [0, 55, 200, 40, 240, 28],
+  gentle_touch: [0, 32],
+  // Slow, calming pulses.
+  reassurance: [0, 50, 280, 50, 280, 50],
 };
 
 export const HAPTIC_OPTIONS: {
   id: HapticPattern;
   emoji: string;
   label: string;
+  meaning: string;
 }[] = [
-  { id: 'heartbeat', emoji: '❤️', label: 'Lub-dub' },
-  { id: 'double_tap', emoji: '✨', label: 'Tap-tap' },
-  { id: 'gentle_wave', emoji: '🌊', label: 'Pulse' },
+  {
+    id: 'heartbeat',
+    emoji: '💓',
+    label: 'Heartbeat',
+    meaning: "I'm thinking about you.",
+  },
+  {
+    id: 'kiss',
+    emoji: '😘',
+    label: 'Kiss',
+    meaning: 'Sending you a kiss.',
+  },
+  {
+    id: 'hug',
+    emoji: '🫂',
+    label: 'Hug',
+    meaning: "Imagine I'm hugging you.",
+  },
+  {
+    id: 'miss_you',
+    emoji: '🥺',
+    label: 'Miss You',
+    meaning: 'I wish you were here.',
+  },
+  {
+    id: 'love_you',
+    emoji: '❤️',
+    label: 'Love You',
+    meaning: 'I love you.',
+  },
+  {
+    id: 'good_night',
+    emoji: '🌙',
+    label: 'Good Night',
+    meaning: 'Sleep well. I am here.',
+  },
+  {
+    id: 'gentle_touch',
+    emoji: '✨',
+    label: 'Gentle Touch',
+    meaning: 'Sending you a little touch.',
+  },
+  {
+    id: 'reassurance',
+    emoji: '🕊️',
+    label: 'Reassurance',
+    meaning: 'You are safe. I am with you.',
+  },
 ];
 
 export function hapticTitle(pattern: HapticPattern): string {
-  if (pattern === 'heartbeat') {
-    return 'Heartbeat';
-  }
-  if (pattern === 'double_tap') {
-    return 'Double Tap';
-  }
-  return 'Gentle Wave';
+  return HAPTIC_OPTIONS.find(option => option.id === pattern)?.label ?? 'Pulse';
+}
+
+export function hapticMeaning(pattern: HapticPattern): string {
+  return (
+    HAPTIC_OPTIONS.find(option => option.id === pattern)?.meaning ??
+    'Thinking of you.'
+  );
 }
 
 let iosPulses: ReturnType<typeof setTimeout>[] = [];
@@ -48,7 +106,38 @@ function playIosPattern(sequence: number[]): void {
 }
 
 export function playHapticPattern(pattern: HapticPattern): void {
-  const sequence = SEQUENCES[pattern];
+  playSequence(SEQUENCES[pattern]);
+}
+
+export function hapticTonearmPickup(): void {
+  playSequence([0, 20]);
+}
+
+export function hapticTonearmRest(): void {
+  playSequence([0, 20]);
+}
+
+export function hapticTonearmReached(): void {
+  playSequence([0, 50]);
+}
+
+export function hapticNeedleDrop(): void {
+  playSequence([0, 14]);
+}
+
+export function hapticPause(): void {
+  playSequence([0, 20]);
+}
+
+export function hapticChangeRecord(): void {
+  playSequence([0, 16, 110, 16]);
+}
+
+export function hapticFlipSide(): void {
+  playSequence([0, 32]);
+}
+
+function playSequence(sequence: number[]): void {
   try {
     if (Platform.OS === 'android') {
       Vibration.vibrate(sequence);

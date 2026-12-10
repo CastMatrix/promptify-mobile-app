@@ -144,6 +144,9 @@ dependencies {
     implementation(files("libs/spotify-app-remote-release-0.8.0.aar"))
     implementation("com.spotify.android:auth:2.1.0")
     implementation("com.google.code.gson:gson:2.11.0")
+    // 4.2 stays on OkHttp 4, which is the client React Native uses.
+    debugImplementation("com.github.chuckerteam.chucker:library:4.2.0")
+    releaseImplementation("com.github.chuckerteam.chucker:library-no-op:4.2.0")
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")

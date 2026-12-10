@@ -11,6 +11,7 @@ export interface SpotifyTrackMatch {
   title: string;
   artist: string;
   durationMs: number;
+  imageUrl: string | null;
 }
 
 export interface SpotifyPlayback {
@@ -123,5 +124,38 @@ function readTrack(value: unknown): SpotifyTrackMatch | null {
       : 'Track';
   const durationMs =
     typeof value.duration_ms === 'number' ? value.duration_ms : 0;
-  return { uri: value.uri, title, artist, durationMs };
+  return {
+    uri: value.uri,
+    title,
+    artist,
+    durationMs,
+    imageUrl: readArtworkUrl(value.album),
+  };
+}
+
+function readArtworkUrl(album: unknown): string | null {
+  if (!isRecord(album) || !Array.isArray(album.images)) {
+    return null;
+  }
+  const images: { url: string; width: number }[] = [];
+  for (const image of album.images) {
+    if (!isRecord(image) || typeof image.url !== 'string') {
+      continue;
+    }
+    const url = image.url.trim();
+    if (!url.startsWith('https://')) {
+      continue;
+    }
+    images.push({
+      url,
+      width: typeof image.width === 'number' ? image.width : 0,
+    });
+  }
+  const sized = images.filter(image => image.width >= 200);
+  if (sized.length > 0) {
+    return sized.reduce((smallest, image) =>
+      image.width < smallest.width ? image : smallest,
+    ).url;
+  }
+  return images[0]?.url ?? null;
 }

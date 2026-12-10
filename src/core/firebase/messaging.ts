@@ -8,6 +8,7 @@ export type AppRoute =
   | 'Login'
   | 'Today'
   | 'Questions'
+  | 'Mixtape'
   | 'Vault';
 
 const ROUTES = new Set<AppRoute>([
@@ -17,6 +18,7 @@ const ROUTES = new Set<AppRoute>([
   'Login',
   'Today',
   'Questions',
+  'Mixtape',
   'Vault',
 ]);
 

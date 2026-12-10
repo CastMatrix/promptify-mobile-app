@@ -1,5 +1,29 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AppState, Linking, PanResponder, Pressable, View } from 'react-native';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type RefObject,
+} from 'react';
+import {
+  AppState,
+  BackHandler,
+  Image,
+  Keyboard,
+  Linking,
+  Platform,
+  Pressable,
+  ScrollView,
+  TextInput,
+  useWindowDimensions,
+  View,
+  type TextInputInstance,
+} from 'react-native';
+import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, {
   cancelAnimation,
   Easing,
@@ -7,6 +31,7 @@ import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withRepeat,
+  withSpring,
   withTiming,
 } from 'react-native-reanimated';
 import Svg, { Circle, Path } from 'react-native-svg';
@@ -23,10 +48,20 @@ import type {
   SpotifyTrackMatch,
 } from '../../../core/api/spotifyParse';
 import { AppError } from '../../../core/errors/AppError';
-import { AppInput, AppText } from '../../../design-system/components';
+import { AppText } from '../../../design-system/components';
+import { useScreenOverlay } from '../../../design-system/components/Screen';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { useReducedMotion } from '../../../shared/hooks/useReducedMotion';
 import { useCoupleStore } from '../store/useCoupleStore';
+import {
+  hapticChangeRecord,
+  hapticFlipSide,
+  hapticNeedleDrop,
+  hapticPause,
+  hapticTonearmPickup,
+  hapticTonearmReached,
+  hapticTonearmRest,
+} from '../model/haptics';
 import {
   pauseSpotifyTrack,
   playSpotifyTrack,
@@ -41,6 +76,7 @@ type Track = {
   title: string;
   artist: string;
   durationMs: number;
+  imageUrl: string | null;
   by: string;
 };
 
@@ -63,6 +99,14 @@ const CX = DISC / 2;
 const PIVOT_X = DISC + 18;
 const PIVOT_Y = 34;
 const ARM_H = 118;
+const ARM_TRAVEL = 110;
+const ON_RECORD = 0.72;
+const ARM_DROP = {
+  duration: 380,
+  dampingRatio: 1,
+  overshootClamping: true,
+} as const;
+const ARM_REST = { duration: 480, dampingRatio: 0.8 } as const;
 const REST_DEG = -22;
 const PLAY_DEG = 20;
 
@@ -83,8 +127,8 @@ function noticeFrom(error: unknown): string {
   return 'Spotify could not play this song.';
 }
 
-function DiscFace({ side }: { side: Side }) {
-  const grooves = [0.9, 0.82, 0.74, 0.66, 0.58, 0.5];
+function DiscFace({ side, imageUrl }: { side: Side; imageUrl: string | null }) {
+  const grooves = [0.9, 0.82, 0.74, 0.66, 0.58];
   return (
     <View style={{ width: DISC, height: DISC }}>
       <Svg width={DISC} height={DISC}>
@@ -119,34 +163,283 @@ function DiscFace({ side }: { side: Side }) {
       <View
         style={{
           position: 'absolute',
-          width: 84,
-          height: 84,
-          borderRadius: 42,
-          left: CX - 42,
-          top: CX - 42,
+          width: 112,
+          height: 112,
+          borderRadius: 56,
+          left: CX - 56,
+          top: CX - 56,
           backgroundColor: side.color,
           borderWidth: 3,
           borderColor: '#F6E7C1',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: 2,
+          overflow: 'hidden',
         }}
       >
-        <AppText variant="caption" color={side.ink}>
-          {`Side ${side.id}`}
-        </AppText>
-        <AppText variant="label" color={side.ink}>
-          {side.title}
-        </AppText>
+        {imageUrl ? (
+          <Image
+            accessible={false}
+            source={{ uri: imageUrl }}
+            style={{ width: 112, height: 112 }}
+          />
+        ) : null}
         <View
           style={{
-            width: 7,
-            height: 7,
+            position: 'absolute',
+            width: 8,
+            height: 8,
             borderRadius: 4,
+            left: 52,
+            top: 52,
             backgroundColor: '#141210',
-            marginTop: 2,
           }}
         />
+      </View>
+    </View>
+  );
+}
+
+type SearchSheetSnapshot = {
+  open: boolean;
+  query: string;
+  results: SpotifyTrackMatch[];
+  searching: boolean;
+  notice: string | null;
+  keyboardHeight: number;
+  sideColor: string;
+  sideInk: string;
+  onChangeQuery: (value: string) => void;
+  onClose: () => void;
+  onAdd: (match: SpotifyTrackMatch) => void;
+};
+
+function createSearchSheetStore() {
+  let snapshot: SearchSheetSnapshot = {
+    open: false,
+    query: '',
+    results: [],
+    searching: false,
+    notice: null,
+    keyboardHeight: 0,
+    sideColor: '#FF6B6B',
+    sideInk: '#FFF8F2',
+    onChangeQuery: () => undefined,
+    onClose: () => undefined,
+    onAdd: () => undefined,
+  };
+  const listeners = new Set<() => void>();
+  return {
+    subscribe(listener: () => void) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    get() {
+      return snapshot;
+    },
+    publish(next: SearchSheetSnapshot) {
+      snapshot = next;
+      listeners.forEach(listener => listener());
+    },
+  };
+}
+
+function SpotifySearchSheet({
+  store,
+  inputRef,
+}: {
+  store: ReturnType<typeof createSearchSheetStore>;
+  inputRef: RefObject<TextInputInstance | null>;
+}) {
+  const theme = useTheme();
+  const insets = useSafeAreaInsets();
+  const window = useWindowDimensions();
+  const sheet = useSyncExternalStore(store.subscribe, store.get, store.get);
+  useEffect(() => {
+    if (!sheet.open) {
+      return;
+    }
+    const timer = setTimeout(() => {
+      inputRef.current?.focus();
+    }, 40);
+    return () => clearTimeout(timer);
+  }, [inputRef, sheet.open]);
+
+  return (
+    <View
+      pointerEvents={sheet.open ? 'auto' : 'none'}
+      accessibilityElementsHidden={!sheet.open}
+      importantForAccessibility={sheet.open ? 'auto' : 'no-hide-descendants'}
+      style={{ flex: 1, opacity: sheet.open ? 1 : 0 }}
+    >
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Close search"
+        onPress={sheet.onClose}
+        style={{
+          position: 'absolute',
+          top: 0,
+          right: 0,
+          bottom: 0,
+          left: 0,
+          backgroundColor: 'rgba(18, 18, 22, 0.46)',
+        }}
+      />
+      <View
+        pointerEvents="box-none"
+        style={{
+          paddingTop: insets.top + theme.spacing.sm,
+          paddingHorizontal: theme.spacing.lg,
+          paddingBottom: insets.bottom,
+        }}
+      >
+        <View
+          collapsable={false}
+          style={{
+            minHeight: 48,
+            borderRadius: theme.radius.pill,
+            backgroundColor: theme.mode === 'dark' ? '#1E1E24' : '#FFFFFF',
+            flexDirection: 'row',
+            alignItems: 'center',
+            paddingLeft: theme.spacing.lg,
+          }}
+        >
+          {sheet.open ? (
+            <TextInput
+              ref={inputRef}
+              autoFocus
+              showSoftInputOnFocus
+              value={sheet.query}
+              onChangeText={sheet.onChangeQuery}
+              placeholder="Search songs"
+              placeholderTextColor={theme.colors.textSecondary}
+              autoCapitalize="none"
+              autoCorrect={false}
+              returnKeyType="search"
+              style={[
+                theme.typography.body,
+                {
+                  flex: 1,
+                  color: theme.colors.text,
+                  minHeight: 48,
+                  paddingVertical: theme.spacing.sm,
+                },
+              ]}
+            />
+          ) : (
+            <View style={{ flex: 1, minHeight: 48 }} />
+          )}
+          <Pressable
+            accessibilityRole="button"
+            onPress={sheet.onClose}
+            style={{
+              minHeight: 48,
+              justifyContent: 'center',
+              paddingHorizontal: theme.spacing.lg,
+            }}
+          >
+            <AppText variant="label">Cancel</AppText>
+          </Pressable>
+        </View>
+        <ScrollView
+          keyboardShouldPersistTaps="handled"
+          style={{
+            marginTop: theme.spacing.md,
+            maxHeight: Math.max(
+              160,
+              window.height -
+                insets.top -
+                insets.bottom -
+                (Platform.OS === 'android' ? sheet.keyboardHeight : 0) -
+                theme.spacing.xl * 4,
+            ),
+          }}
+          contentContainerStyle={{ gap: theme.spacing.sm }}
+        >
+          {sheet.query.trim().length < 3 ? (
+            <AppText variant="caption" color="#FFFFFF">
+              Type at least 3 letters.
+            </AppText>
+          ) : null}
+          {sheet.searching ? (
+            <AppText variant="caption" color="#FFFFFF">
+              Searching…
+            </AppText>
+          ) : null}
+          {!sheet.searching &&
+          sheet.query.trim().length >= 3 &&
+          sheet.results.length === 0 ? (
+            <AppText variant="caption" color="#FFFFFF">
+              Spotify has no track with that name.
+            </AppText>
+          ) : null}
+          {sheet.notice && sheet.open ? (
+            <AppText variant="caption" color="#FFFFFF">
+              {sheet.notice}
+            </AppText>
+          ) : null}
+          {sheet.results.map(match => (
+            <View
+              key={match.uri}
+              style={{
+                minHeight: 56,
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: theme.spacing.md,
+                padding: theme.spacing.md,
+                borderRadius: theme.radius.lg,
+                backgroundColor: theme.mode === 'dark' ? '#1E1E24' : '#FFFFFF',
+              }}
+            >
+              <View
+                style={{
+                  width: 56,
+                  height: 56,
+                  borderRadius: theme.radius.md,
+                  overflow: 'hidden',
+                  backgroundColor: sheet.sideColor,
+                }}
+              >
+                {match.imageUrl ? (
+                  <Image
+                    accessible={false}
+                    source={{ uri: match.imageUrl }}
+                    style={{ width: 56, height: 56 }}
+                  />
+                ) : null}
+              </View>
+              <View style={{ flex: 1, gap: 2 }}>
+                <AppText variant="caption" color={theme.colors.textSecondary}>
+                  Name
+                </AppText>
+                <AppText variant="label" numberOfLines={1}>
+                  {match.title}
+                </AppText>
+                <AppText variant="caption" color={theme.colors.textSecondary}>
+                  Duration
+                </AppText>
+                <AppText variant="label">{clock(match.durationMs)}</AppText>
+              </View>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => {
+                  sheet.onAdd(match);
+                }}
+                style={{
+                  minHeight: 36,
+                  paddingHorizontal: theme.spacing.md,
+                  borderRadius: theme.radius.pill,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  backgroundColor: sheet.sideColor,
+                }}
+              >
+                <AppText variant="label" color={sheet.sideInk}>
+                  Add
+                </AppText>
+              </Pressable>
+            </View>
+          ))}
+        </ScrollView>
       </View>
     </View>
   );
@@ -161,9 +454,18 @@ export function MixtapeVinyl() {
     A: [],
     B: [],
   });
+  const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SpotifyTrackMatch[]>([]);
   const [searching, setSearching] = useState(false);
+  const [keyboardHeight, setKeyboardHeight] = useState(0);
+  const searchGeneration = useRef(0);
+  const searchInputRef = useRef<TextInputInstance>(null);
+  const searchStore = useRef(createSearchSheetStore()).current;
+  const addTrackRef = useRef<(match: SpotifyTrackMatch) => void>(
+    () => undefined,
+  );
+  const setScreenOverlay = useScreenOverlay();
   const [activeId, setActiveId] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
   const [spinning, setSpinning] = useState(false);
@@ -175,15 +477,12 @@ export function MixtapeVinyl() {
   const startedPlayback = useRef(false);
   linkRef.current = link;
   const flipping = useRef(false);
-  const cuedRef = useRef(false);
   const placedRef = useRef(false);
-  const dragStart = useRef(0);
-  const reducedRef = useRef(reduced);
+  const dragStart = useSharedValue(0);
+  const reachedRecord = useSharedValue(false);
   const spin = useSharedValue(0);
   const arm = useSharedValue(0);
   const turn = useSharedValue(1);
-  cuedRef.current = activeId !== null;
-  reducedRef.current = reduced;
 
   const side = useMemo<Side>(
     () => ({
@@ -194,6 +493,7 @@ export function MixtapeVinyl() {
     [saved, sideId],
   );
   const active = side.tracks.find(track => track.id === activeId) ?? null;
+  const shownTrack = (spinning ? playback ?? active : active) ?? null;
 
   const applySide = useCallback((next: SideId) => {
     setSideId(next);
@@ -201,54 +501,75 @@ export function MixtapeVinyl() {
   const unlockFlip = useCallback(() => {
     flipping.current = false;
   }, []);
-  const settleArm = useCallback(() => {
-    setPlaying(placedRef.current);
+  const grabArm = useCallback((onRecord: boolean) => {
+    placedRef.current = false;
+    setPlaying(false);
+    if (onRecord) {
+      hapticPause();
+    } else {
+      hapticTonearmPickup();
+    }
+  }, []);
+  const releaseArm = useCallback((placed: boolean, lifted: boolean) => {
+    if (placed) {
+      hapticNeedleDrop();
+    } else if (lifted) {
+      hapticTonearmRest();
+    }
+  }, []);
+  const settleArm = useCallback((placed: boolean) => {
+    placedRef.current = placed;
+    setPlaying(placed);
   }, []);
   const liftArm = useCallback(() => {
     setPlaying(false);
     placedRef.current = false;
     cancelAnimation(arm);
-    arm.value = withTiming(0, {
-      duration: reducedRef.current ? 1 : 320,
-      easing: Easing.out(Easing.cubic),
-    });
+    arm.value = withSpring(0, ARM_REST);
   }, [arm]);
 
-  const pan = useRef(
-    PanResponder.create({
-      onStartShouldSetPanResponderCapture: () => cuedRef.current,
-      onMoveShouldSetPanResponderCapture: () => cuedRef.current,
-      onStartShouldSetPanResponder: () => cuedRef.current,
-      onMoveShouldSetPanResponder: () => cuedRef.current,
-      onPanResponderTerminationRequest: () => false,
-      onPanResponderGrant: () => {
-        cancelAnimation(arm);
-        dragStart.current = arm.value;
-        placedRef.current = false;
-        setPlaying(false);
-      },
-      onPanResponderMove: (_event, gesture) => {
-        const next = dragStart.current - gesture.dx / 110;
-        arm.value = Math.min(1, Math.max(0, next));
-      },
-      onPanResponderRelease: () => {
-        const placed = cuedRef.current && arm.value >= 0.72;
-        placedRef.current = placed;
-        arm.value = withTiming(
-          placed ? 1 : 0,
-          {
-            duration: reducedRef.current ? 1 : 340,
-            easing: Easing.out(Easing.cubic),
-          },
-          finished => {
-            if (finished) {
-              runOnJS(settleArm)();
-            }
-          },
-        );
-      },
-    }),
-  ).current;
+  const armPan = usePanGesture({
+    enabled: activeId !== null,
+    minDistance: 2,
+    hitSlop: { horizontal: 16, vertical: 8 },
+    onActivate: () => {
+      'worklet';
+      cancelAnimation(arm);
+      dragStart.value = arm.value;
+      const onRecord = arm.value >= ON_RECORD;
+      reachedRecord.value = onRecord;
+      runOnJS(grabArm)(onRecord);
+    },
+    onUpdate: event => {
+      'worklet';
+      const raw = dragStart.value - event.translationX / ARM_TRAVEL;
+      const eased = raw < 0 ? raw * 0.2 : raw > 1 ? 1 + (raw - 1) * 0.2 : raw;
+      arm.value = Math.min(1.05, Math.max(-0.05, eased));
+      if (arm.value >= ON_RECORD && !reachedRecord.value) {
+        reachedRecord.value = true;
+        runOnJS(hapticTonearmReached)();
+      } else if (arm.value < 0.6 && reachedRecord.value) {
+        reachedRecord.value = false;
+      }
+    },
+    onDeactivate: event => {
+      'worklet';
+      const velocity = -event.velocityX / ARM_TRAVEL;
+      const projected = arm.value + velocity * 0.12;
+      const placed =
+        arm.value >= ON_RECORD || (arm.value >= 0.45 && projected >= 0.9);
+      runOnJS(releaseArm)(placed, arm.value > 0.05);
+      arm.value = withSpring(
+        placed ? 1 : 0,
+        { ...(placed ? ARM_DROP : ARM_REST), velocity },
+        finished => {
+          if (finished) {
+            runOnJS(settleArm)(placed);
+          }
+        },
+      );
+    },
+  });
 
   useEffect(() => {
     if (!spinning || reduced) {
@@ -294,12 +615,13 @@ export function MixtapeVinyl() {
   useEffect(
     () =>
       subscribeSpotifyRemote(state => {
-        setPlayback({
+        setPlayback(current => ({
           uri: state.uri,
           title: state.title,
           artist: state.artist,
           durationMs: state.durationMs,
-        });
+          imageUrl: current?.uri === state.uri ? current.imageUrl : null,
+        }));
         setPositionMs(state.positionMs);
         if (startedPlayback.current) {
           setSpinning(!state.paused);
@@ -344,6 +666,7 @@ export function MixtapeVinyl() {
           title: track.title,
           artist: track.artist,
           durationMs: track.durationMs,
+          imageUrl: track.imageUrl,
         });
         setPositionMs(0);
         setSpinning(true);
@@ -356,10 +679,7 @@ export function MixtapeVinyl() {
         setSpinning(false);
         setPlaying(false);
         placedRef.current = false;
-        arm.value = withTiming(0, {
-          duration: reducedRef.current ? 1 : 320,
-          easing: Easing.out(Easing.cubic),
-        });
+        arm.value = withSpring(0, ARM_REST);
       }
     })();
     return () => {
@@ -379,7 +699,13 @@ export function MixtapeVinyl() {
           }
           setPositionMs(now.positionMs);
           if (now.track) {
-            setPlayback(now.track);
+            const track = now.track;
+            setPlayback(current => ({
+              ...track,
+              imageUrl:
+                track.imageUrl ??
+                (current?.uri === track.uri ? current.imageUrl : null),
+            }));
           }
           if (now.isPlaying || now.positionMs > 0) {
             setSpinning(now.isPlaying);
@@ -411,6 +737,7 @@ export function MixtapeVinyl() {
       return;
     }
     flipping.current = true;
+    hapticFlipSide();
     setActiveId(null);
     liftArm();
     const half = reduced ? 1 : 320;
@@ -435,35 +762,110 @@ export function MixtapeVinyl() {
   };
 
   const chooseTrack = (track: Track) => {
+    const selecting = activeId !== track.id;
     liftArm();
     setActiveId(current => (current === track.id ? null : track.id));
+    if (selecting) {
+      hapticChangeRecord();
+    }
   };
 
-  const runSearch = async () => {
-    const q = query.trim();
-    if (q.length === 0) {
+  useEffect(() => {
+    const showEvent =
+      Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
+    const hideEvent =
+      Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide';
+    const show = Keyboard.addListener(showEvent, event => {
+      setKeyboardHeight(event.endCoordinates.height);
+    });
+    const hide = Keyboard.addListener(hideEvent, () => {
+      setKeyboardHeight(0);
+    });
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
+
+  const closeSearch = useCallback(() => {
+    searchGeneration.current += 1;
+    setSearchOpen(false);
+    setQuery('');
+    setResults([]);
+    setSearching(false);
+    searchInputRef.current?.blur();
+    Keyboard.dismiss();
+  }, []);
+
+  const openSearch = () => {
+    setSearchOpen(true);
+    searchInputRef.current?.focus();
+  };
+
+  useEffect(() => {
+    setScreenOverlay(
+      <SpotifySearchSheet store={searchStore} inputRef={searchInputRef} />,
+    );
+    return () => setScreenOverlay(null);
+  }, [searchInputRef, searchStore, setScreenOverlay]);
+
+  useEffect(() => {
+    if (!searchOpen) {
       return;
     }
-    setSearching(true);
-    setNotice(null);
-    try {
-      const found = await searchSpotifyTracks(q);
-      setResults(found);
-      if (found.length === 0) {
-        setNotice('Spotify has no track with that name.');
-      }
-    } catch (error) {
-      setResults([]);
-      setNotice(noticeFrom(error));
-    } finally {
-      setSearching(false);
+    const subscription = BackHandler.addEventListener(
+      'hardwareBackPress',
+      () => {
+        closeSearch();
+        return true;
+      },
+    );
+    return () => subscription.remove();
+  }, [closeSearch, searchOpen]);
+
+  useEffect(() => {
+    if (!searchOpen) {
+      return;
     }
-  };
+    const q = query.trim();
+    if (q.length < 3) {
+      setResults([]);
+      setSearching(false);
+      return;
+    }
+    const generation = searchGeneration.current + 1;
+    searchGeneration.current = generation;
+    const timer = setTimeout(() => {
+      void (async () => {
+        setSearching(true);
+        setNotice(null);
+        try {
+          const found = await searchSpotifyTracks(q);
+          if (searchGeneration.current !== generation) {
+            return;
+          }
+          setResults(found);
+        } catch (error) {
+          if (searchGeneration.current !== generation) {
+            return;
+          }
+          setResults([]);
+          setNotice(noticeFrom(error));
+        } finally {
+          if (searchGeneration.current === generation) {
+            setSearching(false);
+          }
+        }
+      })();
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [query, searchOpen]);
 
   const addTrack = async (match: SpotifyTrackMatch) => {
     const existing = saved[sideId].find(item => item.uri === match.uri);
     if (existing) {
       chooseTrack(existing);
+      closeSearch();
       return;
     }
     if (saved[sideId].length >= 4) {
@@ -476,6 +878,7 @@ export function MixtapeVinyl() {
       title: match.title,
       artist: match.artist,
       durationMs: match.durationMs,
+      imageUrl: match.imageUrl,
       by: you,
     };
     setSaved(current => ({
@@ -484,6 +887,8 @@ export function MixtapeVinyl() {
     }));
     liftArm();
     setActiveId(track.id);
+    hapticChangeRecord();
+    closeSearch();
     try {
       await saveSpotifyTrack(match.uri);
       setNotice(
@@ -503,6 +908,39 @@ export function MixtapeVinyl() {
       setNotice(noticeFrom(error));
     }
   };
+
+  addTrackRef.current = match => {
+    void addTrack(match);
+  };
+
+  useLayoutEffect(() => {
+    searchStore.publish({
+      open: searchOpen,
+      query,
+      results,
+      searching,
+      notice,
+      keyboardHeight,
+      sideColor: side.color,
+      sideInk: side.ink,
+      onChangeQuery: setQuery,
+      onClose: closeSearch,
+      onAdd: match => {
+        addTrackRef.current(match);
+      },
+    });
+  }, [
+    closeSearch,
+    keyboardHeight,
+    notice,
+    query,
+    results,
+    searchOpen,
+    searchStore,
+    searching,
+    side.color,
+    side.ink,
+  ]);
 
   return (
     <View style={{ gap: theme.spacing.lg }}>
@@ -592,7 +1030,7 @@ export function MixtapeVinyl() {
             style={[{ marginTop: 4, width: DISC, height: DISC }, turnStyle]}
           >
             <Animated.View style={spinStyle}>
-              <DiscFace side={side} />
+              <DiscFace side={side} imageUrl={shownTrack?.imageUrl ?? null} />
             </Animated.View>
           </Animated.View>
           <View
@@ -621,54 +1059,55 @@ export function MixtapeVinyl() {
               borderColor: '#8A8178',
             }}
           />
-          <Animated.View
-            {...pan.panHandlers}
-            collapsable={false}
-            accessibilityRole="adjustable"
-            accessibilityLabel="Tonearm"
-            accessibilityHint={
-              active ? 'Drag onto the record to start' : 'Pick a song first'
-            }
-            style={[
-              {
-                position: 'absolute',
-                left: PIVOT_X - 22,
-                top: PIVOT_Y,
-                width: 44,
-                height: ARM_H,
-                alignItems: 'center',
-                transformOrigin: '22px 0px',
-              },
-              armStyle,
-            ]}
-          >
-            <View
-              style={{
-                width: 5,
-                height: 78,
-                borderRadius: 3,
-                backgroundColor: '#D9D3CC',
-              }}
-            />
-            <View
-              style={{
-                width: 18,
-                height: 12,
-                marginTop: -3,
-                borderRadius: 3,
-                backgroundColor: '#2A2420',
-              }}
-            />
-            <View
-              style={{
-                width: 2,
-                height: 7,
-                marginTop: -1,
-                borderRadius: 1,
-                backgroundColor: '#E7E2DA',
-              }}
-            />
-          </Animated.View>
+          <GestureDetector gesture={armPan}>
+            <Animated.View
+              collapsable={false}
+              accessibilityRole="adjustable"
+              accessibilityLabel="Tonearm"
+              accessibilityHint={
+                active ? 'Drag onto the record to start' : 'Pick a song first'
+              }
+              style={[
+                {
+                  position: 'absolute',
+                  left: PIVOT_X - 22,
+                  top: PIVOT_Y,
+                  width: 44,
+                  height: ARM_H,
+                  alignItems: 'center',
+                  transformOrigin: '22px 0px',
+                },
+                armStyle,
+              ]}
+            >
+              <View
+                style={{
+                  width: 5,
+                  height: 78,
+                  borderRadius: 3,
+                  backgroundColor: '#D9D3CC',
+                }}
+              />
+              <View
+                style={{
+                  width: 18,
+                  height: 12,
+                  marginTop: -3,
+                  borderRadius: 3,
+                  backgroundColor: '#2A2420',
+                }}
+              />
+              <View
+                style={{
+                  width: 2,
+                  height: 7,
+                  marginTop: -1,
+                  borderRadius: 1,
+                  backgroundColor: '#E7E2DA',
+                }}
+              />
+            </Animated.View>
+          </GestureDetector>
           <View
             pointerEvents="none"
             style={{
@@ -694,74 +1133,6 @@ export function MixtapeVinyl() {
           ? 'Drag the arm onto the vinyl'
           : `Side ${side.id} · ${side.title}`}
       </AppText>
-      <AppInput
-        label="Search Spotify"
-        value={query}
-        onChangeText={setQuery}
-        autoCapitalize="none"
-        autoCorrect={false}
-        returnKeyType="search"
-        onSubmitEditing={() => {
-          void runSearch();
-        }}
-      />
-      <Pressable
-        accessibilityRole="button"
-        disabled={searching}
-        onPress={() => {
-          void runSearch();
-        }}
-        style={{
-          minHeight: 44,
-          borderRadius: theme.radius.pill,
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: theme.colors.text,
-        }}
-      >
-        <AppText variant="label" color={theme.colors.background}>
-          {searching ? 'Searching…' : 'Search'}
-        </AppText>
-      </Pressable>
-      {results.map(match => (
-        <View
-          key={match.uri}
-          style={{
-            minHeight: 56,
-            flexDirection: 'row',
-            alignItems: 'center',
-            gap: theme.spacing.md,
-            padding: theme.spacing.md,
-            borderRadius: theme.radius.lg,
-            backgroundColor: theme.mode === 'dark' ? '#1E1E24' : '#FFFFFF',
-          }}
-        >
-          <View style={{ flex: 1 }}>
-            <AppText variant="label">{match.title}</AppText>
-            <AppText variant="caption" color={theme.colors.textSecondary}>
-              {match.artist}
-            </AppText>
-          </View>
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => {
-              void addTrack(match);
-            }}
-            style={{
-              minHeight: 36,
-              paddingHorizontal: theme.spacing.md,
-              borderRadius: theme.radius.pill,
-              alignItems: 'center',
-              justifyContent: 'center',
-              backgroundColor: side.color,
-            }}
-          >
-            <AppText variant="label" color={side.ink}>
-              Add
-            </AppText>
-          </Pressable>
-        </View>
-      ))}
       {side.tracks.length === 0 ? (
         <AppText variant="caption" color={theme.colors.textSecondary}>
           {`Side ${side.id} is empty. Add a song from the search results.`}
@@ -802,6 +1173,24 @@ export function MixtapeVinyl() {
           </Pressable>
         );
       })}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Search Spotify"
+        onPress={openSearch}
+        style={{
+          minHeight: 48,
+          borderRadius: theme.radius.pill,
+          justifyContent: 'center',
+          paddingHorizontal: theme.spacing.lg,
+          backgroundColor: theme.mode === 'dark' ? '#1E1E24' : '#FFFFFF',
+          borderWidth: 1,
+          borderColor: theme.colors.border,
+        }}
+      >
+        <AppText variant="body" color={theme.colors.textSecondary}>
+          Search Spotify
+        </AppText>
+      </Pressable>
     </View>
   );
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Animated, View } from 'react-native';
+import { Animated, Pressable, View } from 'react-native';
 
 import { AppButton, AppText } from '../../../design-system/components';
 import { useToast } from '../../../design-system/components/AppToast';
@@ -7,6 +7,7 @@ import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { useReducedMotion } from '../../../shared/hooks/useReducedMotion';
 import {
   HAPTIC_OPTIONS,
+  hapticMeaning,
   hapticTitle,
   playHapticPattern,
 } from '../model/haptics';
@@ -86,6 +87,9 @@ export function HapticPulseCard() {
         ) : null}
         <AppText variant="title">Haptic tap</AppText>
       </View>
+      <AppText variant="caption" color={theme.colors.textSecondary}>
+        {hapticMeaning(pulses.lastSentPattern)}
+      </AppText>
       <View
         style={{
           flexDirection: 'row',
@@ -96,20 +100,55 @@ export function HapticPulseCard() {
         {HAPTIC_OPTIONS.map(option => {
           const selected = pulses.lastSentPattern === option.id;
           return (
-            <AppButton
+            <Pressable
               key={option.id}
-              label={`${option.emoji} ${option.label}`}
-              variant={selected ? 'primary' : 'outline'}
-              fullWidth={false}
+              accessibilityRole="button"
+              accessibilityLabel={option.label}
+              accessibilityHint={option.meaning}
               onPress={() => send(option.id)}
-            />
+              style={{
+                width: '47%',
+                minHeight: 72,
+                borderRadius: theme.radius.lg,
+                paddingHorizontal: theme.spacing.md,
+                paddingVertical: theme.spacing.md,
+                justifyContent: 'center',
+                gap: 2,
+                backgroundColor: selected
+                  ? theme.colors.primary
+                  : theme.mode === 'dark'
+                  ? '#121820'
+                  : '#FFFFFF',
+                borderWidth: 1,
+                borderColor: selected
+                  ? theme.colors.primary
+                  : theme.colors.border,
+              }}
+            >
+              <AppText
+                variant="label"
+                color={selected ? '#FFFFFF' : theme.colors.text}
+              >
+                {`${option.emoji}  ${option.label}`}
+              </AppText>
+              <AppText
+                variant="caption"
+                color={selected ? '#FFFFFF' : theme.colors.textSecondary}
+                numberOfLines={2}
+              >
+                {option.meaning}
+              </AppText>
+            </Pressable>
           );
         })}
       </View>
       <AppButton
         label="Simulate Incoming Pulse"
         variant="secondary"
-        onPress={receiveHaptic}
+        onPress={() => {
+          receiveHaptic();
+          playHapticPattern(pulses.lastSentPattern);
+        }}
       />
     </View>
   );

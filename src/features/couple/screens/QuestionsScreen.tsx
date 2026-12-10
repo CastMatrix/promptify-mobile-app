@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 import {
   AppButton,
@@ -14,6 +15,8 @@ import { useCoupleStore } from '../store/useCoupleStore';
 
 export function QuestionsScreen() {
   const theme = useTheme();
+  const navigation = useNavigation();
+  const canClose = navigation.canGoBack();
   const questionNumber = useCoupleStore(state => state.questionNumber);
   const streak = useCoupleStore(state => state.streak);
   const prompt = useCoupleStore(state => state.prompt);
@@ -75,15 +78,30 @@ export function QuestionsScreen() {
         </View>
         <View
           style={{
-            backgroundColor: theme.colors.secondary,
-            borderRadius: theme.radius.pill,
-            paddingHorizontal: theme.spacing.md,
-            paddingVertical: theme.spacing.sm,
+            alignItems: 'flex-end',
+            gap: theme.spacing.sm,
           }}
         >
-          <AppText variant="label" color={theme.colors.onSecondary}>
-            {`🔥 ${streak} days`}
-          </AppText>
+          {canClose ? (
+            <AppButton
+              label="Close"
+              variant="ghost"
+              fullWidth={false}
+              onPress={() => navigation.goBack()}
+            />
+          ) : null}
+          <View
+            style={{
+              backgroundColor: theme.colors.secondary,
+              borderRadius: theme.radius.pill,
+              paddingHorizontal: theme.spacing.md,
+              paddingVertical: theme.spacing.sm,
+            }}
+          >
+            <AppText variant="label" color={theme.colors.onSecondary}>
+              {`🔥 ${streak} days`}
+            </AppText>
+          </View>
         </View>
       </View>
       <SoftCard style={{ backgroundColor: promptWash }}>

@@ -17,4 +17,4 @@ export { AppTextArea } from './AppTextArea';
 export { ToastProvider, useToast } from './AppToast';
 export { AppBadge, AppDivider, AppEmptyState, AppErrorState } from './feedback';
 export { AppBottomSheet, AppModal } from './overlays';
-export { Screen } from './Screen';
+export { Screen, useScreenOverlay } from './Screen';

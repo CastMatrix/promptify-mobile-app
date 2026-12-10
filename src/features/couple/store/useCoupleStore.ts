@@ -378,7 +378,7 @@ export const useCoupleStore = create<CoupleState>(set => ({
   ],
   draftVoiceNoteId: null,
   hapticPulses: {
-    lastSentPattern: 'heartbeat',
+    lastSentPattern: 'kiss',
     lastReceivedAt: null,
     incomingPulseActive: false,
   },

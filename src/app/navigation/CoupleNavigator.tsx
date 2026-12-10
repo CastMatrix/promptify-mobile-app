@@ -17,6 +17,7 @@ import { TimeCapsuleScreen } from '../../features/couple/screens/TimeCapsuleScre
 import { WishlistScreen } from '../../features/couple/screens/WishlistScreen';
 import { TriviaQuizScreen } from '../../features/couple/screens/TriviaQuizScreen';
 import { FeatureScreen } from '../../features/couple/screens/FeatureScreen';
+import { QuestionsScreen } from '../../features/couple/screens/QuestionsScreen';
 import { useCoupleStore } from '../../features/couple/store/useCoupleStore';
 import { MainNavigator } from './MainNavigator';
 
@@ -37,6 +38,7 @@ export type CoupleStackParamList = {
   SpecialMoment: undefined;
   WidgetStack: undefined;
   ThemeStudio: undefined;
+  Questions: undefined;
   Feature: { feature: FeatureId };
 };
 
@@ -85,6 +87,7 @@ export function CoupleNavigator() {
           <Stack.Screen name="SpecialMoment" component={SpecialMomentScreen} />
           <Stack.Screen name="WidgetStack" component={MultiWidgetStackScreen} />
           <Stack.Screen name="ThemeStudio" component={ThemeCustomizerSheet} />
+          <Stack.Screen name="Questions" component={QuestionsScreen} />
           <Stack.Screen name="Feature" component={FeatureScreen} />
           <Stack.Screen
             name="WrappedRecap"
