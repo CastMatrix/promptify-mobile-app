@@ -103,9 +103,89 @@ export const apiContract = {
       confirmed: true,
     },
   },
+  appConfig: {
+    get: { method: 'GET', path: '/api/v1/app-config', confirmed: true },
+  },
+  couples: {
+    create: { method: 'POST', path: '/api/v1/couples', confirmed: true },
+    join: { method: 'POST', path: '/api/v1/couples/join', confirmed: true },
+    current: {
+      method: 'GET',
+      path: '/api/v1/couples/current',
+      confirmed: true,
+    },
+    locationView: {
+      method: 'GET',
+      path: '/api/v1/couples/current/location',
+      confirmed: true,
+    },
+    locationUpdate: {
+      method: 'PUT',
+      path: '/api/v1/couples/current/location',
+      confirmed: true,
+    },
+    locationStop: {
+      method: 'DELETE',
+      path: '/api/v1/couples/current/location',
+      confirmed: true,
+    },
+  },
   devices: {
-    registerPushToken: { method: 'POST', path: '', confirmed: false },
-    unregisterPushToken: { method: 'DELETE', path: '', confirmed: false },
+    registerPushToken: {
+      method: 'PUT',
+      path: '/api/v1/devices/push-token',
+      confirmed: true,
+    },
+    unregisterPushToken: {
+      method: 'DELETE',
+      path: '/api/v1/devices/push-token',
+      confirmed: true,
+    },
+  },
+  vinyl: {
+    uploads: { method: 'POST', path: '/api/v1/vinyl/uploads', confirmed: true },
+    records: { method: 'GET', path: '/api/v1/vinyl/records', confirmed: true },
+    createRecord: {
+      method: 'POST',
+      path: '/api/v1/vinyl/records',
+      confirmed: true,
+    },
+    record: {
+      method: 'GET',
+      path: '/api/v1/vinyl/records/{recordId}',
+      confirmed: true,
+    },
+    updateRecord: {
+      method: 'PATCH',
+      path: '/api/v1/vinyl/records/{recordId}',
+      confirmed: true,
+    },
+    deleteRecord: {
+      method: 'DELETE',
+      path: '/api/v1/vinyl/records/{recordId}',
+      confirmed: true,
+    },
+    addTrack: {
+      method: 'POST',
+      path: '/api/v1/vinyl/records/{recordId}/tracks',
+      confirmed: true,
+    },
+    removeTrack: {
+      method: 'DELETE',
+      path: '/api/v1/vinyl/records/{recordId}/tracks/{trackId}',
+      confirmed: true,
+    },
+    send: {
+      method: 'POST',
+      path: '/api/v1/vinyl/records/{recordId}/send',
+      confirmed: true,
+    },
+    complete: {
+      method: 'POST',
+      path: '/api/v1/vinyl/records/{recordId}/complete',
+      confirmed: true,
+    },
+    session: { method: 'GET', path: '/api/v1/vinyl/session', confirmed: true },
   },
 } as const satisfies Record<string, Record<string, EndpointContract>>;
 

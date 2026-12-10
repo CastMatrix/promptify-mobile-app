@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import { useTheme } from '../../design-system/themes/ThemeContext';
@@ -19,6 +20,15 @@ import { TriviaQuizScreen } from '../../features/couple/screens/TriviaQuizScreen
 import { FeatureScreen } from '../../features/couple/screens/FeatureScreen';
 import { QuestionsScreen } from '../../features/couple/screens/QuestionsScreen';
 import { useCoupleStore } from '../../features/couple/store/useCoupleStore';
+import { useFeature } from '../../core/features/featureFlags';
+import { useRealtimeConnection } from '../../core/realtime/useRealtimeConnection';
+import {
+  usePartnerHome,
+  useRecordInboxUpdates,
+} from '../../features/vinyl/hooks/useVinylRecords';
+import { RecordComposerScreen } from '../../features/vinyl/screens/RecordComposerScreen';
+import { RecordPlayerScreen } from '../../features/vinyl/screens/RecordPlayerScreen';
+import { useLocationSharing } from '../../features/location/hooks/useLocationSharing';
 import { MainNavigator } from './MainNavigator';
 
 export type CoupleStackParamList = {
@@ -40,6 +50,8 @@ export type CoupleStackParamList = {
   ThemeStudio: undefined;
   Questions: undefined;
   Feature: { feature: FeatureId };
+  RecordComposer: { recordId?: string };
+  RecordPlayer: { recordId: string };
 };
 
 export type FeatureId =
@@ -62,6 +74,24 @@ const Stack = createNativeStackNavigator<CoupleStackParamList>();
 export function CoupleNavigator() {
   const theme = useTheme();
   const linked = useCoupleStore(state => state.linked);
+  const linkAccounts = useCoupleStore(state => state.linkAccounts);
+  const unlink = useCoupleStore(state => state.unlink);
+  const vinylRecords = useFeature('vinylRecords');
+  useRealtimeConnection();
+  useRecordInboxUpdates();
+  useLocationSharing();
+
+  // Entry into the shared home follows the real backend home: linked opens the app,
+  // and having no home (or being unlinked) returns to the invite screen.
+  const { home } = usePartnerHome();
+  const homeStatus = home.data?.status ?? null;
+  useEffect(() => {
+    if (homeStatus === 'linked') {
+      linkAccounts();
+    } else if (home.data === null || homeStatus === 'unlinked') {
+      unlink();
+    }
+  }, [home.data, homeStatus, linkAccounts, unlink]);
 
   return (
     <Stack.Navigator
@@ -89,6 +119,18 @@ export function CoupleNavigator() {
           <Stack.Screen name="ThemeStudio" component={ThemeCustomizerSheet} />
           <Stack.Screen name="Questions" component={QuestionsScreen} />
           <Stack.Screen name="Feature" component={FeatureScreen} />
+          {vinylRecords ? (
+            <>
+              <Stack.Screen
+                name="RecordComposer"
+                component={RecordComposerScreen}
+              />
+              <Stack.Screen
+                name="RecordPlayer"
+                component={RecordPlayerScreen}
+              />
+            </>
+          ) : null}
           <Stack.Screen
             name="WrappedRecap"
             component={WrappedRecapModal}

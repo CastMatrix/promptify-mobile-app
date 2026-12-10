@@ -2,10 +2,12 @@ import { NativeEventEmitter, NativeModules } from 'react-native';
 
 import { getSpotifyClientId } from '../../../core/config/appConfig';
 import {
+  SpotifyDisabledError,
   pauseSpotifyPlayback,
   startSpotifyPlayback,
 } from '../../../core/api/spotifyApi';
 import { AppError } from '../../../core/errors/AppError';
+import { isFeatureEnabled } from '../../../core/features/featureFlags';
 
 export const SPOTIFY_REDIRECT_URI = 'promptify://spotify-callback';
 
@@ -50,7 +52,11 @@ function readRemoteState(value: Object | undefined): SpotifyRemoteState | null {
   };
 }
 
+/** The native SDK stays untouched while the server has Spotify turned off. */
 function nativeModule(): NativeSpotify | null {
+  if (!isFeatureEnabled('spotify')) {
+    return null;
+  }
   const native = NativeModules.SpotifyRemote as NativeSpotify | undefined;
   if (!native?.play || !native.pause) {
     return null;
@@ -95,6 +101,9 @@ async function playWithSdk(uri: string): Promise<void> {
  * phone SDK cannot reach the installed Spotify app.
  */
 export async function playSpotifyTrack(uri: string): Promise<void> {
+  if (!isFeatureEnabled('spotify')) {
+    throw new SpotifyDisabledError();
+  }
   try {
     await playWithSdk(uri);
   } catch (sdkError) {
@@ -110,6 +119,9 @@ export async function playSpotifyTrack(uri: string): Promise<void> {
 }
 
 export async function pauseSpotifyTrack(): Promise<void> {
+  if (!isFeatureEnabled('spotify')) {
+    return;
+  }
   const native = nativeModule();
   if (native && getSpotifyClientId()) {
     try {

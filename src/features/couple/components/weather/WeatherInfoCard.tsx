@@ -14,17 +14,21 @@ interface WeatherInfoCardProps {
   condition: GoogleWeatherId;
   partner: string;
   onCycle: () => void;
+  /** Real city from the partner's shared location; falls back to the demo sky city. */
+  city?: string | null;
 }
 
 export function WeatherInfoCard({
   condition,
   partner,
   onCycle,
+  city,
 }: WeatherInfoCardProps) {
   const theme = useTheme();
   const sky = skyById(condition);
   const scene = skyScene(condition);
   const reading = skyReading(condition, partner);
+  const locationLabel = city ?? reading.location;
   const light = scene.ink === 'light';
   const ink = light ? '#FAF7F2' : '#2C2420';
   const muted = light ? 'rgba(250,247,242,0.76)' : '#5C534C';
@@ -43,11 +47,11 @@ export function WeatherInfoCard({
       }}
     >
       <AppText variant="label" color={muted}>
-        {`${partner}'s weather · ${reading.location}`}
+        {`${partner}'s weather · ${locationLabel}`}
       </AppText>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${partner}'s weather in ${reading.location}, ${sky.label}. Show the next sky there.`}
+        accessibilityLabel={`${partner}'s weather in ${locationLabel}, ${sky.label}. Show the next sky there.`}
         onPress={onCycle}
         style={{
           flexDirection: 'row',

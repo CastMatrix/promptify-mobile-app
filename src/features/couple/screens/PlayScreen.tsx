@@ -18,7 +18,11 @@ type Segment = 'fun' | 'dates' | 'trip' | 'sync' | 'gifts';
 
 type HubScreen = Exclude<
   keyof CoupleStackParamList,
-  'Feature' | 'OnboardingInvite' | 'MainTabs'
+  | 'Feature'
+  | 'OnboardingInvite'
+  | 'MainTabs'
+  | 'RecordComposer'
+  | 'RecordPlayer'
 >;
 
 type Tile = {

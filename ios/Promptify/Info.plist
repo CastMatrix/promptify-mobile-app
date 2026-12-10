@@ -26,6 +26,12 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Promptify uses the microphone to record voice messages for your partner's records.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Promptify uses your photos for record labels and hidden surprises.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Promptify uses your location while the app is open to show the distance between you and your partner.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 	  <!-- Do not change NSAllowsArbitraryLoads to true, or you will risk app rejection! -->

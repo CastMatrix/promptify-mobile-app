@@ -53,6 +53,17 @@ export async function updateUserName(
   return parseUser(readSuccessData(response.data));
 }
 
+export async function updateUserAvatar(
+  id: string,
+  avatarKey: string | null,
+): Promise<UserAccount> {
+  const response = await apiClient.patch(
+    fillPath(apiContract.users.update.path, { id }),
+    { avatarKey },
+  );
+  return parseUser(readSuccessData(response.data));
+}
+
 export async function deleteUser(id: string): Promise<void> {
   await apiClient.delete(fillPath(apiContract.users.remove.path, { id }));
 }

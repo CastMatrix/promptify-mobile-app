@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -28,6 +30,14 @@ import { DOODLE_COLORS } from '../model/doodle';
 import { coupleName, skyScene } from '../model/googleWeather';
 import type { MemoryItem } from '../model/types';
 import { MOOD_CHIPS, useCoupleStore } from '../store/useCoupleStore';
+import type { MainTabParamList } from '../../../app/navigation/navigationTypes';
+import { usePartnerHome } from '../../vinyl/hooks/useVinylRecords';
+import { useDistanceView } from '../../location/hooks/useLocationSharing';
+import {
+  formatDistanceKm,
+  isStaleLocation,
+  lastUpdatedLabel,
+} from '../../location/model/geo';
 
 export function TodayScreen() {
   const theme = useTheme();
@@ -67,6 +77,24 @@ export function TodayScreen() {
   const [color, setColor] = useState<string>(DOODLE_COLORS[0] ?? '#FF6B6B');
   const [brush, setBrush] = useState(6);
   const [widgetOpen, setWidgetOpen] = useState(false);
+  const navigation =
+    useNavigation<BottomTabNavigationProp<MainTabParamList, 'Today'>>();
+  const { home } = usePartnerHome();
+  // Real account names from the backend home; the demo names stay as the
+  // fallback for the offline/local session.
+  const displayYou = home.data?.youName ?? you;
+  const displayPartner = home.data?.partnerName ?? partner;
+  const { data: distanceView } = useDistanceView();
+  const partnerOnline = distanceView?.isPartnerOnline ?? online;
+  const distanceLabel = together
+    ? 'Together now'
+    : distanceView?.distanceKm != null
+    ? formatDistanceKm(distanceView.distanceKm)
+    : distanceView?.partnerSharing
+    ? 'Locating…'
+    : distanceView
+    ? 'Partner location off'
+    : `${distanceKm} km apart`;
 
   const canvasHeight = responsive.isLandscape
     ? Math.min(260, Math.round(responsive.height * 0.4))
@@ -94,7 +122,7 @@ export function TodayScreen() {
           ? snap.label
           : mode === 'mood'
           ? moodLabel
-          : `Doodle for ${partner}`,
+          : `Doodle for ${displayPartner}`,
       createdAt: new Date().toISOString(),
       note: note || undefined,
       strokes: mode === 'draw' ? strokes : undefined,
@@ -107,7 +135,7 @@ export function TodayScreen() {
       attachVoiceNote(item.voiceNoteId, item.id);
     }
     addMemory(item);
-    toast.show(`Sent to ${partner}'s home screen`);
+    toast.show(`Sent to ${displayPartner}'s home screen`);
   };
 
   const draftVoice = voiceNotes.find(note => note.id === draftVoiceNoteId);
@@ -121,6 +149,20 @@ export function TodayScreen() {
   };
   const glassInk = onDarkSky ? '#FAF7F2' : '#2C2420';
   const glassMuted = onDarkSky ? 'rgba(250,247,242,0.76)' : '#5C534C';
+  const updatedAgo = lastUpdatedLabel(
+    distanceView?.lastUpdatedAt ?? null,
+    Date.now(),
+  );
+  const distanceCaption =
+    distanceView?.partnerSharing && distanceView.lastUpdatedAt
+      ? `${
+          isStaleLocation(distanceView.lastUpdatedAt, Date.now())
+            ? `Last known from ${displayPartner}`
+            : distanceView.partnerCity
+            ? `${displayPartner} is in ${distanceView.partnerCity}`
+            : `${displayPartner}'s last location`
+        }${updatedAgo ? ` · updated ${updatedAgo}` : ''}`
+      : null;
 
   return (
     <View style={{ flex: 1, backgroundColor: scene.base }}>
@@ -146,10 +188,13 @@ export function TodayScreen() {
             }}
           >
             <CouplePortrait
-              you={you}
-              partner={partner}
+              you={displayYou}
+              partner={displayPartner}
               yourPortrait={portraits[coupleName(you)]}
               partnerPortrait={portraits[coupleName(partner)]}
+              yourImageUrl={home.data?.youAvatarUrl}
+              partnerImageUrl={home.data?.partnerAvatarUrl}
+              onEditOwn={() => navigation.navigate('Settings')}
               size={40}
               ringColor="#FFF8F2"
             />
@@ -172,7 +217,7 @@ export function TodayScreen() {
               }}
             >
               <AppText color={together ? theme.colors.onSecondary : glassInk}>
-                {together ? 'Together now' : `${distanceKm} km apart`}
+                {distanceLabel}
               </AppText>
             </Pressable>
           </View>
@@ -185,19 +230,19 @@ export function TodayScreen() {
           >
             <View
               accessibilityLabel={
-                online ? 'Partner is online' : 'Partner is offline'
+                partnerOnline ? 'Partner is online' : 'Partner is offline'
               }
               style={{
                 width: 10,
                 height: 10,
                 borderRadius: 5,
-                backgroundColor: online
+                backgroundColor: partnerOnline
                   ? theme.colors.success
                   : theme.colors.border,
               }}
             />
             <AppText variant="headline" color={scene.title} style={{ flex: 1 }}>
-              {`${you} & ${partner}`}
+              {`${displayYou} & ${displayPartner}`}
             </AppText>
             <Pressable
               accessibilityRole="button"
@@ -223,6 +268,11 @@ export function TodayScreen() {
               </AppText>
             </Pressable>
           </View>
+          {distanceCaption ? (
+            <AppText variant="caption" color={glassMuted}>
+              {distanceCaption}
+            </AppText>
+          ) : null}
         </View>
         <View style={{ flex: 1 }}>
           <ScrollView
@@ -238,8 +288,9 @@ export function TodayScreen() {
           >
             <WeatherInfoCard
               condition={sky}
-              partner={partner}
+              partner={displayPartner}
               onCycle={cycleSky}
+              city={distanceView?.partnerCity ?? null}
             />
             <View
               style={{
@@ -252,7 +303,7 @@ export function TodayScreen() {
               }}
             >
               <AppText variant="caption" color={glassMuted}>
-                {`From ${partner}`}
+                {`From ${displayPartner}`}
               </AppText>
               <AppText color={glassInk}>{partnerMood}</AppText>
             </View>
@@ -355,7 +406,7 @@ export function TodayScreen() {
             }}
           >
             <AppButton
-              label={`Send to ${partner}'s Home Screen`}
+              label={`Send to ${displayPartner}'s Home Screen`}
               onPress={send}
             />
           </View>

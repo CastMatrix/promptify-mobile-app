@@ -14,6 +14,7 @@ export interface UserAccount {
   id: string;
   email: string;
   name: string;
+  avatarUrl: string | null;
   status: UserStatus;
   roles: string[];
   permissions: string[];

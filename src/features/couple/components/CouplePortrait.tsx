@@ -1,6 +1,8 @@
-import { Pressable, View } from 'react-native';
+import { useState } from 'react';
+import { Image, Pressable, View } from 'react-native';
 
 import { AppText } from '../../../design-system/components';
+import { initials } from '../model/initials';
 import type { PortraitId } from '../model/types';
 
 export const PORTRAIT_LOOKS: {
@@ -26,15 +28,13 @@ function lookFor(id: PortraitId) {
   return PORTRAIT_LOOKS.find(item => item.id === id) ?? fallbackLook;
 }
 
-function initial(name: string): string {
-  return name.trim().charAt(0).toUpperCase() || '?';
-}
-
 interface CouplePortraitProps {
   you: string;
   partner: string;
   yourPortrait: PortraitId;
   partnerPortrait: PortraitId;
+  yourImageUrl?: string | null;
+  partnerImageUrl?: string | null;
   size?: number;
   ringColor: string;
   onEditOwn?: () => void;
@@ -46,6 +46,8 @@ export function CouplePortrait({
   partner,
   yourPortrait,
   partnerPortrait,
+  yourImageUrl,
+  partnerImageUrl,
   size = 72,
   ringColor,
   onEditOwn,
@@ -60,7 +62,8 @@ export function CouplePortrait({
     <View style={{ width, height: size }}>
       <Circle
         name={you}
-        mark={initial(you)}
+        mark={initials(you)}
+        imageUrl={yourImageUrl}
         color={yours.color}
         ink={yours.ink}
         size={size}
@@ -72,7 +75,8 @@ export function CouplePortrait({
       />
       <Circle
         name={partner}
-        mark={initial(partner)}
+        mark={initials(partner)}
+        imageUrl={partnerImageUrl}
         color={theirs.color}
         ink={theirs.ink}
         size={size}
@@ -88,6 +92,7 @@ export function CouplePortrait({
 function Circle({
   name,
   mark,
+  imageUrl,
   color,
   ink,
   size,
@@ -99,6 +104,7 @@ function Circle({
 }: {
   name: string;
   mark: string;
+  imageUrl?: string | null;
   color: string;
   ink: string;
   size: number;
@@ -108,6 +114,8 @@ function Circle({
   onPress?: () => void;
   label: string;
 }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const showImage = Boolean(imageUrl) && !imageFailed;
   const disc = (
     <View
       style={{
@@ -124,6 +132,22 @@ function Circle({
       <AppText variant={size >= 64 ? 'title' : 'label'} color={ink}>
         {mark}
       </AppText>
+      {showImage ? (
+        <Image
+          source={{ uri: imageUrl ?? undefined }}
+          onError={() => setImageFailed(true)}
+          accessibilityLabel={`${name}'s photo`}
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: size,
+            height: size,
+            borderRadius: size / 2,
+          }}
+          resizeMode="cover"
+        />
+      ) : null}
       {front && onPress ? (
         <View
           pointerEvents="none"
@@ -131,9 +155,9 @@ function Circle({
             position: 'absolute',
             right: 0,
             bottom: 0,
-            width: 22,
-            height: 22,
-            borderRadius: 11,
+            width: size >= 64 ? 22 : 16,
+            height: size >= 64 ? 22 : 16,
+            borderRadius: size >= 64 ? 11 : 8,
             backgroundColor: '#FF6B6B',
             borderWidth: 2,
             borderColor: ringColor,

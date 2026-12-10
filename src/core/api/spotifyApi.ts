@@ -3,6 +3,7 @@ import { apiClient } from './apiClient';
 import { apiContract } from './contracts/endpoints';
 import { ApiContractError, AppError } from '../errors/AppError';
 import { readSuccessData } from './envelope';
+import { isFeatureEnabled } from '../features/featureFlags';
 import {
   readAuthorizationUrl,
   readNowPlaying,
@@ -16,7 +17,18 @@ import {
 
 type CatalogMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
 
+/** Thrown before any request when the server has Spotify turned off. */
+export class SpotifyDisabledError extends AppError {
+  constructor() {
+    super('spotify_disabled', 'Spotify is not available right now.');
+    this.name = 'SpotifyDisabledError';
+  }
+}
+
 function assertPromptifySession(): void {
+  if (!isFeatureEnabled('spotify')) {
+    throw new SpotifyDisabledError();
+  }
   const token = tokenManager.getAccessToken();
   if (!token || token === 'local') {
     throw new AppError(

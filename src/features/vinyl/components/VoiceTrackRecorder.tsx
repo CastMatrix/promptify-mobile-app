@@ -1,0 +1,263 @@
+import { useEffect, useRef, useState } from 'react';
+import { Pressable, View } from 'react-native';
+
+import { AppError } from '../../../core/errors/AppError';
+import {
+  AppButton,
+  AppInput,
+  AppText,
+} from '../../../design-system/components';
+import { useTheme } from '../../../design-system/themes/ThemeContext';
+import { SoftCard } from '../../couple/components/SoftCard';
+import { vinylAudio } from '../audio/vinylAudio';
+import { voiceRecorder, type VoiceClip } from '../audio/voiceRecorder';
+import { clock } from '../hooks/useLivePosition';
+import type { VinylSide } from '../model/types';
+
+const MIN_CLIP_MS = 1000;
+
+export interface RecordedTrack {
+  side: VinylSide;
+  title: string;
+  clip: VoiceClip;
+}
+
+function errorText(error: unknown): string {
+  return error instanceof AppError
+    ? error.userMessage
+    : 'The microphone is busy. Try again.';
+}
+
+export function VoiceTrackRecorder({
+  sidesOpen,
+  maxDurationMs,
+  saving,
+  onSave,
+}: {
+  sidesOpen: Record<VinylSide, boolean>;
+  maxDurationMs: number;
+  saving: boolean;
+  onSave: (track: RecordedTrack) => Promise<void>;
+}) {
+  const theme = useTheme();
+  const [recording, setRecording] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
+  const [clip, setClip] = useState<VoiceClip | null>(null);
+  const [previewing, setPreviewing] = useState(false);
+  const [title, setTitle] = useState('');
+  const [side, setSide] = useState<VinylSide>(sidesOpen.A ? 'A' : 'B');
+  const [error, setError] = useState<string | null>(null);
+  const stopping = useRef(false);
+
+  useEffect(() => {
+    if (!sidesOpen[side] && sidesOpen[side === 'A' ? 'B' : 'A']) {
+      setSide(side === 'A' ? 'B' : 'A');
+    }
+  }, [side, sidesOpen]);
+
+  useEffect(
+    () => () => {
+      voiceRecorder.cancel().catch(() => undefined);
+      vinylAudio.stop().catch(() => undefined);
+    },
+    [],
+  );
+
+  useEffect(
+    () =>
+      vinylAudio.onEnd(() => {
+        setPreviewing(false);
+      }),
+    [],
+  );
+
+  const stop = async () => {
+    if (stopping.current) {
+      return;
+    }
+    stopping.current = true;
+    try {
+      const next = await voiceRecorder.stop();
+      setRecording(false);
+      if (next.durationMs < MIN_CLIP_MS) {
+        setError('Hold on a little longer. Messages need at least a second.');
+        return;
+      }
+      setClip(next);
+    } catch (cause) {
+      setRecording(false);
+      setError(errorText(cause));
+    } finally {
+      stopping.current = false;
+    }
+  };
+
+  useEffect(() => {
+    if (recording && elapsed >= maxDurationMs) {
+      stop().catch(() => undefined);
+    }
+  });
+
+  const start = async () => {
+    setError(null);
+    setClip(null);
+    setElapsed(0);
+    try {
+      await voiceRecorder.start(setElapsed);
+      setRecording(true);
+    } catch (cause) {
+      setError(errorText(cause));
+    }
+  };
+
+  const togglePreview = async () => {
+    if (!clip) {
+      return;
+    }
+    if (previewing) {
+      await vinylAudio.stop();
+      setPreviewing(false);
+      return;
+    }
+    setPreviewing(true);
+    await vinylAudio.playFrom(clip.uri, 0).catch(() => setPreviewing(false));
+  };
+
+  const save = async () => {
+    if (!clip) {
+      return;
+    }
+    await vinylAudio.stop();
+    setPreviewing(false);
+    try {
+      await onSave({ side, title: title.trim() || 'Voice message', clip });
+      setClip(null);
+      setTitle('');
+      setElapsed(0);
+    } catch (cause) {
+      setError(errorText(cause));
+    }
+  };
+
+  const noRoom = !sidesOpen.A && !sidesOpen.B;
+
+  return (
+    <SoftCard>
+      <AppText variant="bodyStrong">Record a voice message</AppText>
+      {noRoom ? (
+        <AppText variant="caption" color={theme.colors.textSecondary}>
+          Both sides are full. Remove a track to record another.
+        </AppText>
+      ) : (
+        <>
+          <View style={{ alignItems: 'center', gap: theme.spacing.sm }}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={
+                recording ? 'Stop recording' : 'Start recording'
+              }
+              disabled={saving}
+              onPress={() => {
+                (recording ? stop() : start()).catch(() => undefined);
+              }}
+              style={{
+                width: 76,
+                height: 76,
+                borderRadius: 38,
+                alignItems: 'center',
+                justifyContent: 'center',
+                backgroundColor: recording
+                  ? theme.colors.error
+                  : theme.colors.primary,
+              }}
+            >
+              <View
+                style={{
+                  width: recording ? 24 : 28,
+                  height: recording ? 24 : 28,
+                  borderRadius: recording ? 4 : 14,
+                  backgroundColor: theme.colors.onPrimary,
+                }}
+              />
+            </Pressable>
+            <AppText variant="label" accessibilityLiveRegion="polite">
+              {recording
+                ? `Recording ${clock(elapsed)} of ${clock(maxDurationMs)}`
+                : clip
+                ? `Recorded ${clock(clip.durationMs)}`
+                : 'Tap to start recording'}
+            </AppText>
+          </View>
+          {clip ? (
+            <View style={{ gap: theme.spacing.md }}>
+              <AppButton
+                label={previewing ? 'Stop preview' : 'Listen back'}
+                variant="outline"
+                onPress={() => {
+                  togglePreview().catch(() => undefined);
+                }}
+              />
+              <AppInput
+                label="Track name"
+                placeholder="Voice message"
+                maxLength={60}
+                value={title}
+                onChangeText={setTitle}
+              />
+              <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
+                {(['A', 'B'] as const).map(option => {
+                  const selected = option === side;
+                  const open = sidesOpen[option];
+                  return (
+                    <Pressable
+                      key={option}
+                      accessibilityRole="radio"
+                      accessibilityState={{ selected, disabled: !open }}
+                      disabled={!open}
+                      onPress={() => setSide(option)}
+                      style={{
+                        flex: 1,
+                        alignItems: 'center',
+                        paddingVertical: theme.spacing.sm,
+                        borderRadius: theme.radius.md,
+                        borderWidth: 1,
+                        borderColor: selected
+                          ? theme.colors.primary
+                          : theme.colors.border,
+                        backgroundColor: selected
+                          ? theme.colors.primary
+                          : theme.colors.surface,
+                        opacity: open ? 1 : 0.5,
+                      }}
+                    >
+                      <AppText
+                        variant="label"
+                        color={
+                          selected ? theme.colors.onPrimary : theme.colors.text
+                        }
+                      >
+                        {open ? `Side ${option}` : `Side ${option} is full`}
+                      </AppText>
+                    </Pressable>
+                  );
+                })}
+              </View>
+              <AppButton
+                label={`Press onto side ${side}`}
+                loading={saving}
+                onPress={() => {
+                  save().catch(() => undefined);
+                }}
+              />
+            </View>
+          ) : null}
+        </>
+      )}
+      {error ? (
+        <AppText variant="caption" color={theme.colors.error}>
+          {error}
+        </AppText>
+      ) : null}
+    </SoftCard>
+  );
+}

@@ -9,3 +9,14 @@ export async function requestNotificationPermission(): Promise<boolean> {
   }
   return Platform.OS === 'ios' ? false : true;
 }
+
+/** iOS asks on first recording through NSMicrophoneUsageDescription. */
+export async function requestMicrophonePermission(): Promise<boolean> {
+  if (Platform.OS !== 'android') {
+    return true;
+  }
+  const result = await PermissionsAndroid.request(
+    PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
+  );
+  return result === PermissionsAndroid.RESULTS.GRANTED;
+}
