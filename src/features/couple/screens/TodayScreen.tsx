@@ -27,12 +27,20 @@ import { ModeSwitcher, MoodSelector } from '../components/MoodSelector';
 import { ReactionBar } from '../components/ReactionBar';
 import { SnapViewfinder } from '../components/SnapViewfinder';
 import { DOODLE_COLORS } from '../model/doodle';
-import { coupleName, skyScene } from '../model/googleWeather';
+import { coupleName } from '../model/googleWeather';
+import {
+  conditionFromGoogle,
+  PREVIEW_CONDITIONS,
+  skyConditionById,
+} from '../model/skyCondition';
 import type { MemoryItem } from '../model/types';
 import { MOOD_CHIPS, useCoupleStore } from '../store/useCoupleStore';
 import type { MainTabParamList } from '../../../app/navigation/navigationTypes';
 import { usePartnerHome } from '../../vinyl/hooks/useVinylRecords';
-import { useDistanceView } from '../../location/hooks/useLocationSharing';
+import {
+  useDistanceView,
+  usePartnerWeather,
+} from '../../location/hooks/useLocationSharing';
 import {
   formatDistanceKm,
   isStaleLocation,
@@ -53,7 +61,6 @@ export function TodayScreen() {
   const sky = useCoupleStore(
     state => state.skies[coupleName(state.partner)] ?? 'LIGHT_RAIN',
   );
-  const cycleSky = useCoupleStore(state => state.cycleSky);
   const partnerMood = useCoupleStore(state => state.partnerMood);
   const draftMood = useCoupleStore(state => state.draftMood);
   const setDraftMood = useCoupleStore(state => state.setDraftMood);
@@ -85,6 +92,31 @@ export function TodayScreen() {
   const displayYou = home.data?.youName ?? you;
   const displayPartner = home.data?.partnerName ?? partner;
   const { data: distanceView } = useDistanceView();
+  const { data: weather } = usePartnerWeather();
+  // Tapping the weather card previews every sky condition in turn, then
+  // returns to the live (or demo) sky. Previewing never changes real data.
+  const [previewIndex, setPreviewIndex] = useState<number | null>(null);
+  const previewCondition =
+    previewIndex != null ? PREVIEW_CONDITIONS[previewIndex] ?? null : null;
+  const cyclePreview = () => {
+    setPreviewIndex(current => {
+      if (current == null) {
+        return 0;
+      }
+      return current + 1 >= PREVIEW_CONDITIONS.length ? null : current + 1;
+    });
+  };
+  const mockCondition = conditionFromGoogle(sky);
+  const liveWeather = weather?.available ? weather : null;
+  const activeCondition =
+    previewCondition ??
+    (liveWeather?.condition ? liveWeather.condition : mockCondition);
+  const activeInfo = skyConditionById(activeCondition);
+  const moonPhase = previewCondition
+    ? activeInfo.demo.moonPhase
+    : liveWeather
+    ? liveWeather.moonPhase
+    : activeInfo.demo.moonPhase;
   const partnerOnline = distanceView?.isPartnerOnline ?? online;
   const distanceLabel = together
     ? 'Together now'
@@ -139,7 +171,7 @@ export function TodayScreen() {
   };
 
   const draftVoice = voiceNotes.find(note => note.id === draftVoiceNoteId);
-  const scene = skyScene(sky);
+  const scene = activeInfo.scene;
   const onDarkSky = scene.ink === 'light';
   const glass = {
     backgroundColor: onDarkSky
@@ -166,8 +198,8 @@ export function TodayScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: scene.base }}>
-      <SkyBackdrop condition={sky} />
-      <WeatherEffects condition={sky} />
+      <SkyBackdrop condition={activeCondition} moonPhase={moonPhase} />
+      <WeatherEffects condition={activeCondition} />
       <SafeAreaView
         edges={['top', 'left', 'right']}
         style={{ flex: 1, backgroundColor: 'transparent' }}
@@ -289,8 +321,10 @@ export function TodayScreen() {
             <WeatherInfoCard
               condition={sky}
               partner={displayPartner}
-              onCycle={cycleSky}
+              onCycle={cyclePreview}
               city={distanceView?.partnerCity ?? null}
+              weather={weather ?? null}
+              previewCondition={previewCondition}
             />
             <View
               style={{

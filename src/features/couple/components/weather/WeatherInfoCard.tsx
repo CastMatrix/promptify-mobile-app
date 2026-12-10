@@ -1,14 +1,23 @@
 import { Pressable, View } from 'react-native';
-// import { ScrollView } from 'react-native';
 
 import { AppText } from '../../../../design-system/components';
 import { useTheme } from '../../../../design-system/themes/ThemeContext';
+import type {
+  PartnerWeather,
+  SkyConditionId,
+} from '../../../location/model/types';
 import {
   skyById,
   skyReading,
   skyScene,
   type GoogleWeatherId,
 } from '../../model/googleWeather';
+import {
+  isNightCondition,
+  moonIlluminationForPhase,
+  moonLabelForPhase,
+  skyConditionById,
+} from '../../model/skyCondition';
 
 interface WeatherInfoCardProps {
   condition: GoogleWeatherId;
@@ -16,6 +25,10 @@ interface WeatherInfoCardProps {
   onCycle: () => void;
   /** Real city from the partner's shared location; falls back to the demo sky city. */
   city?: string | null;
+  /** Live partner weather; takes over the card when available. */
+  weather?: PartnerWeather | null;
+  /** When set, the card previews this condition with demo facts. */
+  previewCondition?: SkyConditionId | null;
 }
 
 export function WeatherInfoCard({
@@ -23,15 +36,69 @@ export function WeatherInfoCard({
   partner,
   onCycle,
   city,
+  weather,
+  previewCondition,
 }: WeatherInfoCardProps) {
   const theme = useTheme();
-  const sky = skyById(condition);
-  const scene = skyScene(condition);
+  const legacySky = skyById(condition);
+  const legacyScene = skyScene(condition);
   const reading = skyReading(condition, partner);
-  const locationLabel = city ?? reading.location;
+
+  const previewInfo = previewCondition
+    ? skyConditionById(previewCondition)
+    : null;
+  const liveInfo =
+    !previewInfo && weather?.available && weather.condition
+      ? skyConditionById(weather.condition)
+      : null;
+  const info = previewInfo ?? liveInfo;
+
+  const scene = info ? info.scene : legacyScene;
   const light = scene.ink === 'light';
   const ink = light ? '#FAF7F2' : '#2C2420';
   const muted = light ? 'rgba(250,247,242,0.76)' : '#5C534C';
+  const locationLabel = city ?? reading.location;
+
+  const temperature = previewInfo
+    ? previewInfo.demo.celsius
+    : liveInfo && weather?.temperatureC != null
+    ? Math.round(weather.temperatureC)
+    : reading.celsius;
+  const emoji = info ? info.emoji : legacySky.emoji;
+  const label = info ? info.label : legacySky.label;
+  const subline =
+    liveInfo && weather?.feelsLikeC != null
+      ? `Feels like ${Math.round(weather.feelsLikeC)}° · Where ${partner} is`
+      : `Where ${partner} is`;
+
+  const moonLine = (() => {
+    if (!info || !isNightCondition(info.id)) {
+      return null;
+    }
+    if (previewInfo) {
+      const phase = previewInfo.demo.moonPhase;
+      if (phase == null) {
+        return null;
+      }
+      return `Moon · ${moonLabelForPhase(phase)} · ${Math.round(
+        moonIlluminationForPhase(phase) * 100,
+      )}% lit`;
+    }
+    if (weather?.moonLabel) {
+      const pct =
+        weather.moonIllumination != null
+          ? ` · ${Math.round(weather.moonIllumination * 100)}% lit`
+          : '';
+      return `Moon · ${weather.moonLabel}${pct}`;
+    }
+    return null;
+  })();
+
+  const accessibilityLabel = previewInfo
+    ? `Previewing ${info?.label} at ${partner}'s place in ${locationLabel}. Show the next sky.`
+    : liveInfo
+    ? `${partner}'s weather in ${locationLabel} is ${label}, ${temperature} degrees. Show the next sky.`
+    : `${partner}'s weather in ${locationLabel}, ${legacySky.label}. Show the next sky there.`;
 
   return (
     <View
@@ -46,12 +113,40 @@ export function WeatherInfoCard({
         borderColor: light ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.7)',
       }}
     >
-      <AppText variant="label" color={muted}>
-        {`${partner}'s weather · ${locationLabel}`}
-      </AppText>
+      <View
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: theme.spacing.sm,
+        }}
+      >
+        <AppText
+          variant="label"
+          color={muted}
+          style={{ flex: 1, flexShrink: 1 }}
+        >
+          {`${partner}'s weather · ${locationLabel}`}
+        </AppText>
+        {previewInfo ? (
+          <View
+            style={{
+              paddingHorizontal: theme.spacing.sm,
+              paddingVertical: 2,
+              borderRadius: theme.radius.pill,
+              backgroundColor: light
+                ? 'rgba(255,255,255,0.22)'
+                : 'rgba(44,36,32,0.12)',
+            }}
+          >
+            <AppText variant="label" color={ink}>
+              Preview
+            </AppText>
+          </View>
+        ) : null}
+      </View>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${partner}'s weather in ${locationLabel}, ${sky.label}. Show the next sky there.`}
+        accessibilityLabel={accessibilityLabel}
         onPress={onCycle}
         style={{
           flexDirection: 'row',
@@ -60,95 +155,22 @@ export function WeatherInfoCard({
         }}
       >
         <AppText variant="display" color={ink}>
-          {`${reading.celsius}°`}
+          {`${temperature}°`}
         </AppText>
         <View style={{ flex: 1, gap: theme.spacing.xs }}>
           <AppText variant="title" color={ink}>
-            {`${sky.emoji}  ${sky.label}`}
+            {`${emoji}  ${label}`}
           </AppText>
           <AppText variant="caption" color={muted}>
-            {`Where ${partner} is`}
+            {subline}
           </AppText>
         </View>
       </Pressable>
-      {/*
-      <ScrollView
-        horizontal
-        nestedScrollEnabled
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ gap: theme.spacing.sm }}
-      >
-        {reading.hourly.map(slot => (
-          <View
-            key={slot.hour}
-            style={{
-              minWidth: 68,
-              alignItems: 'center',
-              gap: 2,
-              paddingVertical: theme.spacing.sm,
-              paddingHorizontal: theme.spacing.sm,
-              borderRadius: theme.radius.lg,
-              backgroundColor: light
-                ? 'rgba(255,255,255,0.12)'
-                : 'rgba(255,255,255,0.55)',
-            }}
-          >
-            <AppText variant="caption" color={muted}>
-              {slot.hour}
-            </AppText>
-            <AppText>{sky.emoji}</AppText>
-            <AppText variant="label" color={ink}>
-              {`${slot.celsius}°`}
-            </AppText>
-          </View>
-        ))}
-      </ScrollView>
-      <View
-        style={{
-          flexDirection: 'row',
-          flexWrap: 'wrap',
-          rowGap: theme.spacing.sm,
-        }}
-      >
-        <Fact
-          label="Humidity"
-          value={`${reading.humidity}%`}
-          ink={ink}
-          muted={muted}
-        />
-        <Fact
-          label="Wind"
-          value={`${reading.windKph} km/h`}
-          ink={ink}
-          muted={muted}
-        />
-        <Fact label="Sunrise" value={reading.sunrise} ink={ink} muted={muted} />
-        <Fact label="Sunset" value={reading.sunset} ink={ink} muted={muted} />
-      </View>
-      */}
+      {moonLine ? (
+        <AppText variant="caption" color={muted}>
+          {moonLine}
+        </AppText>
+      ) : null}
     </View>
   );
 }
-
-// function Fact({
-//   label,
-//   value,
-//   ink,
-//   muted,
-// }: {
-//   label: string;
-//   value: string;
-//   ink: string;
-//   muted: string;
-// }) {
-//   return (
-//     <View style={{ width: '50%', gap: 2 }}>
-//       <AppText variant="caption" color={muted}>
-//         {label}
-//       </AppText>
-//       <AppText variant="label" color={ink}>
-//         {value}
-//       </AppText>
-//     </View>
-//   );
-// }

@@ -129,6 +129,11 @@ export const apiContract = {
       path: '/api/v1/couples/current/location',
       confirmed: true,
     },
+    partnerWeather: {
+      method: 'GET',
+      path: '/api/v1/couples/current/partner-weather',
+      confirmed: true,
+    },
   },
   devices: {
     registerPushToken: {

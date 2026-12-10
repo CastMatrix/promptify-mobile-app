@@ -32,6 +32,8 @@
 	<string>Promptify uses your photos for record labels and hidden surprises.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Promptify uses your location while the app is open to show the distance between you and your partner.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Promptify uses your location while the app is open to show the distance between you and your partner.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 	  <!-- Do not change NSAllowsArbitraryLoads to true, or you will risk app rejection! -->

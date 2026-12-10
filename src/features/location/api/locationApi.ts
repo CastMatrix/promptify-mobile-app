@@ -1,8 +1,12 @@
 import { apiClient } from '../../../core/api/apiClient';
 import { apiContract } from '../../../core/api/contracts/endpoints';
 import { readSuccessData } from '../../../core/api/envelope';
-import { readDistanceView } from '../model/locationParse';
-import type { CoordinateFix, DistanceView } from '../model/types';
+import { readDistanceView, readPartnerWeather } from '../model/locationParse';
+import type {
+  CoordinateFix,
+  DistanceView,
+  PartnerWeather,
+} from '../model/types';
 
 export async function fetchDistanceView(): Promise<DistanceView> {
   const response = await apiClient.get(apiContract.couples.locationView.path);
@@ -21,6 +25,11 @@ export async function reportLocation(
     },
   );
   return readDistanceView(readSuccessData(response.data));
+}
+
+export async function fetchPartnerWeather(): Promise<PartnerWeather> {
+  const response = await apiClient.get(apiContract.couples.partnerWeather.path);
+  return readPartnerWeather(readSuccessData(response.data));
 }
 
 export async function stopLocationSharing(): Promise<DistanceView> {

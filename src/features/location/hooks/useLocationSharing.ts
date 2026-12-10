@@ -51,6 +51,7 @@ import { logger } from '../../../core/logging/logger';
 import { realtimeClient } from '../../../core/realtime/socketClient';
 import {
   fetchDistanceView,
+  fetchPartnerWeather,
   reportLocation,
   stopLocationSharing,
 } from '../api/locationApi';
@@ -118,6 +119,19 @@ export async function sendStopSharing(): Promise<void> {
     return;
   }
   await stopLocationSharing();
+}
+
+export function usePartnerWeather() {
+  const enabled = useFeature('locationSharing');
+  return useQuery({
+    queryKey: ['location', 'partner-weather'] as const,
+    queryFn: fetchPartnerWeather,
+    enabled,
+    staleTime: 10 * 60_000,
+    retry: false,
+    refetchInterval: query =>
+      query.state.data?.available ? 15 * 60_000 : false,
+  });
 }
 
 export function useDistanceView() {
