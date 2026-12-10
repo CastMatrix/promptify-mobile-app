@@ -30,6 +30,7 @@ import { RecordComposerScreen } from '../../features/vinyl/screens/RecordCompose
 import { RecordPlayerScreen } from '../../features/vinyl/screens/RecordPlayerScreen';
 import { useLocationSharing } from '../../features/location/hooks/useLocationSharing';
 import { useHapticPulse } from '../../features/couple/hooks/useHapticPulse';
+import { useHomeUnlinkWatch } from '../../features/couple/hooks/useHomeUnlinkWatch';
 import { MainNavigator } from './MainNavigator';
 
 export type CoupleStackParamList = {
@@ -82,6 +83,7 @@ export function CoupleNavigator() {
   useRecordInboxUpdates();
   useLocationSharing();
   useHapticPulse();
+  useHomeUnlinkWatch();
 
   // Entry into the shared home follows the real backend home: linked opens the app,
   // and having no home (or being unlinked) returns to the invite screen.

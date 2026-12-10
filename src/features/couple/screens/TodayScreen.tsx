@@ -227,6 +227,7 @@ export function TodayScreen() {
               yourImageUrl={home.data?.youAvatarUrl}
               partnerImageUrl={home.data?.partnerAvatarUrl}
               onEditOwn={() => navigation.navigate('Settings')}
+              showEditBadge={false}
               size={40}
               ringColor="#FFF8F2"
             />

@@ -114,6 +114,11 @@ export const apiContract = {
       path: '/api/v1/couples/current',
       confirmed: true,
     },
+    unlink: {
+      method: 'DELETE',
+      path: '/api/v1/couples/current',
+      confirmed: true,
+    },
     locationView: {
       method: 'GET',
       path: '/api/v1/couples/current/location',

@@ -218,3 +218,8 @@ export async function joinPartnerHome(code: string): Promise<PartnerHome> {
   });
   return withAbsoluteHome(readPartnerHome(readSuccessData(response.data)));
 }
+
+/** Dissolves the caller's home on the server; the partner is told live. */
+export async function unlinkPartnerHome(): Promise<void> {
+  await apiClient.delete(apiContract.couples.unlink.path);
+}

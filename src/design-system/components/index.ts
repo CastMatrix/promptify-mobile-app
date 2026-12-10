@@ -15,6 +15,11 @@ export { AppSwitch } from './AppSwitch';
 export { AppText } from './AppText';
 export { AppTextArea } from './AppTextArea';
 export { ToastProvider, useToast } from './AppToast';
+export {
+  ConfirmProvider,
+  useConfirm,
+  type ConfirmOptions,
+} from './ConfirmDialog';
 export { AppBadge, AppDivider, AppEmptyState, AppErrorState } from './feedback';
 export { AppBottomSheet, AppModal } from './overlays';
 export { Screen, useScreenOverlay } from './Screen';

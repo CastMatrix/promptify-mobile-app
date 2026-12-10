@@ -16,13 +16,14 @@ import {
   AppSwitch,
   AppText,
   Screen,
+  useConfirm,
   useToast,
 } from '../../../design-system/components';
 import { useFeature } from '../../../core/features/featureFlags';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { useAuthStore } from '../../auth/store/authStore';
 import { CouplePortrait } from '../../couple/components/CouplePortrait';
-import { uploadMedia } from '../../vinyl/api/vinylApi';
+import { unlinkPartnerHome, uploadMedia } from '../../vinyl/api/vinylApi';
 import { usePartnerHome, vinylKeys } from '../../vinyl/hooks/useVinylRecords';
 import { pickPhoto } from '../../vinyl/media/pickPhoto';
 import {
@@ -55,11 +56,13 @@ export function SettingsScreen() {
   const portraits = useCoupleStore(state => state.portraits);
   const unlink = useCoupleStore(state => state.unlink);
   const toast = useToast();
+  const { confirm } = useConfirm();
   const logout = useAuthStore(state => state.logout);
   const logoutEverywhere = useAuthStore(state => state.logoutEverywhere);
   const navigation =
     useNavigation<NativeStackNavigationProp<CoupleStackParamList>>();
   const [busy, setBusy] = useState(false);
+  const [unlinkBusy, setUnlinkBusy] = useState(false);
   const [account, setAccount] = useState<UserAccount | null>(null);
   const [photoBusy, setPhotoBusy] = useState(false);
   const yourPortrait = portraits[coupleName(you)];
@@ -95,15 +98,56 @@ export function SettingsScreen() {
     (parent ?? navigation).navigate(screen);
   };
 
+  const confirmUnlink = async () => {
+    const agreed = await confirm({
+      title: `Unlink from ${displayPartner}?`,
+      message:
+        'Your shared home closes right away on both phones. Location sharing stops, and your shared records, memories, and question history are removed. This cannot be undone.',
+      confirmLabel: 'Unlink',
+      destructive: true,
+    });
+    if (!agreed) {
+      return;
+    }
+    setUnlinkBusy(true);
+    try {
+      await unlinkPartnerHome();
+      await queryClient.invalidateQueries({ queryKey: vinylKeys.home });
+      toast.show('You are unlinked. Create a new home whenever you are ready.');
+    } catch (error) {
+      toast.show(
+        error instanceof AppError
+          ? error.userMessage
+          : 'Unlinking did not finish. Try again.',
+      );
+    } finally {
+      setUnlinkBusy(false);
+    }
+  };
+
   const signOut = (everywhere: boolean) => {
-    setBusy(true);
-    const finish = everywhere ? logoutEverywhere : logout;
-    void logAnalyticsEvent('logout')
-      .then(() => {
+    void (async () => {
+      const agreed = await confirm({
+        title: everywhere ? 'Sign out everywhere?' : 'Sign out?',
+        message: everywhere
+          ? 'Every signed-in device will be signed out right away.'
+          : 'You can sign back in anytime.',
+        confirmLabel: 'Sign out',
+        destructive: true,
+      });
+      if (!agreed) {
+        return;
+      }
+      setBusy(true);
+      const finish = everywhere ? logoutEverywhere : logout;
+      try {
+        await logAnalyticsEvent('logout');
         unlink();
-        return finish();
-      })
-      .finally(() => setBusy(false));
+        await finish();
+      } finally {
+        setBusy(false);
+      }
+    })();
   };
 
   const changeOwnPhoto = async () => {
@@ -337,6 +381,17 @@ export function SettingsScreen() {
       </SoftCard>
       <SoftCard>
         <AppText variant="title">Account</AppText>
+        {home.data?.status === 'linked' ? (
+          <AppButton
+            label={`Unlink from ${displayPartner}`}
+            variant="danger"
+            loading={unlinkBusy}
+            disabled={busy}
+            onPress={() => {
+              void confirmUnlink();
+            }}
+          />
+        ) : null}
         <AppButton
           label="Sign out"
           variant="danger"

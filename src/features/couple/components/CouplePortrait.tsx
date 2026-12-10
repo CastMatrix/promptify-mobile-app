@@ -39,6 +39,8 @@ interface CouplePortraitProps {
   ringColor: string;
   onEditOwn?: () => void;
   onPartnerPress?: () => void;
+  /** The pencil badge on your photo. Defaults on; compact headers turn it off. */
+  showEditBadge?: boolean;
 }
 
 export function CouplePortrait({
@@ -52,6 +54,7 @@ export function CouplePortrait({
   ringColor,
   onEditOwn,
   onPartnerPress,
+  showEditBadge = true,
 }: CouplePortraitProps) {
   const overlap = Math.round(size * 0.22);
   const width = size * 2 - overlap;
@@ -70,6 +73,7 @@ export function CouplePortrait({
         ringColor={ringColor}
         left={0}
         front
+        showBadge={showEditBadge}
         onPress={onEditOwn}
         label={onEditOwn ? `Your photo. Tap to change` : `${you}'s photo`}
       />
@@ -99,6 +103,7 @@ function Circle({
   ringColor,
   left,
   front,
+  showBadge,
   onPress,
   label,
 }: {
@@ -111,6 +116,7 @@ function Circle({
   ringColor: string;
   left: number;
   front?: boolean;
+  showBadge?: boolean;
   onPress?: () => void;
   label: string;
 }) {
@@ -148,7 +154,7 @@ function Circle({
           resizeMode="cover"
         />
       ) : null}
-      {front && onPress ? (
+      {front && onPress && showBadge ? (
         <View
           pointerEvents="none"
           style={{

@@ -10,6 +10,7 @@ import {
   AppInput,
   AppText,
   AppTextArea,
+  useConfirm,
   useToast,
 } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
@@ -175,6 +176,7 @@ function SideList({
 export function RecordComposerScreen({ route, navigation }: Props) {
   const theme = useTheme();
   const toast = useToast();
+  const { confirm } = useConfirm();
   const client = useQueryClient();
   const limits = useVinylLimits();
   const { home } = usePartnerHome();
@@ -296,11 +298,27 @@ export function RecordComposerScreen({ route, navigation }: Props) {
   };
 
   const dropTrack = (trackId: string) => {
-    if (record) {
-      run('track', async () =>
-        keep(await removeTrack(record.id, trackId)),
-      ).catch(() => undefined);
+    if (!record) {
+      return;
     }
+    const track = [...record.sides.A, ...record.sides.B].find(
+      candidate => candidate.id === trackId,
+    );
+    void (async () => {
+      const agreed = await confirm({
+        title: 'Remove this voice message?',
+        message: track
+          ? `"${track.title}" will be removed from this record for good.`
+          : 'This voice message will be removed from the record for good.',
+        confirmLabel: 'Remove',
+        destructive: true,
+      });
+      if (agreed) {
+        run('track', async () =>
+          keep(await removeTrack(record.id, trackId)),
+        ).catch(() => undefined);
+      }
+    })();
   };
 
   const saveReveal = () =>
@@ -359,6 +377,20 @@ export function RecordComposerScreen({ route, navigation }: Props) {
       }
       navigation.goBack();
     });
+
+  const confirmDiscard = async () => {
+    const agreed = await confirm({
+      title: isSent ? 'Throw away this record?' : 'Throw away this draft?',
+      message: isSent
+        ? 'Your partner loses this record right away. This cannot be undone.'
+        : 'This draft and its voice messages will be removed for good.',
+      confirmLabel: 'Throw away',
+      destructive: true,
+    });
+    if (agreed) {
+      discard().catch(() => undefined);
+    }
+  };
 
   if (recordId && recordQuery.isLoading) {
     return (
@@ -548,7 +580,7 @@ export function RecordComposerScreen({ route, navigation }: Props) {
               disabled={working}
               loading={busy === 'delete'}
               onPress={() => {
-                discard().catch(() => undefined);
+                void confirmDiscard();
               }}
             />
           </View>

@@ -229,7 +229,7 @@ export function useLocationSharing(): void {
     });
     const offConnect = realtimeClient.onConnect(() => {
       const fix = lastFixRef.current;
-      if (fix && useLocationSharingStore.getState().sharingEnabled) {
+      if (fix && linked && useLocationSharingStore.getState().sharingEnabled) {
         void sendFix(fix, true);
       }
     });
@@ -237,7 +237,7 @@ export function useLocationSharing(): void {
       offDistance();
       offConnect();
     };
-  }, [client, sendFix]);
+  }, [client, sendFix, linked]);
 
   // Entry prompt: the first time the linked app opens, ask for location
   // access once and remember the answer. Granted turns sharing on right
@@ -271,7 +271,7 @@ export function useLocationSharing(): void {
   ]);
 
   useEffect(() => {
-    if (!enabled || !sharingEnabled) {
+    if (!enabled || !sharingEnabled || !linked) {
       return;
     }
     const geo = geolocation;
@@ -343,6 +343,7 @@ export function useLocationSharing(): void {
   }, [
     enabled,
     sharingEnabled,
+    linked,
     sendFix,
     setSharingEnabled,
     setPermissionAsked,
