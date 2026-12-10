@@ -245,7 +245,7 @@ interface CoupleState {
   attachVoiceNote: (id: string, attachedToId: string) => void;
   setDraftVoiceNote: (id: string | null) => void;
   sendHaptic: (pattern: HapticPattern) => void;
-  receiveHaptic: () => void;
+  receiveHaptic: (pattern: HapticPattern) => void;
   setTelemetrySharing: (enabled: boolean) => void;
   setPartnerCharging: (charging: boolean) => void;
   setSleepStatus: (status: SleepStatus) => void;
@@ -379,6 +379,7 @@ export const useCoupleStore = create<CoupleState>(set => ({
   draftVoiceNoteId: null,
   hapticPulses: {
     lastSentPattern: 'kiss',
+    lastReceivedPattern: 'kiss',
     lastReceivedAt: null,
     incomingPulseActive: false,
   },
@@ -801,10 +802,11 @@ export const useCoupleStore = create<CoupleState>(set => ({
     set(state => ({
       hapticPulses: { ...state.hapticPulses, lastSentPattern },
     })),
-  receiveHaptic: () => {
+  receiveHaptic: lastReceivedPattern => {
     set(state => ({
       hapticPulses: {
         ...state.hapticPulses,
+        lastReceivedPattern,
         incomingPulseActive: true,
         lastReceivedAt: new Date().toISOString(),
       },

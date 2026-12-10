@@ -202,12 +202,6 @@ export function RecordComposerScreen({ route, navigation }: Props) {
     setRevealMessage(record.reveal?.message ?? '');
   }, [record]);
 
-  useEffect(() => {
-    if (record?.status === 'sent') {
-      navigation.replace('RecordPlayer', { recordId: record.id });
-    }
-  }, [navigation, record]);
-
   const run = async (kind: Exclude<Busy, null>, work: () => Promise<void>) => {
     setBusy(kind);
     try {
@@ -374,6 +368,7 @@ export function RecordComposerScreen({ route, navigation }: Props) {
     );
   }
 
+  const isSent = record?.status === 'sent';
   const trackCount = record ? record.sides.A.length + record.sides.B.length : 0;
   const sidesOpen = {
     A: (record?.sides.A.length ?? 0) < limits.maxTracksPerSide,
@@ -523,28 +518,33 @@ export function RecordComposerScreen({ route, navigation }: Props) {
                 navigation.navigate('RecordPlayer', { recordId: record.id })
               }
             />
-            <AppButton
-              label={`Send to ${partnerName}`}
-              disabled={trackCount === 0 || !linked || working}
-              loading={busy === 'send'}
-              onPress={() => {
-                send().catch(() => undefined);
-              }}
-            />
+            {isSent ? null : (
+              <AppButton
+                label={`Send to ${partnerName}`}
+                disabled={trackCount === 0 || !linked || working}
+                loading={busy === 'send'}
+                onPress={() => {
+                  send().catch(() => undefined);
+                }}
+              />
+            )}
             <AppText
               variant="caption"
               color={theme.colors.textSecondary}
               align="center"
             >
-              {trackCount === 0
+              {isSent
+                ? `Your partner has this record — new voice messages join it right away.`
+                : trackCount === 0
                 ? 'Record a voice message to send this record.'
                 : linked
-                ? 'Once it is sent, the record is pressed and ready to play.'
+                ? 'Once it is sent, you can keep adding voice messages to it any time.'
                 : 'Sending opens up once your partner joins your home.'}
             </AppText>
             <AppButton
-              label="Throw away this draft"
-              variant="ghost"
+              label={
+                isSent ? 'Throw away this record' : 'Throw away this draft'
+              }
               disabled={working}
               loading={busy === 'delete'}
               onPress={() => {

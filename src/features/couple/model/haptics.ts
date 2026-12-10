@@ -105,6 +105,14 @@ function playIosPattern(sequence: number[]): void {
   });
 }
 
+const PATTERN_IDS: ReadonlySet<string> = new Set(
+  HAPTIC_OPTIONS.map(option => option.id),
+);
+
+export function isHapticPattern(value: unknown): value is HapticPattern {
+  return typeof value === 'string' && PATTERN_IDS.has(value);
+}
+
 export function playHapticPattern(pattern: HapticPattern): void {
   playSequence(SEQUENCES[pattern]);
 }

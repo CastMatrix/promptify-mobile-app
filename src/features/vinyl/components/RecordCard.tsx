@@ -56,9 +56,12 @@ function MiniDisc({ record }: { record: RecordSummary }) {
 export function RecordCard({
   record,
   onPress,
+  onEdit,
 }: {
   record: RecordSummary;
   onPress: () => void;
+  /** Shown on records I made and already sent, opening the voice recorder. */
+  onEdit?: () => void;
 }) {
   const theme = useTheme();
   const status = statusText(record);
@@ -100,12 +103,34 @@ export function RecordCard({
           {`${byline} · ${length} · ${clock(record.totalDurationMs)}`}
         </AppText>
       </View>
-      <AppText
-        variant="caption"
-        color={fresh ? theme.colors.primary : theme.colors.textSecondary}
-      >
-        {status}
-      </AppText>
+      <View style={{ alignItems: 'flex-end', gap: theme.spacing.xs }}>
+        <AppText
+          variant="caption"
+          color={fresh ? theme.colors.primary : theme.colors.textSecondary}
+        >
+          {status}
+        </AppText>
+        {onEdit ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Edit ${record.title}`}
+            hitSlop={theme.spacing.xs}
+            onPress={onEdit}
+            style={({ pressed }) => ({
+              paddingHorizontal: theme.spacing.sm,
+              paddingVertical: 3,
+              borderRadius: theme.radius.pill,
+              borderWidth: 1,
+              borderColor: theme.colors.primary,
+              backgroundColor: pressed ? theme.colors.surface : 'transparent',
+            })}
+          >
+            <AppText variant="label" color={theme.colors.primary}>
+              Edit
+            </AppText>
+          </Pressable>
+        ) : null}
+      </View>
     </Pressable>
   );
 }

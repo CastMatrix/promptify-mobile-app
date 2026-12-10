@@ -74,6 +74,7 @@ export type HapticPattern =
 
 export interface HapticPulses {
   lastSentPattern: HapticPattern;
+  lastReceivedPattern: HapticPattern;
   lastReceivedAt: string | null;
   incomingPulseActive: boolean;
 }

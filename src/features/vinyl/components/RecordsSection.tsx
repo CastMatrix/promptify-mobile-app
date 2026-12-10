@@ -100,6 +100,14 @@ export function RecordsSection() {
                       recordId: record.id,
                     })
               }
+              onEdit={
+                record.direction === 'sent' && record.status === 'sent'
+                  ? () =>
+                      navigation.navigate('RecordComposer', {
+                        recordId: record.id,
+                      })
+                  : undefined
+              }
             />
           ))}
         </View>
