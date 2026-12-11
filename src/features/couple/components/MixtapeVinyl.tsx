@@ -481,6 +481,13 @@ export function MixtapeVinyl() {
   const [notice, setNotice] = useState<string | null>(null);
   const linkRef = useRef(link);
   const startedPlayback = useRef(false);
+  // Which track this screen started with the tonearm, and through which
+  // path. Player-state events and the Web API poll also report playback
+  // from other devices; only events for this track may drive this disc.
+  const startedUri = useRef<string | null>(null);
+  const startedViaSdk = useRef(false);
+  const startedAt = useRef(0);
+  const pausedPolls = useRef(0);
   linkRef.current = link;
   const flipping = useRef(false);
   const placedRef = useRef(false);
@@ -621,6 +628,12 @@ export function MixtapeVinyl() {
   useEffect(
     () =>
       subscribeSpotifyRemote(state => {
+        // Once this screen has started a track, ignore events for any
+        // other track: the SDK also reports playback on other devices,
+        // and a paused foreign track used to stop this disc.
+        if (startedPlayback.current && state.uri !== startedUri.current) {
+          return;
+        }
         setPlayback(current => ({
           uri: state.uri,
           title: state.title,
@@ -630,7 +643,15 @@ export function MixtapeVinyl() {
         }));
         setPositionMs(state.positionMs);
         if (startedPlayback.current) {
-          setSpinning(!state.paused);
+          // While Spotify loads a fresh track it briefly reports paused
+          // at position 0. That buffering state is not a user pause.
+          const buffering =
+            state.paused &&
+            state.positionMs === 0 &&
+            Date.now() - startedAt.current < 2000;
+          if (!buffering) {
+            setSpinning(!state.paused);
+          }
         }
       }),
     [],
@@ -641,6 +662,8 @@ export function MixtapeVinyl() {
       setSpinning(false);
       if (startedPlayback.current) {
         startedPlayback.current = false;
+        startedUri.current = null;
+        pausedPolls.current = 0;
         void pauseSpotifyTrack();
       }
       return;
@@ -660,12 +683,16 @@ export function MixtapeVinyl() {
           // re-run — and restart playback — when the language changes.
           throw new AppError('spotify_link', i18n.t('errors.spotifyLink'));
         }
-        await playSpotifyTrack(track.uri);
+        const source = await playSpotifyTrack(track.uri);
         if (cancel) {
           await pauseSpotifyTrack();
           return;
         }
         startedPlayback.current = true;
+        startedUri.current = track.uri;
+        startedViaSdk.current = source === 'sdk';
+        startedAt.current = Date.now();
+        pausedPolls.current = 0;
         setPlayback({
           uri: track.uri,
           title: track.title,
@@ -680,6 +707,8 @@ export function MixtapeVinyl() {
           return;
         }
         startedPlayback.current = false;
+        startedUri.current = null;
+        pausedPolls.current = 0;
         setNotice(noticeFrom(error));
         setSpinning(false);
         setPlaying(false);
@@ -702,18 +731,37 @@ export function MixtapeVinyl() {
           if (!now) {
             return;
           }
-          setPositionMs(now.positionMs);
-          if (now.track) {
-            const track = now.track;
-            setPlayback(current => ({
-              ...track,
-              imageUrl:
-                track.imageUrl ??
-                (current?.uri === track.uri ? current.imageUrl : null),
-            }));
+          // Only the track this screen started may drive the disc. The Web
+          // API also reports playback from other devices, and trusting its
+          // isPlaying flag for a foreign paused track stopped the record a
+          // couple of seconds in (at the first tick) while the song kept
+          // playing on the phone.
+          if (!now.track || now.track.uri !== startedUri.current) {
+            return;
           }
-          if (now.isPlaying || now.positionMs > 0) {
-            setSpinning(now.isPlaying);
+          const track = now.track;
+          setPositionMs(now.positionMs);
+          setPlayback(current => ({
+            ...track,
+            imageUrl:
+              track.imageUrl ??
+              (current?.uri === track.uri ? current.imageUrl : null),
+          }));
+          if (startedViaSdk.current) {
+            // Phone playback is reported by the SDK subscription, which
+            // owns the spinning state; the poll only moves the position.
+            return;
+          }
+          if (now.isPlaying) {
+            pausedPolls.current = 0;
+            setSpinning(true);
+          } else {
+            pausedPolls.current += 1;
+            // A single paused reading can be a lagging device transfer;
+            // require two in a row (about four seconds) before stopping.
+            if (pausedPolls.current >= 2) {
+              setSpinning(false);
+            }
           }
         })
         .catch(() => undefined);

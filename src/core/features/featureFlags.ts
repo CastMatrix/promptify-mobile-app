@@ -19,6 +19,7 @@ export type FeatureName = keyof FeatureFlags;
 
 export interface VinylLimits {
   maxTracksPerSide: number;
+  maxRecordsPerHome: number;
   maxTrackDurationMs: number;
   maxAudioBytes: number;
   maxImageBytes: number;
@@ -74,6 +75,7 @@ export function readAppConfig(value: unknown): RemoteAppConfig {
     features.vinylRecords && isRecord(value.vinyl)
       ? {
           maxTracksPerSide: positive(value.vinyl.maxTracksPerSide, 4),
+          maxRecordsPerHome: positive(value.vinyl.maxRecordsPerHome, 8),
           maxTrackDurationMs: positive(value.vinyl.maxTrackDurationMs, 600_000),
           maxAudioBytes: positive(value.vinyl.maxAudioBytes, 25 * 1024 * 1024),
           maxImageBytes: positive(value.vinyl.maxImageBytes, 8 * 1024 * 1024),

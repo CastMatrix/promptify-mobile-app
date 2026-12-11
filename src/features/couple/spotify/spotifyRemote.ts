@@ -96,19 +96,28 @@ async function playWithSdk(uri: string): Promise<void> {
   await native.play(clientId, SPOTIFY_REDIRECT_URI, uri);
 }
 
+export type SpotifyPlaySource = 'sdk' | 'web';
+
 /**
  * The Spotify app plays the track. The Web API is the fallback when the
- * phone SDK cannot reach the installed Spotify app.
+ * phone SDK cannot reach the installed Spotify app. The caller needs to
+ * know which path started playback: SDK playback is reported back through
+ * the native player-state subscription, while Web API playback only shows
+ * up in the "currently playing" poll, so the two are reconciled differently.
  */
-export async function playSpotifyTrack(uri: string): Promise<void> {
+export async function playSpotifyTrack(
+  uri: string,
+): Promise<SpotifyPlaySource> {
   if (!isFeatureEnabled('spotify')) {
     throw new SpotifyDisabledError();
   }
   try {
     await playWithSdk(uri);
+    return 'sdk';
   } catch (sdkError) {
     try {
       await startSpotifyPlayback(uri);
+      return 'web';
     } catch (apiError) {
       if (sdkError instanceof AppError && sdkError.code === 'spotify_sdk') {
         throw apiError;

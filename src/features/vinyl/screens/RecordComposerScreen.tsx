@@ -39,6 +39,7 @@ import {
   useRecord,
   vinylKeys,
 } from '../hooks/useVinylRecords';
+import { formatNumber } from '../../../localization/formatting';
 import { pickPhoto, type PickedPhoto } from '../media/pickPhoto';
 import { LABEL_COLORS, useVinylLimits } from '../model/limits';
 import type { VinylRecord, VinylSide } from '../model/types';
@@ -125,11 +126,13 @@ function PhotoField({
 function SideList({
   record,
   side,
+  maxTracks,
   disabled,
   onRemove,
 }: {
   record: VinylRecord;
   side: VinylSide;
+  maxTracks: number;
   disabled: boolean;
   onRemove: (trackId: string) => void;
 }) {
@@ -138,7 +141,13 @@ function SideList({
   const tracks = record.sides[side];
   return (
     <View style={{ gap: theme.spacing.xs }}>
-      <AppText variant="label">{t('vinyl.sideLabel', { side })}</AppText>
+      <AppText variant="label">
+        {t('vinyl.sideCount', {
+          side,
+          count: formatNumber(tracks.length),
+          max: formatNumber(maxTracks),
+        })}
+      </AppText>
       {tracks.length === 0 ? (
         <AppText variant="caption" color={theme.colors.textSecondary}>
           {side === 'A' ? t('vinyl.sideAEmpty') : t('vinyl.sideBEmpty')}
@@ -297,6 +306,12 @@ export function RecordComposerScreen({ route, navigation }: Props) {
           durationMs: clip.durationMs,
         }),
       );
+      toast.show(t('vinyl.trackAdded', { side }));
+    } catch (error) {
+      // Surface the failure loudly, then rethrow so the recorder keeps
+      // the clip (and shows its inline error) instead of discarding it.
+      toast.show(failure(error));
+      throw error;
     } finally {
       setBusy(null);
     }
@@ -494,12 +509,14 @@ export function RecordComposerScreen({ route, navigation }: Props) {
             <SideList
               record={record}
               side="A"
+              maxTracks={limits.maxTracksPerSide}
               disabled={working}
               onRemove={dropTrack}
             />
             <SideList
               record={record}
               side="B"
+              maxTracks={limits.maxTracksPerSide}
               disabled={working}
               onRemove={dropTrack}
             />

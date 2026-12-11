@@ -130,7 +130,8 @@ export function VoiceTrackRecorder({
     if (!clip) {
       return;
     }
-    await vinylAudio.stop();
+    // Stopping a preview must never abort the save silently.
+    await vinylAudio.stop().catch(() => undefined);
     setPreviewing(false);
     try {
       await onSave({

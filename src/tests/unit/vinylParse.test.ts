@@ -198,6 +198,7 @@ describe('app config flags', () => {
       realtime: { enabled: true, path: '/socket.io' },
       vinyl: {
         maxTracksPerSide: 4,
+        maxRecordsPerHome: 8,
         maxTrackDurationMs: 600_000,
         maxAudioBytes: 1,
         maxImageBytes: 2,
@@ -206,5 +207,6 @@ describe('app config flags', () => {
     expect(config.features.spotify).toBe(true);
     expect(config.realtimePath).toBe('/socket.io');
     expect(config.vinyl?.maxTracksPerSide).toBe(4);
+    expect(config.vinyl?.maxRecordsPerHome).toBe(8);
   });
 });

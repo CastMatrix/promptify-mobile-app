@@ -1,4 +1,5 @@
 import {
+  advanceAfterTrack,
   applyCommand,
   armForPosition,
   isFinalTrack,
@@ -187,6 +188,26 @@ describe('vinyl playback model', () => {
     expect(
       isFinalTrack({ ...record, sides: { A: record.sides.A, B: [] } }, 'a2'),
     ).toBe(true);
+  });
+
+  it('plays through a side, flips to the other side, then finishes', () => {
+    expect(advanceAfterTrack(record, 'a1')).toMatchObject({
+      kind: 'next-track',
+      track: { id: 'a2' },
+    });
+    expect(advanceAfterTrack(record, 'a2')).toMatchObject({
+      kind: 'flip-side',
+      side: 'B',
+      track: { id: 'b1' },
+    });
+    expect(advanceAfterTrack(record, 'b1')).toEqual({ kind: 'finished' });
+    expect(
+      advanceAfterTrack(
+        { ...record, sides: { A: record.sides.A, B: [] } },
+        'a2',
+      ),
+    ).toEqual({ kind: 'finished' });
+    expect(advanceAfterTrack(record, 'missing')).toBeNull();
   });
 
   it('tells the partner apart using the record direction', () => {

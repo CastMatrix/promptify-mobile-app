@@ -50,6 +50,39 @@ export function isFinalTrack(record: VinylRecord, trackId: string): boolean {
   return lastSide[lastSide.length - 1]?.id === trackId;
 }
 
+export type TrackEndAdvance =
+  | { kind: 'next-track'; track: VinylTrack }
+  | { kind: 'flip-side'; side: VinylSide; track: VinylTrack }
+  | { kind: 'finished' };
+
+/**
+ * What should happen when `trackId` finishes: continue with the next
+ * track on the same side, flip to the other side and keep playing so
+ * the whole record plays through, or finish the record. Null when the
+ * track is not on this record.
+ */
+export function advanceAfterTrack(
+  record: VinylRecord,
+  trackId: string,
+): TrackEndAdvance | null {
+  const track = findTrack(record, trackId);
+  if (!track) {
+    return null;
+  }
+  const next = nextTrackOnSide(record, track.id);
+  if (next) {
+    return { kind: 'next-track', track: next };
+  }
+  if (isFinalTrack(record, track.id)) {
+    return { kind: 'finished' };
+  }
+  const otherSide: VinylSide = track.side === 'A' ? 'B' : 'A';
+  const first = firstTrackOn(record, otherSide);
+  return first
+    ? { kind: 'flip-side', side: otherSide, track: first }
+    : { kind: 'finished' };
+}
+
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, Math.round(value)));
 }

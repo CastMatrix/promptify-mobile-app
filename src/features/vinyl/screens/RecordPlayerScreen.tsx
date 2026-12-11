@@ -8,7 +8,6 @@ import type { CoupleStackParamList } from '../../../app/navigation/CoupleNavigat
 import { AppButton, AppText } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { PlayFrame } from '../../couple/components/PlayFrame';
-import { SoftCard } from '../../couple/components/SoftCard';
 import { completeRecord } from '../api/vinylApi';
 import { RecordTurntable } from '../components/RecordTurntable';
 import { RevealCard } from '../components/RevealCard';
@@ -97,21 +96,30 @@ function Player({ record }: { record: VinylRecord }) {
   const durationMs = track?.durationMs ?? 0;
   const position = useLivePosition(state, durationMs);
   const sideTracks = record.sides[side];
-  const otherSide: VinylSide = side === 'A' ? 'B' : 'A';
   const onRecord = state !== null && state.status !== 'stopped';
 
   const flipTo = (next: VinylSide) => {
-    if (state) {
+    const first = firstTrackOn(record, next);
+    setCued({ side: next, trackId: first?.id ?? null });
+    if (first) {
+      // Switching sides starts that side playing right away, like
+      // tapping its first track; the partner's deck flips along.
+      deck.play(first.id, 0);
+    } else if (state) {
       deck.flip(next);
     }
-    setCued({ side: next, trackId: firstTrackOn(record, next)?.id ?? null });
   };
 
   const chooseTrack = (id: string) => {
-    if (onRecord) {
-      deck.changeTrack(id);
+    const selected = findTrack(record, id);
+    if (!selected) {
+      return;
     }
-    setCued({ side, trackId: id });
+    // Tapping any track plays it right away (the deck flips to its
+    // side too); playback then continues through the rest of the
+    // record, across the flip from side A to side B.
+    deck.play(id, 0);
+    setCued({ side: selected.side, trackId: id });
   };
 
   const drop = (positionMs: number) => {
@@ -155,42 +163,40 @@ function Player({ record }: { record: VinylRecord }) {
         shared={deck.shared}
         connected={deck.connected}
       />
-      {record.sides.B.length > 0 ? (
-        <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
-          {(['A', 'B'] as const).map(option => {
-            const selected = option === side;
-            const empty = record.sides[option].length === 0;
-            return (
-              <Pressable
-                key={option}
-                accessibilityRole="tab"
-                accessibilityState={{ selected, disabled: empty }}
-                disabled={empty || selected}
-                onPress={() => flipTo(option)}
-                style={{
-                  paddingHorizontal: theme.spacing.md,
-                  paddingVertical: theme.spacing.sm,
-                  borderRadius: theme.radius.pill,
-                  backgroundColor: selected
-                    ? record.labelColor
-                    : theme.colors.surface,
-                  borderWidth: 1,
-                  borderColor: selected
-                    ? record.labelColor
-                    : theme.colors.border,
-                }}
+      <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
+        {(['A', 'B'] as const).map(option => {
+          const selected = option === side;
+          const empty = record.sides[option].length === 0;
+          const disabled = empty || selected;
+          return (
+            <Pressable
+              key={option}
+              accessibilityRole="tab"
+              accessibilityState={{ selected, disabled }}
+              disabled={disabled}
+              onPress={() => flipTo(option)}
+              style={{
+                paddingHorizontal: theme.spacing.md,
+                paddingVertical: theme.spacing.sm,
+                borderRadius: theme.radius.pill,
+                backgroundColor: selected
+                  ? record.labelColor
+                  : theme.colors.surface,
+                borderWidth: 1,
+                borderColor: selected ? record.labelColor : theme.colors.border,
+                opacity: empty ? 0.45 : 1,
+              }}
+            >
+              <AppText
+                variant="label"
+                color={selected ? '#FFF8EC' : theme.colors.text}
               >
-                <AppText
-                  variant="label"
-                  color={selected ? '#FFF8EC' : theme.colors.text}
-                >
-                  {t('vinyl.sideLabel', { side: option })}
-                </AppText>
-              </Pressable>
-            );
-          })}
-        </View>
-      ) : null}
+                {t('vinyl.sideLabel', { side: option })}
+              </AppText>
+            </Pressable>
+          );
+        })}
+      </View>
       <RecordTurntable
         label={{
           color: record.labelColor,
@@ -219,51 +225,45 @@ function Player({ record }: { record: VinylRecord }) {
           {deck.partnerNotice}
         </AppText>
       ) : null}
-      {deck.ending === 'flip' && record.sides[otherSide].length > 0 ? (
-        <SoftCard>
-          <AppText variant="bodyStrong">
-            {t('vinyl.endOfSideTitle', { side })}
-          </AppText>
-          <AppText variant="caption" color={theme.colors.textSecondary}>
-            {t('vinyl.endOfSideBody', { side: otherSide })}
-          </AppText>
-          <AppButton
-            label={t('vinyl.flipToSide', { side: otherSide })}
-            onPress={() => flipTo(otherSide)}
-          />
-        </SoftCard>
-      ) : null}
       <View style={{ gap: theme.spacing.xs }}>
-        {sideTracks.map(item => {
-          const selected = item.id === trackId;
-          return (
-            <Pressable
-              key={item.id}
-              accessibilityRole="button"
-              accessibilityState={{ selected }}
-              onPress={() => chooseTrack(item.id)}
-              style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-                gap: theme.spacing.sm,
-                padding: theme.spacing.md,
-                borderRadius: theme.radius.md,
-                backgroundColor: selected
-                  ? theme.colors.surface
-                  : 'transparent',
-                borderWidth: 1,
-                borderColor: selected ? record.labelColor : theme.colors.border,
-              }}
-            >
-              <AppText variant="body" style={{ flex: 1 }} numberOfLines={1}>
-                {`${item.position}. ${item.title}`}
-              </AppText>
-              <AppText variant="caption" color={theme.colors.textSecondary}>
-                {clock(item.durationMs)}
-              </AppText>
-            </Pressable>
-          );
-        })}
+        {sideTracks.length === 0 ? (
+          <AppText variant="caption" color={theme.colors.textSecondary}>
+            {t('vinyl.sideEmpty', { side })}
+          </AppText>
+        ) : (
+          sideTracks.map(item => {
+            const selected = item.id === trackId;
+            return (
+              <Pressable
+                key={item.id}
+                accessibilityRole="button"
+                accessibilityState={{ selected }}
+                onPress={() => chooseTrack(item.id)}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: theme.spacing.sm,
+                  padding: theme.spacing.md,
+                  borderRadius: theme.radius.md,
+                  backgroundColor: selected
+                    ? theme.colors.surface
+                    : 'transparent',
+                  borderWidth: 1,
+                  borderColor: selected
+                    ? record.labelColor
+                    : theme.colors.border,
+                }}
+              >
+                <AppText variant="body" style={{ flex: 1 }} numberOfLines={1}>
+                  {`${item.position}. ${item.title}`}
+                </AppText>
+                <AppText variant="caption" color={theme.colors.textSecondary}>
+                  {clock(item.durationMs)}
+                </AppText>
+              </Pressable>
+            );
+          })
+        )}
       </View>
       {showReveal && reveal ? (
         <RevealCard

@@ -5,6 +5,7 @@ import {
 
 export const DEFAULT_LIMITS: VinylLimits = {
   maxTracksPerSide: 4,
+  maxRecordsPerHome: 8,
   maxTrackDurationMs: 10 * 60 * 1000,
   maxAudioBytes: 25 * 1024 * 1024,
   maxImageBytes: 8 * 1024 * 1024,

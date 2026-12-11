@@ -8,6 +8,8 @@ import type { CoupleStackParamList } from '../../../app/navigation/CoupleNavigat
 import { AppButton, AppText } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { useRecordList } from '../hooks/useVinylRecords';
+import { formatNumber } from '../../../localization/formatting';
+import { useVinylLimits } from '../model/limits';
 import type { RecordBox } from '../model/types';
 import { RecordCard } from './RecordCard';
 
@@ -25,6 +27,12 @@ export function RecordsSection() {
   // The invite gate only opens the app for a linked backend home, so records are
   // always listed against a home here.
   const records = useRecordList(box, true);
+  // A couple can keep up to maxRecordsPerHome records in total (enforced by
+  // the server); the button disables ahead of that so the limit is clear.
+  const limits = useVinylLimits();
+  const allRecords = useRecordList('all', true);
+  const atRecordCap =
+    (allRecords.data?.length ?? 0) >= limits.maxRecordsPerHome;
 
   return (
     <View style={{ gap: theme.spacing.md }}>
@@ -36,8 +44,16 @@ export function RecordsSection() {
       </View>
       <AppButton
         label={t('vinyl.makeRecord')}
+        disabled={atRecordCap}
         onPress={() => navigation.navigate('RecordComposer', {})}
       />
+      {atRecordCap ? (
+        <AppText variant="caption" color={theme.colors.textSecondary}>
+          {t('vinyl.recordsFull', {
+            max: formatNumber(limits.maxRecordsPerHome),
+          })}
+        </AppText>
+      ) : null}
       <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
         {BOXES.map(option => {
           const selected = option.id === box;

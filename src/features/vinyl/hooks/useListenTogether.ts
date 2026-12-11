@@ -11,12 +11,11 @@ import { logger } from '../../../core/logging/logger';
 import { vinylAudio } from '../audio/vinylAudio';
 import { isPartner, partnerActionText } from '../model/partner';
 import {
+  advanceAfterTrack,
   applyCommand,
   findTrack,
-  isFinalTrack,
   isNewer,
   livePosition,
-  nextTrackOnSide,
 } from '../model/playback';
 import type {
   PlaybackCommand,
@@ -42,7 +41,7 @@ const DRIFT_CHECK_MS = 2000;
 /** The partner whose action started a track advances it; the other phone waits this long. */
 const ADVANCE_FALLBACK_MS = 1500;
 
-export type RecordEnding = 'flip' | 'finished' | null;
+export type RecordEnding = 'finished' | null;
 
 export interface ListenTogether {
   state: PlaybackState | null;
@@ -284,9 +283,12 @@ export function useListenTogether(
       if (!current || !playing || !track || track.audioUrl !== url) {
         return;
       }
-      const next = nextTrackOnSide(current, track.id);
+      const advance = advanceAfterTrack(current, track.id);
+      if (!advance) {
+        return;
+      }
       const partnerLeads = shared && isPartner(current, playing.updatedBy);
-      if (!next) {
+      if (advance.kind === 'finished') {
         if (partnerLeads) {
           commit({
             ...playing,
@@ -296,23 +298,37 @@ export function useListenTogether(
         } else {
           dispatch({ type: 'stop', recordId: current.id });
         }
-        if (isFinalTrack(current, track.id)) {
-          setEnding('finished');
-          finishedRef.current(current);
-        } else {
-          setEnding('flip');
-        }
+        setEnding('finished');
+        finishedRef.current(current);
         return;
       }
-      const advance = () => {
-        if (stateRef.current?.revision === playing.revision) {
-          dispatch({ type: 'track', recordId: current.id, trackId: next.id });
+      const lead = () => {
+        if (stateRef.current?.revision !== playing.revision) {
+          return;
         }
+        if (advance.kind === 'next-track') {
+          dispatch({
+            type: 'track',
+            recordId: current.id,
+            trackId: advance.track.id,
+          });
+          return;
+        }
+        // End of this side: flip the record over and keep playing the
+        // other side, so the whole record plays through.
+        dispatch({ type: 'side', recordId: current.id, side: advance.side });
+        dispatch({
+          type: 'play',
+          recordId: current.id,
+          side: advance.side,
+          trackId: advance.track.id,
+          positionMs: 0,
+        });
       };
       if (partnerLeads) {
-        fallback = setTimeout(advance, ADVANCE_FALLBACK_MS);
+        fallback = setTimeout(lead, ADVANCE_FALLBACK_MS);
       } else {
-        advance();
+        lead();
       }
     });
     return () => {

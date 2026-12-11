@@ -366,6 +366,7 @@
     "kicker": "Voice record",
     "openingDraft": "Opening your draft",
     "makeRecord": "Make a record",
+    "recordsFull": "You have reached the maximum of {{max}} records. Delete one to make a new record.",
     "yourRecord": "Your record",
     "unavailable": "This record is out of reach right now.",
     "listUnavailable": "Your records are out of reach right now.",
@@ -474,7 +475,9 @@
       "stop": "lifted the needle"
     },
     "tonearmLiftHint": "Double tap to lift the needle",
-    "tonearmDropHint": "Double tap to drop the needle"
+    "tonearmDropHint": "Double tap to drop the needle",
+    "sideCount": "Side {{side}} · {{count}} of {{max}}",
+    "trackAdded": "Added to Side {{side}}"
   },
   "play": {
     "kicker": "Things to do together",
