@@ -1,16 +1,16 @@
 import { useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import {
+  useNavigation,
+  type CompositeNavigationProp,
+} from '@react-navigation/native';
 import { useQueryClient } from '@tanstack/react-query';
 import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
-import {
-  AppButton,
-  AppInput,
-  AppText,
-} from '../../../design-system/components';
+import { AppInput, AppText } from '../../../design-system/components';
 import { useToast } from '../../../design-system/components/AppToast';
 import { Dimensions } from '../../../design-system/tokens/dimensions';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
@@ -25,11 +25,8 @@ import { WeatherEffects } from '../components/weather/WeatherEffects';
 import { WeatherInfoCard } from '../components/weather/WeatherInfoCard';
 import { WidgetBloomPopup } from '../components/WidgetBloomPopup';
 import { WidgetPreviewCard } from '../components/WidgetPreviewCard';
-import {
-  ModeSwitcher,
-  MoodSelector,
-  moodDisplayLabel,
-} from '../components/MoodSelector';
+import { MoodSelector, moodDisplayLabel } from '../components/MoodSelector';
+import { PlayTileIcon } from '../components/PlayTileIcon';
 import { ReactionBar } from '../components/ReactionBar';
 import { SnapViewfinder } from '../components/SnapViewfinder';
 import { DOODLE_COLORS } from '../model/doodle';
@@ -41,6 +38,7 @@ import {
 } from '../model/skyCondition';
 import { MOOD_CHIPS, useCoupleStore } from '../store/useCoupleStore';
 import type { MainTabParamList } from '../../../app/navigation/navigationTypes';
+import type { CoupleStackParamList } from '../../../app/navigation/CoupleNavigator';
 import { usePartnerHome, vinylKeys } from '../../vinyl/hooks/useVinylRecords';
 import { updateMood } from '../../vinyl/api/vinylApi';
 import {
@@ -100,7 +98,12 @@ export function TodayScreen() {
   const [snapPhoto, setSnapPhoto] = useState<SnapPhoto | null>(null);
   const snapSendInFlight = useRef(false);
   const navigation =
-    useNavigation<BottomTabNavigationProp<MainTabParamList, 'Today'>>();
+    useNavigation<
+      CompositeNavigationProp<
+        BottomTabNavigationProp<MainTabParamList, 'Today'>,
+        NativeStackNavigationProp<CoupleStackParamList>
+      >
+    >();
   const { home } = usePartnerHome();
   const createDoodle = useCreateDoodle();
   const createSnap = useCreateSnap();
@@ -144,6 +147,8 @@ export function TodayScreen() {
   // Tapping the weather card previews every sky condition in turn, then
   // returns to the live (or demo) sky. Previewing never changes real data.
   const [previewIndex, setPreviewIndex] = useState<number | null>(null);
+  const [composing, setComposing] = useState(false);
+  const [drawMenuOpen, setDrawMenuOpen] = useState(false);
   const previewCondition =
     previewIndex != null ? PREVIEW_CONDITIONS[previewIndex] ?? null : null;
   const cyclePreview = () => {
@@ -196,14 +201,16 @@ export function TodayScreen() {
     ? Math.min(260, Math.round(responsive.height * 0.4))
     : Math.min(380, Math.round(responsive.size(280)));
 
+  const cardHeight = responsive.isLandscape ? 120 : 168;
+
   const send = async () => {
     if (mode === 'draw' && strokes.length === 0) {
       toast.show(t('today.drawBeforeSending'));
-      return;
+      return false;
     }
     if (mode === 'snap' && !snapPhoto) {
       toast.show(t('today.snapBeforeSending'));
-      return;
+      return false;
     }
     const note = draftNote.trim();
     if (mode === 'mood') {
@@ -216,7 +223,7 @@ export function TodayScreen() {
         queryClient.setQueryData(vinylKeys.home, updated);
       } catch {
         toast.show(t('errors.moodUpdateFailed'));
-        return;
+        return false;
       }
     }
     if (mode === 'draw') {
@@ -227,12 +234,12 @@ export function TodayScreen() {
         });
       } catch {
         toast.show(t('errors.doodleSendFailed'));
-        return;
+        return false;
       }
     }
     if (mode === 'snap' && snapPhoto) {
       if (snapSendInFlight.current) {
-        return;
+        return false;
       }
       snapSendInFlight.current = true;
       try {
@@ -247,15 +254,33 @@ export function TodayScreen() {
         setSnapPhoto(null);
       } catch {
         toast.show(t('errors.snapSendFailed'));
-        return;
+        return false;
       } finally {
         snapSendInFlight.current = false;
       }
     }
     toast.show(t('today.sentToHome', { partner: displayPartner }));
+    return true;
   };
 
   const draftVoice = voiceNotes.find(note => note.id === draftVoiceNoteId);
+  const openCompose = (nextMode: 'draw' | 'snap' | 'mood') => {
+    setMode(nextMode);
+    setDrawMenuOpen(false);
+    setComposing(true);
+  };
+  const handleSend = async () => {
+    const sent = await send();
+    if (sent) {
+      setComposing(false);
+    }
+  };
+  const composeTitle =
+    mode === 'draw'
+      ? t('modes.draw')
+      : mode === 'snap'
+      ? t('modes.snap')
+      : t('modes.setMood');
   const scene = activeInfo.scene;
   const onDarkSky = scene.ink === 'light';
   const glass = {
@@ -266,6 +291,17 @@ export function TodayScreen() {
   };
   const glassInk = onDarkSky ? '#FAF7F2' : '#2C2420';
   const glassMuted = onDarkSky ? 'rgba(250,247,242,0.76)' : '#5C534C';
+  const todayCardStyle = {
+    flex: 1,
+    height: cardHeight,
+    alignItems: 'center' as const,
+    justifyContent: 'center' as const,
+    gap: theme.spacing.sm,
+    borderRadius: theme.radius.xl,
+    borderWidth: 1,
+    borderColor: glass.borderColor,
+    backgroundColor: glass.backgroundColor,
+  };
   const updatedAgo = distanceView?.lastUpdatedAt
     ? formatRelativeTime(distanceView.lastUpdatedAt)
     : '';
@@ -295,275 +331,434 @@ export function TodayScreen() {
         edges={['top', 'left', 'right']}
         style={{ flex: 1, backgroundColor: 'transparent' }}
       >
-        <View
-          style={{
-            gap: theme.spacing.sm,
-            paddingHorizontal: responsive.horizontalPadding,
-            paddingTop: theme.spacing.md,
-          }}
-        >
+        {!composing ? (
           <View
             style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              justifyContent: 'space-between',
               gap: theme.spacing.sm,
+              paddingHorizontal: responsive.horizontalPadding,
+              paddingTop: theme.spacing.md,
             }}
           >
             <View
               style={{
                 flexDirection: 'row',
                 alignItems: 'center',
-                gap: theme.spacing.xs,
-                flexShrink: 1,
+                justifyContent: 'space-between',
+                gap: theme.spacing.sm,
               }}
             >
-              <CouplePortrait
-                you={displayYou}
-                partner={displayPartner}
-                yourPortrait={portraits[coupleName(you)]}
-                partnerPortrait={portraits[coupleName(partner)]}
-                yourImageUrl={home.data?.youAvatarUrl}
-                partnerImageUrl={home.data?.partnerAvatarUrl}
-                onEditOwn={() => navigation.navigate('Settings')}
-                showEditBadge={false}
-                size={40}
-                ringColor="#FFF8F2"
-              />
               <View
-                accessibilityLabel={`${t('today.fromPartner', {
-                  partner: displayPartner,
-                })}: ${partnerMoodText}`}
-                style={{ flexShrink: 1 }}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: theme.spacing.xs,
+                  flexShrink: 1,
+                }}
+              >
+                <CouplePortrait
+                  you={displayYou}
+                  partner={displayPartner}
+                  yourPortrait={portraits[coupleName(you)]}
+                  partnerPortrait={portraits[coupleName(partner)]}
+                  yourImageUrl={home.data?.youAvatarUrl}
+                  partnerImageUrl={home.data?.partnerAvatarUrl}
+                  onEditOwn={() => navigation.navigate('Settings')}
+                  showEditBadge={false}
+                  size={40}
+                  ringColor="#FFF8F2"
+                />
+                <View
+                  accessibilityLabel={`${t('today.fromPartner', {
+                    partner: displayPartner,
+                  })}: ${partnerMoodText}`}
+                  style={{ flexShrink: 1 }}
+                >
+                  <AppText
+                    variant="caption"
+                    color={glassMuted}
+                    numberOfLines={1}
+                    style={{ fontSize: 10, lineHeight: 12 }}
+                  >
+                    {t('today.fromPartner', { partner: displayPartner })}
+                  </AppText>
+                  <AppText numberOfLines={1} color={glassInk}>
+                    {headerMoodText}
+                  </AppText>
+                </View>
+              </View>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityState={{ selected: together }}
+                onPress={() => setTogether(!together)}
+                style={{
+                  minHeight: Dimensions.touchTarget,
+                  justifyContent: 'center',
+                  paddingHorizontal: theme.spacing.lg,
+                  borderRadius: theme.radius.pill,
+                  borderWidth: 1,
+                  borderColor: together
+                    ? theme.colors.secondary
+                    : glass.borderColor,
+                  backgroundColor: together
+                    ? theme.colors.secondary
+                    : glass.backgroundColor,
+                }}
+              >
+                <AppText color={together ? theme.colors.onSecondary : glassInk}>
+                  {distanceLabel}
+                </AppText>
+              </Pressable>
+            </View>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: theme.spacing.sm,
+              }}
+            >
+              <View
+                accessibilityLabel={
+                  partnerOnline
+                    ? t('today.partnerOnlineLabel')
+                    : t('today.partnerOfflineLabel')
+                }
+                style={{
+                  width: 10,
+                  height: 10,
+                  borderRadius: 5,
+                  backgroundColor: partnerOnline
+                    ? theme.colors.success
+                    : theme.colors.border,
+                }}
+              />
+              <AppText
+                variant="headline"
+                color={scene.title}
+                style={{ flex: 1 }}
+              >
+                {`${displayYou} & ${displayPartner}`}
+              </AppText>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={
+                  widgetOpen
+                    ? t('today.closeWidgetLabel')
+                    : t('today.openWidgetLabel')
+                }
+                accessibilityState={{ expanded: widgetOpen }}
+                onPress={() => setWidgetOpen(open => !open)}
+                style={{
+                  minHeight: Dimensions.touchTarget,
+                  justifyContent: 'center',
+                  paddingHorizontal: theme.spacing.md,
+                  borderRadius: theme.radius.pill,
+                  backgroundColor: widgetOpen
+                    ? theme.colors.primary
+                    : theme.colors.surface,
+                  zIndex: 2,
+                }}
               >
                 <AppText
-                  variant="caption"
-                  color={glassMuted}
-                  numberOfLines={1}
-                  style={{ fontSize: 10, lineHeight: 12 }}
+                  variant="label"
+                  color={
+                    widgetOpen ? theme.colors.onPrimary : theme.colors.text
+                  }
                 >
-                  {t('today.fromPartner', { partner: displayPartner })}
+                  {widgetOpen ? t('common.close') : t('today.widgetButton')}
                 </AppText>
-                <AppText numberOfLines={1} color={glassInk}>
-                  {headerMoodText}
-                </AppText>
-              </View>
+              </Pressable>
             </View>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityState={{ selected: together }}
-              onPress={() => setTogether(!together)}
-              style={{
-                minHeight: Dimensions.touchTarget,
-                justifyContent: 'center',
-                paddingHorizontal: theme.spacing.lg,
-                borderRadius: theme.radius.pill,
-                borderWidth: 1,
-                borderColor: together
-                  ? theme.colors.secondary
-                  : glass.borderColor,
-                backgroundColor: together
-                  ? theme.colors.secondary
-                  : glass.backgroundColor,
-              }}
-            >
-              <AppText color={together ? theme.colors.onSecondary : glassInk}>
-                {distanceLabel}
+            {distanceCaption ? (
+              <AppText variant="caption" color={glassMuted}>
+                {distanceCaption}
               </AppText>
-            </Pressable>
+            ) : null}
           </View>
-          <View
-            style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              gap: theme.spacing.sm,
-            }}
-          >
-            <View
-              accessibilityLabel={
-                partnerOnline
-                  ? t('today.partnerOnlineLabel')
-                  : t('today.partnerOfflineLabel')
-              }
-              style={{
-                width: 10,
-                height: 10,
-                borderRadius: 5,
-                backgroundColor: partnerOnline
-                  ? theme.colors.success
-                  : theme.colors.border,
-              }}
-            />
-            <AppText variant="headline" color={scene.title} style={{ flex: 1 }}>
-              {`${displayYou} & ${displayPartner}`}
-            </AppText>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={
-                widgetOpen
-                  ? t('today.closeWidgetLabel')
-                  : t('today.openWidgetLabel')
-              }
-              accessibilityState={{ expanded: widgetOpen }}
-              onPress={() => setWidgetOpen(open => !open)}
-              style={{
-                minHeight: Dimensions.touchTarget,
-                justifyContent: 'center',
-                paddingHorizontal: theme.spacing.md,
-                borderRadius: theme.radius.pill,
-                backgroundColor: widgetOpen
-                  ? theme.colors.primary
-                  : theme.colors.surface,
-                zIndex: 2,
-              }}
-            >
-              <AppText
-                variant="label"
-                color={widgetOpen ? theme.colors.onPrimary : theme.colors.text}
-              >
-                {widgetOpen ? t('common.close') : t('today.widgetButton')}
-              </AppText>
-            </Pressable>
-          </View>
-          {distanceCaption ? (
-            <AppText variant="caption" color={glassMuted}>
-              {distanceCaption}
-            </AppText>
-          ) : null}
-        </View>
+        ) : null}
         <View style={{ flex: 1 }}>
-          <ScrollView
-            keyboardShouldPersistTaps="handled"
-            contentContainerStyle={{
-              width: '100%',
-              maxWidth: responsive.contentMaxWidth,
-              alignSelf: 'center',
-              paddingHorizontal: responsive.horizontalPadding,
-              paddingVertical: theme.spacing.lg,
-              gap: theme.spacing.lg,
-            }}
-          >
-            <WeatherInfoCard
-              condition={sky}
-              partner={displayPartner}
-              onCycle={cyclePreview}
-              city={distanceView?.partnerCity ?? null}
-              weather={weather ?? null}
-              previewCondition={previewCondition}
-            />
-            <ModeSwitcher mode={mode} onChange={setMode} />
-            <View>
-              {mode === 'draw' ? (
-                <DoodleCanvas
-                  strokes={strokes}
-                  color={color}
-                  brush={brush}
-                  height={canvasHeight}
-                  onStrokeEnd={addStroke}
-                />
-              ) : null}
-              {mode === 'snap' ? (
-                <SnapViewfinder
-                  height={canvasHeight}
-                  photoUri={snapPhoto?.uri ?? null}
-                  onCamera={() => {
-                    void pickFromCamera();
-                  }}
-                  onGallery={() => {
-                    void pickFromGallery();
-                  }}
-                  onClear={() => setSnapPhoto(null)}
-                />
-              ) : null}
-              {mode === 'mood' ? (
-                <View
+          {composing ? (
+            <>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: theme.spacing.sm,
+                  paddingHorizontal: responsive.horizontalPadding,
+                  paddingTop: theme.spacing.md,
+                }}
+              >
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t('common.back')}
+                  onPress={() => setComposing(false)}
                   style={{
-                    minHeight: canvasHeight,
+                    width: 44,
+                    height: 44,
+                    borderRadius: 22,
+                    alignItems: 'center',
                     justifyContent: 'center',
-                    borderRadius: theme.radius.xl,
-                    borderWidth: 1,
-                    padding: theme.spacing.lg,
-                    gap: theme.spacing.sm,
                     backgroundColor: glass.backgroundColor,
+                    borderWidth: 1,
                     borderColor: glass.borderColor,
                   }}
                 >
-                  <AppText variant="display" align="center">
-                    {draftMood.emoji}
+                  <AppText variant="title" color={glassInk}>
+                    {'←'}
                   </AppText>
-                  <AppText variant="title" align="center" color={glassInk}>
-                    {moodDisplayLabel(t, draftMood.label)}
-                  </AppText>
-                  {draftNote ? (
-                    <AppText align="center" color={glassMuted}>
-                      {draftNote}
-                    </AppText>
+                </Pressable>
+                <AppText
+                  variant="title"
+                  color={scene.title}
+                  style={{ flex: 1 }}
+                  numberOfLines={1}
+                >
+                  {composeTitle}
+                </AppText>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t('today.sendToHomeScreen', {
+                    partner: displayPartner,
+                  })}
+                  onPress={() => {
+                    void handleSend();
+                  }}
+                  style={{
+                    width: 44,
+                    height: 44,
+                    borderRadius: 22,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    backgroundColor: theme.colors.primary,
+                  }}
+                >
+                  <PlayTileIcon
+                    name="send"
+                    size={20}
+                    color={theme.colors.onPrimary}
+                  />
+                </Pressable>
+              </View>
+              <ScrollView
+                keyboardShouldPersistTaps="handled"
+                contentContainerStyle={{
+                  width: '100%',
+                  maxWidth: responsive.contentMaxWidth,
+                  alignSelf: 'center',
+                  paddingHorizontal: responsive.horizontalPadding,
+                  paddingVertical: theme.spacing.lg,
+                  gap: theme.spacing.lg,
+                }}
+              >
+                <View>
+                  {mode === 'draw' ? (
+                    <DoodleCanvas
+                      strokes={strokes}
+                      color={color}
+                      brush={brush}
+                      height={canvasHeight}
+                      onStrokeEnd={addStroke}
+                    />
+                  ) : null}
+                  {mode === 'snap' ? (
+                    <SnapViewfinder
+                      height={canvasHeight}
+                      photoUri={snapPhoto?.uri ?? null}
+                      onCamera={() => {
+                        void pickFromCamera();
+                      }}
+                      onGallery={() => {
+                        void pickFromGallery();
+                      }}
+                      onClear={() => setSnapPhoto(null)}
+                    />
+                  ) : null}
+                  {mode === 'mood' ? (
+                    <View
+                      style={{
+                        minHeight: canvasHeight,
+                        justifyContent: 'center',
+                        borderRadius: theme.radius.xl,
+                        borderWidth: 1,
+                        padding: theme.spacing.lg,
+                        gap: theme.spacing.sm,
+                        backgroundColor: glass.backgroundColor,
+                        borderColor: glass.borderColor,
+                      }}
+                    >
+                      <AppText variant="display" align="center">
+                        {draftMood.emoji}
+                      </AppText>
+                      <AppText variant="title" align="center" color={glassInk}>
+                        {moodDisplayLabel(t, draftMood.label)}
+                      </AppText>
+                      {draftNote ? (
+                        <AppText align="center" color={glassMuted}>
+                          {draftNote}
+                        </AppText>
+                      ) : null}
+                    </View>
+                  ) : null}
+                  {draftVoice && mode !== 'mood' ? (
+                    <VoiceStickerPill note={draftVoice} />
+                  ) : null}
+                  {mode !== 'mood' ? (
+                    <ReactionBar
+                      onReact={emoji => {
+                        addReaction(emoji);
+                        toast.show(t('today.reactionSent', { emoji }));
+                      }}
+                    />
                   ) : null}
                 </View>
-              ) : null}
-              {draftVoice && mode !== 'mood' ? (
-                <VoiceStickerPill note={draftVoice} />
-              ) : null}
-              {mode !== 'mood' ? (
-                <ReactionBar
-                  onReact={emoji => {
-                    addReaction(emoji);
-                    toast.show(t('today.reactionSent', { emoji }));
-                  }}
+                {mode === 'draw' ? (
+                  <DrawTools
+                    color={color}
+                    brush={brush}
+                    onColor={setColor}
+                    onBrush={setBrush}
+                    onUndo={undoStroke}
+                    onClear={clearStrokes}
+                  />
+                ) : null}
+                {mode === 'mood' ? (
+                  <MoodSelector
+                    options={MOOD_CHIPS}
+                    value={draftMood}
+                    onChange={setDraftMood}
+                  />
+                ) : (
+                  <VoiceStickerRecorder
+                    onAttach={note => {
+                      addVoiceNote(note);
+                      attachVoiceNote(note.id, 'draft');
+                    }}
+                  />
+                )}
+                <AppInput
+                  label={t('today.microNoteLabel')}
+                  value={draftNote}
+                  onChangeText={setDraftNote}
+                  maxLength={40}
+                  placeholder={t('today.microNotePlaceholder')}
                 />
-              ) : null}
-            </View>
-            {mode === 'draw' ? (
-              <DrawTools
-                color={color}
-                brush={brush}
-                onColor={setColor}
-                onBrush={setBrush}
-                onUndo={undoStroke}
-                onClear={clearStrokes}
-              />
-            ) : null}
-            {mode === 'mood' ? (
-              <MoodSelector
-                options={MOOD_CHIPS}
-                value={draftMood}
-                onChange={setDraftMood}
-              />
-            ) : (
-              <VoiceStickerRecorder
-                onAttach={note => {
-                  addVoiceNote(note);
-                  attachVoiceNote(note.id, 'draft');
-                }}
-              />
-            )}
-            <AppInput
-              label={t('today.microNoteLabel')}
-              value={draftNote}
-              onChangeText={setDraftNote}
-              maxLength={40}
-              placeholder={t('today.microNotePlaceholder')}
-            />
-          </ScrollView>
-          <View
-            style={{
-              paddingHorizontal: responsive.horizontalPadding,
-              paddingTop: theme.spacing.sm,
-              paddingBottom: theme.spacing.sm,
-              borderTopWidth: 1,
-              backgroundColor: glass.backgroundColor,
-              borderTopColor: glass.borderColor,
-            }}
-          >
-            <AppButton
-              label={t('today.sendToHomeScreen', { partner: displayPartner })}
-              onPress={() => {
-                void send();
+              </ScrollView>
+            </>
+          ) : (
+            <ScrollView
+              keyboardShouldPersistTaps="handled"
+              contentContainerStyle={{
+                width: '100%',
+                maxWidth: responsive.contentMaxWidth,
+                alignSelf: 'center',
+                paddingHorizontal: responsive.horizontalPadding,
+                paddingVertical: theme.spacing.lg,
+                gap: theme.spacing.lg,
               }}
-            />
-          </View>
+            >
+              <WeatherInfoCard
+                condition={sky}
+                partner={displayPartner}
+                onCycle={cyclePreview}
+                city={distanceView?.partnerCity ?? null}
+                weather={weather ?? null}
+                previewCondition={previewCondition}
+              />
+              <View style={{ position: 'relative' }}>
+                {drawMenuOpen ? (
+                  <View
+                    style={{
+                      position: 'absolute',
+                      bottom: '100%',
+                      left: 0,
+                      marginBottom: theme.spacing.xs,
+                      zIndex: 5,
+                      elevation: 5,
+                      flexDirection: 'row',
+                      gap: theme.spacing.md,
+                      backgroundColor: theme.colors.surface,
+                      borderWidth: 1,
+                      borderColor: theme.colors.border,
+                      borderRadius: theme.radius.xl,
+                      paddingVertical: theme.spacing.sm,
+                      paddingHorizontal: theme.spacing.md,
+                    }}
+                  >
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={t('today.cardDraw')}
+                      onPress={() => openCompose('draw')}
+                      style={{
+                        alignItems: 'center',
+                        gap: theme.spacing.xs,
+                      }}
+                    >
+                      <PlayTileIcon name="pencil" size={26} />
+                      <AppText variant="caption" numberOfLines={1}>
+                        {t('today.cardDraw')}
+                      </AppText>
+                    </Pressable>
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={t('play.tiles.coDraw.title')}
+                      onPress={() => {
+                        setDrawMenuOpen(false);
+                        navigation.navigate('CoDraw');
+                      }}
+                      style={{
+                        alignItems: 'center',
+                        gap: theme.spacing.xs,
+                      }}
+                    >
+                      <PlayTileIcon name="telepathy" size={26} />
+                      <AppText variant="caption" numberOfLines={1}>
+                        {t('play.tiles.coDraw.title')}
+                      </AppText>
+                    </Pressable>
+                  </View>
+                ) : null}
+                <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={`${t('today.cardDraw')} / ${t(
+                      'play.tiles.coDraw.title',
+                    )}`}
+                    accessibilityState={{ expanded: drawMenuOpen }}
+                    onPress={() => setDrawMenuOpen(open => !open)}
+                    style={todayCardStyle}
+                  >
+                    <PlayTileIcon name="pencil" size={44} />
+                    <AppText variant="label" color={glassInk} numberOfLines={1}>
+                      {t('today.cardDraw')}
+                    </AppText>
+                  </Pressable>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={t('today.cardSnap')}
+                    onPress={() => openCompose('snap')}
+                    style={todayCardStyle}
+                  >
+                    <PlayTileIcon name="camera" size={44} />
+                    <AppText variant="label" color={glassInk} numberOfLines={1}>
+                      {t('today.cardSnap')}
+                    </AppText>
+                  </Pressable>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={t('today.cardSetMood')}
+                    onPress={() => openCompose('mood')}
+                    style={todayCardStyle}
+                  >
+                    <PlayTileIcon name="face" size={44} />
+                    <AppText variant="label" color={glassInk} numberOfLines={1}>
+                      {t('today.cardSetMood')}
+                    </AppText>
+                  </Pressable>
+                </View>
+              </View>
+            </ScrollView>
+          )}
           <WidgetBloomPopup
-            visible={widgetOpen}
+            visible={widgetOpen && !composing}
             onClose={() => setWidgetOpen(false)}
           >
             <WidgetPreviewCard

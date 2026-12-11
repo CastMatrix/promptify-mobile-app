@@ -26,7 +26,9 @@ export type PlayIconName =
   | 'pin'
   | 'burst'
   | 'book'
-  | 'gift';
+  | 'gift'
+  | 'face'
+  | 'send';
 
 const GLYPHS: Record<PlayIconName, string[]> = {
   wheel: [
@@ -127,6 +129,11 @@ const GLYPHS: Record<PlayIconName, string[]> = {
     'M12 7.4c-1.4-2.6-3.8-2.6-3.8-.8 0 1.8 2.2.8 3.8.8Z',
     'M12 7.4c1.4-2.6 3.8-2.6 3.8-.8 0 1.8-2.2.8-3.8.8Z',
   ],
+  face: [
+    'M12 20.2a8.2 8.2 0 1 0 0-16.4 8.2 8.2 0 0 0 0 16.4Z',
+    'M8.6 14.4a4.4 4.4 0 0 0 6.8 0',
+  ],
+  send: ['M3.2 12.4 21 5.2l-6.2 13.4-2.2-5.2-6.4-1'],
 };
 
 const COLORS: Record<PlayIconName, string> = {
@@ -156,6 +163,8 @@ const COLORS: Record<PlayIconName, string> = {
   burst: '#E8A317',
   book: '#C47B4A',
   gift: '#FF6B6B',
+  face: '#E8A317',
+  send: '#FFFFFF',
 };
 
 const DOTS: Partial<Record<PlayIconName, { cx: number; cy: number }[]>> = {
@@ -165,12 +174,24 @@ const DOTS: Partial<Record<PlayIconName, { cx: number; cy: number }[]>> = {
     { cx: 14.8, cy: 13.4 },
   ],
   trivia: [{ cx: 12, cy: 17.6 }],
+  face: [
+    { cx: 9, cy: 10 },
+    { cx: 15, cy: 10 },
+  ],
 };
 
-export function PlayTileIcon({ name }: { name: PlayIconName }) {
-  const color = COLORS[name];
+export function PlayTileIcon({
+  name,
+  size = 28,
+  color: colorOverride,
+}: {
+  name: PlayIconName;
+  size?: number;
+  color?: string;
+}) {
+  const color = colorOverride ?? COLORS[name];
   return (
-    <Svg width={28} height={28} viewBox="0 0 24 24" fill="none">
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       {GLYPHS[name].map(d => (
         <Path
           key={d}
