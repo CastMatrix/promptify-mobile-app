@@ -31,6 +31,9 @@ import { RecordPlayerScreen } from '../../features/vinyl/screens/RecordPlayerScr
 import { useLocationSharing } from '../../features/location/hooks/useLocationSharing';
 import { useHapticPulse } from '../../features/couple/hooks/useHapticPulse';
 import { useHomeUnlinkWatch } from '../../features/couple/hooks/useHomeUnlinkWatch';
+import { ChatFab } from '../../features/chat/components/ChatFab';
+import { useChatSummarySync } from '../../features/chat/hooks/useChat';
+import { ChatScreen } from '../../features/chat/screens/ChatScreen';
 import { MainNavigator } from './MainNavigator';
 
 export type CoupleStackParamList = {
@@ -51,6 +54,7 @@ export type CoupleStackParamList = {
   WidgetStack: undefined;
   ThemeStudio: undefined;
   Questions: undefined;
+  Chat: undefined;
   Feature: { feature: FeatureId };
   RecordComposer: { recordId?: string };
   RecordPlayer: { recordId: string };
@@ -84,6 +88,7 @@ export function CoupleNavigator() {
   useLocationSharing();
   useHapticPulse();
   useHomeUnlinkWatch();
+  useChatSummarySync();
 
   // Entry into the shared home follows the real backend home: linked opens the app,
   // and having no home (or being unlinked) returns to the invite screen.
@@ -98,65 +103,75 @@ export function CoupleNavigator() {
   }, [home.data, homeStatus, linkAccounts, unlink]);
 
   return (
-    <Stack.Navigator
-      screenOptions={{
-        headerShown: false,
-        contentStyle: { backgroundColor: theme.colors.background },
-      }}
-    >
-      {linked ? (
-        <>
-          <Stack.Screen name="MainTabs" component={MainNavigator} />
-          <Stack.Screen name="AmbientSync" component={AmbientSyncScreen} />
-          <Stack.Screen name="DateJar" component={DateJarScreen} />
+    <>
+      <Stack.Navigator
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: theme.colors.background },
+        }}
+      >
+        {linked ? (
+          <>
+            <Stack.Screen name="MainTabs" component={MainNavigator} />
+            <Stack.Screen name="AmbientSync" component={AmbientSyncScreen} />
+            <Stack.Screen name="DateJar" component={DateJarScreen} />
+            <Stack.Screen
+              name="DecisionRoulette"
+              component={DecisionRouletteScreen}
+            />
+            <Stack.Screen name="TriviaQuiz" component={TriviaQuizScreen} />
+            <Stack.Screen name="TimeCapsule" component={TimeCapsuleScreen} />
+            <Stack.Screen name="Wishlist" component={WishlistScreen} />
+            <Stack.Screen name="MemoryMap" component={MemoryMapScreen} />
+            <Stack.Screen name="KeepsakeBook" component={KeepsakeBookScreen} />
+            <Stack.Screen
+              name="SpecialMoment"
+              component={SpecialMomentScreen}
+            />
+            <Stack.Screen
+              name="WidgetStack"
+              component={MultiWidgetStackScreen}
+            />
+            <Stack.Screen name="ThemeStudio" component={ThemeCustomizerSheet} />
+            <Stack.Screen name="Questions" component={QuestionsScreen} />
+            <Stack.Screen name="Chat" component={ChatScreen} />
+            <Stack.Screen name="Feature" component={FeatureScreen} />
+            {vinylRecords ? (
+              <>
+                <Stack.Screen
+                  name="RecordComposer"
+                  component={RecordComposerScreen}
+                />
+                <Stack.Screen
+                  name="RecordPlayer"
+                  component={RecordPlayerScreen}
+                />
+              </>
+            ) : null}
+            <Stack.Screen
+              name="WrappedRecap"
+              component={WrappedRecapModal}
+              options={{ presentation: 'modal' }}
+            />
+            <Stack.Screen
+              name="WatchParty"
+              component={WatchPartyTimerModal}
+              options={{ presentation: 'modal' }}
+            />
+            <Stack.Screen
+              name="CoDraw"
+              component={CoDrawCanvasModal}
+              options={{ presentation: 'modal' }}
+            />
+          </>
+        ) : (
           <Stack.Screen
-            name="DecisionRoulette"
-            component={DecisionRouletteScreen}
+            name="OnboardingInvite"
+            component={OnboardingInviteScreen}
           />
-          <Stack.Screen name="TriviaQuiz" component={TriviaQuizScreen} />
-          <Stack.Screen name="TimeCapsule" component={TimeCapsuleScreen} />
-          <Stack.Screen name="Wishlist" component={WishlistScreen} />
-          <Stack.Screen name="MemoryMap" component={MemoryMapScreen} />
-          <Stack.Screen name="KeepsakeBook" component={KeepsakeBookScreen} />
-          <Stack.Screen name="SpecialMoment" component={SpecialMomentScreen} />
-          <Stack.Screen name="WidgetStack" component={MultiWidgetStackScreen} />
-          <Stack.Screen name="ThemeStudio" component={ThemeCustomizerSheet} />
-          <Stack.Screen name="Questions" component={QuestionsScreen} />
-          <Stack.Screen name="Feature" component={FeatureScreen} />
-          {vinylRecords ? (
-            <>
-              <Stack.Screen
-                name="RecordComposer"
-                component={RecordComposerScreen}
-              />
-              <Stack.Screen
-                name="RecordPlayer"
-                component={RecordPlayerScreen}
-              />
-            </>
-          ) : null}
-          <Stack.Screen
-            name="WrappedRecap"
-            component={WrappedRecapModal}
-            options={{ presentation: 'modal' }}
-          />
-          <Stack.Screen
-            name="WatchParty"
-            component={WatchPartyTimerModal}
-            options={{ presentation: 'modal' }}
-          />
-          <Stack.Screen
-            name="CoDraw"
-            component={CoDrawCanvasModal}
-            options={{ presentation: 'modal' }}
-          />
-        </>
-      ) : (
-        <Stack.Screen
-          name="OnboardingInvite"
-          component={OnboardingInviteScreen}
-        />
-      )}
-    </Stack.Navigator>
+        )}
+      </Stack.Navigator>
+      <ChatFab />
+    </>
   );
 }

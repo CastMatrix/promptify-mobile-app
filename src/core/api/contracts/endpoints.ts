@@ -139,6 +139,36 @@ export const apiContract = {
       path: '/api/v1/couples/current/partner-weather',
       confirmed: true,
     },
+    chatSummary: {
+      method: 'GET',
+      path: '/api/v1/couples/current/chat',
+      confirmed: true,
+    },
+    chatMessages: {
+      method: 'GET',
+      path: '/api/v1/couples/current/chat/messages',
+      confirmed: true,
+    },
+    chatSend: {
+      method: 'POST',
+      path: '/api/v1/couples/current/chat/messages',
+      confirmed: true,
+    },
+    chatRead: {
+      method: 'POST',
+      path: '/api/v1/couples/current/chat/read',
+      confirmed: true,
+    },
+    chatMessage: {
+      method: 'PATCH',
+      path: '/api/v1/couples/current/chat/messages/{messageId}',
+      confirmed: true,
+    },
+    chatRemove: {
+      method: 'DELETE',
+      path: '/api/v1/couples/current/chat/messages/{messageId}',
+      confirmed: true,
+    },
   },
   devices: {
     registerPushToken: {

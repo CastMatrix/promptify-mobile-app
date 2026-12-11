@@ -13,7 +13,9 @@ export type IconName =
   | 'questions'
   | 'vault'
   | 'play'
-  | 'mixtape';
+  | 'mixtape'
+  | 'chat'
+  | 'send';
 
 type IconPart = {
   d: string;
@@ -72,6 +74,19 @@ const GLYPHS: Record<IconName, IconPart[]> = {
       evenodd: true,
       d: 'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18Zm0-5.2a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6Zm0-2.4a1.4 1.4 0 1 0 0-2.8 1.4 1.4 0 0 0 0 2.8Z',
     },
+  ],
+  chat: [
+    {
+      kind: 'shape',
+      d: 'M5 4h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 15h-8.2l-4.6 4.2a.8.8 0 0 1-1.3-.6V15H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 4Z',
+    },
+  ],
+  send: [
+    {
+      kind: 'shape',
+      d: 'M3.6 11.6 19.8 3.8a.7.7 0 0 1 .9.9L15 20.2a.7.7 0 0 1-1.3-.1l-2-6a.7.7 0 0 0-.4-.4l-6-2a.7.7 0 0 1-.1-1.3Z',
+    },
+    { kind: 'line', d: 'M11.6 13.2 20 4.2' },
   ],
   settings: [
     { kind: 'line', d: 'M4 7h2.2M9.8 7H20' },

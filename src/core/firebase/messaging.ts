@@ -9,7 +9,9 @@ export type AppRoute =
   | 'Today'
   | 'Questions'
   | 'Mixtape'
-  | 'Vault';
+  | 'Vault'
+  | 'Play'
+  | 'Chat';
 
 const ROUTES = new Set<AppRoute>([
   'Home',
@@ -20,6 +22,8 @@ const ROUTES = new Set<AppRoute>([
   'Questions',
   'Mixtape',
   'Vault',
+  'Play',
+  'Chat',
 ]);
 
 export function resolveNotificationRoute(
