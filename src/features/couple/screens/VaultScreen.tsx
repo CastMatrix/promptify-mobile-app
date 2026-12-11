@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Pressable, useWindowDimensions, View } from 'react-native';
+import { Image, Pressable, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -18,7 +18,6 @@ import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { useResponsive } from '../../../shared/hooks/useResponsive';
 import { QaBackdrop } from '../components/QaBackdrop';
 import { SoftCard } from '../components/SoftCard';
-import { VoiceStickerPill } from '../components/VoiceStickerPill';
 import { StrokeSketch } from '../components/StrokeSketch';
 import { strokeViewBox } from '../model/doodle';
 import {
@@ -26,7 +25,12 @@ import {
   formatMemoryDate,
   mergeDateKeepingTime,
 } from '../model/time';
-import type { MemoryItem, VaultFilter } from '../model/types';
+import type { VaultFilter } from '../model/types';
+import type { ApiMemory } from '../model/memoryParse';
+import { vaultFilterToKind } from '../model/vaultFilter';
+import { useMemories, useReactToMemory } from '../hooks/useMemories';
+import { usePartnerHome } from '../../vinyl/hooks/useVinylRecords';
+import { useToast } from '../../../design-system/components/AppToast';
 import { useCoupleStore } from '../store/useCoupleStore';
 import {
   formatDateTime,
@@ -55,8 +59,24 @@ export function VaultScreen() {
   const togetherDays = useCoupleStore(state => state.togetherDays);
   const milestones = useCoupleStore(state => state.milestones);
   const addMilestone = useCoupleStore(state => state.addMilestone);
-  const memories = useCoupleStore(state => state.memories);
   const [filter, setFilter] = useState<VaultFilter>('all');
+  const toast = useToast();
+  const { home } = usePartnerHome();
+  const youId = home.data?.youId;
+  const {
+    data: memories,
+    isPending,
+    isError,
+  } = useMemories(vaultFilterToKind(filter));
+  const react = useReactToMemory();
+  const handleReact = (memoryId: string, emoji: string) => {
+    react.mutate(
+      { memoryId, emoji },
+      {
+        onError: () => toast.show(t('errors.reactionFailed')),
+      },
+    );
+  };
   const [editing, setEditing] = useState(false);
   const [adding, setAdding] = useState(false);
   const [draftTitle, setDraftTitle] = useState(meetupTitle);
@@ -69,9 +89,7 @@ export function VaultScreen() {
     Math.min(width, responsive.contentMaxWidth) -
     responsive.horizontalPadding * 2;
   const cardWidth = (contentWidth - gap * (columns - 1)) / columns;
-  const visible = memories.filter(
-    item => filter === 'all' || item.kind === filter,
-  );
+  const visible = memories ?? [];
 
   const countdownWash = theme.mode === 'dark' ? '#3A2428' : '#FFF1F0';
 
@@ -201,7 +219,18 @@ export function VaultScreen() {
           })}
         </View>
       </View>
-      {visible.length === 0 ? (
+      {isPending ? (
+        <SoftCard>
+          <AppText>{t('vault.loading')}</AppText>
+        </SoftCard>
+      ) : isError ? (
+        <SoftCard>
+          <AppText variant="title">{t('vault.nothingHere')}</AppText>
+          <AppText color={theme.colors.textSecondary}>
+            {t('vault.loadFailed')}
+          </AppText>
+        </SoftCard>
+      ) : visible.length === 0 ? (
         <SoftCard>
           <AppText variant="title">{t('vault.nothingHere')}</AppText>
           <AppText color={theme.colors.textSecondary}>
@@ -213,7 +242,13 @@ export function VaultScreen() {
       ) : (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
           {visible.map(item => (
-            <MemoryCard key={item.id} item={item} width={cardWidth} />
+            <MemoryCard
+              key={item.id}
+              item={item}
+              width={cardWidth}
+              youId={youId}
+              onReact={emoji => handleReact(item.id, emoji)}
+            />
           ))}
         </View>
       )}
@@ -330,17 +365,30 @@ function MeetupCountdown({ meetupAt }: { meetupAt: number }) {
   );
 }
 
-function MemoryCard({ item, width }: { item: MemoryItem; width: number }) {
+/** Mirrors the server's accepted reaction emoji (see couples catalog). */
+const REACTION_EMOJIS = ['❤️', '🔥', '🥰', '😂', '😢'] as const;
+
+function MemoryCard({
+  item,
+  width,
+  youId,
+  onReact,
+}: {
+  item: ApiMemory;
+  width: number;
+  youId: string | null | undefined;
+  onReact: (emoji: string) => void;
+}) {
   const theme = useTheme();
   const { t } = useTranslation();
-  const voice = useCoupleStore(state =>
-    state.voiceNotes.find(note => note.id === item.voiceNoteId),
-  );
+  const isPartner = youId != null && item.authorId !== youId;
+  const presetColor =
+    item.snap && !item.snap.photoUrl ? item.snap.color : undefined;
   return (
     <View
       style={{
         width,
-        backgroundColor: item.snap?.color ?? theme.colors.surface,
+        backgroundColor: presetColor ?? theme.colors.surface,
         borderRadius: theme.radius.xl,
         overflow: 'hidden',
         minHeight: 180,
@@ -348,10 +396,16 @@ function MemoryCard({ item, width }: { item: MemoryItem; width: number }) {
       }}
     >
       <View style={{ height: 110 }}>
-        {item.strokes && item.strokes.length > 0 ? (
+        {item.strokes.length > 0 ? (
           <StrokeSketch
             strokes={item.strokes}
             viewBox={strokeViewBox(item.strokes)}
+          />
+        ) : item.snap?.photoUrl ? (
+          <Image
+            source={{ uri: item.snap.photoUrl }}
+            style={{ flex: 1 }}
+            resizeMode="cover"
           />
         ) : (
           <View
@@ -361,11 +415,7 @@ function MemoryCard({ item, width }: { item: MemoryItem; width: number }) {
               justifyContent: 'center',
               padding: theme.spacing.md,
               backgroundColor:
-                item.kind === 'moment'
-                  ? theme.mode === 'dark'
-                    ? '#3A2A24'
-                    : '#FFF4EA'
-                  : item.kind === 'qa'
+                item.kind === 'qa'
                   ? theme.mode === 'dark'
                     ? '#2A2440'
                     : '#F6F1FF'
@@ -377,9 +427,7 @@ function MemoryCard({ item, width }: { item: MemoryItem; width: number }) {
             }}
           >
             <AppText variant="title" align="center">
-              {item.kind === 'moment'
-                ? item.emoji ?? '✨'
-                : item.kind === 'qa'
+              {item.kind === 'qa'
                 ? t('play.tiles.qa.title')
                 : item.kind === 'mood'
                 ? t('vault.moodKind')
@@ -399,15 +447,46 @@ function MemoryCard({ item, width }: { item: MemoryItem; width: number }) {
         <AppText variant="caption" color={theme.colors.textSecondary}>
           {formatMemoryDate(item.createdAt)}
         </AppText>
-        {voice ? <VoiceStickerPill note={voice} /> : null}
-        {item.reaction ? (
+        {item.reactionEmoji ? (
           <AppText
             accessibilityLabel={t('vault.reactionA11y', {
-              emoji: item.reaction,
+              emoji: item.reactionEmoji,
             })}
           >
-            {item.reaction}
+            {item.reactionEmoji}
           </AppText>
+        ) : null}
+        {isPartner ? (
+          <View
+            style={{
+              flexDirection: 'row',
+              flexWrap: 'wrap',
+              gap: theme.spacing.xs,
+            }}
+          >
+            {REACTION_EMOJIS.map(emoji => (
+              <Pressable
+                key={emoji}
+                accessibilityRole="button"
+                accessibilityLabel={t('vault.reactionA11y', { emoji })}
+                onPress={() => onReact(emoji)}
+                style={{
+                  minWidth: 36,
+                  minHeight: 36,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  borderRadius: theme.radius.pill,
+                  paddingHorizontal: theme.spacing.xs,
+                  backgroundColor:
+                    item.reactionEmoji === emoji
+                      ? theme.colors.lavender
+                      : 'rgba(0,0,0,0.04)',
+                }}
+              >
+                <AppText>{emoji}</AppText>
+              </Pressable>
+            ))}
+          </View>
         ) : null}
       </View>
     </View>

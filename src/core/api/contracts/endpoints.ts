@@ -139,6 +139,41 @@ export const apiContract = {
       path: '/api/v1/couples/current/partner-weather',
       confirmed: true,
     },
+    mood: {
+      method: 'PUT',
+      path: '/api/v1/couples/current/mood',
+      confirmed: true,
+    },
+    memoriesCreate: {
+      method: 'POST',
+      path: '/api/v1/couples/current/memories',
+      confirmed: true,
+    },
+    memoriesList: {
+      method: 'GET',
+      path: '/api/v1/couples/current/memories',
+      confirmed: true,
+    },
+    snapUpload: {
+      method: 'POST',
+      path: '/api/v1/couples/current/media/upload-ticket',
+      confirmed: true,
+    },
+    memoryReaction: {
+      method: 'POST',
+      path: '/api/v1/couples/current/memories/{memoryId}/reaction',
+      confirmed: true,
+    },
+    question: {
+      method: 'GET',
+      path: '/api/v1/couples/current/question',
+      confirmed: true,
+    },
+    questionAnswer: {
+      method: 'POST',
+      path: '/api/v1/couples/current/question/answers',
+      confirmed: true,
+    },
     chatSummary: {
       method: 'GET',
       path: '/api/v1/couples/current/chat',

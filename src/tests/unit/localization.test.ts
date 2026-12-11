@@ -9,8 +9,14 @@ import {
   formatShortDate,
 } from '../../localization/formatting';
 import en from '../../localization/locales/en.json';
+import es from '../../localization/locales/es.json';
 import hi from '../../localization/locales/hi.json';
+import ja from '../../localization/locales/ja.json';
+import kn from '../../localization/locales/kn.json';
+import ml from '../../localization/locales/ml.json';
 import ta from '../../localization/locales/ta.json';
+import te from '../../localization/locales/te.json';
+import zh from '../../localization/locales/zh.json';
 
 type JsonTree = { [key: string]: unknown };
 
@@ -48,6 +54,12 @@ describe('locale key parity', () => {
   it.each([
     ['tamil', ta as JsonTree],
     ['hindi', hi as JsonTree],
+    ['spanish', es as JsonTree],
+    ['malayalam', ml as JsonTree],
+    ['telugu', te as JsonTree],
+    ['kannada', kn as JsonTree],
+    ['chinese', zh as JsonTree],
+    ['japanese', ja as JsonTree],
   ])('%s has every english key with a non-empty string', (_name, tree) => {
     const missing = enPaths.filter(path => {
       const value = valueAt(tree, path);
@@ -59,6 +71,12 @@ describe('locale key parity', () => {
   it.each([
     ['tamil', ta as JsonTree],
     ['hindi', hi as JsonTree],
+    ['spanish', es as JsonTree],
+    ['malayalam', ml as JsonTree],
+    ['telugu', te as JsonTree],
+    ['kannada', kn as JsonTree],
+    ['chinese', zh as JsonTree],
+    ['japanese', ja as JsonTree],
   ])('%s has no keys missing from english', (_name, tree) => {
     const extra = leafPaths(tree).filter(
       path => valueAt(en as JsonTree, path) === undefined,
@@ -71,13 +89,20 @@ describe('normalizeLanguage', () => {
   it('maps regional tags to the supported primary language', () => {
     expect(normalizeLanguage('ta-IN')).toBe('ta');
     expect(normalizeLanguage('hi_Tamil')).toBe('hi');
+    expect(normalizeLanguage('es-MX')).toBe('es');
+    expect(normalizeLanguage('ES_es')).toBe('es');
+    expect(normalizeLanguage('ml-IN')).toBe('ml');
+    expect(normalizeLanguage('te-IN')).toBe('te');
+    expect(normalizeLanguage('kn-IN')).toBe('kn');
+    expect(normalizeLanguage('zh-CN')).toBe('zh');
+    expect(normalizeLanguage('ja-JP')).toBe('ja');
     expect(normalizeLanguage('EN-us')).toBe('en');
     expect(normalizeLanguage('en')).toBe('en');
   });
 
   it('falls back to english for unsupported or empty input', () => {
     expect(normalizeLanguage('fr-FR')).toBe('en');
-    expect(normalizeLanguage('te-IN')).toBe('en');
+    expect(normalizeLanguage('pt-BR')).toBe('en');
     expect(normalizeLanguage('')).toBe('en');
     expect(normalizeLanguage(null)).toBe('en');
     expect(normalizeLanguage(undefined)).toBe('en');
@@ -111,7 +136,17 @@ describe('formatting in the active language', () => {
   });
 
   it('clock, relative, short and long dates render in every language', async () => {
-    for (const language of ['en', 'ta', 'hi'] as const) {
+    for (const language of [
+      'en',
+      'ta',
+      'hi',
+      'es',
+      'ml',
+      'kn',
+      'te',
+      'zh',
+      'ja',
+    ] as const) {
       await i18n.changeLanguage(language);
       expect(formatClockTime(now).length).toBeGreaterThan(0);
       expect(

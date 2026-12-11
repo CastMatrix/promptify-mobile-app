@@ -1,0 +1,1171 @@
+{
+  "common": {
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "save": "Guardar",
+    "done": "Listo",
+    "back": "Volver",
+    "close": "Cerrar",
+    "retry": "Reintentar",
+    "loading": "Cargando…",
+    "send": "Enviar",
+    "title": "Título",
+    "note": "Nota",
+    "goBack": "Volver"
+  },
+  "errors": {
+    "generic": "Algo salió mal. Inténtalo de nuevo.",
+    "moodUpdateFailed": "No se pudo actualizar tu estado de ánimo. Inténtalo de nuevo.",
+    "doodleSendFailed": "No se pudo enviar tu garabato. Inténtalo de nuevo.",
+    "snapSendFailed": "No se pudo enviar tu foto. Inténtalo de nuevo.",
+    "snapPhotoFailed": "No se pudo agregar esa foto. Inténtalo de nuevo.",
+    "reactionFailed": "No se pudo guardar tu reacción. Inténtalo de nuevo.",
+    "network": "Sin conexión. Revisa tu internet e inténtalo de nuevo.",
+    "server": "El servidor tardó demasiado en responder. Inténtalo de nuevo.",
+    "unauthorized": "Tu sesión expiró. Inicia sesión de nuevo.",
+    "validation": "Revisa los campos marcados.",
+    "notFound": "No encontramos eso.",
+    "conflict": "Eso ya se actualizó. Actualiza e inténtalo de nuevo.",
+    "timeout": "Eso tardó demasiado. Inténtalo de nuevo.",
+    "storage": "Algo salió mal en este dispositivo.",
+    "configuration": "Promptify está mal configurado en este dispositivo.",
+    "boundaryTitle": "Algo salió mal",
+    "boundaryMessage": "No se pudo mostrar la pantalla. Reinicia esta vista e inténtalo de nuevo.",
+    "boundaryAction": "Intentar de nuevo",
+    "spotifyLink": "Conecta Spotify y vuelve a bajar el brazo.",
+    "spotifyUnavailable": "Spotify no pudo reproducir esta canción.",
+    "maintenanceTitle": "Mantenimiento",
+    "maintenanceBody": "Promptify no está disponible temporalmente.",
+    "updateRequiredTitle": "Actualización necesaria",
+    "updateRequiredBody": "Instala la versión más reciente de Promptify para continuar."
+  },
+  "tabs": {
+    "today": "Hoy",
+    "mixtape": "Mixtape",
+    "vault": "Bóveda",
+    "play": "Jugar",
+    "settings": "Ajustes"
+  },
+  "auth": {
+    "tagline": "Inicia sesión para abrir tu hogar compartido.",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "name": "Nombre",
+    "signIn": "Iniciar sesión",
+    "createAccount": "Crear una cuenta",
+    "createAnAccount": "Crear una cuenta",
+    "alreadyHaveAccount": "Ya tengo una cuenta",
+    "show": "Mostrar",
+    "hide": "Ocultar",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña"
+  },
+  "validation": {
+    "emailInvalid": "Ingresa un correo electrónico válido.",
+    "passwordRequired": "Ingresa tu contraseña.",
+    "passwordTooShort": "Usa al menos 12 caracteres.",
+    "passwordLowercase": "Incluye una letra minúscula.",
+    "passwordUppercase": "Incluye una letra mayúscula.",
+    "passwordNumber": "Incluye un número.",
+    "passwordSymbol": "Incluye un símbolo.",
+    "nameRequired": "Ingresa tu nombre."
+  },
+  "onboarding": {
+    "kicker": "Hogar compartido",
+    "linkedTitle": "Ya están vinculados",
+    "linkedBody": "Abriendo tu hogar compartido, con tus discos de voz dentro.",
+    "pendingTitle": "Invita a tu pareja",
+    "pendingBody": "Comparte tu código para que tu pareja se una a este hogar. Tus discos de vinilo viajan entre sus dos tocadiscos.",
+    "defaultTitle": "Vincula tu hogar compartido",
+    "defaultBody": "Conéctense como pareja para abrir su hogar compartido y enviarse discos de voz prensados en vinilo.",
+    "loadError": "No se pudo cargar tu hogar. Revisa tu conexión e inténtalo de nuevo.",
+    "checking": "Revisando tu hogar…",
+    "tryAgain": "Intentar de nuevo",
+    "pairFirst": "Los discos de voz necesitan su hogar compartido, así que primero va la vinculación.",
+    "footer": "Tu pareja inicia sesión con su propia cuenta y luego se une con tu código."
+  },
+  "partnerLink": {
+    "inviteShareMessage": "Únete a mi hogar en Promptify con el código {{code}}. Cuando estés dentro, podremos enviarnos discos de voz prensados en vinilo.",
+    "linkedTitle": "Tu hogar ya está vinculado",
+    "linkedBodyWithName": "Tú y {{partner}} ya comparten un hogar. Los discos de voz que envíes viajan directo al tocadiscos del otro.",
+    "linkedBody": "Los discos de voz que envíes viajan directo al tocadiscos del otro.",
+    "shareTitle": "Comparte este código con tu pareja",
+    "waitingCode": "Esperando a tu pareja",
+    "shareHint": "Tu pareja abre Promptify, elige “Ya tengo un código” e ingrésalo. Esta pantalla pasa a tu hogar compartido por sí sola en el momento en que se una.",
+    "shareCode": "Compartir código de invitación",
+    "whatsapp": "Enviar por WhatsApp",
+    "waitingJoin": "Esperando a que tu pareja se una…",
+    "checkAgain": "Comprobar otra vez",
+    "startTitle": "Comienza tu hogar compartido",
+    "startBody": "Crea un hogar y comparte su código, o ingresa el código que te envió tu pareja. Una vez vinculados, se abre su hogar compartido y los discos de voz pueden viajar entre sus dos tocadiscos.",
+    "createHome": "Crear hogar",
+    "createFailed": "Eso no funcionó. Inténtalo de nuevo.",
+    "alreadyHaveCode": "¿Ya tienes un código?",
+    "partnerCode": "Código de tu pareja",
+    "codeHelper": "Tres caracteres, un guion y tres más. Por ejemplo K7P-92X.",
+    "joinHome": "Unirme al hogar"
+  },
+  "chat": {
+    "online": "En línea",
+    "offline": "Sin conexión",
+    "typing": "escribiendo…",
+    "emptyTitle": "Saluda a {{name}}",
+    "emptyBody": "Los mensajes aquí son solo entre ustedes dos.",
+    "placeholder": "Mensaje",
+    "inputLabel": "Mensaje",
+    "sendLabel": "Enviar mensaje",
+    "saveEditLabel": "Guardar edición",
+    "deletedMessage": "Este mensaje fue eliminado",
+    "edited": "editado",
+    "failedRetry": "Falló · toca para reintentar",
+    "sendFailed": "No se pudo enviar el mensaje. Tócalo para reintentar.",
+    "editFailed": "No se pudo guardar tu edición.",
+    "deleteFailed": "No se pudo eliminar este mensaje.",
+    "optionsTitle": "Opciones del mensaje",
+    "editMessage": "Editar mensaje",
+    "deleteMessage": "Eliminar mensaje",
+    "deleteConfirmTitle": "¿Eliminar este mensaje?",
+    "deleteConfirmBody": "Se quitará para ambos y será reemplazado por un marcador de eliminado.",
+    "editingMessage": "Editando mensaje",
+    "cancelEditing": "Cancelar edición",
+    "youSaid": "Dijiste: {{body}}",
+    "partnerSaid": "{{name}} dijo: {{body}}",
+    "deletedLabel": "Mensaje eliminado",
+    "fabLabel": "Chat",
+    "unreadLabel_one": "{{count}} mensaje sin leer",
+    "unreadLabel_other": "{{count}} mensajes sin leer",
+    "fabHint": "Toca para abrir el chat. Arrastra para mover el botón a cualquier lugar de la pantalla.",
+    "backLabel": "Volver"
+  },
+  "settings": {
+    "language": "Idioma",
+    "languageSystem": "Predeterminado del sistema",
+    "languageUpdated": "Idioma actualizado",
+    "languageTitle": "Elegir idioma",
+    "thisPhone": "Este teléfono",
+    "title": "Ajustes",
+    "tapPhotoCaption": "Toca tu foto para cambiarla. La foto de {{partner}} es solo suya.",
+    "onlyPartnerPhoto": "Solo {{partner}} puede cambiar esa foto.",
+    "removePhoto": "Quitar foto",
+    "signedInAs": "Sesión iniciada como",
+    "noRole": "Sin rol",
+    "accountNotLoaded": "Los datos de la cuenta aún no se cargaron del servidor.",
+    "photoStillLoading": "Tu perfil aún está cargando. Inténtalo en un momento.",
+    "photoUpdated": "Tu foto se actualizó.",
+    "photoUpdateFailed": "No se pudo actualizar tu foto. Inténtalo de nuevo.",
+    "photoRemoved": "Tu foto fue quitada.",
+    "photoRemoveFailed": "No se pudo quitar tu foto. Inténtalo de nuevo.",
+    "unlinkTitle": "¿Desvincularte de {{partner}}?",
+    "unlinkMessage": "Tu hogar compartido se cierra de inmediato en ambos teléfonos. Se detiene el envío de ubicación y se eliminan sus discos compartidos, recuerdos e historial de preguntas. Esto no se puede deshacer.",
+    "unlinkAction": "Desvincular",
+    "unlinkedToast": "Ya no están vinculados. Crea un nuevo hogar cuando estés listo.",
+    "unlinkFailed": "La desvinculación no terminó. Inténtalo de nuevo.",
+    "signOutTitle": "¿Cerrar sesión?",
+    "signOutMessage": "Puedes volver a iniciar sesión cuando quieras.",
+    "signOutEverywhereTitle": "¿Cerrar sesión en todas partes?",
+    "signOutEverywhereMessage": "Todos los dispositivos con sesión iniciada se cerrarán de inmediato.",
+    "signOut": "Cerrar sesión",
+    "signOutEverywhere": "Cerrar sesión en todas partes",
+    "locationTitle": "Ubicación",
+    "shareMyLocation": "Compartir mi ubicación",
+    "locationOff": "El envío de ubicación está desactivado.",
+    "locationOffLocal": "El envío de ubicación está desactivado en este teléfono.",
+    "locationBuildUpdate": "Actualiza la versión de la app para compartir ubicación.",
+    "locationPermissionOffSettings": "El acceso a la ubicación está desactivado en los Ajustes del sistema. Actívalo allí y luego activa el envío.",
+    "locationPermissionAsk": "Permite el acceso a la ubicación para compartir tu distancia.",
+    "locationOn": "El envío de ubicación está activado.",
+    "locationLastKnown": "Última conocida",
+    "locationPartnerIn": "{{partner}} está en {{city}}",
+    "locationUpdated": "actualizado {{time}}",
+    "locationWaitingForPartner": "Esperando a que {{partner}} comparta su ubicación.",
+    "locationPartnerSharing": "{{partner}} ya lo comparte. Activa esto para ver la distancia.",
+    "locationAccessOff": "El acceso a la ubicación está desactivado. Actívalo en los Ajustes del sistema para compartir tu distancia.",
+    "locationIdle": "Tu pareja ve la distancia entre ustedes mientras esto esté activado.",
+    "distanceUnit": "km",
+    "appearance": "Apariencia",
+    "appearanceSystem": "Usar el ajuste del sistema",
+    "appearanceLight": "Clara",
+    "appearanceDark": "Oscura",
+    "widgetTitle": "Widget",
+    "widgetThemes": "Temas del widget",
+    "widgetStack": "Pila de widgets",
+    "accountTitle": "Cuenta",
+    "unlinkFrom": "Desvincularme de {{partner}}"
+  },
+  "today": {
+    "togetherNow": "Juntos ahora",
+    "locating": "Ubicando…",
+    "partnerLocationOff": "Ubicación de tu pareja desactivada",
+    "kmApart": "A {{value}} km de distancia",
+    "drawBeforeSending": "Dibuja un garabato antes de enviar.",
+    "snapBeforeSending": "Captura una foto antes de enviar.",
+    "snapFor": "Foto para {{partner}}",
+    "sentToHome": "Enviado a la pantalla de inicio de {{partner}}",
+    "reactionSent": "Enviado {{emoji}}",
+    "doodleFor": "Garabato para {{partner}}",
+    "partnerOnlineLabel": "Tu pareja está en línea",
+    "partnerOfflineLabel": "Tu pareja no está en línea",
+    "openWidgetLabel": "Abrir widget",
+    "closeWidgetLabel": "Cerrar widget",
+    "widgetButton": "Widget",
+    "fromPartner": "De {{partner}}",
+    "microNoteLabel": "Nota breve",
+    "microNotePlaceholder": "Una nota pequeña, 40 caracteres",
+    "sendToHomeScreen": "Enviar a la pantalla de inicio de {{partner}}",
+    "widgetCaption": "Mantén presionada la pantalla de inicio del teléfono, luego Widgets y luego Promptify",
+    "lastKnownFrom": "Última conocida de {{partner}}",
+    "partnerInCity": "{{partner}} está en {{city}}",
+    "partnerLastLocation": "Última ubicación de {{partner}}",
+    "updatedSuffix": "actualizado {{time}}"
+  },
+  "weather": {
+    "feelsLike": "Se siente como {{value}}°",
+    "wherePartner": "Donde está {{partner}}",
+    "partnerWeatherTitle": "Clima de {{partner}} · {{city}}",
+    "preview": "Vista previa",
+    "previewingA11y": "Vista previa de {{condition}} en el lugar de {{partner}} en {{city}}. Muestra el siguiente cielo.",
+    "liveA11y": "El clima de {{partner}} en {{city}} es {{condition}}, {{temperature}} grados. Muestra el siguiente cielo.",
+    "legacyA11y": "Clima de {{partner}} en {{city}}, {{condition}}. Muestra el siguiente cielo allí.",
+    "moonLine": "Luna · {{phase}} · {{percent}}% iluminada",
+    "conditions": {
+      "clear-day": "Soleado",
+      "clear-night": "Noche Despejada",
+      "mostly-clear-day": "Mayormente Soleado",
+      "mostly-clear-night": "Mayormente Despejado",
+      "partly-cloudy-day": "Parcialmente Nublado",
+      "partly-cloudy-night": "Parcialmente Nublado",
+      "mostly-cloudy-day": "Mayormente Nublado",
+      "mostly-cloudy-night": "Mayormente Nublado",
+      "cloudy-day": "Nublado",
+      "cloudy-night": "Noche Nublada",
+      "overcast-day": "Cubierto",
+      "overcast-night": "Cubierto",
+      "drizzle": "Llovizna",
+      "freezing-drizzle": "Llovizna Helada",
+      "light-rain": "Lluvia Ligera",
+      "rain": "Lluvia Moderada",
+      "heavy-rain": "Lluvia Fuerte",
+      "freezing-rain": "Lluvia Helada",
+      "rain-showers": "Chubascos",
+      "heavy-rain-showers": "Chubascos Fuertes",
+      "thunderstorm": "Tormenta Eléctrica",
+      "thunderstorm-rain": "Tormenta con Lluvia",
+      "heavy-thunderstorm": "Tormenta Fuerte",
+      "thunderstorm-hail": "Tormenta con Granizo",
+      "lightning": "Relámpagos",
+      "light-snow": "Nevada Ligera",
+      "snow": "Nevada Moderada",
+      "heavy-snow": "Nevada Fuerte",
+      "snow-showers": "Chubascos de Nieve",
+      "sleet": "Aguanieve",
+      "ice-pellets": "Gránulos de Hielo",
+      "blowing-snow": "Nieve Ventisca",
+      "hail": "Granizo",
+      "fog": "Niebla",
+      "freezing-fog": "Niebla Helada",
+      "mist": "Bruma",
+      "haze": "Calina",
+      "windy": "Ventoso",
+      "dust-storm": "Tormenta de Polvo",
+      "sandstorm": "Tormenta de Arena",
+      "smoke": "Humo",
+      "tornado": "Tornado",
+      "tropical-storm": "Tormenta Tropical",
+      "cyclone": "Ciclón",
+      "hurricane": "Huracán",
+      "flood": "Inundación",
+      "extreme-heat": "Calor Extremo",
+      "extreme-cold": "Frío Extremo",
+      "sunrise": "Amanecer",
+      "sunset": "Atardecer"
+    },
+    "legacy": {
+      "CLEAR": "Despejado",
+      "MOSTLY_CLEAR": "Mayormente despejado",
+      "PARTLY_CLOUDY": "Parcialmente nublado",
+      "MOSTLY_CLOUDY": "Mayormente nublado",
+      "CLOUDY": "Nublado",
+      "LIGHT_RAIN": "Lluvia ligera",
+      "RAIN": "Lluvia moderada",
+      "HEAVY_RAIN": "Lluvia fuerte",
+      "RAIN_SHOWERS": "Chubascos",
+      "HEAVY_RAIN_SHOWERS": "Chubascos fuertes",
+      "THUNDERSTORM": "Tormenta eléctrica",
+      "HEAVY_THUNDERSTORM": "Tormenta fuerte",
+      "SNOW": "Nieve",
+      "HAIL": "Granizo",
+      "FOG": "Niebla",
+      "WINDY": "Ventoso"
+    },
+    "moon": {
+      "newMoon": "Luna Nueva",
+      "waxingCrescent": "Creciente",
+      "firstQuarter": "Cuarto Creciente",
+      "waxingGibbous": "Gibosa Creciente",
+      "fullMoon": "Luna Llena",
+      "waningGibbous": "Gibosa Menguante",
+      "lastQuarter": "Cuarto Menguante",
+      "waningCrescent": "Menguante"
+    },
+    "moonNamed": "Luna · {{phase}}"
+  },
+  "haptics": {
+    "title": "Pensando en ti",
+    "tapTitle": "Toque háptico",
+    "simulate": "Simular pulso entrante",
+    "sentTo": "{{pattern}} enviado a {{partner}}",
+    "willReach": "{{pattern}} llegará a {{partner}} cuando vuelva",
+    "patterns": {
+      "heartbeat": {
+        "label": "Latido",
+        "meaning": "Estoy pensando en ti."
+      },
+      "kiss": {
+        "label": "Beso",
+        "meaning": "Te envío un beso."
+      },
+      "hug": {
+        "label": "Abrazo",
+        "meaning": "Imagina que te estoy abrazando."
+      },
+      "miss_you": {
+        "label": "Te Extraño",
+        "meaning": "Quisiera que estuvieras aquí."
+      },
+      "love_you": {
+        "label": "Te Amo",
+        "meaning": "Te amo."
+      },
+      "good_night": {
+        "label": "Buenas Noches",
+        "meaning": "Duerme bien. Aquí estoy."
+      },
+      "gentle_touch": {
+        "label": "Toque Suave",
+        "meaning": "Te envío un toque gentil."
+      },
+      "reassurance": {
+        "label": "Sosiego",
+        "meaning": "Estás a salvo. Estoy contigo."
+      }
+    }
+  },
+  "mood": {
+    "missU": "Te extraño",
+    "busy": "Ocupado/a",
+    "sleepy": "Somnoliento/a",
+    "eating": "Comiendo"
+  },
+  "modes": {
+    "draw": "🎨 Dibujar",
+    "snap": "📷 Foto",
+    "setMood": "😊 Definir ánimo"
+  },
+  "snapPresets": {
+    "window": "Luz de ventana",
+    "coffee": "Taza de café",
+    "dusk": "Calle al anochecer"
+  },
+  "vinyl": {
+    "kicker": "Disco de voz",
+    "openingDraft": "Abriendo tu borrador",
+    "makeRecord": "Crear un disco",
+    "recordsFull": "Alcanzaste el máximo de {{max}} discos. Elimina uno para crear uno nuevo.",
+    "yourRecord": "Tu disco",
+    "unavailable": "Este disco no está disponible ahora.",
+    "listUnavailable": "Tus discos no están disponibles ahora.",
+    "sectionTitle": "Discos de voz",
+    "sectionSubtitle": "Prensa un mensaje de voz en vinilo para tu pareja, con una foto en la etiqueta y una sorpresa al final.",
+    "boxReceived": "Para ti",
+    "boxSent": "Hechos por ti",
+    "emptyReceived": "Los discos de tu pareja llegarán aquí.",
+    "emptySent": "Los discos que crees se guardarán aquí.",
+    "madeByYou": "Hecho por ti",
+    "fromPartner": "De {{name}}",
+    "yourPartner": "tu pareja",
+    "statusDraft": "Borrador",
+    "statusNew": "Nuevo",
+    "statusPlayed": "Reproducido",
+    "statusPlayedEnd": "Reproducido hasta el final",
+    "statusHeardEnd": "Escuchado hasta el final",
+    "statusSent": "Enviado",
+    "trackCount_one": "{{count}} pista",
+    "trackCount_other": "{{count}} pistas",
+    "editRecord": "Editar {{title}}",
+    "labelHeading": "La etiqueta",
+    "recordName": "Nombre del disco",
+    "recordNamePlaceholder": "Cuando Te Extraño",
+    "labelText": "Texto de la etiqueta",
+    "labelTextPlaceholder": "Para las noches largas",
+    "labelTextHelper": "Se muestra en la etiqueta cuando no hay foto.",
+    "labelColour": "Color de la etiqueta",
+    "labelColourA11y": "Color de la etiqueta {{color}}",
+    "coverPhotoLabel": "Foto de la etiqueta",
+    "coverPhotoHint": "Gira en el centro del disco.",
+    "hiddenPhotoLabel": "Foto oculta",
+    "hiddenPhotoHint": "Aparece junto con el mensaje.",
+    "saveLabel": "Guardar la etiqueta",
+    "startRecord": "Empezar el disco",
+    "tracksTitle": "Pistas",
+    "sideLabel": "Lado {{side}}",
+    "sideAEmpty": "Tu primer mensaje va aquí.",
+    "sideBEmpty": "Espacio para un segundo lado.",
+    "sideFull": "El lado {{side}} está lleno",
+    "remove": "Quitar",
+    "removeTrackTitle": "Quitar {{title}}",
+    "changePhoto": "Cambiar {{label}}",
+    "addPhoto": "Agregar {{label}}",
+    "removeVoiceTitle": "¿Quitar este mensaje de voz?",
+    "removeVoiceBody": "«{{title}}» se quitará de este disco para siempre.",
+    "removeVoiceBodyGeneric": "Este mensaje de voz se quitará del disco para siempre.",
+    "surpriseSaved": "La sorpresa quedó guardada en la funda.",
+    "onItsWay": "Tu disco ya va en camino.",
+    "saveFailed": "Eso no se guardó. Inténtalo de nuevo.",
+    "throwDraftTitle": "¿Descartar este borrador?",
+    "throwRecordTitle": "¿Descartar este disco?",
+    "throwDraftBody": "Este borrador y sus mensajes de voz se eliminarán para siempre.",
+    "throwSentBody": "Tu pareja perderá este disco de inmediato. Esto no se puede deshacer.",
+    "throwAway": "Descartar",
+    "throwDraft": "Descartar este borrador",
+    "throwRecord": "Descartar este disco",
+    "surpriseHeading": "La sorpresa oculta",
+    "surpriseCaption": "Se revela cuando termina la última pista.",
+    "hiddenMessage": "Mensaje oculto",
+    "hiddenMessagePlaceholder": "Busca debajo de tu almohada.",
+    "saveSurprise": "Guardar la sorpresa",
+    "playFirst": "Escúchalo primero",
+    "sendTo": "Enviar a {{partner}}",
+    "sentCaption": "Tu pareja ya tiene este disco — los nuevos mensajes de voz se agregan de inmediato.",
+    "needTrackCaption": "Graba un mensaje de voz para enviar este disco.",
+    "readyCaption": "Una vez enviado, puedes seguir agregando mensajes de voz cuando quieras.",
+    "linkFirstCaption": "El envío se habilita cuando tu pareja se una a tu hogar.",
+    "listeningTogether": "Tu pareja está escuchando contigo.",
+    "listenTogetherOn": "Escuchar Juntos está activado. Tu pareja se une en el momento en que abra este disco.",
+    "playingLocal": "Reproduciendo en este teléfono. Escuchar Juntos se activa cuando vuelvas a tener conexión.",
+    "sideEmpty": "El lado {{side}} está vacío.",
+    "playingCaption": "{{title}} · {{position}} de {{duration}}",
+    "pausedCaption": "Pausado · {{title}} · {{position}}",
+    "dragHint": "Arrastra el brazo sobre el disco",
+    "endOfSideTitle": "Ese es el lado {{side}}.",
+    "endOfSideBody": "Hay más en el lado {{side}}.",
+    "flipToSide": "Pasar al lado {{side}}",
+    "draftPreview": "Vista previa del borrador",
+    "recorderHeading": "Grabar un mensaje de voz",
+    "bothSidesFull": "Ambos lados están llenos. Quita una pista para grabar otra.",
+    "startRecording": "Empezar a grabar",
+    "stopRecording": "Detener la grabación",
+    "recordingOf": "Grabando {{elapsed}} de {{max}}",
+    "recorded": "Grabado {{duration}}",
+    "tapToRecord": "Toca para empezar a grabar",
+    "stopPreview": "Detener la vista previa",
+    "listenBack": "Escuchar de nuevo",
+    "trackName": "Nombre de la pista",
+    "trackNamePlaceholder": "Mensaje de voz",
+    "defaultTrackTitle": "Mensaje de voz",
+    "pressOntoSide": "Prensar en el lado {{side}}",
+    "tooShort": "Espera un poco más. Los mensajes necesitan al menos un segundo.",
+    "micBusy": "El micrófono está ocupado. Inténtalo de nuevo.",
+    "tonearm": "Brazo del tocadiscos",
+    "tucked": "Guardado en la funda",
+    "tuckedBy": "Guardado en la funda por {{name}}",
+    "partnerDid": "Tu pareja {{action}}.",
+    "partnerAction": {
+      "play": "bajó la aguja",
+      "pause": "pausó el disco",
+      "resume": "volvió a empezar el disco",
+      "seek": "movió la aguja",
+      "track": "cambió la pista",
+      "side": "volteó el disco",
+      "stop": "levantó la aguja"
+    },
+    "tonearmLiftHint": "Toca dos veces para levantar la aguja",
+    "tonearmDropHint": "Toca dos veces para bajar la aguja",
+    "sideCount": "Lado {{side}} · {{count}} de {{max}}",
+    "trackAdded": "Agregado al Lado {{side}}"
+  },
+  "play": {
+    "kicker": "Cosas para hacer juntos",
+    "segments": {
+      "fun": "Diversión",
+      "dates": "Citas",
+      "trip": "Viajes",
+      "sync": "Sincronía",
+      "gifts": "Regalos"
+    },
+    "tiles": {
+      "decide": {
+        "title": "Decidir",
+        "caption": "Nombres en la ruleta"
+      },
+      "badges": {
+        "title": "Insignias y cena",
+        "caption": "Sorprendido y la vela"
+      },
+      "walkie": {
+        "title": "Walkie-talkie",
+        "caption": "Mantén para hablar"
+      },
+      "suitcase": {
+        "title": "Maleta y cuidado",
+        "caption": "Trae de vuelta a la mascota"
+      },
+      "splitSnap": {
+        "title": "Split-snap",
+        "caption": "Ventana de dos minutos y papel aluminio"
+      },
+      "telepathy": {
+        "title": "Telepatía",
+        "caption": "Coincidencia en diez segundos"
+      },
+      "radar": {
+        "title": "Radar",
+        "caption": "Distancia y medio corazón"
+      },
+      "dateJar": {
+        "title": "Frasco de citas",
+        "caption": "Películas, comida y viajes"
+      },
+      "trivia": {
+        "title": "Trivia",
+        "caption": "Quiz semanal en pareja"
+      },
+      "timeCapsules": {
+        "title": "Cápsulas del tiempo",
+        "caption": "Cartas para más tarde"
+      },
+      "specialMoment": {
+        "title": "Momento especial",
+        "caption": "Guarda un día que compartieron"
+      },
+      "companion": {
+        "title": "Compañero",
+        "caption": "Visita a la mascota"
+      },
+      "flight": {
+        "title": "Vuelo",
+        "caption": "Rastrea un código de vuelo"
+      },
+      "freeTime": {
+        "title": "Tiempo libre",
+        "caption": "Coincidencia entre zonas horarias"
+      },
+      "watchParty": {
+        "title": "Ver juntos",
+        "caption": "Cuenta regresiva para reproducir"
+      },
+      "qa": {
+        "title": "Preguntas y respuestas",
+        "caption": "La pregunta de hoy para dos"
+      },
+      "coDraw": {
+        "title": "Dibujo en pareja",
+        "caption": "Dibujen en un solo lienzo"
+      },
+      "ambient": {
+        "title": "Ambiente",
+        "caption": "Batería, pasos, sueño"
+      },
+      "haptics": {
+        "title": "Hápticos",
+        "caption": "Envía un pulso"
+      },
+      "onThisDay": {
+        "title": "En este día",
+        "caption": "Fija un recuerdo pasado"
+      },
+      "moodWeather": {
+        "title": "Clima del ánimo",
+        "caption": "Fondo para el widget"
+      },
+      "memoryMap": {
+        "title": "Mapa de recuerdos",
+        "caption": "Marcadores de tus viajes"
+      },
+      "wrapped": {
+        "title": "Resumen",
+        "caption": "Repaso del año y el mes"
+      },
+      "keepsakeBook": {
+        "title": "Libro de recuerdos",
+        "caption": "Reserva un libro impreso"
+      },
+      "wishlists": {
+        "title": "Listas de deseos",
+        "caption": "Pistas y escudo antiespoiler"
+      }
+    }
+  },
+  "features": {
+    "nowPlayingTitle": "Tu mixtape"
+  },
+  "viral": {
+    "badges": {
+      "scrolling": "Desplazándose por Reels 45 min 👀",
+      "coding": "Trabajando en VS Code 💻",
+      "late_night": "Despierto después de las 2 AM otra vez 🚨"
+    },
+    "weatherLook": {
+      "sunny_glow": "Resplandor Soleado",
+      "cozy_rain": "Lluvia Acogedora",
+      "late_neon": "Neón Nocturno",
+      "date_sparks": "Chispas de Cita"
+    }
+  },
+  "dateJar": {
+    "filters": {
+      "all": "Todo",
+      "movie": "Películas",
+      "restaurant": "Restaurantes",
+      "trip": "Viajes"
+    },
+    "addIdea": "Agregar una idea",
+    "newIdea": "Nueva idea de cita",
+    "itemMeta": "{{category}} · {{by}}"
+  },
+  "roulette": {
+    "frameTitle": "Ruleta de decisiones",
+    "intro": "Puedes leer tus propias ideas. Las de tu pareja permanecen ocultas hasta que una ruleta cae en una de las suyas. Girar y reiniciar esperan a que la otra persona acepte.",
+    "addOneMore": "Agregar una idea más",
+    "needsTwo": "La ruleta necesita dos ideas antes de que alguien pueda pedir girar.",
+    "waitingFor": "Esperando a {{partner}}",
+    "accepts": "{{partner}} acepta",
+    "reset": "Reiniciar",
+    "askToSpin": "Pedir girar",
+    "spinning": "Girando…",
+    "askToReset": "Pedir reiniciar",
+    "spin": "Girar",
+    "acceptedOn": "{{partner}} aceptó. {{action}} está en marcha.",
+    "askedLine": "{{askedBy}} pidió {{action}}. {{partner}} tiene que aceptar.",
+    "actionReset": "reiniciar",
+    "actionSpin": "girar",
+    "winnerCaption": "{{label}} escribió esto. Ambos pueden leerlo.",
+    "hiddenFromYou": "Oculto para ti",
+    "onlyYouCaption": "{{name}} · solo tú puedes ver esto",
+    "bothSeeCaption": "{{name}} · ambos pueden ver esto",
+    "addIdea": "Agregar una idea",
+    "newIdeaModal": "Nueva idea",
+    "ideaField": "Idea",
+    "ideaHelper": "Tú puedes leer esto. Tu pareja no, hasta que una ruleta caiga en ello."
+  },
+  "trivia": {
+    "scoreTitle": "{{score}}% de Sincronía",
+    "progress": "Semana {{week}} · {{current}} / {{total}}",
+    "matchText": "Coincidencia. Conoces a {{partner}}.",
+    "partnerAnswerText": "La respuesta de {{partner}} fue {{answer}}.",
+    "hiddenAnswer": "oculta",
+    "thisWeek": "Esta semana",
+    "finishedText": "Coincidieron en el {{score}}% de los hábitos y recuerdos de {{partner}}.",
+    "playAgain": "Jugar de nuevo"
+  },
+  "capsule": {
+    "media": {
+      "letter": "Carta",
+      "photo": "Foto",
+      "video": "Video"
+    },
+    "unlocked": "Desbloqueada",
+    "unlocksIn": "Se desbloquea en {{days}} días • {{date}}",
+    "createTitle": "Crear Cápsula del Tiempo",
+    "unlockOccasion": "Ocasión de desbloqueo",
+    "occasions": {
+      "anniversary": "Aniversario",
+      "birthday": "Cumpleaños",
+      "newYear": "Año Nuevo",
+      "nextVisit": "Próxima visita"
+    },
+    "mediaHeading": "Contenido",
+    "sealIt": "Sellarla",
+    "defaultPreview": "Una nota para más tarde.",
+    "revealFallback": "Cápsula"
+  },
+  "specialMoment": {
+    "kicker": "Un día que vale la pena guardar",
+    "occasions": {
+      "anniversary": "Aniversario",
+      "trip": "Viaje",
+      "first": "Primero",
+      "laugh": "Risa",
+      "rain": "Lluvia",
+      "home": "Hogar",
+      "birthday": "Cumpleaños",
+      "night": "Noche",
+      "us": "Nosotros"
+    },
+    "staysInVault": "Esto se queda en la bóveda para ti y para {{partner}}.",
+    "savedToast": "Guardado para ti y para {{partner}}",
+    "nameField": "Nombre",
+    "nameHelper": "Deja esto en blanco para usar la marca que elegiste.",
+    "whatHappened": "Qué pasó",
+    "notePlaceholder": "Algunas líneas que querrás volver a leer",
+    "whenField": "Cuándo",
+    "saveMoment": "Guardar este momento",
+    "alreadyKept": "Ya guardado"
+  },
+  "wishlist": {
+    "shieldLabel": "Escudo Antiespoiler",
+    "shieldCaption": "El escudo oculta las pistas que {{partner}} dejó para ti, para que un regalo de cumpleaños siga siendo una sorpresa.",
+    "ideasToGift": "Ideas para Regalar",
+    "myHints": "Mis Pistas",
+    "hiddenSurprise": "Sorpresa oculta",
+    "claimedSecret": "Reclamado (Secreto)",
+    "addHint": "Agregar una pista",
+    "linkHintField": "Enlace o pista de la tienda",
+    "sizeField": "Talla o variante",
+    "sizePlaceholder": "Talla M",
+    "occasions": {
+      "birthday": "Cumpleaños",
+      "anniversary": "Aniversario",
+      "justBecause": "Solo porque sí"
+    },
+    "noNote": "Sin nota"
+  },
+  "vault": {
+    "kicker": "Guardado para ambos",
+    "togetherDays": "❤️ {{days}} días",
+    "nextTogether": "Próxima vez juntos",
+    "editDate": "Editar fecha",
+    "addMilestone": "+ Agregar Hito",
+    "saveMomentButton": "Guardar un momento especial",
+    "memoriesTitle": "Recuerdos",
+    "filters": {
+      "all": "Todo",
+      "doodle": "Garabatos",
+      "snap": "Fotos",
+      "qa": "Preguntas y respuestas",
+      "moment": "Momentos"
+    },
+    "nothingHere": "Nada en este filtro",
+    "emptyMoment": "Guarda un momento especial y vivirá aquí.",
+    "emptyDefault": "Envía un garabato, una foto o una respuesta desde Hoy.",
+    "loading": "Cargando tus recuerdos…",
+    "loadFailed": "No se pudieron cargar tus recuerdos. Vuelve a abrir Vault para intentarlo de nuevo.",
+    "editMeetupTitle": "Editar encuentro",
+    "dateField": "Fecha",
+    "addMilestoneTitle": "Agregar hito",
+    "nameField": "Nombre",
+    "milestonePlaceholder": "Primera visita",
+    "addButton": "Agregar",
+    "todayLine": "Hoy · {{when}}",
+    "countDays": "Días",
+    "countHours": "Horas",
+    "countMinutes": "Minutos",
+    "moodKind": "Ánimo",
+    "reactionA11y": "Reacción {{emoji}}"
+  },
+  "memoryMap": {
+    "filters": {
+      "all": "Todo",
+      "meetup": "Encuentros",
+      "snap": "Fotos"
+    },
+    "allCities": "Todas las ciudades",
+    "kindMeetup": "Encuentro",
+    "kindSnap": "Foto",
+    "noPins": "Sin marcadores en este filtro."
+  },
+  "keepsake": {
+    "formats": {
+      "hardcover": "Tapa Dura 8x8",
+      "softcover": "Mini Tapa Blanda"
+    },
+    "coverMeta": "{{count}} recuerdos · {{pages}} páginas",
+    "formatHeading": "Formato",
+    "countsHeading": "Páginas según los recuerdos elegidos",
+    "countsExplanation": "Tapa Dura usa dos páginas por recuerdo. Mini usa una. Alrededor de {{pages}} páginas.",
+    "shipsTo": "Envío a",
+    "reservedLine": "Reservado para {{name}} · {{city}}",
+    "reserveButton": "Vista Previa del Pedido y Reservar"
+  },
+  "ambient": {
+    "batteryStepsTitle": "Batería y pasos de {{partner}}",
+    "lowBattery": "{{level}}% Batería Baja",
+    "chargingA11y": "Cargando",
+    "chargingChip": "⚡ Cargando",
+    "stepsLine": "{{current}} / {{goal}} pasos",
+    "lastSynced": "Sincronizado hace un momento",
+    "sharingPaused": "El envío está pausado en este teléfono",
+    "shareSwitch": "Compartir mi batería y pasos",
+    "simulateCharging": "Simular carga",
+    "simulateUnplugged": "Simular desconectado",
+    "sleepTitle": "Dormir y despertar",
+    "sleepSleeping": "Durmiendo 🌙",
+    "sleepAwakeUp": "Despierto/a y Arriba ☀️",
+    "sleepAwake": "Despierto/a",
+    "goingToSleep": "Yendo a Dormir",
+    "goodMorning": "Buenos Días",
+    "autoDetectSwitch": "Detectar automáticamente según actividad del teléfono",
+    "autoDetectOn": "Esta vista previa leerá más tarde las horas de silencio del teléfono. Aún no lee actividad.",
+    "autoDetectOff": "La hora de dormir y despertar cambia solo cuando tocas los botones de arriba.",
+    "lastSleepWake": "Último sueño {{sleep}} · Último despertar {{wake}}",
+    "batteryPercent": "{{level}}%"
+  },
+  "questions": {
+    "headline": "Pregunta {{number}}",
+    "streakPill": "🔥 {{days}} días",
+    "forBoth": "Para ambos",
+    "yourAnswerTitle": "Tu respuesta",
+    "unlockCaption": "Enviarla desbloquea lo que escribió {{partner}}.",
+    "answerFieldLabel": "Lo que {{name}} quiere decir",
+    "answerPlaceholder": "Escribe ese detalle que notaste",
+    "submitButton": "Enviar y desbloquear",
+    "unlockedButton": "Respuesta desbloqueada",
+    "lockedTitle": "{{partner}} ya respondió",
+    "lockedBody": "Envía la tuya para leer su respuesta.",
+    "waitingBody": "Ya respondiste. Esperando la respuesta de {{partner}}.",
+    "answerFailed": "No se pudo guardar tu respuesta. Inténtalo de nuevo.",
+    "memoryTitle": "Pregunta Diaria #{{number}}"
+  },
+  "mixtapeScreen": {
+    "emptySoon": "Tu mixtape ya viene en camino. Vuelve pronto."
+  },
+  "capsuleMail": {
+    "closedFor": "Cerrada para {{partner}} hasta el {{date}}",
+    "unlocksIn": "Se desbloquea en {{days}} días · {{date}}",
+    "dragSealClosed": "Arrastra el sello hacia arriba · cerrada para {{partner}}",
+    "dragSealUp": "Arrastra el sello hacia arriba",
+    "toPartner": "Para {{partner}}",
+    "dragA11y": "Arrastra el sello hacia arriba para abrir",
+    "yoursSignoff": "Tuya",
+    "albumLine": "Álbum · {{date}}",
+    "playWord": "PLAY",
+    "tapeWord": "CINTA",
+    "standby": "● EN ESPERA",
+    "playingClock": "● {{clock}}",
+    "pressPlay": "Presiona reproducir para correr la cinta",
+    "playRecordingA11y": "Reproducir grabación",
+    "pauseRecordingA11y": "Pausar grabación",
+    "playButton": "Reproducir",
+    "pauseButton": "Pausar"
+  },
+  "watchParty": {
+    "showField": "Serie o película",
+    "showPlaceholder": "Episodio de suspenso criminal",
+    "partnerReady": "{{partner}} está listo/a para reproducir",
+    "markReady": "Marcar a {{partner}} listo/a",
+    "playHeadline": "¡A REPRODUCIR!",
+    "readyHeadline": "Listo",
+    "startButton": "Empezar 3... 2... 1... Reproducir",
+    "replayButton": "Repetir"
+  },
+  "wrapped": {
+    "cardTopMood": "Ánimo destacado",
+    "cardTopMoodBody": "{{count}} registros marcaron este ritmo.",
+    "cardSignatureDoodle": "Garabato insignia",
+    "cardSignatureBody": "{{count}} dibujos, la mayoría en este color.",
+    "cardStreak": "Racha más larga",
+    "cardStreakTitle": "{{days}} días",
+    "cardStreakBody": "Recuerdo compartido destacado: {{title}}.",
+    "yearButton": "Resumen 2026",
+    "monthButton": "Resumen Mensual",
+    "counterLine": "{{current}} de {{total}}",
+    "cardA11y": "{{kicker}}. Toca el lado derecho para siguiente, el izquierdo para anterior.",
+    "previousButton": "Anterior",
+    "nextButton": "Siguiente",
+    "shareButton": "Compartir resumen",
+    "shareSummary": "{{period}}: {{mood}} ({{moodCount}}), garabatos {{color}} ({{doodleCount}}), racha de {{streak}} días, {{highlight}}."
+  },
+  "coDraw": {
+    "drawTogetherToast": "Dibujen juntos antes de guardar.",
+    "savedToast": "Garabato en pareja guardado en la bóveda",
+    "memoryTitle": "Garabato en pareja con {{partner}}",
+    "drawingWithYou": "{{partner}} está dibujando contigo",
+    "inviteToDraw": "Invitar a {{partner}} a dibujar",
+    "saveButton": "Guardar Garabato en Pareja en Bóveda y Widget"
+  },
+  "widgetStack": {
+    "headline": "Pila de widgets",
+    "lockScreenSlot": "Pantalla de Bloqueo",
+    "homeWidgetA": "Widget de Inicio A",
+    "homeWidgetB": "Widget de Inicio B",
+    "lockScreenLabel": "Pantalla de bloqueo",
+    "homeScreenLabel": "Pantalla de inicio",
+    "options": {
+      "Countdown": "Cuenta regresiva",
+      "Mood": "Ánimo",
+      "Doodle": "Garabato",
+      "Photo Frame": "Marco de Foto",
+      "Pet & Streak": "Mascota y Racha",
+      "Now Playing": "Reproduciendo",
+      "Flight Tracker": "Rastreo de Vuelo"
+    },
+    "copyMood": "Te extraño",
+    "copyDoodle": "Garabato compartido",
+    "copyPhotoFrame": "Última foto",
+    "petStreakDetail": "{{name}} · {{days}}d"
+  },
+  "widgetThemes": {
+    "headline": "Temas del widget",
+    "intro": "Los marcos y las fuentes rediseñan la vista previa del widget de inicio en Hoy.",
+    "fontHeading": "Fuente",
+    "frames": {
+      "classic": "Clásico",
+      "monsoon": "Monzón",
+      "winter": "Invierno",
+      "valentines": "San Valentín",
+      "diwali": "Diwali",
+      "polaroid": "Polaroid"
+    },
+    "badges": {
+      "classic": "Clásico",
+      "monsoon": "Monzón",
+      "winter": "Invierno",
+      "valentines": "Valentín",
+      "diwali": "Diwali",
+      "polaroid": "Polaroid"
+    },
+    "fonts": {
+      "sans": "Sin Serif Limpia",
+      "handwritten": "Manuscrita",
+      "editorial": "Editorial"
+    }
+  },
+  "drawTools": {
+    "colorA11y": "Color {{color}}",
+    "brushA11y": "Grosor del pincel {{size}}",
+    "undo": "Deshacer",
+    "clear": "Limpiar"
+  },
+  "voiceSticker": {
+    "heading": "Etiqueta de voz",
+    "readyText": "Listo para adjuntar. Los clips duran entre 5 y 10 segundos.",
+    "recordHint": "Graba de 5 a 10 segundos y adjúntalo a este garabato o foto.",
+    "stopButton": "Detener",
+    "recordButton": "Grabar",
+    "reRecordButton": "Volver a grabar",
+    "attachButton": "Adjuntar"
+  },
+  "snapCapture": {
+    "takePhoto": "Tomar foto",
+    "choosePhoto": "Elegir de la galería",
+    "retake": "Repetir",
+    "removePhoto": "Quitar",
+    "hint": "Toma o elige una foto para tu pareja."
+  },
+  "snapFinder": {
+    "savedSnap": "Foto guardada",
+    "previousA11y": "Foto de prueba anterior",
+    "nextA11y": "Foto de prueba siguiente",
+    "captureA11y": "Capturar foto"
+  },
+  "reaction": {
+    "reactA11y": "Reaccionar con {{emoji}}"
+  },
+  "spotifyVinyl": {
+    "sideUs": "Nosotros",
+    "sideLater": "Después",
+    "searchCloseA11y": "Cerrar búsqueda",
+    "searchPlaceholder": "Buscar canciones",
+    "typeAtLeast": "Escribe al menos 3 letras.",
+    "searching": "Buscando…",
+    "noTrack": "Spotify no tiene una pista con ese nombre.",
+    "nameLabel": "Nombre",
+    "durationLabel": "Duración",
+    "addButton": "Agregar",
+    "intro": "Busca en Spotify, agrega una canción a este lado y arrastra el brazo sobre el disco. Spotify reproduce esa pista.",
+    "connectedLine": "Spotify · {{name}}",
+    "connectedWord": "Conectado",
+    "connectButton": "Conectar Spotify",
+    "tonearmHintDrag": "Arrastra sobre el disco para empezar",
+    "tonearmHintPick": "Primero elige una canción",
+    "askingPlay": "Pidiendo a Spotify que reproduzca…",
+    "dragArmVinyl": "Arrastra el brazo sobre el vinilo",
+    "sideCaption": "Lado {{side}} · {{title}}",
+    "emptySide": "El lado {{side}} está vacío. Agrega una canción desde los resultados.",
+    "addedBy": "{{name}} agregó esto",
+    "searchButton": "Buscar en Spotify",
+    "sideFullNotice": "Este lado ya tiene cuatro canciones.",
+    "addedNotice": "{{title}} está en tu biblioteca de Spotify y en el lado {{side}}."
+  },
+  "pet": {
+    "stageLevel": "Etapa {{level}}: {{name}}",
+    "stages": {
+      "sprout": "Brote",
+      "leaf": "Hoja",
+      "bloom": "Flor",
+      "grove": "Bosque"
+    },
+    "species": {
+      "fox": "Zorro Bonsái",
+      "cat": "Gato Brote"
+    },
+    "streakPill": "🔥 {{days}}d",
+    "healthThriving": "Próspero",
+    "healthHappy": "Feliz",
+    "healthWilting": "Marchito",
+    "youChecked": "Tú ✓",
+    "youWaiting": "Tú · esperando",
+    "partnerChecked": "{{partner}} ✓",
+    "waitingOn": "Esperando a {{partner}}",
+    "checkedInButton": "Registro de hoy hecho",
+    "checkInButton": "Registrar visita diaria",
+    "partnerCheckedButton": "{{partner}} ya registró su visita",
+    "simulateCheckInButton": "Simular la visita de {{partner}}",
+    "reviveButton": "Revivir",
+    "wiltButton": "Probar marchitamiento"
+  },
+  "flight": {
+    "heading": "Rastreo de vuelos",
+    "numberField": "Número de vuelo",
+    "trackButton": "Rastrear Vuelo",
+    "presets": {
+      "scheduled": "Programado",
+      "inAir": "En el Aire 68%",
+      "landed": "Aterrizó"
+    }
+  },
+  "throwback": {
+    "kindDoodle": "Garabato",
+    "kindSnap": "Foto",
+    "metaLine": "{{bucket}} · {{date}}",
+    "pinButton": "Fijar al widget de inicio",
+    "pinnedButton": "Fijado al widget",
+    "buckets": {
+      "oneMonth": "Hace 1 Mes",
+      "sixMonths": "Hace 6 Meses",
+      "oneYear": "Hace 1 Año"
+    }
+  },
+  "timezoneCard": {
+    "heading": "Coincidencia de tiempo libre",
+    "apartLine": "{{tz}} · {{hours}}h de diferencia",
+    "bestOverlap": "Mejor coincidencia para llamar: {{start}} – {{end}} tu hora",
+    "noOverlap": "Aún sin horas libres coincidentes",
+    "hint": "Toca una hora para cambiar si estás libre. Coral significa que ambos están libres."
+  },
+  "voicePill": {
+    "playA11y": "Reproducir etiqueta de voz {{duration}}"
+  },
+  "walkie": {
+    "holdToSpeakA11y": "Mantén para hablar",
+    "transmitting": "Transmitiendo",
+    "holdToSpeak": "Mantén para hablar",
+    "lastClip": "Último clip {{seconds}}s",
+    "silentBanner": "Actividad en Vivo Silenciosa · radio en espera",
+    "incomingWave": "Onda de radio entrante",
+    "stopIncoming": "Detener entrante",
+    "previewIncoming": "Vista previa entrante",
+    "ringerOn": "Timbre activado",
+    "silentBannerButton": "Banner silencioso"
+  },
+  "suitcase": {
+    "title": "Bloqueo de maleta y paquete de cuidado",
+    "ignoredLine": "Visitas ignoradas: {{count}}",
+    "packedSwitch": "Maleta empacada",
+    "sendDoodleButton": "Enviar Garabato para Traerla de Vuelta",
+    "roughDaySwitch": "Teniendo un día difícil",
+    "sweetNoteField": "Nota dulce",
+    "slideLine": "{{kind}} {{current}} de {{total}}",
+    "slideVoice": "Voz",
+    "slidePhoto": "Foto",
+    "slideTitles": {
+      "voice1": "Estás a salvo",
+      "voice2": "Respira conmigo",
+      "voice3": "Aquí estoy",
+      "photo1": "Ventana del domingo",
+      "photo2": "Taza de té",
+      "photo3": "Nuestra banca"
+    },
+    "countsLine": "{{voice}} notas de voz · {{photos}} fotos de consuelo",
+    "previousButton": "Anterior",
+    "nextButton": "Siguiente"
+  },
+  "moodWeatherCard": {
+    "widgetLine": "Este tono se muestra en el widget de inicio.",
+    "syncOn": "Sincronía de ánimo activada",
+    "syncOff": "Sincronizar fondo con el ánimo"
+  },
+  "radarCard": {
+    "title": "Radar y medio corazón",
+    "distanceLine": "{{meters}} m · dentro de 5 km",
+    "stageBehind": "¡Mira detrás de ti!",
+    "motifs": {
+      "locket": "relicario",
+      "cassette": "casete",
+      "map": "mapa"
+    },
+    "pullApart": "Separar las mitades",
+    "touchPhones": "Juntar los Teléfonos"
+  },
+  "redHanded": {
+    "title": "Sorprendido y mesa de cena",
+    "shareSwitch": "Compartir insignias de actividad",
+    "privateLine": "Las insignias permanecen privadas hasta que aceptes.",
+    "eatingSwitch": "Comiendo ahora",
+    "candleLitButton": "La vela de tu pareja está encendida",
+    "lightCandleButton": "Encender la vela de tu pareja",
+    "tableLit": "🕯️ Mesa encendida",
+    "tableDark": "Mesa a oscuras",
+    "partnerEatingSuffix": " · tu pareja está comiendo"
+  },
+  "splitSnap": {
+    "title": "Split-snap y raspa",
+    "windowLine": "Ventana del reto {{time}}",
+    "windowClosed": "Ventana cerrada. Inicia una foto estilo BeReal de 2 minutos.",
+    "startButton": "Iniciar ventana de 2 minutos",
+    "frontA11y": "Capturar cámara frontal",
+    "rearA11y": "Capturar cámara trasera",
+    "partnerSnapped": "Tu pareja tomó la foto",
+    "markPartnerSnapped": "Marcar foto de tu pareja",
+    "foils": {
+      "gold": "dorado",
+      "silver": "plateado",
+      "rose": "rosado"
+    },
+    "scratchA11y": "Raspa el papel aluminio",
+    "keepScratching": "Sigue raspando",
+    "resetButton": "Reiniciar papel aluminio"
+  },
+  "telepathy": {
+    "title": "Telepatía y creador de etiquetas",
+    "answerField": "Tu respuesta",
+    "answerPlaceholder": "Mango",
+    "startButton": "Iniciar sincronía de 10 segundos",
+    "revealWord": "Revelar",
+    "youLine": "Tú: {{entry}}",
+    "partnerLine": "Pareja: {{entry}}",
+    "matchBadge": "Insignia de coincidencia desbloqueada",
+    "notMatch": "Sin coincidencia",
+    "hiddenLine": "La respuesta de tu pareja permanece oculta hasta que termine el temporizador.",
+    "cutoutButton": "Recortar Selfie Divertida"
+  },
+  "widgets": {
+    "drawingCanvasA11y": "Lienzo de dibujo",
+    "widgetPreviewA11y": "Vista previa del widget de inicio",
+    "playPreview": "Reproducir vista previa",
+    "pausePreview": "Pausar vista previa",
+    "addedCheck": "Agregado ✓",
+    "addToPlaylist": "Agregar a la Lista Compartida",
+    "playlistCount": "{{count}} canciones en su lista compartida",
+    "preview30s": "{{position}} / {{duration}} · vista previa de 30s",
+    "vinylPlayingA11y": "Vinilo reproduciendo {{title}}",
+    "vinylPausedA11y": "Vinilo pausado, {{title}}",
+    "defaultMixtapeTitle": "Mixtape",
+    "yourPhotoA11y": "Tu foto. Toca para cambiar",
+    "namePhotoA11y": "Foto de {{name}}",
+    "drawingCanvasHint": "Arrastra para dibujar"
+  },
+  "home": {
+    "unlinkedToast": "Tu hogar compartido fue desvinculado."
+  },
+  "formatting": {
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "justNow": "Ahora mismo"
+  },
+  "relative": {
+    "second_one": "hace {{count}} segundo",
+    "second_other": "hace {{count}} segundos",
+    "minute_one": "hace {{count}} minuto",
+    "minute_other": "hace {{count}} minutos",
+    "hour_one": "hace {{count}} hora",
+    "hour_other": "hace {{count}} horas",
+    "day_one": "hace {{count}} día",
+    "day_other": "hace {{count}} días",
+    "month_one": "hace {{count}} mes",
+    "month_other": "hace {{count}} meses",
+    "year_one": "hace {{count}} año",
+    "year_other": "hace {{count}} años"
+  }
+}

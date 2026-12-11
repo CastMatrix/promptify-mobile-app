@@ -2,8 +2,6 @@ export type PartnerRole = 'creator' | 'invited';
 
 export type CanvasMode = 'draw' | 'snap' | 'mood';
 
-export type MemoryKind = 'doodle' | 'snap' | 'qa' | 'mood' | 'moment';
-
 export type VaultFilter = 'all' | 'doodle' | 'snap' | 'qa' | 'moment';
 
 export type PortraitId =
@@ -32,17 +30,13 @@ export interface SnapPreset {
   color: string;
 }
 
-export interface MemoryItem {
+/** A locally kept special moment (occasion keepsake); device-local like milestones. */
+export interface SpecialMomentItem {
   id: string;
-  kind: MemoryKind;
+  emoji: string;
   title: string;
-  createdAt: string;
-  reaction?: string;
   note?: string;
-  emoji?: string;
-  strokes?: Stroke[];
-  snap?: SnapPreset;
-  voiceNoteId?: string;
+  createdAt: string;
 }
 
 export type CoDrawMode = 'solo' | 'codraw';

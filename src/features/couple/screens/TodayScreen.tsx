@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useQueryClient } from '@tanstack/react-query';
 import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -38,10 +39,18 @@ import {
   PREVIEW_CONDITIONS,
   skyConditionById,
 } from '../model/skyCondition';
-import type { MemoryItem } from '../model/types';
 import { MOOD_CHIPS, useCoupleStore } from '../store/useCoupleStore';
 import type { MainTabParamList } from '../../../app/navigation/navigationTypes';
-import { usePartnerHome } from '../../vinyl/hooks/useVinylRecords';
+import { usePartnerHome, vinylKeys } from '../../vinyl/hooks/useVinylRecords';
+import { updateMood } from '../../vinyl/api/vinylApi';
+import {
+  useCreateDoodle,
+  useCreateSnap,
+  useLatestReceivedMemory,
+} from '../hooks/useMemories';
+import { uploadSnapPhoto } from '../api/coupleApi';
+import { captureSnapPhoto, type SnapPhoto } from '../media/pickSnap';
+import { pickPhoto } from '../../vinyl/media/pickPhoto';
 import {
   useDistanceView,
   usePartnerWeather,
@@ -57,6 +66,7 @@ export function TodayScreen() {
   const theme = useTheme();
   const { t } = useTranslation();
   const toast = useToast();
+  const queryClient = useQueryClient();
   const responsive = useResponsive();
   const you = useCoupleStore(state => state.you);
   const partner = useCoupleStore(state => state.partner);
@@ -79,11 +89,7 @@ export function TodayScreen() {
   const addStroke = useCoupleStore(state => state.addStroke);
   const undoStroke = useCoupleStore(state => state.undoStroke);
   const clearStrokes = useCoupleStore(state => state.clearStrokes);
-  const snap = useCoupleStore(state => state.snap);
-  const setSnap = useCoupleStore(state => state.setSnap);
   const addReaction = useCoupleStore(state => state.addReaction);
-  const publishMood = useCoupleStore(state => state.publishMood);
-  const addMemory = useCoupleStore(state => state.addMemory);
   const addVoiceNote = useCoupleStore(state => state.addVoiceNote);
   const attachVoiceNote = useCoupleStore(state => state.attachVoiceNote);
   const draftVoiceNoteId = useCoupleStore(state => state.draftVoiceNoteId);
@@ -91,9 +97,44 @@ export function TodayScreen() {
   const [color, setColor] = useState<string>(DOODLE_COLORS[0] ?? '#FF6B6B');
   const [brush, setBrush] = useState(6);
   const [widgetOpen, setWidgetOpen] = useState(false);
+  const [snapPhoto, setSnapPhoto] = useState<SnapPhoto | null>(null);
+  const snapSendInFlight = useRef(false);
   const navigation =
     useNavigation<BottomTabNavigationProp<MainTabParamList, 'Today'>>();
   const { home } = usePartnerHome();
+  const createDoodle = useCreateDoodle();
+  const createSnap = useCreateSnap();
+  const latestDoodle = useLatestReceivedMemory('doodle', home.data?.youId);
+  const latestSnap = useLatestReceivedMemory('snap', home.data?.youId);
+  const snapPhotoUrl = latestSnap?.snap?.photoUrl ?? null;
+  const showReceivedSnap =
+    snapPhotoUrl != null &&
+    (latestDoodle == null ||
+      (latestSnap != null && latestSnap.createdAt > latestDoodle.createdAt));
+  const receivedDoodleStrokes =
+    !showReceivedSnap && latestDoodle && latestDoodle.strokes.length > 0
+      ? latestDoodle.strokes
+      : null;
+  const pickFromCamera = async () => {
+    try {
+      const photo = await captureSnapPhoto();
+      if (photo) {
+        setSnapPhoto(photo);
+      }
+    } catch {
+      toast.show(t('errors.snapPhotoFailed'));
+    }
+  };
+  const pickFromGallery = async () => {
+    try {
+      const photo = await pickPhoto();
+      if (photo) {
+        setSnapPhoto(photo);
+      }
+    } catch {
+      toast.show(t('errors.snapPhotoFailed'));
+    }
+  };
   // Real account names from the backend home; the demo names stay as the
   // fallback for the offline/local session.
   const displayYou = home.data?.youName ?? you;
@@ -137,45 +178,80 @@ export function TodayScreen() {
     ? t('today.partnerLocationOff')
     : t('today.kmApart', { value: formatNumber(distanceKm) });
 
+  const partnerMoodState = home.data?.moods.partner ?? null;
+  const partnerMoodText = partnerMoodState
+    ? `${partnerMoodState.emoji} ${moodDisplayLabel(
+        t,
+        partnerMoodState.label,
+      )}${partnerMoodState.note ? ` • ${partnerMoodState.note}` : ''}`
+    : partnerMood;
+  // Header shows the mood label first, with the emoji trailing on the right.
+  const headerMoodText = partnerMoodState
+    ? `${moodDisplayLabel(t, partnerMoodState.label)}${
+        partnerMoodState.note ? ` • ${partnerMoodState.note}` : ''
+      } ${partnerMoodState.emoji}`
+    : partnerMood.replace(/^(\S+)\s+(.*)$/, '$2 $1');
+
   const canvasHeight = responsive.isLandscape
     ? Math.min(260, Math.round(responsive.height * 0.4))
     : Math.min(380, Math.round(responsive.size(280)));
 
-  const send = () => {
+  const send = async () => {
     if (mode === 'draw' && strokes.length === 0) {
       toast.show(t('today.drawBeforeSending'));
       return;
     }
-    if (mode === 'snap' && !snap) {
+    if (mode === 'snap' && !snapPhoto) {
       toast.show(t('today.snapBeforeSending'));
       return;
     }
     const note = draftNote.trim();
-    const moodLabel = `${draftMood.emoji} ${draftMood.label}${
-      note ? ` • ${note}` : ''
-    }`;
-    const item: MemoryItem = {
-      id: `mem-${Date.now()}`,
-      voiceNoteId: mode === 'mood' ? undefined : draftVoiceNoteId ?? undefined,
-      kind: mode === 'draw' ? 'doodle' : mode === 'snap' ? 'snap' : 'mood',
-      title:
-        mode === 'snap' && snap
-          ? snap.label
-          : mode === 'mood'
-          ? moodLabel
-          : t('today.doodleFor', { partner: displayPartner }),
-      createdAt: new Date().toISOString(),
-      note: note || undefined,
-      strokes: mode === 'draw' ? strokes : undefined,
-      snap: mode === 'snap' && snap ? snap : undefined,
-    };
     if (mode === 'mood') {
-      publishMood(moodLabel);
+      try {
+        const updated = await updateMood({
+          emoji: draftMood.emoji,
+          label: draftMood.label,
+          note: note || undefined,
+        });
+        queryClient.setQueryData(vinylKeys.home, updated);
+      } catch {
+        toast.show(t('errors.moodUpdateFailed'));
+        return;
+      }
     }
-    if (item.voiceNoteId) {
-      attachVoiceNote(item.voiceNoteId, item.id);
+    if (mode === 'draw') {
+      try {
+        await createDoodle.mutateAsync({
+          strokes,
+          note: note || undefined,
+        });
+      } catch {
+        toast.show(t('errors.doodleSendFailed'));
+        return;
+      }
     }
-    addMemory(item);
+    if (mode === 'snap' && snapPhoto) {
+      if (snapSendInFlight.current) {
+        return;
+      }
+      snapSendInFlight.current = true;
+      try {
+        const mediaKey = await uploadSnapPhoto({
+          fileUri: snapPhoto.uri,
+          contentType: snapPhoto.contentType,
+        });
+        await createSnap.mutateAsync({
+          mediaKey,
+          note: note || undefined,
+        });
+        setSnapPhoto(null);
+      } catch {
+        toast.show(t('errors.snapSendFailed'));
+        return;
+      } finally {
+        snapSendInFlight.current = false;
+      }
+    }
     toast.show(t('today.sentToHome', { partner: displayPartner }));
   };
 
@@ -234,18 +310,45 @@ export function TodayScreen() {
               gap: theme.spacing.sm,
             }}
           >
-            <CouplePortrait
-              you={displayYou}
-              partner={displayPartner}
-              yourPortrait={portraits[coupleName(you)]}
-              partnerPortrait={portraits[coupleName(partner)]}
-              yourImageUrl={home.data?.youAvatarUrl}
-              partnerImageUrl={home.data?.partnerAvatarUrl}
-              onEditOwn={() => navigation.navigate('Settings')}
-              showEditBadge={false}
-              size={40}
-              ringColor="#FFF8F2"
-            />
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: theme.spacing.xs,
+                flexShrink: 1,
+              }}
+            >
+              <CouplePortrait
+                you={displayYou}
+                partner={displayPartner}
+                yourPortrait={portraits[coupleName(you)]}
+                partnerPortrait={portraits[coupleName(partner)]}
+                yourImageUrl={home.data?.youAvatarUrl}
+                partnerImageUrl={home.data?.partnerAvatarUrl}
+                onEditOwn={() => navigation.navigate('Settings')}
+                showEditBadge={false}
+                size={40}
+                ringColor="#FFF8F2"
+              />
+              <View
+                accessibilityLabel={`${t('today.fromPartner', {
+                  partner: displayPartner,
+                })}: ${partnerMoodText}`}
+                style={{ flexShrink: 1 }}
+              >
+                <AppText
+                  variant="caption"
+                  color={glassMuted}
+                  numberOfLines={1}
+                  style={{ fontSize: 10, lineHeight: 12 }}
+                >
+                  {t('today.fromPartner', { partner: displayPartner })}
+                </AppText>
+                <AppText numberOfLines={1} color={glassInk}>
+                  {headerMoodText}
+                </AppText>
+              </View>
+            </View>
             <Pressable
               accessibilityRole="button"
               accessibilityState={{ selected: together }}
@@ -348,21 +451,6 @@ export function TodayScreen() {
               weather={weather ?? null}
               previewCondition={previewCondition}
             />
-            <View
-              style={{
-                borderRadius: theme.radius.xl,
-                borderWidth: 1,
-                padding: theme.spacing.lg,
-                gap: theme.spacing.xs,
-                backgroundColor: glass.backgroundColor,
-                borderColor: glass.borderColor,
-              }}
-            >
-              <AppText variant="caption" color={glassMuted}>
-                {t('today.fromPartner', { partner: displayPartner })}
-              </AppText>
-              <AppText color={glassInk}>{partnerMood}</AppText>
-            </View>
             <ModeSwitcher mode={mode} onChange={setMode} />
             <View>
               {mode === 'draw' ? (
@@ -377,8 +465,14 @@ export function TodayScreen() {
               {mode === 'snap' ? (
                 <SnapViewfinder
                   height={canvasHeight}
-                  selected={snap}
-                  onCapture={setSnap}
+                  photoUri={snapPhoto?.uri ?? null}
+                  onCamera={() => {
+                    void pickFromCamera();
+                  }}
+                  onGallery={() => {
+                    void pickFromGallery();
+                  }}
+                  onClear={() => setSnapPhoto(null)}
                 />
               ) : null}
               {mode === 'mood' ? (
@@ -463,7 +557,9 @@ export function TodayScreen() {
           >
             <AppButton
               label={t('today.sendToHomeScreen', { partner: displayPartner })}
-              onPress={send}
+              onPress={() => {
+                void send();
+              }}
             />
           </View>
           <WidgetBloomPopup
@@ -471,8 +567,10 @@ export function TodayScreen() {
             onClose={() => setWidgetOpen(false)}
           >
             <WidgetPreviewCard
-              strokes={strokes}
-              snap={mode === 'snap' ? snap : null}
+              strokes={showReceivedSnap ? [] : receivedDoodleStrokes ?? strokes}
+              snap={null}
+              photoUrl={showReceivedSnap ? snapPhotoUrl : null}
+              moodLabel={partnerMoodText}
               popover
               height={responsive.isLandscape ? 84 : 96}
               caption={t('today.widgetCaption')}

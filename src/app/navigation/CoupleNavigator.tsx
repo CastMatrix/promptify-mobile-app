@@ -31,6 +31,10 @@ import { RecordPlayerScreen } from '../../features/vinyl/screens/RecordPlayerScr
 import { useLocationSharing } from '../../features/location/hooks/useLocationSharing';
 import { useHapticPulse } from '../../features/couple/hooks/useHapticPulse';
 import { useHomeUnlinkWatch } from '../../features/couple/hooks/useHomeUnlinkWatch';
+import {
+  useMemoryUpdates,
+  useMoodUpdates,
+} from '../../features/couple/hooks/useCoupleRealtime';
 import { ChatFab } from '../../features/chat/components/ChatFab';
 import { useChatSummarySync } from '../../features/chat/hooks/useChat';
 import { ChatScreen } from '../../features/chat/screens/ChatScreen';
@@ -85,6 +89,8 @@ export function CoupleNavigator() {
   const vinylRecords = useFeature('vinylRecords');
   useRealtimeConnection();
   useRecordInboxUpdates();
+  useMoodUpdates();
+  useMemoryUpdates();
   useLocationSharing();
   useHapticPulse();
   useHomeUnlinkWatch();

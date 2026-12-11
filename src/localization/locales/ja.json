@@ -1,0 +1,1171 @@
+{
+  "common": {
+    "cancel": "キャンセル",
+    "confirm": "確認",
+    "delete": "削除",
+    "edit": "編集",
+    "save": "保存",
+    "done": "完了",
+    "back": "戻る",
+    "close": "閉じる",
+    "retry": "再試行",
+    "loading": "読み込み中…",
+    "send": "送信",
+    "title": "タイトル",
+    "note": "メモ",
+    "goBack": "戻る"
+  },
+  "errors": {
+    "generic": "問題が発生しました。もう一度お試しください。",
+    "moodUpdateFailed": "気分を更新できませんでした。もう一度お試しください。",
+    "doodleSendFailed": "落書きを送信できませんでした。もう一度お試しください。",
+    "snapSendFailed": "写真を送信できませんでした。もう一度お試しください。",
+    "snapPhotoFailed": "その写真を追加できませんでした。もう一度お試しください。",
+    "reactionFailed": "リアクションを保存できませんでした。もう一度お試しください。",
+    "network": "接続がありません。インターネットを確認して再試行してください。",
+    "server": "サーバーからの応答が遅いです。再試行してください。",
+    "unauthorized": "セッションの有効期限が切れました。再度サインインしてください。",
+    "validation": "ハイライトされた項目を確認してください。",
+    "notFound": "見つかりませんでした。",
+    "conflict": "すでに更新されています。更新して再試行してください。",
+    "timeout": "時間がかかりすぎました。再試行してください。",
+    "storage": "このデバイスで問題が発生しました。",
+    "configuration": "このデバイスで Promptify の設定が間違っています。",
+    "boundaryTitle": "問題が発生しました",
+    "boundaryMessage": "画面を表示できませんでした。この表示を再開して再試行してください。",
+    "boundaryAction": "再試行",
+    "spotifyLink": "Spotify を接続して、アームを下ろしてください。",
+    "spotifyUnavailable": "Spotify はこの曲を再生できませんでした。",
+    "maintenanceTitle": "メンテナンス中",
+    "maintenanceBody": "Promptify は一時的に利用できません。",
+    "updateRequiredTitle": "更新が必要です",
+    "updateRequiredBody": "続けるには Promptify の最新版をインストールしてください。"
+  },
+  "tabs": {
+    "today": "今日",
+    "mixtape": "ミックステープ",
+    "vault": "保管庫",
+    "play": "プレイ",
+    "settings": "設定"
+  },
+  "auth": {
+    "tagline": "サインインして共有ホームを開きましょう。",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "name": "名前",
+    "signIn": "サインイン",
+    "createAccount": "アカウント作成",
+    "createAnAccount": "アカウントを作成",
+    "alreadyHaveAccount": "すでにアカウントをお持ちの方",
+    "show": "表示",
+    "hide": "非表示",
+    "showPassword": "パスワードを表示",
+    "hidePassword": "パスワードを隠す"
+  },
+  "validation": {
+    "emailInvalid": "有効なメールアドレスを入力してください。",
+    "passwordRequired": "パスワードを入力してください。",
+    "passwordTooShort": "12文字以上を使用してください。",
+    "passwordLowercase": "小文字を1つ含めてください。",
+    "passwordUppercase": "大文字を1つ含めてください。",
+    "passwordNumber": "数字を1つ含めてください。",
+    "passwordSymbol": "記号を1つ含めてください。",
+    "nameRequired": "名前を入力してください。"
+  },
+  "onboarding": {
+    "kicker": "共有ホーム",
+    "linkedTitle": "リンクされました",
+    "linkedBody": "音声レコード用の共有ホームを開いています。",
+    "pendingTitle": "パートナーを招待",
+    "pendingBody": "コードをパートナーに共有して、このホームに招待しましょう。バイナルレコードはお二人だけのターンテーブル間を行き来します。",
+    "defaultTitle": "共有ホームをリンク",
+    "defaultBody": "パートナーとペアになって共有ホームを開き、バイナルに刻んだ音声レコードを送り合いましょう。",
+    "loadError": "ホームを読み込めませんでした。接続を確認してもう一度お試しください。",
+    "checking": "ホームを確認中…",
+    "tryAgain": "再試行",
+    "pairFirst": "音声レコードには共有ホームが必要です。まずはペアリングを。",
+    "footer": "パートナーは自分のアカウントでサインインし、あなたのコードで参加します。"
+  },
+  "partnerLink": {
+    "inviteShareMessage": "コード {{code}} で私の Promptify ホームに参加してください。入ったら、バイナルに刻んだ音声レコードを送り合えます。",
+    "linkedTitle": "ホームがリンクされました",
+    "linkedBodyWithName": "あなたと {{partner}} はホームを共有しています。送る音声レコードは相手のターンテーブルへ直接届きます。",
+    "linkedBody": "送る音声レコードは相手のターンテーブルへ直接届きます。",
+    "shareTitle": "このコードをパートナーに共有",
+    "waitingCode": "パートナーを待っています",
+    "shareHint": "パートナーは Promptify を開いて「コードを持っている」を選び、入力します。参加した瞬間、この画面は自動で共有ホームになります。",
+    "shareCode": "招待コードを共有",
+    "whatsapp": "WhatsApp で送信",
+    "waitingJoin": "パートナーの参加を待っています…",
+    "checkAgain": "再確認",
+    "startTitle": "共有ホームを始める",
+    "startBody": "ホームを作成してコードを共有するか、パートナーが送ったコードを入力してください。リンクされると共有ホームが開き、音声レコードがお二人のターンテーブル間を行き来できるようになります。",
+    "createHome": "ホームを作成",
+    "createFailed": "うまくいきませんでした。再試行してください。",
+    "alreadyHaveCode": "すでにコードをお持ちですか？",
+    "partnerCode": "パートナーコード",
+    "codeHelper": "文字3つ、ハイフン1つ、その後に文字3つ。例：K7P-92X。",
+    "joinHome": "ホームに参加"
+  },
+  "chat": {
+    "online": "オンライン",
+    "offline": "オフライン",
+    "typing": "入力中…",
+    "emptyTitle": "{{name}} に挨拶しよう",
+    "emptyBody": "ここのメッセージはお二人だけのものです。",
+    "placeholder": "メッセージ",
+    "inputLabel": "メッセージ",
+    "sendLabel": "メッセージを送信",
+    "saveEditLabel": "編集を保存",
+    "deletedMessage": "このメッセージは削除されました",
+    "edited": "編集済み",
+    "failedRetry": "失敗 · タップして再試行",
+    "sendFailed": "メッセージの送信に失敗しました。タップして再試行してください。",
+    "editFailed": "編集を保存できませんでした。",
+    "deleteFailed": "このメッセージを削除できませんでした。",
+    "optionsTitle": "メッセージのオプション",
+    "editMessage": "メッセージを編集",
+    "deleteMessage": "メッセージを削除",
+    "deleteConfirmTitle": "このメッセージを削除しますか？",
+    "deleteConfirmBody": "お二人とも削除され、削除済みのプレースホルダーに置き換わります。",
+    "editingMessage": "メッセージを編集中",
+    "cancelEditing": "編集をキャンセル",
+    "youSaid": "あなた：{{body}}",
+    "partnerSaid": "{{name}}：{{body}}",
+    "deletedLabel": "削除されたメッセージ",
+    "fabLabel": "チャット",
+    "unreadLabel_one": "未読メッセージ {{count}} 件",
+    "unreadLabel_other": "未読メッセージ {{count}} 件",
+    "fabHint": "タップしてチャットを開く。ボタンをドラッグして画面の好きな場所へ移動できます。",
+    "backLabel": "戻る"
+  },
+  "settings": {
+    "language": "言語",
+    "languageSystem": "システムのデフォルト",
+    "languageUpdated": "言語を更新しました",
+    "languageTitle": "言語を選択",
+    "thisPhone": "このスマホ",
+    "title": "設定",
+    "tapPhotoCaption": "タップして写真を変更。{{partner}} の写真はパートナーご本人のみ変更できます。",
+    "onlyPartnerPhoto": "{{partner}} だけがその写真を変更できます。",
+    "removePhoto": "写真を削除",
+    "signedInAs": "サインイン中",
+    "noRole": "役割なし",
+    "accountNotLoaded": "アカウント情報はまだサーバーから読み込まれていません。",
+    "photoStillLoading": "プロフィールはまだ読み込み中です。少し待って再試行してください。",
+    "photoUpdated": "写真を更新しました。",
+    "photoUpdateFailed": "写真を更新できませんでした。再試行してください。",
+    "photoRemoved": "写真を削除しました。",
+    "photoRemoveFailed": "写真を削除できませんでした。再試行してください。",
+    "unlinkTitle": "{{partner}} とのリンクを解除しますか？",
+    "unlinkMessage": "共有ホームは両方のスマホですぐに閉じられます。位置共有は停止し、共有レコード、思い出、質問履歴は削除されます。取り消しはできません。",
+    "unlinkAction": "リンク解除",
+    "unlinkedToast": "リンクを解除しました。新しいホームを作成できます。",
+    "unlinkFailed": "リンク解除が完了しませんでした。再試行してください。",
+    "signOutTitle": "サインアウトしますか？",
+    "signOutMessage": "いつでも再サインインできます。",
+    "signOutEverywhereTitle": "すべての端末からサインアウトしますか？",
+    "signOutEverywhereMessage": "サインイン中のすべての端末がすぐにサインアウトされます。",
+    "signOut": "サインアウト",
+    "signOutEverywhere": "すべての端末からサインアウト",
+    "locationTitle": "位置情報",
+    "shareMyLocation": "位置を共有",
+    "locationOff": "位置共有はオフです。",
+    "locationOffLocal": "このスマホでは位置共有がオフです。",
+    "locationBuildUpdate": "位置を共有するにはアプリを更新してください。",
+    "locationPermissionOffSettings": "システム設定で位置情報のアクセスがオフです。オンにしてから共有を有効にしてください。",
+    "locationPermissionAsk": "距離を共有するために位置情報のアクセスを許可してください。",
+    "locationOn": "位置共有はオンです。",
+    "locationLastKnown": "最後に判明した場所",
+    "locationPartnerIn": "{{partner}} は {{city}} にいます",
+    "locationUpdated": "{{time}} に更新",
+    "locationWaitingForPartner": "{{partner}} が位置を共有するのを待っています。",
+    "locationPartnerSharing": "{{partner}} は共有中です。距離を見るためにオンにしてください。",
+    "locationAccessOff": "位置情報アクセスはオフです。システム設定でオンにして距離を共有してください。",
+    "locationIdle": "オンにすると、パートナーがお二人の距離を見られます。",
+    "distanceUnit": "km",
+    "appearance": "外観",
+    "appearanceSystem": "システム設定を使用",
+    "appearanceLight": "ライト",
+    "appearanceDark": "ダーク",
+    "widgetTitle": "ウィジェット",
+    "widgetThemes": "ウィジェットテーマ",
+    "widgetStack": "ウィジェットスタック",
+    "accountTitle": "アカウント",
+    "unlinkFrom": "{{partner}} とのリンク解除"
+  },
+  "today": {
+    "togetherNow": "今一緒にいます",
+    "locating": "位置を特定中…",
+    "partnerLocationOff": "パートナーの位置はオフ",
+    "kmApart": "{{value}} km 離れています",
+    "drawBeforeSending": "送信前に落書きを1枚描いてください。",
+    "snapBeforeSending": "送信前に写真を1枚撮ってください。",
+    "snapFor": "{{partner}}への写真",
+    "sentToHome": "{{partner}} のホーム画面に送信しました",
+    "reactionSent": "{{emoji}} を送信しました",
+    "doodleFor": "{{partner}} への落書き",
+    "partnerOnlineLabel": "パートナーはオンライン",
+    "partnerOfflineLabel": "パートナーはオフライン",
+    "openWidgetLabel": "ウィジェットを開く",
+    "closeWidgetLabel": "ウィジェットを閉じる",
+    "widgetButton": "ウィジェット",
+    "fromPartner": "{{partner}} から",
+    "microNoteLabel": "一言メモ",
+    "microNotePlaceholder": "一言メモ（40字まで）",
+    "sendToHomeScreen": "{{partner}} のホーム画面へ送信",
+    "widgetCaption": "スマホのホーム画面を長押し →「ウィジェット」→ Promptify",
+    "lastKnownFrom": "{{partner}} の最後の位置",
+    "partnerInCity": "{{partner}} は {{city}} にいます",
+    "partnerLastLocation": "{{partner}} の最後の位置",
+    "updatedSuffix": "{{time}} に更新"
+  },
+  "weather": {
+    "feelsLike": "体感 {{value}}°",
+    "wherePartner": "{{partner}} のいる場所",
+    "partnerWeatherTitle": "{{partner}} の天気 · {{city}}",
+    "preview": "プレビュー",
+    "previewingA11y": "{{city}} の {{partner}} の場所で {{condition}} をプレビュー中。次の空を表示します。",
+    "liveA11y": "{{city}} の {{partner}} の天気は {{condition}}、{{temperature}}度。次の空を表示します。",
+    "legacyA11y": "{{city}} の {{partner}} の天気は {{condition}}。そちらの次の空を表示します。",
+    "moonLine": "月 · {{phase}} · {{percent}}% 照らされています",
+    "conditions": {
+      "clear-day": "晴れ（昼）",
+      "clear-night": "晴れ（夜）",
+      "mostly-clear-day": "おおむね晴れ（昼）",
+      "mostly-clear-night": "おおむね晴れ（夜）",
+      "partly-cloudy-day": "曇りがち（昼）",
+      "partly-cloudy-night": "曇りがち（夜）",
+      "mostly-cloudy-day": "おおむね曇り（昼）",
+      "mostly-cloudy-night": "おおむね曇り（夜）",
+      "cloudy-day": "曇り（昼）",
+      "cloudy-night": "曇りの夜",
+      "overcast-day": "くもり（昼）",
+      "overcast-night": "くもり（夜）",
+      "drizzle": "霧雨",
+      "freezing-drizzle": "凍る霧雨",
+      "light-rain": "小雨",
+      "rain": "雨",
+      "heavy-rain": "大雨",
+      "freezing-rain": "着氷性の雨",
+      "rain-showers": "にわか雨",
+      "heavy-rain-showers": "激しいにわか雨",
+      "thunderstorm": "雷雨",
+      "thunderstorm-rain": "雨を伴う雷雨",
+      "heavy-thunderstorm": "激しい雷雨",
+      "thunderstorm-hail": "雹を伴う雷雨",
+      "lightning": "稲妻",
+      "light-snow": "小雪",
+      "snow": "雪",
+      "heavy-snow": "大雪",
+      "snow-showers": "にわか雪",
+      "sleet": "みぞれ",
+      "ice-pellets": "あられ",
+      "blowing-snow": "吹雪",
+      "hail": "雹",
+      "fog": "霧",
+      "freezing-fog": "凍る霧",
+      "mist": "薄霧",
+      "haze": "霞",
+      "windy": "風が強い",
+      "dust-storm": "砂塵嵐",
+      "sandstorm": "砂嵐",
+      "smoke": "煙",
+      "tornado": "竜巻",
+      "tropical-storm": "熱帯性暴風雨",
+      "cyclone": "サイクロン",
+      "hurricane": "ハリケーン",
+      "flood": "洪水",
+      "extreme-heat": "猛暑",
+      "extreme-cold": "極寒",
+      "sunrise": "日の出",
+      "sunset": "日の入り"
+    },
+    "legacy": {
+      "CLEAR": "晴れ",
+      "MOSTLY_CLEAR": "おおむね晴れ",
+      "PARTLY_CLOUDY": "曇りがち",
+      "MOSTLY_CLOUDY": "おおむね曇り",
+      "CLOUDY": "曇り",
+      "LIGHT_RAIN": "小雨",
+      "RAIN": "雨",
+      "HEAVY_RAIN": "大雨",
+      "RAIN_SHOWERS": "にわか雨",
+      "HEAVY_RAIN_SHOWERS": "激しいにわか雨",
+      "THUNDERSTORM": "雷雨",
+      "HEAVY_THUNDERSTORM": "激しい雷雨",
+      "SNOW": "雪",
+      "HAIL": "雹",
+      "FOG": "霧",
+      "WINDY": "風が強い"
+    },
+    "moon": {
+      "newMoon": "新月",
+      "waxingCrescent": "三日月",
+      "firstQuarter": "上弦の月",
+      "waxingGibbous": "満ちゆく月",
+      "fullMoon": "満月",
+      "waningGibbous": "欠けゆく月",
+      "lastQuarter": "下弦の月",
+      "waningCrescent": "細い欠けた月"
+    },
+    "moonNamed": "月 · {{phase}}"
+  },
+  "haptics": {
+    "title": "あなたのことを考えています",
+    "tapTitle": "ハプティックタップ",
+    "simulate": "届くパルスをシミュレート",
+    "sentTo": "{{pattern}} を {{partner}} に送信しました",
+    "willReach": "{{partner}} が戻ったら {{pattern}} が届きます",
+    "patterns": {
+      "heartbeat": {
+        "label": "鼓動",
+        "meaning": "あなたのことを考えています。"
+      },
+      "kiss": {
+        "label": "キス",
+        "meaning": "キスを送ります。"
+      },
+      "hug": {
+        "label": "ハグ",
+        "meaning": "抱きしめているイメージを。"
+      },
+      "miss_you": {
+        "label": "会いたい",
+        "meaning": "ここにいてほしいな、って思っています。"
+      },
+      "love_you": {
+        "label": "大好き",
+        "meaning": "大好きです。"
+      },
+      "good_night": {
+        "label": "おやすみ",
+        "meaning": "よく眠って。ここにいます。"
+      },
+      "gentle_touch": {
+        "label": "そっと触れる",
+        "meaning": "小さな触れ合いを送ります。"
+      },
+      "reassurance": {
+        "label": "安心",
+        "meaning": "安全です。一緒にいます。"
+      }
+    }
+  },
+  "mood": {
+    "missU": "会いたい",
+    "busy": "忙しい",
+    "sleepy": "眠い",
+    "eating": "食事中"
+  },
+  "modes": {
+    "draw": "🎨 落書き",
+    "snap": "📷 写真",
+    "setMood": "😊 気分を設定"
+  },
+  "snapPresets": {
+    "window": "窓際の光",
+    "coffee": "コーヒーカップ",
+    "dusk": "夕暮れの通り"
+  },
+  "vinyl": {
+    "kicker": "音声レコード",
+    "openingDraft": "下書きを開いています",
+    "makeRecord": "レコードを作成",
+    "recordsFull": "レコードは最大 {{max}} 枚までです。新しく作るには1枚削除してください。",
+    "yourRecord": "あなたのレコード",
+    "unavailable": "このレコードは現在利用できません。",
+    "listUnavailable": "レコードは現在利用できません。",
+    "sectionTitle": "音声レコード",
+    "sectionSubtitle": "ラベルの写真と最後のサプライズ付きで、音声メッセージをバイナルに刻んでパートナーに贈りましょう。",
+    "boxReceived": "あなた宛",
+    "boxSent": "あなた作",
+    "emptyReceived": "パートナーのレコードはここに届きます。",
+    "emptySent": "作ったレコードはここに保管されます。",
+    "madeByYou": "あなたが作った",
+    "fromPartner": "{{name}} から",
+    "yourPartner": "パートナー",
+    "statusDraft": "下書き",
+    "statusNew": "新規",
+    "statusPlayed": "再生済み",
+    "statusPlayedEnd": "最後まで再生",
+    "statusHeardEnd": "最後まで聴取済み",
+    "statusSent": "送信済み",
+    "trackCount_one": "{{count}} トラック",
+    "trackCount_other": "{{count}} トラック",
+    "editRecord": "{{title}} を編集",
+    "labelHeading": "ラベル",
+    "recordName": "レコード名",
+    "recordNamePlaceholder": "会いたくなったとき",
+    "labelText": "ラベルテキスト",
+    "labelTextPlaceholder": "長い夜に",
+    "labelTextHelper": "写真がないときにラベルに表示されます。",
+    "labelColour": "ラベルの色",
+    "labelColourA11y": "ラベルの色 {{color}}",
+    "coverPhotoLabel": "ラベルの写真",
+    "coverPhotoHint": "レコード中央で回転します。",
+    "hiddenPhotoLabel": "隠し写真",
+    "hiddenPhotoHint": "メッセージと一緒に表示されます。",
+    "saveLabel": "ラベルを保存",
+    "startRecord": "レコードを開始",
+    "tracksTitle": "トラック",
+    "sideLabel": "{{side}} 面",
+    "sideAEmpty": "最初のメッセージはここに入ります。",
+    "sideBEmpty": "もう一方の面には空きがあります。",
+    "sideFull": "{{side}} 面は満杯です",
+    "remove": "削除",
+    "removeTrackTitle": "{{title}} を削除",
+    "changePhoto": "{{label}} を変更",
+    "addPhoto": "{{label}} を追加",
+    "removeVoiceTitle": "この音声メッセージを削除しますか？",
+    "removeVoiceBody": "「{{title}}」はこのレコードから完全に削除されます。",
+    "removeVoiceBodyGeneric": "この音声メッセージはレコードから完全に削除されます。",
+    "surpriseSaved": "サプライズはスリーブに保管されました。",
+    "onItsWay": "レコードはお届け中です。",
+    "saveFailed": "保存できませんでした。再試行してください。",
+    "throwDraftTitle": "この下書きを破棄しますか？",
+    "throwRecordTitle": "このレコードを破棄しますか？",
+    "throwDraftBody": "この下書きと音声メッセージは完全に削除されます。",
+    "throwSentBody": "パートナーはこのレコードをすぐに失います。取り消しはできません。",
+    "throwAway": "破棄",
+    "throwDraft": "下書きを破棄",
+    "throwRecord": "レコードを破棄",
+    "surpriseHeading": "隠しサプライズ",
+    "surpriseCaption": "最後のトラックが再生を終えると明かされます。",
+    "hiddenMessage": "隠しメッセージ",
+    "hiddenMessagePlaceholder": "枕の下を見てね。",
+    "saveSurprise": "サプライズを保存",
+    "playFirst": "まず聴く",
+    "sendTo": "{{partner}} に送信",
+    "sentCaption": "このレコードはパートナーの手元にあります — 新しい音声はすぐに追加されます。",
+    "needTrackCaption": "レコードを送信するには音声メッセージを録音してください。",
+    "readyCaption": "送信後も、いつでも音声メッセージを追加できます。",
+    "linkFirstCaption": "パートナーがホームに参加すると送信が始まります。",
+    "listeningTogether": "パートナーは一緒に聴いています。",
+    "listenTogetherOn": "一緒に聴くはオンです。このレコードを開いた瞬間、パートナーが参加します。",
+    "playingLocal": "このスマホで再生中。オンラインに戻ると一緒に聴くに切り替わります。",
+    "sideEmpty": "{{side}} 面は空です。",
+    "playingCaption": "{{title}} · {{duration}} 中の {{position}}",
+    "pausedCaption": "一時停止中 · {{title}} · {{position}}",
+    "dragHint": "アームをレコードの上にドラッグ",
+    "endOfSideTitle": "これが {{side}} 面の終わりです。",
+    "endOfSideBody": "{{side}} 面にはまだ続きがあります。",
+    "flipToSide": "{{side}} 面へ裏返す",
+    "draftPreview": "下書きプレビュー",
+    "recorderHeading": "音声メッセージを録音",
+    "bothSidesFull": "両面とも満杯です。もう1つ録るにはトラックを削除してください。",
+    "startRecording": "録音を開始",
+    "stopRecording": "録音を停止",
+    "recordingOf": "{{max}} 中 {{elapsed}} を録音中",
+    "recorded": "{{duration}} を録音しました",
+    "tapToRecord": "タップして録音を開始",
+    "stopPreview": "プレビューを停止",
+    "listenBack": "再生して確認",
+    "trackName": "トラック名",
+    "trackNamePlaceholder": "音声メッセージ",
+    "defaultTrackTitle": "音声メッセージ",
+    "pressOntoSide": "{{side}} 面にプレス",
+    "tooShort": "もう少し長く押してください。メッセージには最低1秒必要です。",
+    "micBusy": "マイクが使用中です。再試行してください。",
+    "tonearm": "トーンアーム",
+    "tucked": "スリーブに保管済み",
+    "tuckedBy": "{{name}} がスリーブに保管しました",
+    "partnerDid": "パートナーが{{action}}。",
+    "partnerAction": {
+      "play": "針を下ろしました",
+      "pause": "レコードを一時停止しました",
+      "resume": "レコードを再開しました",
+      "seek": "針を移動しました",
+      "track": "トラックを変更しました",
+      "side": "レコードを裏返しました",
+      "stop": "針を上げました"
+    },
+    "tonearmLiftHint": "ダブルタップで針を上げる",
+    "tonearmDropHint": "ダブルタップで針を下ろす",
+    "sideCount": "{{side}} 面 · {{max}} 中 {{count}}",
+    "trackAdded": "{{side}} 面に追加しました"
+  },
+  "play": {
+    "kicker": "一緒にできること",
+    "segments": {
+      "fun": "楽しむ",
+      "dates": "デート",
+      "trip": "旅行",
+      "sync": "同期",
+      "gifts": "ギフト"
+    },
+    "tiles": {
+      "decide": {
+        "title": "決める",
+        "caption": "ホイール上の名前"
+      },
+      "badges": {
+        "title": "バッジ＆ディナー",
+        "caption": "赤手に捕まる＆キャンドル"
+      },
+      "walkie": {
+        "title": "ウォーキートーキー",
+        "caption": "押して話す"
+      },
+      "suitcase": {
+        "title": "スーツケース＆ケア",
+        "caption": "ペットを連れ戻す"
+      },
+      "splitSnap": {
+        "title": "スプリット・スナップ",
+        "caption": "2分ウィンドウとホイル"
+      },
+      "telepathy": {
+        "title": "テレパシー",
+        "caption": "10秒マッチ"
+      },
+      "radar": {
+        "title": "レーダー",
+        "caption": "距離と半分のハート"
+      },
+      "dateJar": {
+        "title": "デートジャー",
+        "caption": "映画、食事、旅行"
+      },
+      "trivia": {
+        "title": "トリビア",
+        "caption": "週刊カップルクイズ"
+      },
+      "timeCapsules": {
+        "title": "タイムカプセル",
+        "caption": "未来への手紙"
+      },
+      "specialMoment": {
+        "title": "特別な瞬間",
+        "caption": "共有した日を保管"
+      },
+      "companion": {
+        "title": "コンパニオン",
+        "caption": "ペットを確認"
+      },
+      "flight": {
+        "title": "フライト",
+        "caption": "便名を追跡"
+      },
+      "freeTime": {
+        "title": "空き時間",
+        "caption": "タイムゾーンをまたぐ重なり"
+      },
+      "watchParty": {
+        "title": "ウォッチパーティー",
+        "caption": "再生カウントダウン"
+      },
+      "qa": {
+        "title": "Q&A",
+        "caption": "ふたりへの今日の質問"
+      },
+      "coDraw": {
+        "title": "コ・ドロー",
+        "caption": "同じキャンバスに描く"
+      },
+      "ambient": {
+        "title": "アンビエント",
+        "caption": "バッテリー、歩数、睡眠"
+      },
+      "haptics": {
+        "title": "ハプティクス",
+        "caption": "パルスを送る"
+      },
+      "onThisDay": {
+        "title": "この日",
+        "caption": "過去の思い出をピン留め"
+      },
+      "moodWeather": {
+        "title": "ムード天気",
+        "caption": "ウィジェット用壁紙"
+      },
+      "memoryMap": {
+        "title": "思い出マップ",
+        "caption": "旅行のピン"
+      },
+      "wrapped": {
+        "title": "ラップ",
+        "caption": "年間＆月間レビュー"
+      },
+      "keepsakeBook": {
+        "title": "キープセイクブック",
+        "caption": "印刷版を予約"
+      },
+      "wishlists": {
+        "title": "ウィッシュリスト",
+        "caption": "ヒントとスポイラーシールド"
+      }
+    }
+  },
+  "features": {
+    "nowPlayingTitle": "あなたのミックステープ"
+  },
+  "viral": {
+    "badges": {
+      "scrolling": "45分間リールを見続けています 👀",
+      "coding": "VS Code で作業中 💻",
+      "late_night": "また朝2時まで起きています 🚨"
+    },
+    "weatherLook": {
+      "sunny_glow": "晴天の輝き",
+      "cozy_rain": "ほっこり雨",
+      "late_neon": "深夜ネオン",
+      "date_sparks": "デートの火花"
+    }
+  },
+  "dateJar": {
+    "filters": {
+      "all": "すべて",
+      "movie": "映画",
+      "restaurant": "レストラン",
+      "trip": "旅行"
+    },
+    "addIdea": "アイデアを追加",
+    "newIdea": "新しいデートのアイデア",
+    "itemMeta": "{{category}} · {{by}}"
+  },
+  "roulette": {
+    "frameTitle": "決定ルーレット",
+    "intro": "自分のアイデアは読めます。スピンがパートナーの選んだアイデアに当たるまで、相手のアイデアは隠れています。スピンもリセットも、もう一方が同意するまで待ちます。",
+    "addOneMore": "もう1つアイデアを追加",
+    "needsTwo": "誰かがスピンをお願いする前に、ホイールには2つのアイデアが必要です。",
+    "waitingFor": "{{partner}} を待っています",
+    "accepts": "{{partner}} が同意しました",
+    "reset": "リセット",
+    "askToSpin": "スピンをお願い",
+    "spinning": "スピン中…",
+    "askToReset": "リセットをお願い",
+    "spin": "スピン",
+    "acceptedOn": "{{partner}} が同意しました。{{action}} はオンです。",
+    "askedLine": "{{askedBy}} が {{action}} をお願いしました。{{partner}} の同意が必要です。",
+    "actionReset": "リセット",
+    "actionSpin": "スピン",
+    "winnerCaption": "{{label}} が書いたものです。お二人とも読めます。",
+    "hiddenFromYou": "あなたには隠れています",
+    "onlyYouCaption": "{{name}} · あなただけが読めます",
+    "bothSeeCaption": "{{name}} · お二人とも読めます",
+    "addIdea": "アイデアを追加",
+    "newIdeaModal": "新しいアイデア",
+    "ideaField": "アイデア",
+    "ideaHelper": "あなたは読めます。スピンが当たるまでパートナーは読めません。"
+  },
+  "trivia": {
+    "scoreTitle": "{{score}}% シンク",
+    "progress": "週 {{week}} · {{current}} / {{total}}",
+    "matchText": "正解。{{partner}} のことをよく知っていますね。",
+    "partnerAnswerText": "{{partner}} の答えは {{answer}} でした。",
+    "hiddenAnswer": "隠れています",
+    "thisWeek": "今週",
+    "finishedText": "{{partner}} の習慣と思い出と {{score}}% 一致しました。",
+    "playAgain": "もう一度プレイ"
+  },
+  "capsule": {
+    "media": {
+      "letter": "手紙",
+      "photo": "写真",
+      "video": "動画"
+    },
+    "unlocked": "ロック解除済み",
+    "unlocksIn": "{{days}}日でロック解除 · {{date}}",
+    "createTitle": "タイムカプセルを作成",
+    "unlockOccasion": "解除の機会",
+    "occasions": {
+      "anniversary": "記念日",
+      "birthday": "誕生日",
+      "newYear": "新年",
+      "nextVisit": "次の訪問"
+    },
+    "mediaHeading": "メディア",
+    "sealIt": "封をする",
+    "defaultPreview": "未来へのメモ。",
+    "revealFallback": "カプセル"
+  },
+  "specialMoment": {
+    "kicker": "残しておきたい日",
+    "occasions": {
+      "anniversary": "記念日",
+      "trip": "旅行",
+      "first": "最初",
+      "laugh": "笑い",
+      "rain": "雨",
+      "home": "家",
+      "birthday": "誕生日",
+      "night": "夜",
+      "us": "ふたり"
+    },
+    "staysInVault": "これはあなたと {{partner}} のために保管庫に残ります。",
+    "savedToast": "あなたと {{partner}} のために保存しました",
+    "nameField": "名前",
+    "nameHelper": "選んだマーカーを使いたい場合は空欄にしてください。",
+    "whatHappened": "何があったか",
+    "notePlaceholder": "もう一度読みたい数行",
+    "whenField": "いつ",
+    "saveMoment": "この瞬間を保存",
+    "alreadyKept": "すでに保存済み"
+  },
+  "wishlist": {
+    "shieldLabel": "スポイラーシールド",
+    "shieldCaption": "誕生日プレゼントがサプライズのままになるよう、{{partner}} が残したヒントをシールドが隠します。",
+    "ideasToGift": "プレゼントのアイデア",
+    "myHints": "私のヒント",
+    "hiddenSurprise": "隠しサプライズ",
+    "claimedSecret": "受け取り済み（秘密）",
+    "addHint": "ヒントを追加",
+    "linkHintField": "リンクや店舗のヒント",
+    "sizeField": "サイズやバリエーション",
+    "sizePlaceholder": "サイズ M",
+    "occasions": {
+      "birthday": "誕生日",
+      "anniversary": "記念日",
+      "justBecause": "なんとなく"
+    },
+    "noNote": "メモなし"
+  },
+  "vault": {
+    "kicker": "お二人のために保管",
+    "togetherDays": "❤️ {{days}}日",
+    "nextTogether": "次に一緒にいられる時間",
+    "editDate": "日付を編集",
+    "addMilestone": "+ マイルストーンを追加",
+    "saveMomentButton": "特別な瞬間を保存",
+    "memoriesTitle": "思い出",
+    "filters": {
+      "all": "すべて",
+      "doodle": "落書き",
+      "snap": "写真",
+      "qa": "Q&A",
+      "moment": "瞬間"
+    },
+    "nothingHere": "このフィルターには何もありません",
+    "emptyMoment": "特別な瞬間を保存すると、ここに残ります。",
+    "emptyDefault": "今日から落書き、写真、答えを送りましょう。",
+    "loading": "メモリを読み込んでいます…",
+    "loadFailed": "メモリを読み込めませんでした。Vaultを開き直してお試しください。",
+    "editMeetupTitle": "再会を編集",
+    "dateField": "日付",
+    "addMilestoneTitle": "マイルストーンを追加",
+    "nameField": "名前",
+    "milestonePlaceholder": "初訪問",
+    "addButton": "追加",
+    "todayLine": "今日 · {{when}}",
+    "countDays": "日",
+    "countHours": "時間",
+    "countMinutes": "分",
+    "moodKind": "気分",
+    "reactionA11y": "リアクション {{emoji}}"
+  },
+  "memoryMap": {
+    "filters": {
+      "all": "すべて",
+      "meetup": "再会",
+      "snap": "写真"
+    },
+    "allCities": "すべての都市",
+    "kindMeetup": "再会",
+    "kindSnap": "写真",
+    "noPins": "このフィルターにピンはありません。"
+  },
+  "keepsake": {
+    "formats": {
+      "hardcover": "ハードカバー 8x8",
+      "softcover": "ソフトカバー ミニ"
+    },
+    "coverMeta": "思い出 {{count}} 件 · {{pages}} ページ",
+    "formatHeading": "形式",
+    "countsHeading": "選んだ思い出からのページ数",
+    "countsExplanation": "ハードカバーは1つの思い出に2ページ、ミニは1ページ。約 {{pages}} ページです。",
+    "shipsTo": "配送先",
+    "reservedLine": "{{name}} 宛てに予約済み · {{city}}",
+    "reserveButton": "注文プレビューと予約"
+  },
+  "ambient": {
+    "batteryStepsTitle": "{{partner}} のバッテリーと歩数",
+    "lowBattery": "バッテリー残量 {{level}}%",
+    "chargingA11y": "充電中",
+    "chargingChip": "⚡ 充電中",
+    "stepsLine": "{{current}} / {{goal}} 歩",
+    "lastSynced": "最終同期はたった今",
+    "sharingPaused": "このスマホでは共有が停止中です",
+    "shareSwitch": "私のバッテリーと歩数を共有",
+    "simulateCharging": "充電をシミュレート",
+    "simulateUnplugged": "未接続をシミュレート",
+    "sleepTitle": "睡眠と起床",
+    "sleepSleeping": "眠っています 🌙",
+    "sleepAwakeUp": "起きました ☀️",
+    "sleepAwake": "起きています",
+    "goingToSleep": "眠りにつこうとしています",
+    "goodMorning": "おはようございます",
+    "autoDetectSwitch": "スマホの活動から自動検出",
+    "autoDetectOn": "このプレビュー後はスマホのおやすみモード時間を読みます。活動量はまだ読みません。",
+    "autoDetectOff": "就寝と起床の時刻は、上のボタンをタップしたときだけ変わります。",
+    "lastSleepWake": "最後の睡眠 {{sleep}} · 最後の起床 {{wake}}",
+    "batteryPercent": "{{level}}%"
+  },
+  "questions": {
+    "headline": "質問 {{number}}",
+    "streakPill": "🔥 {{days}}日連続",
+    "forBoth": "お二人への質問",
+    "yourAnswerTitle": "あなたの答え",
+    "unlockCaption": "送信すると {{partner}} の答えがロック解除されます。",
+    "answerFieldLabel": "{{name}} が答えたいこと",
+    "answerPlaceholder": "気づいた小さなことを書いてください",
+    "submitButton": "送信してロック解除",
+    "unlockedButton": "答えはロック解除済み",
+    "lockedTitle": "{{partner}} はすでに答えました",
+    "lockedBody": "パートナーの答えを読むには、あなたの答えを送信してください。",
+    "waitingBody": "回答しました。{{partner}}の回答を待っています。",
+    "answerFailed": "回答を保存できませんでした。もう一度お試しください。",
+    "memoryTitle": "日替わり質問 #{{number}}"
+  },
+  "mixtapeScreen": {
+    "emptySoon": "ミックステープはお届け中です。もうすぐ確認してください。"
+  },
+  "capsuleMail": {
+    "closedFor": "{{date}} まで {{partner}} 宛てに封印中",
+    "unlocksIn": "{{days}}日でロック解除 · {{date}}",
+    "dragSealClosed": "シールを上にドラッグ · {{partner}} 宛てに封印中",
+    "dragSealUp": "シールを上にドラッグ",
+    "toPartner": "{{partner}} へ",
+    "dragA11y": "開くにはシールを上にドラッグ",
+    "yoursSignoff": "あなたの",
+    "albumLine": "アルバム · {{date}}",
+    "playWord": "PLAY",
+    "tapeWord": "テープ",
+    "standby": "● スタンバイ",
+    "playingClock": "● {{clock}}",
+    "pressPlay": "再生を押してテープを回す",
+    "playRecordingA11y": "録音を再生",
+    "pauseRecordingA11y": "録音を一時停止",
+    "playButton": "再生",
+    "pauseButton": "一時停止"
+  },
+  "watchParty": {
+    "showField": "番組や映画",
+    "showPlaceholder": "クライムスリラーのエピソード",
+    "partnerReady": "{{partner}} は再生の準備ができています",
+    "markReady": "{{partner}} の準備完了をマーク",
+    "playHeadline": "再生！",
+    "readyHeadline": "準備完了",
+    "startButton": "スタート 3... 2... 1... 再生",
+    "replayButton": "もう一度再生"
+  },
+  "wrapped": {
+    "cardTopMood": "トップの気分",
+    "cardTopMoodBody": "{{count}} 回のチェックインがこのリズムを作りました。",
+    "cardSignatureDoodle": "シグネチャー落書き",
+    "cardSignatureBody": "{{count}} 枚の落書き、その多くがこの色です。",
+    "cardStreak": "最長連続記録",
+    "cardStreakTitle": "{{days}}日",
+    "cardStreakBody": "一番の共有の思い出：{{title}}。",
+    "yearButton": "2026 ラップ",
+    "monthButton": "月間レビュー",
+    "counterLine": "{{total}} 中の {{current}}",
+    "cardA11y": "{{kicker}}。次へは右スワイプ、前へは左スワイプ。",
+    "previousButton": "前へ",
+    "nextButton": "次へ",
+    "shareButton": "サマリーを共有",
+    "shareSummary": "{{period}}：{{mood}}（{{moodCount}}回）、{{color}} の落書き（{{doodleCount}}枚）、{{streak}}日連続、{{highlight}}。"
+  },
+  "coDraw": {
+    "drawTogetherToast": "保存する前に一緒に描きましょう。",
+    "savedToast": "共同落書きを保管庫に保存しました",
+    "memoryTitle": "{{partner}} との共同落書き",
+    "drawingWithYou": "{{partner}} は一緒に描いています",
+    "inviteToDraw": "{{partner}} を描くことに招待",
+    "saveButton": "共同落書きを保管庫とウィジェットに保存"
+  },
+  "widgetStack": {
+    "headline": "ウィジェットスタック",
+    "lockScreenSlot": "ロック画面",
+    "homeWidgetA": "ホームウィジェット A",
+    "homeWidgetB": "ホームウィジェット B",
+    "lockScreenLabel": "ロック画面",
+    "homeScreenLabel": "ホーム画面",
+    "options": {
+      "Countdown": "カウントダウン",
+      "Mood": "気分",
+      "Doodle": "落書き",
+      "Photo Frame": "フォトフレーム",
+      "Pet & Streak": "ペット＆連続記録",
+      "Now Playing": "再生中",
+      "Flight Tracker": "フライトトラッカー"
+    },
+    "copyMood": "会いたい",
+    "copyDoodle": "共有の落書き",
+    "copyPhotoFrame": "最新の写真",
+    "petStreakDetail": "{{name}} · {{days}}日"
+  },
+  "widgetThemes": {
+    "headline": "ウィジェットテーマ",
+    "intro": "フレームとフォントが今日のホームウィジェットのプレビューを再デザインします。",
+    "fontHeading": "フォント",
+    "frames": {
+      "classic": "クラシック",
+      "monsoon": "モンスーン",
+      "winter": "冬",
+      "valentines": "バレンタイン",
+      "diwali": "ディワリ",
+      "polaroid": "ポラロイド"
+    },
+    "badges": {
+      "classic": "クラシック",
+      "monsoon": "モンスーン",
+      "winter": "冬",
+      "valentines": "バレンタイン",
+      "diwali": "ディワリ",
+      "polaroid": "ポラロイド"
+    },
+    "fonts": {
+      "sans": "クリーンサン",
+      "handwritten": "手書き",
+      "editorial": "エディトリアル"
+    }
+  },
+  "drawTools": {
+    "colorA11y": "色 {{color}}",
+    "brushA11y": "ブラシサイズ {{size}}",
+    "undo": "元に戻す",
+    "clear": "クリア"
+  },
+  "voiceSticker": {
+    "heading": "音声ステッカー",
+    "readyText": "貼り付け準備完了。クリップは5〜10秒です。",
+    "recordHint": "5〜10秒録音して、この落書きや写真に貼り付けます。",
+    "stopButton": "停止",
+    "recordButton": "録音",
+    "reRecordButton": "再録音",
+    "attachButton": "貼る"
+  },
+  "snapCapture": {
+    "takePhoto": "写真を撮る",
+    "choosePhoto": "ギャラリーから選ぶ",
+    "retake": "撮り直す",
+    "removePhoto": "削除",
+    "hint": "パートナーに写真を撮るか、選んでください。"
+  },
+  "snapFinder": {
+    "savedSnap": "保存した写真",
+    "previousA11y": "前のモック写真",
+    "nextA11y": "次のモック写真",
+    "captureA11y": "写真を撮る"
+  },
+  "reaction": {
+    "reactA11y": "{{emoji}} でリアクション"
+  },
+  "spotifyVinyl": {
+    "sideUs": "ふたり",
+    "sideLater": "あとで",
+    "searchCloseA11y": "検索を閉じる",
+    "searchPlaceholder": "曲を検索",
+    "typeAtLeast": "3文字以上入力してください。",
+    "searching": "検索中…",
+    "noTrack": "Spotify にその名前のトラックはありません。",
+    "nameLabel": "名前",
+    "durationLabel": "長さ",
+    "addButton": "追加",
+    "intro": "Spotify を検索して、この面に曲を追加し、アームをレコードの上へドラッグ。Spotify がそのトラックを再生します。",
+    "connectedLine": "Spotify · {{name}}",
+    "connectedWord": "接続済み",
+    "connectButton": "Spotify を接続",
+    "tonearmHintDrag": "開始するにはレコードの上へドラッグ",
+    "tonearmHintPick": "まず曲を選んでください",
+    "askingPlay": "Spotify に再生をお願い中…",
+    "dragArmVinyl": "アームをバイナルの上へドラッグ",
+    "sideCaption": "{{side}} 面 · {{title}}",
+    "emptySide": "{{side}} 面は空です。検索結果から曲を追加してください。",
+    "addedBy": "{{name}} が追加しました",
+    "searchButton": "Spotify を検索",
+    "sideFullNotice": "この面にはすでに4曲あります。",
+    "addedNotice": "「{{title}}」は Spotify ライブラリと {{side}} 面にあります。"
+  },
+  "pet": {
+    "stageLevel": "ステージ {{level}}：{{name}}",
+    "stages": {
+      "sprout": "芽",
+      "leaf": "葉",
+      "bloom": "花",
+      "grove": "小森"
+    },
+    "species": {
+      "fox": "盆栽キツネ",
+      "cat": "芽ネコ"
+    },
+    "streakPill": "🔥 {{days}}日",
+    "healthThriving": "すくすく成長中",
+    "healthHappy": "元気です",
+    "healthWilting": "しおれています",
+    "youChecked": "あなた ✓",
+    "youWaiting": "あなた · 待機中",
+    "partnerChecked": "{{partner}} ✓",
+    "waitingOn": "{{partner}} を待っています",
+    "checkedInButton": "今日はチェックイン済み",
+    "checkInButton": "今日のチェックインを記録",
+    "partnerCheckedButton": "{{partner}} はすでにチェックイン済み",
+    "simulateCheckInButton": "{{partner}} のチェックインをシミュレート",
+    "reviveButton": "復活",
+    "wiltButton": "しおれをテスト"
+  },
+  "flight": {
+    "heading": "フライトトラッカー",
+    "numberField": "便名",
+    "trackButton": "便を追跡",
+    "presets": {
+      "scheduled": "運航予定",
+      "inAir": "飛行中 68%",
+      "landed": "着陸済み"
+    }
+  },
+  "throwback": {
+    "kindDoodle": "落書き",
+    "kindSnap": "写真",
+    "metaLine": "{{bucket}} · {{date}}",
+    "pinButton": "ホームウィジェットにピン留め",
+    "pinnedButton": "ウィジェットにピン留め済み",
+    "buckets": {
+      "oneMonth": "1か月前",
+      "sixMonths": "半年前",
+      "oneYear": "1年前"
+    }
+  },
+  "timezoneCard": {
+    "heading": "空き時間の重なり",
+    "apartLine": "{{tz}} · {{hours}}時間差",
+    "bestOverlap": "通話に最適な重なり：{{start}} – {{end}}（あなたの時間）",
+    "noOverlap": "重なる空き時間はまだありません",
+    "hint": "時間をタップすると空きかどうか切り替わります。サンゴ色はお二人とも空いているという意味です。"
+  },
+  "voicePill": {
+    "playA11y": "音声ステッカー {{duration}} を再生"
+  },
+  "walkie": {
+    "holdToSpeakA11y": "押して話す",
+    "transmitting": "送信中",
+    "holdToSpeak": "押して話す",
+    "lastClip": "最後のクリップ {{seconds}}秒",
+    "silentBanner": "サイレントライブアクティビティ · ラジオ待機中",
+    "incomingWave": "受信中の電波",
+    "stopIncoming": "受信を停止",
+    "previewIncoming": "受信をプレビュー",
+    "ringerOn": "着信音オン",
+    "silentBannerButton": "サイレントバナー"
+  },
+  "suitcase": {
+    "title": "スーツケースのロックアウト＆ケアパッケージ",
+    "ignoredLine": "見逃したチェックイン：{{count}}",
+    "packedSwitch": "スーツケースは梱包済み",
+    "sendDoodleButton": "落書きを送ってペットを連れ戻す",
+    "roughDaySwitch": "つらい日を過ごしています",
+    "sweetNoteField": "甘いメモ",
+    "slideLine": "{{kind}} {{current}} / {{total}}",
+    "slideVoice": "音声",
+    "slidePhoto": "写真",
+    "slideTitles": {
+      "voice1": "安全です",
+      "voice2": "一緒に呼吸して",
+      "voice3": "ここにいます",
+      "photo1": "日曜の窓",
+      "photo2": "お茶のカップ",
+      "photo3": "ふたりのベンチ"
+    },
+    "countsLine": "音声ノート {{voice}} 件 · 癒しの写真 {{photos}} 枚",
+    "previousButton": "前へ",
+    "nextButton": "次へ"
+  },
+  "moodWeatherCard": {
+    "widgetLine": "この色はホームウィジェットに表示されます。",
+    "syncOn": "ムード同期オン",
+    "syncOff": "ムードで壁紙を同期"
+  },
+  "radarCard": {
+    "title": "レーダー＆半分のハート",
+    "distanceLine": "{{meters}} m · 5 km以内",
+    "stageBehind": "後ろを見て！",
+    "motifs": {
+      "locket": "ロケット",
+      "cassette": "カセット",
+      "map": "地図"
+    },
+    "pullApart": "2つの半分を引き離す",
+    "touchPhones": "スマホ同士を触れ合わせる"
+  },
+  "redHanded": {
+    "title": "赤手に捕まる＆ディナーテーブル",
+    "shareSwitch": "活動バッジを共有",
+    "privateLine": "バッジは選ぶまで非公開です。",
+    "eatingSwitch": "食事中",
+    "candleLitButton": "パートナーがキャンドルに灯りを",
+    "lightCandleButton": "パートナーのキャンドルに灯りを",
+    "tableLit": "🕯️ テーブルに灯りが",
+    "tableDark": "テーブルは暗いまま",
+    "partnerEatingSuffix": " · パートナーは食事中"
+  },
+  "splitSnap": {
+    "title": "スプリット・スナップ＆スクラッチオフ",
+    "windowLine": "チャレンジウィンドウ {{time}}",
+    "windowClosed": "ウィンドウは閉じました。2分の BeReal 風スナップを始めましょう。",
+    "startButton": "2分ウィンドウを開始",
+    "frontA11y": "前面カメラを撮る",
+    "rearA11y": "背面カメラを撮る",
+    "partnerSnapped": "パートナーは撮影済み",
+    "markPartnerSnapped": "パートナーが撮影済みとマーク",
+    "foils": {
+      "gold": "ゴールド",
+      "silver": "シルバー",
+      "rose": "ローズ"
+    },
+    "scratchA11y": "ホイルをこする",
+    "keepScratching": "こすり続けて",
+    "resetButton": "ホイルをリセット"
+  },
+  "telepathy": {
+    "title": "テレパシー＆ステッカーメーカー",
+    "answerField": "あなたの答え",
+    "answerPlaceholder": "マンゴー",
+    "startButton": "10秒シンクを開始",
+    "revealWord": "明かす",
+    "youLine": "あなた：{{entry}}",
+    "partnerLine": "パートナー：{{entry}}",
+    "matchBadge": "マッチバッジをロック解除",
+    "notMatch": "マッチしませんでした",
+    "hiddenLine": "タイマーが終わるまでパートナーの答えは隠れています。",
+    "cutoutButton": "面白い自撮りを切り抜く"
+  },
+  "widgets": {
+    "drawingCanvasA11y": "描画キャンバス",
+    "widgetPreviewA11y": "ホーム画面ウィジェットのプレビュー",
+    "playPreview": "プレビューを再生",
+    "pausePreview": "プレビューを一時停止",
+    "addedCheck": "追加済み ✓",
+    "addToPlaylist": "共有プレイリストに追加",
+    "playlistCount": "共有プレイリストに {{count}} 曲あります",
+    "preview30s": "{{position}} / {{duration}} · 30秒プレビュー",
+    "vinylPlayingA11y": "バイナル再生中 {{title}}",
+    "vinylPausedA11y": "バイナル一時停止中、{{title}}",
+    "defaultMixtapeTitle": "ミックステープ",
+    "yourPhotoA11y": "あなたの写真。タップして変更",
+    "namePhotoA11y": "{{name}} の写真",
+    "drawingCanvasHint": "ドラッグして描く"
+  },
+  "home": {
+    "unlinkedToast": "共有ホームのリンクが解除されました。"
+  },
+  "formatting": {
+    "today": "今日",
+    "yesterday": "昨日",
+    "justNow": "たった今"
+  },
+  "relative": {
+    "second_one": "{{count}}秒前",
+    "second_other": "{{count}}秒前",
+    "minute_one": "{{count}}分前",
+    "minute_other": "{{count}}分前",
+    "hour_one": "{{count}}時間前",
+    "hour_other": "{{count}}時間前",
+    "day_one": "{{count}}日前",
+    "day_other": "{{count}}日前",
+    "month_one": "{{count}}か月前",
+    "month_other": "{{count}}か月前",
+    "year_one": "{{count}}年前",
+    "year_other": "{{count}}年前"
+  }
+}

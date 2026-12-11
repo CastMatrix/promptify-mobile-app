@@ -116,6 +116,7 @@ describe('vinyl responses', () => {
       youAvatarUrl: null,
       partnerName: null,
       partnerAvatarUrl: null,
+      moods: { yours: null, partner: null },
     });
   });
 
@@ -136,6 +137,10 @@ describe('vinyl responses', () => {
           role: 'creator',
           avatarUrl: '/api/v1/storage/local/aarav.png',
         },
+        moods: {
+          yours: { emoji: '💼', label: 'Busy', note: null },
+          partner: { emoji: '😴', label: 'Sleepy', note: 'early night' },
+        },
       }),
     ).toEqual({
       status: 'linked',
@@ -145,6 +150,10 @@ describe('vinyl responses', () => {
       youAvatarUrl: '/api/v1/storage/local/diya.png',
       partnerName: 'Aarav',
       partnerAvatarUrl: '/api/v1/storage/local/aarav.png',
+      moods: {
+        yours: { emoji: '💼', label: 'Busy', note: null },
+        partner: { emoji: '😴', label: 'Sleepy', note: 'early night' },
+      },
     });
   });
 });

@@ -13,6 +13,7 @@ import { PlayFrame } from './PlayFrame';
 import { DrawTools } from './DrawTools';
 import { DOODLE_COLORS, createStroke } from '../model/doodle';
 import type { Point, Stroke } from '../model/types';
+import { useCreateDoodle } from '../hooks/useMemories';
 import { useCoupleStore } from '../store/useCoupleStore';
 
 export function CoDrawCanvasModal() {
@@ -30,7 +31,7 @@ export function CoDrawCanvasModal() {
   const undoPartnerStroke = useCoupleStore(state => state.undoPartnerStroke);
   const clearCoDraw = useCoupleStore(state => state.clearCoDraw);
   const setCoDrawMode = useCoupleStore(state => state.setCoDrawMode);
-  const addMemory = useCoupleStore(state => state.addMemory);
+  const createDoodle = useCreateDoodle();
   const [color, setColor] = useState<string>(DOODLE_COLORS[0] ?? '#FF6B6B');
   const [brush, setBrush] = useState(6);
   const [localStrokes, setLocalStrokes] = useState<Stroke[]>([]);
@@ -109,19 +110,18 @@ export function CoDrawCanvasModal() {
     clearCoDraw();
   };
 
-  const save = () => {
+  const save = async () => {
     const strokes = [...session.partnerStrokes, ...localStrokes];
     if (strokes.length === 0) {
       toast.show(t('coDraw.drawTogetherToast'));
       return;
     }
-    addMemory({
-      id: `mem-codraw-${Date.now()}`,
-      kind: 'doodle',
-      title: t('coDraw.memoryTitle', { partner }),
-      createdAt: new Date().toISOString(),
-      strokes,
-    });
+    try {
+      await createDoodle.mutateAsync({ strokes });
+    } catch {
+      toast.show(t('errors.doodleSendFailed'));
+      return;
+    }
     toast.show(t('coDraw.savedToast'));
     navigation.goBack();
   };
@@ -209,7 +209,12 @@ export function CoDrawCanvasModal() {
         onUndo={undo}
         onClear={clear}
       />
-      <AppButton label={t('coDraw.saveButton')} onPress={save} />
+      <AppButton
+        label={t('coDraw.saveButton')}
+        onPress={() => {
+          void save();
+        }}
+      />
     </PlayFrame>
   );
 }

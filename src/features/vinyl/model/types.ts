@@ -81,6 +81,12 @@ export interface UploadTicket {
   headers: Record<string, string>;
 }
 
+export interface MoodState {
+  emoji: string;
+  label: string;
+  note: string | null;
+}
+
 export interface PartnerHome {
   status: 'pending' | 'linked' | 'unlinked';
   inviteCode: string | null;
@@ -89,4 +95,5 @@ export interface PartnerHome {
   youAvatarUrl: string | null;
   partnerName: string | null;
   partnerAvatarUrl: string | null;
+  moods: { yours: MoodState | null; partner: MoodState | null };
 }

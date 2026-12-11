@@ -41,9 +41,8 @@ export function SpecialMomentScreen() {
   const navigation = useNavigation();
   const toast = useToast();
   const partner = useCoupleStore(state => state.partner);
-  const addMemory = useCoupleStore(state => state.addMemory);
-  const memories = useCoupleStore(state => state.memories);
-  const moments = memories.filter(item => item.kind === 'moment');
+  const addMoment = useCoupleStore(state => state.addMoment);
+  const moments = useCoupleStore(state => state.moments);
   const opening = OCCASIONS[0] ?? fallbackOccasion;
   const [occasion, setOccasion] = useState<(typeof OCCASIONS)[number]>(opening);
   const [title, setTitle] = useState('');
@@ -56,9 +55,8 @@ export function SpecialMomentScreen() {
     const name = typed.length > 0 ? typed : t(occasion.labelKey);
     const story = note.trim();
     const occurred = Number.isNaN(when.getTime()) ? new Date() : when;
-    addMemory({
+    addMoment({
       id: `moment-${Date.now()}`,
-      kind: 'moment',
       emoji: occasion.emoji,
       title: name,
       note: story.length > 0 ? story : undefined,

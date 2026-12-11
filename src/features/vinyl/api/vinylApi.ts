@@ -223,3 +223,13 @@ export async function joinPartnerHome(code: string): Promise<PartnerHome> {
 export async function unlinkPartnerHome(): Promise<void> {
   await apiClient.delete(apiContract.couples.unlink.path);
 }
+
+/** Saves the caller's current mood on the home; the partner is told live. */
+export async function updateMood(input: {
+  emoji: string;
+  label: string;
+  note?: string;
+}): Promise<PartnerHome> {
+  const response = await apiClient.put(apiContract.couples.mood.path, input);
+  return withAbsoluteHome(readPartnerHome(readSuccessData(response.data)));
+}

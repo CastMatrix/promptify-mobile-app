@@ -1,6 +1,7 @@
 import { isRecord } from '../../../core/api/envelope';
 import { ApiContractError } from '../../../core/errors/AppError';
 import type {
+  MoodState,
   PartnerHome,
   PlaybackState,
   RecordReveal,
@@ -160,12 +161,25 @@ export function readUploadTicket(value: unknown): UploadTicket {
   };
 }
 
+function moodState(value: unknown): MoodState | null {
+  if (!isRecord(value)) {
+    return null;
+  }
+  const emoji = optionalText(value.emoji);
+  const label = optionalText(value.label);
+  if (!emoji || !label) {
+    return null;
+  }
+  return { emoji, label, note: optionalText(value.note) };
+}
+
 export function readPartnerHome(value: unknown): PartnerHome {
   if (!isRecord(value)) {
     fail('home');
   }
   const partner = isRecord(value.partner) ? value.partner : null;
   const you = isRecord(value.you) ? value.you : null;
+  const moods = isRecord(value.moods) ? value.moods : null;
   return {
     status:
       value.status === 'linked'
@@ -179,5 +193,9 @@ export function readPartnerHome(value: unknown): PartnerHome {
     youAvatarUrl: you ? optionalText(you.avatarUrl) : null,
     partnerName: partner ? optionalText(partner.name) : null,
     partnerAvatarUrl: partner ? optionalText(partner.avatarUrl) : null,
+    moods: {
+      yours: moods ? moodState(moods.yours) : null,
+      partner: moods ? moodState(moods.partner) : null,
+    },
   };
 }

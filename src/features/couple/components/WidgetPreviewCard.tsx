@@ -1,4 +1,4 @@
-import { Animated, ScrollView, View } from 'react-native';
+import { Animated, Image, ScrollView, View } from 'react-native';
 import { useEffect, useRef } from 'react';
 
 import { useTheme } from '../../../design-system/themes/ThemeContext';
@@ -16,6 +16,8 @@ import { VoiceStickerPill } from './VoiceStickerPill';
 interface WidgetPreviewCardProps {
   strokes: Stroke[];
   snap: SnapPreset | null;
+  /** Signed URL of the partner's latest snap photo, shown instead of the preset label. */
+  photoUrl?: string | null;
   moodLabel?: string | null;
   height: number;
   caption?: string;
@@ -25,6 +27,7 @@ interface WidgetPreviewCardProps {
 export function WidgetPreviewCard({
   strokes,
   snap,
+  photoUrl,
   moodLabel,
   height,
   caption,
@@ -90,7 +93,7 @@ export function WidgetPreviewCard({
       ? '☀️ Good morning'
       : null;
   const ripple = useRef(new Animated.Value(0)).current;
-  const showSnap = Boolean(snap) && strokes.length === 0;
+  const showSnap = !photoUrl && Boolean(snap) && strokes.length === 0;
 
   useEffect(() => {
     if (!incoming || reducedMotion) {
@@ -168,7 +171,13 @@ export function WidgetPreviewCard({
               }),
         }}
       >
-        {showSnap && snap ? (
+        {photoUrl ? (
+          <Image
+            source={{ uri: photoUrl }}
+            style={{ flex: 1 }}
+            resizeMode="cover"
+          />
+        ) : showSnap && snap ? (
           <View
             style={{
               flex: 1,

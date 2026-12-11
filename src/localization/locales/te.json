@@ -1,1 +1,1171 @@
-{}
+{
+  "common": {
+    "cancel": "రద్దు చేయండి",
+    "confirm": "నిర్ధారించండి",
+    "delete": "తొలగించండి",
+    "edit": "సవరించండి",
+    "save": "సేవ్ చేయండి",
+    "done": "పూర్తయింది",
+    "back": "వెనక్కి",
+    "close": "మూసివేయండి",
+    "retry": "మళ్లీ ప్రయత్నించండి",
+    "loading": "లోడ్ అవుతోంది…",
+    "send": "పంపండి",
+    "title": "శీర్షిక",
+    "note": "గమనిక",
+    "goBack": "వెనక్కి వెళ్లండి"
+  },
+  "errors": {
+    "generic": "ఏదో తప్పు జరిగింది. మళ్లీ ప్రయత్నించండి.",
+    "moodUpdateFailed": "మీ మూడ్‌ను నవీకరించలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.",
+    "doodleSendFailed": "మీ డూడిల్‌ను పంపలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.",
+    "snapSendFailed": "మీ ఫోటోను పంపలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.",
+    "snapPhotoFailed": "ఆ ఫోటోను జోడించలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.",
+    "reactionFailed": "మీ ప్రతిస్పందనను సేవ్ చేయలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.",
+    "network": "కనెక్షన్ లేదు. మీ ఇంటర్నెట్ తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
+    "server": "సర్వర్ స్పందించడానికి చాలా సమయం పట్టింది. మళ్లీ ప్రయత్నించండి.",
+    "unauthorized": "మీ సెషన్ గడువు ముగిసింది. మళ్లీ సైన్ ఇన్ చేయండి.",
+    "validation": "హైలైట్ చేసిన ఫీల్డ్‌లను తనిఖీ చేయండి.",
+    "notFound": "అది కనుగొనలేకపోయాము.",
+    "conflict": "అది ఇప్పటికే నవీకరించబడింది. రిఫ్రెష్ చేసి మళ్లీ ప్రయత్నించండి.",
+    "timeout": "అది చాలా సమయం తీసుకుంది. మళ్లీ ప్రయత్నించండి.",
+    "storage": "ఈ పరికరంలో ఏదో తప్పు జరిగింది.",
+    "configuration": "ఈ పరికరంలో Promptify తప్పుగా కాన్ఫిగర్ చేయబడింది.",
+    "boundaryTitle": "ఏదో తప్పు జరిగింది",
+    "boundaryMessage": "స్క్రీన్ చూపించలేకపోయాము. ఈ వీక్షణను పునఃప్రారంభించి మళ్లీ ప్రయత్నించండి.",
+    "boundaryAction": "మళ్లీ ప్రయత్నించండి",
+    "spotifyLink": "Spotifyని కనెక్ట్ చేసి, మళ్లీ ఆర్మ్‌ను దించండి.",
+    "spotifyUnavailable": "Spotify ఈ పాటను ప్లే చేయలేకపోయింది.",
+    "maintenanceTitle": "నిర్వహణ",
+    "maintenanceBody": "Promptify తాత్కాలికంగా అందుబాటులో లేదు.",
+    "updateRequiredTitle": "అప్‌డేట్ అవసరం",
+    "updateRequiredBody": "కొనసాగించడానికి Promptify యొక్క తాజా వెర్షన్‌ను ఇన్‌స్టాల్ చేయండి."
+  },
+  "tabs": {
+    "today": "ఈరోజు",
+    "mixtape": "మిక్స్‌టేప్",
+    "vault": "వాల్ట్",
+    "play": "ఆడండి",
+    "settings": "సెట్టింగ్‌లు"
+  },
+  "auth": {
+    "tagline": "మీ ఉమ్మడి ఇంటిని తెరవడానికి సైన్ ఇన్ చేయండి.",
+    "email": "ఇమెయిల్",
+    "password": "పాస్‌వర్డ్",
+    "name": "పేరు",
+    "signIn": "సైన్ ఇన్",
+    "createAccount": "ఖాతా సృష్టించండి",
+    "createAnAccount": "ఖాతాని సృష్టించండి",
+    "alreadyHaveAccount": "నాకు ఇప్పటికే ఖాతా ఉంది",
+    "show": "చూపించండి",
+    "hide": "దాచండి",
+    "showPassword": "పాస్‌వర్డ్ చూపించండి",
+    "hidePassword": "పాస్‌వర్డ్ దాచండి"
+  },
+  "validation": {
+    "emailInvalid": "చెల్లుబాటు అయ్యే ఇమెయిల్ చిరునామాను నమోదు చేయండి.",
+    "passwordRequired": "మీ పాస్‌వర్డ్ నమోదు చేయండి.",
+    "passwordTooShort": "కనీసం 12 అక్షరాలను ఉపయోగించండి.",
+    "passwordLowercase": "ఒక చిన్న అక్షరాన్ని చేర్చండి.",
+    "passwordUppercase": "ఒక పెద్ద అక్షరాన్ని చేర్చండి.",
+    "passwordNumber": "ఒక సంఖ్యను చేర్చండి.",
+    "passwordSymbol": "ఒక గుర్తును చేర్చండి.",
+    "nameRequired": "మీ పేరు నమోదు చేయండి."
+  },
+  "onboarding": {
+    "kicker": "ఉమ్మడి ఇల్లు",
+    "linkedTitle": "మీరు లింక్ అయ్యారు",
+    "linkedBody": "మీ వాయిస్ రికార్డులతో మీ ఉమ్మడి ఇంటిని తెరుస్తోంది.",
+    "pendingTitle": "మీ భాగస్వామిని ఆహ్వానించండి",
+    "pendingBody": "మీ భాగస్వామి ఈ ఇంటిలో చేరడానికి మీ కోడ్‌ను పంచుకోండి. మీ వినైల్ రికార్డులు మీ ఇద్దరి టర్న్‌టేబుల్‌ల మధ్య ప్రయాణిస్తాయి.",
+    "defaultTitle": "మీ ఉమ్మడి ఇంటిని లింక్ చేయండి",
+    "defaultBody": "మీ ఉమ్మడి ఇంటిని తెరవడానికి మరియు వినైల్‌పై నొక్కిన వాయిస్ రికార్డులను ఒకరికొకరు పంపడానికి మీ భాగస్వామితో జత చేయండి.",
+    "loadError": "మీ ఇంటిని లోడ్ చేయలేకపోయాము. మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
+    "checking": "మీ ఇంటిని తనిఖీ చేస్తోంది…",
+    "tryAgain": "మళ్లీ ప్రయత్నించండి",
+    "pairFirst": "వాయిస్ రికార్డులకు మీ ఉమ్మడి ఇల్లు అవసరం, కాబట్టి ముందు జత చేయడం.",
+    "footer": "మీ భాగస్వామి వారి స్వంత ఖాతాతో సైన్ ఇన్ చేసి, మీ కోడ్‌తో చేరుతారు."
+  },
+  "partnerLink": {
+    "inviteShareMessage": "{{code}} కోడ్‌తో నా Promptify ఇంటిలో చేరండి. మీరు లోపలికి వచ్చాక, వినైల్‌పై నొక్కిన వాయిస్ రికార్డులను మనం ఒకరికొకరు పంపవచ్చు.",
+    "linkedTitle": "మీ ఇల్లు లింక్ అయింది",
+    "linkedBodyWithName": "మీరు మరియు {{partner}} ఇప్పుడు ఒక ఇంటిని పంచుకుంటున్నారు. మీరు పంపే వాయిస్ రికార్డులు నేరుగా ఒకరి టర్న్‌టేబుల్‌కు వెళ్తాయి.",
+    "linkedBody": "మీరు పంపే వాయిస్ రికార్డులు నేరుగా ఒకరి టర్న్‌టేబుల్‌కు వెళ్తాయి.",
+    "shareTitle": "ఈ కోడ్‌ను మీ భాగస్వామితో పంచుకోండి",
+    "waitingCode": "మీ భాగస్వామి కోసం వేచి ఉంది",
+    "shareHint": "మీ భాగస్వామి Promptify తెరిచి, “నాకు కోడ్ ఉంది”ని ఎంచుకుని, దానిని నమోదు చేస్తారు. వారు చేరిన క్షణం ఈ స్క్రీన్ స్వయంగా మీ ఉమ్మడి ఇంటిలోకి మారుతుంది.",
+    "shareCode": "ఆహ్వాన కోడ్‌ను పంచుకోండి",
+    "whatsapp": "WhatsAppలో పంపండి",
+    "waitingJoin": "మీ భాగస్వామి చేరడానికి వేచి ఉంది…",
+    "checkAgain": "మళ్లీ తనిఖీ చేయండి",
+    "startTitle": "మీ ఉమ్మడి ఇంటిని ప్రారంభించండి",
+    "startBody": "ఇంటిని సృష్టించి దాని కోడ్‌ను పంచుకోండి, లేదా మీ భాగస్వామి పంపిన కోడ్‌ను నమోదు చేయండి. లింక్ అయిన తర్వాత, మీ ఉమ్మడి ఇల్లు తెరుచుకుంటుంది మరియు వాయిస్ రికార్డులు మీ ఇద్దరి టర్న్‌టేబుల్‌ల మధ్య ప్రయాణించగలవు.",
+    "createHome": "ఇంటిని సృష్టించండి",
+    "createFailed": "అది పనిచేయలేదు. మళ్లీ ప్రయత్నించండి.",
+    "alreadyHaveCode": "ఇప్పటికే కోడ్ ఉందా?",
+    "partnerCode": "భాగస్వామి కోడ్",
+    "codeHelper": "మూడు అక్షరాలు, ఒక డాష్, ఆపై మరో మూడు. ఉదాహరణకు K7P-92X.",
+    "joinHome": "ఇంటిలో చేరండి"
+  },
+  "chat": {
+    "online": "ఆన్‌లైన్‌లో ఉన్నారు",
+    "offline": "ఆఫ్‌లైన్",
+    "typing": "టైప్ చేస్తోంది…",
+    "emptyTitle": "{{name}}కు హలో చెప్పండి",
+    "emptyBody": "ఇక్కడి సందేశాలు మీ ఇద్దరి మధ్య మాత్రమే.",
+    "placeholder": "సందేశం",
+    "inputLabel": "సందేశం",
+    "sendLabel": "సందేశం పంపండి",
+    "saveEditLabel": "సవరణను సేవ్ చేయండి",
+    "deletedMessage": "ఈ సందేశం తొలగించబడింది",
+    "edited": "సవరించబడింది",
+    "failedRetry": "విఫలమైంది · మళ్లీ ప్రయత్నించడానికి తాకండి",
+    "sendFailed": "సందేశం పంపడం విఫలమైంది. మళ్లీ ప్రయత్నించడానికి దానిని తాకండి.",
+    "editFailed": "మీ సవరణను సేవ్ చేయలేకపోయాము.",
+    "deleteFailed": "ఈ సందేశాన్ని తొలగించలేకపోయాము.",
+    "optionsTitle": "సందేశ ఎంపికలు",
+    "editMessage": "సందేశాన్ని సవరించండి",
+    "deleteMessage": "సందేశాన్ని తొలగించండి",
+    "deleteConfirmTitle": "ఈ సందేశాన్ని తొలగించాలా?",
+    "deleteConfirmBody": "అది మీ ఇద్దరికి తొలగించబడుతుంది మరియు తొలగించిన ప్లేస్‌హోల్డర్‌తో భర్తీ చేయబడుతుంది.",
+    "editingMessage": "సందేశాన్ని సవరిస్తోంది",
+    "cancelEditing": "సవరణను రద్దు చేయండి",
+    "youSaid": "మీరు అన్నారు: {{body}}",
+    "partnerSaid": "{{name}} అన్నారు: {{body}}",
+    "deletedLabel": "తొలగించిన సందేశం",
+    "fabLabel": "చాట్",
+    "unreadLabel_one": "{{count}} చదవని సందేశం",
+    "unreadLabel_other": "{{count}} చదవని సందేశాలు",
+    "fabHint": "చాట్ తెరవడానికి తాకండి. బటన్‌ను స్క్రీన్‌లో ఎక్కడికైనా తరలించడానికి లాగండి.",
+    "backLabel": "వెనక్కి"
+  },
+  "settings": {
+    "language": "భాష",
+    "languageSystem": "సిస్టమ్ డిఫాల్ట్",
+    "languageUpdated": "భాష నవీకరించబడింది",
+    "languageTitle": "భాషను ఎంచుకోండి",
+    "thisPhone": "ఈ ఫోన్",
+    "title": "సెట్టింగ్‌లు",
+    "tapPhotoCaption": "మార్చడానికి మీ ఫోటోను తాకండి. {{partner}} ఫోటో వారిదే.",
+    "onlyPartnerPhoto": "{{partner}} మాత్రమే ఆ ఫోటోను మార్చగలరు.",
+    "removePhoto": "ఫోటోను తీసివేయండి",
+    "signedInAs": "దీనిగా సైన్ ఇన్ అయ్యారు",
+    "noRole": "పాత్ర లేదు",
+    "accountNotLoaded": "ఖాతా వివరాలు ఇంకా సర్వర్ నుండి లోడ్ కాలేదు.",
+    "photoStillLoading": "మీ ప్రొఫైల్ ఇంకా లోడ్ అవుతోంది. కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.",
+    "photoUpdated": "మీ ఫోటో నవీకరించబడింది.",
+    "photoUpdateFailed": "మీ ఫోటోను నవీకరించలేకపోయాము. మళ్లీ ప్రయత్నించండి.",
+    "photoRemoved": "మీ ఫోటో తీసివేయబడింది.",
+    "photoRemoveFailed": "మీ ఫోటోను తీసివేయలేకపోయాము. మళ్లీ ప్రయత్నించండి.",
+    "unlinkTitle": "{{partner}} నుండి అన్‌లింక్ చేయాలా?",
+    "unlinkMessage": "మీ ఉమ్మడి ఇల్లు రెండు ఫోన్‌లలో వెంటనే మూసివేయబడుతుంది. స్థాన భాగస్వామ్యం ఆగిపోతుంది, మీ ఉమ్మడి రికార్డులు, జ్ఞాపకాలు మరియు ప్రశ్న చరిత్ర తొలగించబడతాయి. దీనిని రద్దు చేయలేరు.",
+    "unlinkAction": "అన్‌లింక్ చేయండి",
+    "unlinkedToast": "మీరు అన్‌లింక్ అయ్యారు. మీరు సిద్ధమైనప్పుడు కొత్త ఇంటిని సృష్టించండి.",
+    "unlinkFailed": "అన్‌లింక్ పూర్తి కాలేదు. మళ్లీ ప్రయత్నించండి.",
+    "signOutTitle": "సైన్ అవుట్ చేయాలా?",
+    "signOutMessage": "మీరు ఎప్పుడైనా మళ్లీ సైన్ ఇన్ చేయవచ్చు.",
+    "signOutEverywhereTitle": "అన్నిచోట్లా సైన్ అవుట్ చేయాలా?",
+    "signOutEverywhereMessage": "సైన్ ఇన్ అయిన ప్రతి పరికరం వెంటనే సైన్ అవుట్ అవుతుంది.",
+    "signOut": "సైన్ అవుట్",
+    "signOutEverywhere": "అన్నిచోట్లా సైన్ అవుట్",
+    "locationTitle": "స్థానం",
+    "shareMyLocation": "నా స్థానాన్ని పంచుకోండి",
+    "locationOff": "స్థాన భాగస్వామ్యం ఆఫ్‌లో ఉంది.",
+    "locationOffLocal": "ఈ ఫోన్‌లో స్థాన భాగస్వామ్యం ఆఫ్‌లో ఉంది.",
+    "locationBuildUpdate": "స్థానాన్ని పంచుకోవడానికి యాప్ బిల్డ్‌ను నవీకరించండి.",
+    "locationPermissionOffSettings": "సిస్టమ్ సెట్టింగ్‌లలో స్థాన యాక్సెస్ ఆఫ్‌లో ఉంది. అక్కడ దానిని ఆన్ చేసి, భాగస్వామ్యాన్ని ఆన్ చేయండి.",
+    "locationPermissionAsk": "మీ దూరాన్ని పంచుకోవడానికి స్థాన యాక్సెస్‌ను అనుమతించండి.",
+    "locationOn": "స్థాన భాగస్వామ్యం ఆన్‌లో ఉంది.",
+    "locationLastKnown": "చివరిగా తెలిసినది",
+    "locationPartnerIn": "{{partner}} {{city}}లో ఉన్నారు",
+    "locationUpdated": "{{time}} నవీకరించబడింది",
+    "locationWaitingForPartner": "{{partner}} తమ స్థానాన్ని పంచుకునేందుకు వేచి ఉంది.",
+    "locationPartnerSharing": "{{partner}} పంచుకుంటున్నారు. దూరాన్ని చూడటానికి దీనిని ఆన్ చేయండి.",
+    "locationAccessOff": "స్థాన యాక్సెస్ ఆఫ్‌లో ఉంది. మీ దూరాన్ని పంచుకోవడానికి సిస్టమ్ సెట్టింగ్‌లలో దానిని ఆన్ చేయండి.",
+    "locationIdle": "ఇది ఆన్‌లో ఉన్నప్పుడు మీ భాగస్వామి మీ మధ్య దూరాన్ని చూస్తారు.",
+    "distanceUnit": "కి.మీ",
+    "appearance": "రూపు",
+    "appearanceSystem": "సిస్టమ్ సెట్టింగ్‌ను ఉపయోగించండి",
+    "appearanceLight": "లైట్",
+    "appearanceDark": "డార్క్",
+    "widgetTitle": "విడ్జెట్",
+    "widgetThemes": "విడ్జెట్ థీమ్‌లు",
+    "widgetStack": "విడ్జెట్ స్టాక్",
+    "accountTitle": "ఖాతా",
+    "unlinkFrom": "{{partner}} నుండి అన్‌లింక్ చేయండి"
+  },
+  "today": {
+    "togetherNow": "ఇప్పుడు కలిసి ఉన్నారు",
+    "locating": "గుర్తిస్తోంది…",
+    "partnerLocationOff": "భాగస్వామి స్థానం ఆఫ్",
+    "kmApart": "{{value}} కి.మీ దూరంలో",
+    "drawBeforeSending": "పంపే ముందు ఒక గీత గీయండి.",
+    "snapBeforeSending": "పంపే ముందు ఒక ఫోటో తీయండి.",
+    "snapFor": "{{partner}} కోసం ఫోటో",
+    "sentToHome": "{{partner}} హోమ్ స్క్రీన్‌కు పంపబడింది",
+    "reactionSent": "{{emoji}} పంపబడింది",
+    "doodleFor": "{{partner}} కోసం గీత",
+    "partnerOnlineLabel": "భాగస్వామి ఆన్‌లైన్‌లో ఉన్నారు",
+    "partnerOfflineLabel": "భాగస్వామి ఆఫ్‌లైన్‌లో ఉన్నారు",
+    "openWidgetLabel": "విడ్జెట్ తెరవండి",
+    "closeWidgetLabel": "విడ్జెట్ మూసివేయండి",
+    "widgetButton": "విడ్జెట్",
+    "fromPartner": "{{partner}} నుండి",
+    "microNoteLabel": "చిన్న గమనిక",
+    "microNotePlaceholder": "ఒక చిన్న గమనిక, 40 అక్షరాలు",
+    "sendToHomeScreen": "{{partner}} హోమ్ స్క్రీన్‌కు పంపండి",
+    "widgetCaption": "ఫోన్ హోమ్ స్క్రీన్‌ను ఎక్కువసేపు నొక్కి, ఆపై Widgets, ఆపై Promptify",
+    "lastKnownFrom": "{{partner}} నుండి చివరిగా తెలిసినది",
+    "partnerInCity": "{{partner}} {{city}}లో ఉన్నారు",
+    "partnerLastLocation": "{{partner}} చివరి స్థానం",
+    "updatedSuffix": "{{time}} నవీకరించబడింది"
+  },
+  "weather": {
+    "feelsLike": "{{value}}°గా అనిపిస్తోంది",
+    "wherePartner": "{{partner}} ఎక్కడ ఉన్నారో",
+    "partnerWeatherTitle": "{{partner}} వాతావరణం · {{city}}",
+    "preview": "ప్రివ్యూ",
+    "previewingA11y": "{{city}}లో {{partner}} చోట {{condition}} ప్రివ్యూ చేస్తోంది. తదుపరి ఆకాశాన్ని చూపించండి.",
+    "liveA11y": "{{city}}లో {{partner}} వాతావరణం {{condition}}, {{temperature}} డిగ్రీలు. తదుపరి ఆకాశాన్ని చూపించండి.",
+    "legacyA11y": "{{city}}లో {{partner}} వాతావరణం, {{condition}}. అక్కడ తదుపరి ఆకాశాన్ని చూపించండి.",
+    "moonLine": "చంద్రుడు · {{phase}} · {{percent}}% వెలిగింది",
+    "conditions": {
+      "clear-day": "ఎండగా ఉంది",
+      "clear-night": "స్పష్టమైన రాత్రి",
+      "mostly-clear-day": "ఎక్కువగా ఎండగా",
+      "mostly-clear-night": "ఎక్కువగా స్పష్టం",
+      "partly-cloudy-day": "పాక్షికంగా మబ్బులు, పగలు",
+      "partly-cloudy-night": "పాక్షికంగా మబ్బులు, రాత్రి",
+      "mostly-cloudy-day": "ఎక్కువగా మబ్బులు, పగలు",
+      "mostly-cloudy-night": "ఎక్కువగా మబ్బులు, రాత్రి",
+      "cloudy-day": "మబ్బుగా, పగలు",
+      "cloudy-night": "మబ్బు రాత్రి",
+      "overcast-day": "మసకగా, పగలు",
+      "overcast-night": "మసకగా, రాత్రి",
+      "drizzle": "చినుకులు",
+      "freezing-drizzle": "ఘనీభవించే చినుకులు",
+      "light-rain": "తేలికపాటి వర్షం",
+      "rain": "మితమైన వర్షం",
+      "heavy-rain": "భారీ వర్షం",
+      "freezing-rain": "ఘనీభవించే వర్షం",
+      "rain-showers": "వర్షపు జల్లులు",
+      "heavy-rain-showers": "భారీ వర్షపు జల్లులు",
+      "thunderstorm": "ఉరుములతో కూడిన తుఫాను",
+      "thunderstorm-rain": "వర్షంతో ఉరుముల తుఫాను",
+      "heavy-thunderstorm": "భారీ ఉరుముల తుఫాను",
+      "thunderstorm-hail": "వడగళ్లతో ఉరుముల తుఫాను",
+      "lightning": "మెరుపు",
+      "light-snow": "తేలికపాటి మంచు",
+      "snow": "మితమైన మంచు",
+      "heavy-snow": "భారీ మంచు",
+      "snow-showers": "మంచు జల్లులు",
+      "sleet": "మంచువాన",
+      "ice-pellets": "మంచు గులకరాళ్లు",
+      "blowing-snow": "వీస్తున్న మంచు",
+      "hail": "వడగళ్లు",
+      "fog": "పొగమంచు",
+      "freezing-fog": "ఘనీభవించే పొగమంచు",
+      "mist": "పొగమంచు తేలికది",
+      "haze": "మసక",
+      "windy": "గాలిగా ఉంది",
+      "dust-storm": "దుమ్ము తుఫాను",
+      "sandstorm": "ఇసుక తుఫాను",
+      "smoke": "పొగ",
+      "tornado": "సుడిగాలి",
+      "tropical-storm": "ఉష్ణమండల తుఫాను",
+      "cyclone": "చక్రవాతం",
+      "hurricane": "హరికేన్",
+      "flood": "వరద",
+      "extreme-heat": "అత్యంత వేడి",
+      "extreme-cold": "అత్యంత చలి",
+      "sunrise": "సూర్యోదయం",
+      "sunset": "సూర్యాస్తమయం"
+    },
+    "legacy": {
+      "CLEAR": "స్పష్టం",
+      "MOSTLY_CLEAR": "ఎక్కువగా స్పష్టం",
+      "PARTLY_CLOUDY": "పాక్షికంగా మబ్బులు",
+      "MOSTLY_CLOUDY": "ఎక్కువగా మబ్బులు",
+      "CLOUDY": "మబ్బుగా ఉంది",
+      "LIGHT_RAIN": "తేలికపాటి వర్షం",
+      "RAIN": "మితమైన వర్షం",
+      "HEAVY_RAIN": "భారీ వర్షం",
+      "RAIN_SHOWERS": "వర్షపు జల్లులు",
+      "HEAVY_RAIN_SHOWERS": "భారీ వర్షపు జల్లులు",
+      "THUNDERSTORM": "ఉరుముల తుఫాను",
+      "HEAVY_THUNDERSTORM": "భారీ ఉరుముల తుఫాను",
+      "SNOW": "మంచు",
+      "HAIL": "వడగళ్లు",
+      "FOG": "పొగమంచు",
+      "WINDY": "గాలిగా ఉంది"
+    },
+    "moon": {
+      "newMoon": "అమావాస్య",
+      "waxingCrescent": "వర్ధమాన చంద్రుడు",
+      "firstQuarter": "మొదటి పాదం",
+      "waxingGibbous": "పెరుగుతున్న గిబ్బస్",
+      "fullMoon": "పౌర్ణమి",
+      "waningGibbous": "తగ్గుతున్న గిబ్బస్",
+      "lastQuarter": "చివరి పాదం",
+      "waningCrescent": "క్షీణిస్తున్న చంద్రుడు"
+    },
+    "moonNamed": "చంద్రుడు · {{phase}}"
+  },
+  "haptics": {
+    "title": "మిమ్మల్ని తలచుకుంటోంది",
+    "tapTitle": "హాప్టిక్ తాడనం",
+    "simulate": "వచ్చే పల్స్‌ను అనుకరించండి",
+    "sentTo": "{{pattern}} {{partner}}కు పంపబడింది",
+    "willReach": "{{partner}} తిరిగి వచ్చినప్పుడు {{pattern}} చేరుతుంది",
+    "patterns": {
+      "heartbeat": {
+        "label": "హృదయ స్పందన",
+        "meaning": "నేను మిమ్మల్ని తలచుకుంటున్నాను."
+      },
+      "kiss": {
+        "label": "ముద్దు",
+        "meaning": "మీకు ముద్దు పంపుతున్నాను."
+      },
+      "hug": {
+        "label": "కౌగిలి",
+        "meaning": "నేను మిమ్మల్ని కౌగిలించుకుంటున్నట్లు ఊహించుకోండి."
+      },
+      "miss_you": {
+        "label": "మిమ్మల్ని మిస్ అవుతున్నాను",
+        "meaning": "మీరు ఇక్కడే ఉంటే బాగుండేదని నేను కోరుకుంటున్నాను."
+      },
+      "love_you": {
+        "label": "మిమ్మల్ని ప్రేమిస్తున్నాను",
+        "meaning": "నేను మిమ్మల్ని ప్రేమిస్తున్నాను."
+      },
+      "good_night": {
+        "label": "శుభరాత్రి",
+        "meaning": "బాగా నిద్రించండి. నేను ఇక్కడే ఉన్నాను."
+      },
+      "gentle_touch": {
+        "label": "మృదువైన స్పర్శ",
+        "meaning": "మీకు ఒక చిన్న స్పర్శను పంపుతున్నాను."
+      },
+      "reassurance": {
+        "label": "ధైర్యం",
+        "meaning": "మీరు సురక్షితంగా ఉన్నారు. నేను మీతో ఉన్నాను."
+      }
+    }
+  },
+  "mood": {
+    "missU": "మిమ్మల్ని మిస్ అవుతున్నాను",
+    "busy": "బిజీగా ఉన్నాను",
+    "sleepy": "నిద్ర వస్తోంది",
+    "eating": "తింటున్నాను"
+  },
+  "modes": {
+    "draw": "🎨 గీయండి",
+    "snap": "📷 ఫోటో",
+    "setMood": "😊 మూడ్ పెట్టండి"
+  },
+  "snapPresets": {
+    "window": "కిటికీ వెలుగు",
+    "coffee": "కాఫీ కప్పు",
+    "dusk": "సంధ్యా సమయంలో వీధి"
+  },
+  "vinyl": {
+    "kicker": "వాయిస్ రికార్డు",
+    "openingDraft": "మీ ముసాయిదాను తెరుస్తోంది",
+    "makeRecord": "ఒక రికార్డును రూపొందించండి",
+    "recordsFull": "మీరు {{max}} రికార్డుల గరిష్ఠ స్థాయికి చేరుకున్నారు. కొత్తది చేయడానికి ఒకదాన్ని తొలగించండి.",
+    "yourRecord": "మీ రికార్డు",
+    "unavailable": "ఈ రికార్డు ఇప్పుడు అందుబాటులో లేదు.",
+    "listUnavailable": "మీ రికార్డులు ఇప్పుడు అందుబాటులో లేవు.",
+    "sectionTitle": "వాయిస్ రికార్డులు",
+    "sectionSubtitle": "లేబుల్‌పై ఫోటోతో మరియు చివర్లో సర్ప్రైజ్‌తో వాయిస్ సందేశాన్ని వినైల్‌పై నొక్కి మీ భాగస్వామికి ఇవ్వండి.",
+    "boxReceived": "మీ కోసం",
+    "boxSent": "మీరు చేసినవి",
+    "emptyReceived": "మీ భాగస్వామి రికార్డులు ఇక్కడికి వస్తాయి.",
+    "emptySent": "మీరు చేసే రికార్డులు ఇక్కడ భద్రపరచబడతాయి.",
+    "madeByYou": "మీరు చేసినది",
+    "fromPartner": "{{name}} నుండి",
+    "yourPartner": "మీ భాగస్వామి",
+    "statusDraft": "ముసాయిదా",
+    "statusNew": "కొత్తది",
+    "statusPlayed": "ప్లే చేయబడింది",
+    "statusPlayedEnd": "చివరి వరకు ప్లే చేయబడింది",
+    "statusHeardEnd": "చివరి వరకు వినబడింది",
+    "statusSent": "పంపబడింది",
+    "trackCount_one": "{{count}} ట్రాక్",
+    "trackCount_other": "{{count}} ట్రాక్‌లు",
+    "editRecord": "{{title}}ను సవరించండి",
+    "labelHeading": "లేబుల్",
+    "recordName": "రికార్డు పేరు",
+    "recordNamePlaceholder": "నేను మిమ్మల్ని మిస్ అయినప్పుడు",
+    "labelText": "లేబుల్ వచనం",
+    "labelTextPlaceholder": "సుదీర్ఘ రాత్రుల కోసం",
+    "labelTextHelper": "ఫోటో లేనప్పుడు లేబుల్‌పై చూపబడుతుంది.",
+    "labelColour": "లేబుల్ రంగు",
+    "labelColourA11y": "లేబుల్ రంగు {{color}}",
+    "coverPhotoLabel": "లేబుల్ ఫోటో",
+    "coverPhotoHint": "రికార్డు మధ్యలో తిరుగుతుంది.",
+    "hiddenPhotoLabel": "దాచిన ఫోటో",
+    "hiddenPhotoHint": "సందేశంతో పాటు కనిపిస్తుంది.",
+    "saveLabel": "లేబుల్‌ను సేవ్ చేయండి",
+    "startRecord": "రికార్డును ప్రారంభించండి",
+    "tracksTitle": "ట్రాక్‌లు",
+    "sideLabel": "{{side}} వైపు",
+    "sideAEmpty": "మీ మొదటి సందేశం ఇక్కడికి వెళుతుంది.",
+    "sideBEmpty": "రెండవ వైపుకు చోటు ఉంది.",
+    "sideFull": "{{side}} వైపు నిండింది",
+    "remove": "తీసివేయండి",
+    "removeTrackTitle": "{{title}}ను తీసివేయండి",
+    "changePhoto": "{{label}}ను మార్చండి",
+    "addPhoto": "{{label}}ను చేర్చండి",
+    "removeVoiceTitle": "ఈ వాయిస్ సందేశాన్ని తీసివేయాలా?",
+    "removeVoiceBody": "“{{title}}” ఈ రికార్డు నుండి శాశ్వతంగా తీసివేయబడుతుంది.",
+    "removeVoiceBodyGeneric": "ఈ వాయిస్ సందేశం రికార్డు నుండి శాశ్వతంగా తీసివేయబడుతుంది.",
+    "surpriseSaved": "సర్ప్రైజ్ కవర్‌లో భద్రపరచబడింది.",
+    "onItsWay": "మీ రికార్డు మార్గంలో ఉంది.",
+    "saveFailed": "అది సేవ్ కాలేదు. మళ్లీ ప్రయత్నించండి.",
+    "throwDraftTitle": "ఈ ముసాయిదాను విస్మరించాలా?",
+    "throwRecordTitle": "ఈ రికార్డును విస్మరించాలా?",
+    "throwDraftBody": "ఈ ముసాయిదా మరియు దాని వాయిస్ సందేశాలు శాశ్వతంగా తొలగించబడతాయి.",
+    "throwSentBody": "మీ భాగస్వామి ఈ రికార్డును వెంటనే కోల్పోతారు. దీనిని రద్దు చేయలేరు.",
+    "throwAway": "విస్మరించండి",
+    "throwDraft": "ఈ ముసాయిదాను విస్మరించండి",
+    "throwRecord": "ఈ రికార్డును విస్మరించండి",
+    "surpriseHeading": "దాచిన సర్ప్రైజ్",
+    "surpriseCaption": "చివరి ట్రాక్ ప్లే పూర్తైనప్పుడు బహిర్గతమవుతుంది.",
+    "hiddenMessage": "దాచిన సందేశం",
+    "hiddenMessagePlaceholder": "మీ దిండు కింద చూడండి.",
+    "saveSurprise": "సర్ప్రైజ్‌ను సేవ్ చేయండి",
+    "playFirst": "ముందు వినండి",
+    "sendTo": "{{partner}}కు పంపండి",
+    "sentCaption": "మీ భాగస్వామి వద్ద ఈ రికార్డు ఉంది — కొత్త వాయిస్ సందేశాలు వెంటనే చేరుతాయి.",
+    "needTrackCaption": "ఈ రికార్డును పంపడానికి వాయిస్ సందేశాన్ని రికార్డ్ చేయండి.",
+    "readyCaption": "ఒకసారి పంపిన తర్వాత, మీరు ఎప్పుడైనా వాయిస్ సందేశాలను జోడించడం కొనసాగించవచ్చు.",
+    "linkFirstCaption": "మీ భాగస్వామి మీ ఇంటిలో చేరగానే పంపడం ప్రారంభమవుతుంది.",
+    "listeningTogether": "మీ భాగస్వామి మీతో కలిసి వింటున్నారు.",
+    "listenTogetherOn": "కలిసి వినడం ఆన్‌లో ఉంది. ఈ రికార్డును తెరిచిన క్షణం మీ భాగస్వామి చేరుతారు.",
+    "playingLocal": "ఈ ఫోన్‌లో ప్లే అవుతోంది. మీరు ఆన్‌లైన్‌కు తిరిగి వచ్చినప్పుడు కలిసి వినడం తీసుకుంటుంది.",
+    "sideEmpty": "{{side}} వైపు ఖాళీగా ఉంది.",
+    "playingCaption": "{{title}} · {{duration}}లో {{position}}",
+    "pausedCaption": "పాజ్ అయింది · {{title}} · {{position}}",
+    "dragHint": "ఆర్మ్‌ను రికార్డుపైకి లాగండి",
+    "endOfSideTitle": "అదే {{side}} వైపు.",
+    "endOfSideBody": "{{side}} వైపున మరింత ఉంది.",
+    "flipToSide": "{{side}} వైపుకు తిరగండి",
+    "draftPreview": "ముసాయిదా ప్రివ్యూ",
+    "recorderHeading": "వాయిస్ సందేశాన్ని రికార్డ్ చేయండి",
+    "bothSidesFull": "రెండు వైపులా నిండిపోయాయి. మరొకటి రికార్డ్ చేయడానికి ఒక ట్రాక్‌ను తీసివేయండి.",
+    "startRecording": "రికార్డింగ్ ప్రారంభించండి",
+    "stopRecording": "రికార్డింగ్ ఆపండి",
+    "recordingOf": "{{max}}లో {{elapsed}} రికార్డ్ చేస్తోంది",
+    "recorded": "{{duration}} రికార్డ్ అయింది",
+    "tapToRecord": "రికార్డింగ్ ప్రారంభించడానికి తాకండి",
+    "stopPreview": "ప్రివ్యూ ఆపండి",
+    "listenBack": "మళ్లీ వినండి",
+    "trackName": "ట్రాక్ పేరు",
+    "trackNamePlaceholder": "వాయిస్ సందేశం",
+    "defaultTrackTitle": "వాయిస్ సందేశం",
+    "pressOntoSide": "{{side}} వైపున నొక్కండి",
+    "tooShort": "కొంచెం ఎక్కువసేపు పట్టుకోండి. సందేశాలకు కనీసం ఒక సెకను అవసరం.",
+    "micBusy": "మైక్రోఫోన్ బిజీగా ఉంది. మళ్లీ ప్రయత్నించండి.",
+    "tonearm": "టోన్‌ఆర్మ్",
+    "tucked": "కవర్‌లో భద్రపరచబడింది",
+    "tuckedBy": "{{name}} కవర్‌లో భద్రపరిచారు",
+    "partnerDid": "మీ భాగస్వామి {{action}}.",
+    "partnerAction": {
+      "play": "సూదిని దించారు",
+      "pause": "రికార్డును పాజ్ చేశారు",
+      "resume": "రికార్డును మళ్లీ ప్రారంభించారు",
+      "seek": "సూదిని కదిలించారు",
+      "track": "ట్రాక్‌ను మార్చారు",
+      "side": "రికార్డును తిప్పారు",
+      "stop": "సూదిని ఎత్తారు"
+    },
+    "tonearmLiftHint": "సూదిని ఎత్తడానికి రెండుసార్లు తాకండి",
+    "tonearmDropHint": "సూదిని దించడానికి రెండుసార్లు తాకండి",
+    "sideCount": "{{side}} వైపు · {{max}}లో {{count}}",
+    "trackAdded": "{{side}} వైపున చేర్చబడింది"
+  },
+  "play": {
+    "kicker": "కలిసి చేయవలసిన విషయాలు",
+    "segments": {
+      "fun": "సరదా",
+      "dates": "డేట్‌లు",
+      "trip": "యాత్ర",
+      "sync": "సింక్",
+      "gifts": "బహుమతులు"
+    },
+    "tiles": {
+      "decide": {
+        "title": "నిర్ణయించండి",
+        "caption": "చక్రంపై పేర్లు"
+      },
+      "badges": {
+        "title": "బ్యాడ్జ్‌లు & డిన్నర్",
+        "caption": "అడ్డంగా పట్టుబడ్డారు మరియు కొవ్వొత్తి"
+      },
+      "walkie": {
+        "title": "వాకీ-టాకీ",
+        "caption": "మాట్లాడటానికి నొక్కి పట్టుకోండి"
+      },
+      "suitcase": {
+        "title": "సూట్‌కేస్ & కేర్",
+        "caption": "పెంపుడు జంతువును తిరిగి తీసుకురండి"
+      },
+      "splitSnap": {
+        "title": "స్ప్లిట్-స్నాప్",
+        "caption": "రెండు నిమిషాల విండో మరియు ఫాయిల్"
+      },
+      "telepathy": {
+        "title": "టెలిపతి",
+        "caption": "పది సెకన్ల మ్యాచ్"
+      },
+      "radar": {
+        "title": "రాడార్",
+        "caption": "దూరం మరియు సగం హృదయం"
+      },
+      "dateJar": {
+        "title": "డేట్ జార్",
+        "caption": "సినిమాలు, ఆహారం మరియు యాత్రలు"
+      },
+      "trivia": {
+        "title": "ట్రివియా",
+        "caption": "వారపు జంట క్విజ్"
+      },
+      "timeCapsules": {
+        "title": "టైమ్ క్యాప్సూల్‌లు",
+        "caption": "తర్వాత కోసం లేఖలు"
+      },
+      "specialMoment": {
+        "title": "ప్రత్యేక క్షణం",
+        "caption": "మీరు పంచుకున్న రోజును భద్రపరచండి"
+      },
+      "companion": {
+        "title": "తోడు",
+        "caption": "పెంపుడు జంతువును తనిఖీ చేయండి"
+      },
+      "flight": {
+        "title": "విమానం",
+        "caption": "విమాన కోడ్‌ను ట్రాక్ చేయండి"
+      },
+      "freeTime": {
+        "title": "ఖాళీ సమయం",
+        "caption": "సమయ మండలాల అంతటా అతివ్యాప్తి"
+      },
+      "watchParty": {
+        "title": "వాచ్ పార్టీ",
+        "caption": "ప్లే చేయడానికి కౌంట్‌డౌన్"
+      },
+      "qa": {
+        "title": "ప్రశ్నోత్తరాలు",
+        "caption": "ఇద్దరికీ ఈరోజు ప్రశ్న"
+      },
+      "coDraw": {
+        "title": "కో-డ్రా",
+        "caption": "ఒకే కాన్వాస్‌పై గీయండి"
+      },
+      "ambient": {
+        "title": "యాంబియంట్",
+        "caption": "బ్యాటరీ, అడుగులు, నిద్ర"
+      },
+      "haptics": {
+        "title": "హాప్టిక్స్",
+        "caption": "ఒక పల్స్ పంపండి"
+      },
+      "onThisDay": {
+        "title": "ఈరోజు",
+        "caption": "గత జ్ఞాపకాన్ని పిన్ చేయండి"
+      },
+      "moodWeather": {
+        "title": "మూడ్ వాతావరణం",
+        "caption": "విడ్జెట్ కోసం వాల్‌పేపర్"
+      },
+      "memoryMap": {
+        "title": "జ్ఞాపకాల మ్యాప్",
+        "caption": "మీ యాత్రల నుండి పిన్‌లు"
+      },
+      "wrapped": {
+        "title": "ర్యాప్",
+        "caption": "సంవత్సరం మరియు నెల సమీక్ష"
+      },
+      "keepsakeBook": {
+        "title": "కీప్‌సేక్ పుస్తకం",
+        "caption": "ముద్రిత పుస్తకాన్ని రిజర్వ్ చేయండి"
+      },
+      "wishlists": {
+        "title": "కోరికల జాబితాలు",
+        "caption": "సూచనలు మరియు స్పాయిలర్ షీల్డ్"
+      }
+    }
+  },
+  "features": {
+    "nowPlayingTitle": "మీ మిక్స్‌టేప్"
+  },
+  "viral": {
+    "badges": {
+      "scrolling": "45 నిమిషాలు రీల్స్ స్క్రోల్ చేస్తున్నారు 👀",
+      "coding": "VS Codeలో పనిచేస్తున్నారు 💻",
+      "late_night": "మళ్లీ తెల్లవారుజాము 2 గంటల వరకు మేల్కొని ఉన్నారు 🚨"
+    },
+    "weatherLook": {
+      "sunny_glow": "ఎండ మెరుపు",
+      "cozy_rain": "హాయిగా ఉండే వర్షం",
+      "late_neon": "అర్ధరాత్రి నియాన్",
+      "date_sparks": "డేట్ మెరుపులు"
+    }
+  },
+  "dateJar": {
+    "filters": {
+      "all": "అన్నీ",
+      "movie": "సినిమాలు",
+      "restaurant": "రెస్టారెంట్‌లు",
+      "trip": "యాత్రలు"
+    },
+    "addIdea": "ఒక ఆలోచనను చేర్చండి",
+    "newIdea": "కొత్త డేట్ ఆలోచన",
+    "itemMeta": "{{category}} · {{by}}"
+  },
+  "roulette": {
+    "frameTitle": "నిర్ణయ రౌలెట్",
+    "intro": "మీ స్వంత ఆలోచనలను మీరు చదవవచ్చు. స్పిన్ మీ భాగస్వామి దానిపై ఒకదాన్ని తాకే వరకు వారివి దాచబడి ఉంటాయి. స్పిన్ మరియు రీసెట్ రెండూ మరొక వ్యక్తి అంగీకరించే వరకు వేచి ఉంటాయి.",
+    "addOneMore": "మరో ఆలోచనను చేర్చండి",
+    "needsTwo": "ఎవరైనా స్పిన్ అడగడానికి ముందు చక్రానికి రెండు ఆలోచనలు అవసరం.",
+    "waitingFor": "{{partner}} కోసం వేచి ఉంది",
+    "accepts": "{{partner}} అంగీకరిస్తున్నారు",
+    "reset": "రీసెట్ చేయండి",
+    "askToSpin": "స్పిన్ చేయమని అడగండి",
+    "spinning": "తిరుగుతోంది…",
+    "askToReset": "రీసెట్ చేయమని అడగండి",
+    "spin": "స్పిన్ చేయండి",
+    "acceptedOn": "{{partner}} అంగీకరించారు. {{action}} ఆన్‌లో ఉంది.",
+    "askedLine": "{{askedBy}} {{action}} చేయమని అడిగారు. {{partner}} అంగీకరించాలి.",
+    "actionReset": "రీసెట్",
+    "actionSpin": "స్పిన్",
+    "winnerCaption": "{{label}} దీనిని రాశారు. మీ ఇద్దరూ దీనిని చదవవచ్చు.",
+    "hiddenFromYou": "మీకు దాచబడింది",
+    "onlyYouCaption": "{{name}} · మీరు మాత్రమే దీనిని చూడగలరు",
+    "bothSeeCaption": "{{name}} · మీ ఇద్దరూ దీనిని చూడవచ్చు",
+    "addIdea": "ఒక ఆలోచనను చేర్చండి",
+    "newIdeaModal": "కొత్త ఆలోచన",
+    "ideaField": "ఆలోచన",
+    "ideaHelper": "మీరు దీనిని చదవవచ్చు. స్పిన్ దానిపై పడే వరకు మీ భాగస్వామి చదవలేరు."
+  },
+  "trivia": {
+    "scoreTitle": "{{score}}% సింక్",
+    "progress": "వారం {{week}} · {{current}} / {{total}}",
+    "matchText": "మ్యాచ్. మీకు {{partner}} తెలుసు.",
+    "partnerAnswerText": "{{partner}} సమాధానం {{answer}}గా ఉంది.",
+    "hiddenAnswer": "దాచబడింది",
+    "thisWeek": "ఈ వారం",
+    "finishedText": "మీరు {{partner}} అలవాట్లు మరియు జ్ఞాపకాలలో {{score}}% మ్యాచ్ అయ్యారు.",
+    "playAgain": "మళ్లీ ఆడండి"
+  },
+  "capsule": {
+    "media": {
+      "letter": "లేఖ",
+      "photo": "ఫోటో",
+      "video": "వీడియో"
+    },
+    "unlocked": "అన్‌లాక్ చేయబడింది",
+    "unlocksIn": "{{days}} రోజుల్లో అన్‌లాక్ అవుతుంది • {{date}}",
+    "createTitle": "టైమ్ క్యాప్సూల్‌ను సృష్టించండి",
+    "unlockOccasion": "అన్‌లాక్ సందర్భం",
+    "occasions": {
+      "anniversary": "వార్షికోత్సవం",
+      "birthday": "పుట్టినరోజు",
+      "newYear": "కొత్త సంవత్సరం",
+      "nextVisit": "తదుపరి సందర్శన"
+    },
+    "mediaHeading": "మీడియా",
+    "sealIt": "దానిని సీల్ చేయండి",
+    "defaultPreview": "తర్వాత కోసం ఒక గమనిక.",
+    "revealFallback": "క్యాప్సూల్"
+  },
+  "specialMoment": {
+    "kicker": "భద్రపరచదగిన రోజు",
+    "occasions": {
+      "anniversary": "వార్షికోత్సవం",
+      "trip": "యాత్ర",
+      "first": "మొదటి",
+      "laugh": "నవ్వు",
+      "rain": "వర్షం",
+      "home": "ఇల్లు",
+      "birthday": "పుట్టినరోజు",
+      "night": "రాత్రి",
+      "us": "మేము"
+    },
+    "staysInVault": "ఇది మీ కోసం మరియు {{partner}} కోసం వాల్ట్‌లో ఉంటుంది.",
+    "savedToast": "మీ కోసం మరియు {{partner}} కోసం భద్రపరచబడింది",
+    "nameField": "పేరు",
+    "nameHelper": "మీరు ఎంచుకున్న గుర్తును ఉపయోగించడానికి దీనిని ఖాళీగా వదిలివేయండి.",
+    "whatHappened": "ఏమి జరిగింది",
+    "notePlaceholder": "మీరు మళ్లీ చదవాలనుకునే కొన్ని పంక్తులు",
+    "whenField": "ఎప్పుడు",
+    "saveMoment": "ఈ క్షణాన్ని భద్రపరచండి",
+    "alreadyKept": "ఇప్పటికే భద్రపరచబడింది"
+  },
+  "wishlist": {
+    "shieldLabel": "స్పాయిలర్ షీల్డ్",
+    "shieldCaption": "పుట్టినరోజు బహుమతి సర్ప్రైజ్‌గా ఉండేలా {{partner}} మీ కోసం వదిలిన సూచనలను షీల్డ్ దాచుతుంది.",
+    "ideasToGift": "బహుమతి ఇవ్వడానికి ఆలోచనలు",
+    "myHints": "నా సూచనలు",
+    "hiddenSurprise": "దాచిన సర్ప్రైజ్",
+    "claimedSecret": "క్లైమ్ చేయబడింది (రహస్యం)",
+    "addHint": "ఒక సూచనను చేర్చండి",
+    "linkHintField": "లింక్ లేదా స్టోర్ సూచన",
+    "sizeField": "పరిమాణం లేదా వేరియంట్",
+    "sizePlaceholder": "పరిమాణం M",
+    "occasions": {
+      "birthday": "పుట్టినరోజు",
+      "anniversary": "వార్షికోత్సవం",
+      "justBecause": "ఊరికే అనిపించింది కాబట్టి"
+    },
+    "noNote": "గమనిక లేదు"
+  },
+  "vault": {
+    "kicker": "మీ ఇద్దరి కోసం భద్రపరచబడింది",
+    "togetherDays": "❤️ {{days}} రోజులు",
+    "nextTogether": "తదుపరి కలిసి ఉండే సమయం",
+    "editDate": "తేదీని సవరించండి",
+    "addMilestone": "+ మైలురాయిని చేర్చండి",
+    "saveMomentButton": "ప్రత్యేక క్షణాన్ని భద్రపరచండి",
+    "memoriesTitle": "జ్ఞాపకాలు",
+    "filters": {
+      "all": "అన్నీ",
+      "doodle": "గీతలు",
+      "snap": "ఫోటోలు",
+      "qa": "ప్రశ్నోత్తరాలు",
+      "moment": "క్షణాలు"
+    },
+    "nothingHere": "ఈ ఫిల్టర్‌లో ఏమీ లేదు",
+    "emptyMoment": "ప్రత్యేక క్షణాన్ని భద్రపరచండి, అది ఇక్కడే ఉంటుంది.",
+    "emptyDefault": "ఈరోజు నుండి ఒక గీత, ఫోటో లేదా సమాధానాన్ని పంపండి.",
+    "loading": "మీ జ్ఞాపకాలు లోడ్ అవుతున్నాయి…",
+    "loadFailed": "మీ జ్ఞాపకాలను లోడ్ చేయలేకపోయాము. మళ్లీ ప్రయత్నించడానికి Vaultను మళ్లీ తెరవండి.",
+    "editMeetupTitle": "కలయికను సవరించండి",
+    "dateField": "తేదీ",
+    "addMilestoneTitle": "మైలురాయిని చేర్చండి",
+    "nameField": "పేరు",
+    "milestonePlaceholder": "మొదటి సందర్శన",
+    "addButton": "చేర్చండి",
+    "todayLine": "ఈరోజు · {{when}}",
+    "countDays": "రోజులు",
+    "countHours": "గంటలు",
+    "countMinutes": "నిమిషాలు",
+    "moodKind": "మూడ్",
+    "reactionA11y": "ప్రతిచర్య {{emoji}}"
+  },
+  "memoryMap": {
+    "filters": {
+      "all": "అన్నీ",
+      "meetup": "కలయికలు",
+      "snap": "ఫోటోలు"
+    },
+    "allCities": "అన్ని నగరాలు",
+    "kindMeetup": "కలయిక",
+    "kindSnap": "ఫోటో",
+    "noPins": "ఈ ఫిల్టర్‌లో పిన్‌లు లేవు."
+  },
+  "keepsake": {
+    "formats": {
+      "hardcover": "హార్డ్‌కవర్ 8x8",
+      "softcover": "సాఫ్ట్‌కవర్ మినీ"
+    },
+    "coverMeta": "{{count}} జ్ఞాపకాలు · {{pages}} పేజీలు",
+    "formatHeading": "ఫార్మాట్",
+    "countsHeading": "ఎంచుకున్న జ్ఞాపకాల నుండి పేజీలు",
+    "countsExplanation": "హార్డ్‌కవర్ ఒక్కో జ్ఞాపకానికి రెండు పేజీలను ఉపయోగిస్తుంది. మినీ ఒకటి. సుమారు {{pages}} పేజీలు.",
+    "shipsTo": "దీనికి పంపబడుతుంది",
+    "reservedLine": "{{name}} కోసం రిజర్వ్ చేయబడింది · {{city}}",
+    "reserveButton": "ఆర్డర్ ప్రివ్యూ & రిజర్వ్ చేయండి"
+  },
+  "ambient": {
+    "batteryStepsTitle": "{{partner}} బ్యాటరీ మరియు అడుగులు",
+    "lowBattery": "{{level}}% తక్కువ బ్యాటరీ",
+    "chargingA11y": "ఛార్జ్ అవుతోంది",
+    "chargingChip": "⚡ ఛార్జ్ అవుతోంది",
+    "stepsLine": "{{current}} / {{goal}} అడుగులు",
+    "lastSynced": "చివరిగా ఇప్పుడే సింక్ చేయబడింది",
+    "sharingPaused": "ఈ ఫోన్‌లో భాగస్వామ్యం నిలిపివేయబడింది",
+    "shareSwitch": "నా బ్యాటరీ మరియు అడుగులను పంచుకోండి",
+    "simulateCharging": "ఛార్జింగ్‌ను అనుకరించండి",
+    "simulateUnplugged": "అన్‌ప్లగ్‌ను అనుకరించండి",
+    "sleepTitle": "నిద్ర మరియు మేల్కొలుపు",
+    "sleepSleeping": "నిద్రిస్తోంది 🌙",
+    "sleepAwakeUp": "మేల్కొని లేచింది ☀️",
+    "sleepAwake": "మేల్కొని ఉంది",
+    "goingToSleep": "నిద్రకు వెళ్తోంది",
+    "goodMorning": "శుభోదయం",
+    "autoDetectSwitch": "ఫోన్ కార్యకలాపం నుండి స్వయంచాలకంగా గుర్తించండి",
+    "autoDetectOn": "ఈ ప్రివ్యూ తర్వాత ఫోన్ నుండి నిశ్శబ్ద గంటలను చదువుతుంది. ఇది ఇంకా కార్యకలాపాన్ని చదవదు.",
+    "autoDetectOff": "పడుకునే మరియు మేల్కొనే సమయం మీరు పై బటన్‌లను తాకినప్పుడు మాత్రమే మారుతుంది.",
+    "lastSleepWake": "చివరి నిద్ర {{sleep}} · చివరి మేల్కొలుపు {{wake}}",
+    "batteryPercent": "{{level}}%"
+  },
+  "questions": {
+    "headline": "ప్రశ్న {{number}}",
+    "streakPill": "🔥 {{days}} రోజులు",
+    "forBoth": "మీ ఇద్దరికీ",
+    "yourAnswerTitle": "మీ సమాధానం",
+    "unlockCaption": "దానిని పంపడం {{partner}} రాసినదాన్ని అన్‌లాక్ చేస్తుంది.",
+    "answerFieldLabel": "{{name}} చెప్పాలనుకుంటుంది",
+    "answerPlaceholder": "మీరు గమనించిన చిన్న విషయాన్ని రాయండి",
+    "submitButton": "సమర్పించి అన్‌లాక్ చేయండి",
+    "unlockedButton": "సమాధానం అన్‌లాక్ అయింది",
+    "lockedTitle": "{{partner}} ఇప్పటికే సమాధానమిచ్చారు",
+    "lockedBody": "వారి జవాబు చదవడానికి మీది సమర్పించండి.",
+    "waitingBody": "మీరు సమాధానం ఇచ్చారు. {{partner}} సమాధానం కోసం వేచి ఉన్నాము.",
+    "answerFailed": "మీ సమాధానాన్ని సేవ్ చేయలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి.",
+    "memoryTitle": "రోజువారీ ప్రశ్న #{{number}}"
+  },
+  "mixtapeScreen": {
+    "emptySoon": "మీ మిక్స్‌టేప్ మార్గంలో ఉంది. త్వరలో మళ్లీ తనిఖీ చేయండి."
+  },
+  "capsuleMail": {
+    "closedFor": "{{date}} వరకు {{partner}} కోసం మూసివేయబడింది",
+    "unlocksIn": "{{days}} రోజుల్లో అన్‌లాక్ అవుతుంది · {{date}}",
+    "dragSealClosed": "సీల్‌ను పైకి లాగండి · {{partner}} కోసం మూసివేయబడింది",
+    "dragSealUp": "సీల్‌ను పైకి లాగండి",
+    "toPartner": "{{partner}}కు",
+    "dragA11y": "తెరవడానికి సీల్‌ను పైకి లాగండి",
+    "yoursSignoff": "మీది",
+    "albumLine": "ఆల్బమ్ · {{date}}",
+    "playWord": "PLAY",
+    "tapeWord": "టేప్",
+    "standby": "● స్టాండ్‌బై",
+    "playingClock": "● {{clock}}",
+    "pressPlay": "టేప్ నడపడానికి ప్లే నొక్కండి",
+    "playRecordingA11y": "రికార్డింగ్‌ను ప్లే చేయండి",
+    "pauseRecordingA11y": "రికార్డింగ్‌ను పాజ్ చేయండి",
+    "playButton": "ప్లే",
+    "pauseButton": "పాజ్"
+  },
+  "watchParty": {
+    "showField": "షో లేదా సినిమా",
+    "showPlaceholder": "క్రైమ్ థ్రిల్లర్ ఎపిసోడ్",
+    "partnerReady": "ప్లే నొక్కడానికి {{partner}} సిద్ధంగా ఉన్నారు",
+    "markReady": "{{partner}} సిద్ధంగా ఉన్నట్లు గుర్తించండి",
+    "playHeadline": "ప్లే!",
+    "readyHeadline": "సిద్ధం",
+    "startButton": "ప్రారంభించండి 3... 2... 1... ప్లే",
+    "replayButton": "మళ్లీ ప్లే చేయండి"
+  },
+  "wrapped": {
+    "cardTopMood": "అగ్ర మూడ్",
+    "cardTopMoodBody": "{{count}} చెక్-ఇన్‌లు ఈ లయను తెచ్చాయి.",
+    "cardSignatureDoodle": "సంతకం గీత",
+    "cardSignatureBody": "{{count}} గీతలు, వాటిలో చాలావరకు ఈ రంగులోనే.",
+    "cardStreak": "అత్యంత పొడవైన వరుస",
+    "cardStreakTitle": "{{days}} రోజులు",
+    "cardStreakBody": "అగ్ర ఉమ్మడి జ్ఞాపకం: {{title}}.",
+    "yearButton": "2026 ర్యాప్",
+    "monthButton": "నెలవారీ సమీక్ష",
+    "counterLine": "{{total}}లో {{current}}",
+    "cardA11y": "{{kicker}}. తదుపరి కోసం కుడి వైపు, మునుపటి కోసం ఎడమ వైపు తాకండి.",
+    "previousButton": "మునుపటిది",
+    "nextButton": "తదుపరిది",
+    "shareButton": "సారాంశాన్ని పంచుకోండి",
+    "shareSummary": "{{period}}: {{mood}} ({{moodCount}}), {{color}} గీతలు ({{doodleCount}}), {{streak}}-రోజుల వరుస, {{highlight}}."
+  },
+  "coDraw": {
+    "drawTogetherToast": "సేవ్ చేసే ముందు కలిసి గీయండి.",
+    "savedToast": "కో-గీత వాల్ట్‌లో సేవ్ అయింది",
+    "memoryTitle": "{{partner}}తో కో-గీత",
+    "drawingWithYou": "{{partner}} మీతో కలిసి గీస్తోన్నారు",
+    "inviteToDraw": "గీయడానికి {{partner}}ను ఆహ్వానించండి",
+    "saveButton": "కో-గీతను వాల్ట్ & విడ్జెట్‌లో సేవ్ చేయండి"
+  },
+  "widgetStack": {
+    "headline": "విడ్జెట్ స్టాక్",
+    "lockScreenSlot": "లాక్ స్క్రీన్",
+    "homeWidgetA": "హోమ్ విడ్జెట్ A",
+    "homeWidgetB": "హోమ్ విడ్జెట్ B",
+    "lockScreenLabel": "లాక్ స్క్రీన్",
+    "homeScreenLabel": "హోమ్ స్క్రీన్",
+    "options": {
+      "Countdown": "కౌంట్‌డౌన్",
+      "Mood": "మూడ్",
+      "Doodle": "గీత",
+      "Photo Frame": "ఫోటో ఫ్రేమ్",
+      "Pet & Streak": "పెంపుడు జంతువు & వరుస",
+      "Now Playing": "ఇప్పుడు ప్లే అవుతోంది",
+      "Flight Tracker": "విమాన ట్రాకర్"
+    },
+    "copyMood": "మిమ్మల్ని మిస్ అవుతున్నాను",
+    "copyDoodle": "ఉమ్మడి గీత",
+    "copyPhotoFrame": "తాజా ఫోటో",
+    "petStreakDetail": "{{name}} · {{days}}రోజు"
+  },
+  "widgetThemes": {
+    "headline": "విడ్జెట్ థీమ్‌లు",
+    "intro": "ఫ్రేమ్‌లు మరియు ఫాంట్‌లు ఈరోజు హోమ్ విడ్జెట్ ప్రివ్యూను పునఃరూపకల్పన చేస్తాయి.",
+    "fontHeading": "ఫాంట్",
+    "frames": {
+      "classic": "క్లాసిక్",
+      "monsoon": "రుతుపవనం",
+      "winter": "శీతాకాలం",
+      "valentines": "వాలెంటైన్",
+      "diwali": "దీపావళి",
+      "polaroid": "పోలరాయిడ్"
+    },
+    "badges": {
+      "classic": "క్లాసిక్",
+      "monsoon": "రుతుపవనం",
+      "winter": "శీతాకాలం",
+      "valentines": "వాలెంటైన్",
+      "diwali": "దీపావళి",
+      "polaroid": "పోలరాయిడ్"
+    },
+    "fonts": {
+      "sans": "క్లీన్ సాన్స్",
+      "handwritten": "చేతిరాత",
+      "editorial": "ఎడిటోరియల్"
+    }
+  },
+  "drawTools": {
+    "colorA11y": "రంగు {{color}}",
+    "brushA11y": "బ్రష్ పరిమాణం {{size}}",
+    "undo": "రద్దు చేయండి",
+    "clear": "తుడిచివేయండి"
+  },
+  "voiceSticker": {
+    "heading": "వాయిస్ స్టిక్కర్",
+    "readyText": "జోడించడానికి సిద్ధం. క్లిప్‌లు 5 నుండి 10 సెకన్ల మధ్య ఉంటాయి.",
+    "recordHint": "5 నుండి 10 సెకన్లు రికార్డ్ చేసి, ఈ గీతకు లేదా ఫోటోకు జోడించండి.",
+    "stopButton": "ఆపండి",
+    "recordButton": "రికార్డ్ చేయండి",
+    "reRecordButton": "మళ్లీ రికార్డ్ చేయండి",
+    "attachButton": "జోడించండి"
+  },
+  "snapCapture": {
+    "takePhoto": "ఫోటో తీయండి",
+    "choosePhoto": "గ్యాలరీ నుండి ఎంచుకోండి",
+    "retake": "మళ్లీ తీయండి",
+    "removePhoto": "తీసివేయండి",
+    "hint": "మీ భాగస్వామి కోసం ఫోటో తీయండి లేదా ఎంచుకోండి."
+  },
+  "snapFinder": {
+    "savedSnap": "సేవ్ చేసిన ఫోటో",
+    "previousA11y": "మునుపటి మాక్ ఫోటో",
+    "nextA11y": "తదుపరి మాక్ ఫోటో",
+    "captureA11y": "ఫోటో తీయండి"
+  },
+  "reaction": {
+    "reactA11y": "{{emoji}}తో ప్రతిస్పందించండి"
+  },
+  "spotifyVinyl": {
+    "sideUs": "మేము",
+    "sideLater": "తర్వాత",
+    "searchCloseA11y": "శోధనను మూసివేయండి",
+    "searchPlaceholder": "పాటలను శోధించండి",
+    "typeAtLeast": "కనీసం 3 అక్షరాలు టైప్ చేయండి.",
+    "searching": "శోధిస్తోంది…",
+    "noTrack": "Spotifyలో ఆ పేరుతో ట్రాక్ లేదు.",
+    "nameLabel": "పేరు",
+    "durationLabel": "వ్యవధి",
+    "addButton": "చేర్చండి",
+    "intro": "Spotifyను శోధించండి, ఈ వైపుకు ఒక పాటను చేర్చండి, ఆపై ఆర్మ్‌ను రికార్డుపైకి లాగండి. Spotify ఆ ట్రాక్‌ను ప్లే చేస్తుంది.",
+    "connectedLine": "Spotify · {{name}}",
+    "connectedWord": "కనెక్ట్ అయింది",
+    "connectButton": "Spotifyను కనెక్ట్ చేయండి",
+    "tonearmHintDrag": "ప్రారంభించడానికి రికార్డుపైకి లాగండి",
+    "tonearmHintPick": "ముందు ఒక పాటను ఎంచుకోండి",
+    "askingPlay": "ప్లే చేయమని Spotifyను అడుగుతోంది…",
+    "dragArmVinyl": "ఆర్మ్‌ను వినైల్‌పైకి లాగండి",
+    "sideCaption": "{{side}} వైపు · {{title}}",
+    "emptySide": "{{side}} వైపు ఖాళీగా ఉంది. శోధన ఫలితాల నుండి ఒక పాటను చేర్చండి.",
+    "addedBy": "{{name}} దీనిని చేర్చారు",
+    "searchButton": "Spotifyను శోధించండి",
+    "sideFullNotice": "ఈ వైపుకు ఇప్పటికే నాలుగు పాటలు ఉన్నాయి.",
+    "addedNotice": "{{title}} మీ Spotify లైబ్రరీలో మరియు {{side}} వైపున ఉంది."
+  },
+  "pet": {
+    "stageLevel": "దశ {{level}}: {{name}}",
+    "stages": {
+      "sprout": "మొలక",
+      "leaf": "ఆకు",
+      "bloom": "పువ్వు",
+      "grove": "తోట"
+    },
+    "species": {
+      "fox": "బోన్‌సాయ్ నక్క",
+      "cat": "మొలక పిల్లి"
+    },
+    "streakPill": "🔥 {{days}}రోజు",
+    "healthThriving": "బాగా పెరుగుతోంది",
+    "healthHappy": "సంతోషంగా ఉంది",
+    "healthWilting": "వాడిపోతోంది",
+    "youChecked": "మీరు ✓",
+    "youWaiting": "మీరు · వేచి ఉంది",
+    "partnerChecked": "{{partner}} ✓",
+    "waitingOn": "{{partner}} కోసం వేచి ఉంది",
+    "checkedInButton": "ఈరోజు చెక్ ఇన్ అయ్యారు",
+    "checkInButton": "రోజువారీ చెక్-ఇన్ నమోదు చేయండి",
+    "partnerCheckedButton": "{{partner}} ఇప్పటికే చెక్ ఇన్ అయ్యారు",
+    "simulateCheckInButton": "{{partner}} చెక్-ఇన్‌ను అనుకరించండి",
+    "reviveButton": "పునరుజ్జీవించండి",
+    "wiltButton": "వాడిపోవడాన్ని పరీక్షించండి"
+  },
+  "flight": {
+    "heading": "విమాన ట్రాకర్",
+    "numberField": "విమాన సంఖ్య",
+    "trackButton": "విమానాన్ని ట్రాక్ చేయండి",
+    "presets": {
+      "scheduled": "షెడ్యూల్ అయింది",
+      "inAir": "గాలిలో 68%",
+      "landed": "ల్యాండ్ అయింది"
+    }
+  },
+  "throwback": {
+    "kindDoodle": "గీత",
+    "kindSnap": "ఫోటో",
+    "metaLine": "{{bucket}} · {{date}}",
+    "pinButton": "హోమ్ విడ్జెట్‌కు పిన్ చేయండి",
+    "pinnedButton": "విడ్జెట్‌కు పిన్ చేయబడింది",
+    "buckets": {
+      "oneMonth": "1 నెల క్రితం",
+      "sixMonths": "6 నెలల క్రితం",
+      "oneYear": "1 సంవత్సరం క్రితం"
+    }
+  },
+  "timezoneCard": {
+    "heading": "ఖాళీ సమయ అతివ్యాప్తి",
+    "apartLine": "{{tz}} · {{hours}}గం దూరంలో",
+    "bestOverlap": "కాల్ చేయడానికి ఉత్తమ అతివ్యాప్తి: {{start}} – {{end}} మీ సమయం",
+    "noOverlap": "ఇంకా అతివ్యాప్తి చెందే ఖాళీ గంటలు లేవు",
+    "hint": "మీరు ఖాళీగా ఉన్నారా అని మార్చడానికి ఒక గంటను తాకండి. పగడం అంటే మీ ఇద్దరూ ఖాళీగా ఉన్నారని అర్థం."
+  },
+  "voicePill": {
+    "playA11y": "వాయిస్ స్టిక్కర్ {{duration}}ను ప్లే చేయండి"
+  },
+  "walkie": {
+    "holdToSpeakA11y": "మాట్లాడటానికి నొక్కి పట్టుకోండి",
+    "transmitting": "ప్రసారం చేస్తోంది",
+    "holdToSpeak": "మాట్లాడటానికి నొక్కి పట్టుకోండి",
+    "lastClip": "చివరి క్లిప్ {{seconds}}సె",
+    "silentBanner": "సైలెంట్ లైవ్ యాక్టివిటీ · రేడియో వేచి ఉంది",
+    "incomingWave": "వచ్చే రేడియో వేవ్",
+    "stopIncoming": "వచ్చేదాన్ని ఆపండి",
+    "previewIncoming": "వచ్చేదాన్ని ప్రివ్యూ చేయండి",
+    "ringerOn": "రింగర్ ఆన్‌లో ఉంది",
+    "silentBannerButton": "సైలెంట్ బ్యానర్"
+  },
+  "suitcase": {
+    "title": "సూట్‌కేస్ లాక్-అవుట్ & కేర్ ప్యాకేజీ",
+    "ignoredLine": "విస్మరించిన చెక్-ఇన్‌లు: {{count}}",
+    "packedSwitch": "సూట్‌కేస్ ప్యాక్ అయింది",
+    "sendDoodleButton": "తిరిగి తీసుకురావడానికి గీతను పంపండి",
+    "roughDaySwitch": "కష్టమైన రోజు గడుపుతోంది",
+    "sweetNoteField": "మధురమైన గమనిక",
+    "slideLine": "{{kind}} {{current}} / {{total}}",
+    "slideVoice": "వాయిస్",
+    "slidePhoto": "ఫోటో",
+    "slideTitles": {
+      "voice1": "మీరు సురక్షితంగా ఉన్నారు",
+      "voice2": "నాతో కలిసి శ్వాసించండి",
+      "voice3": "నేను ఇక్కడే ఉన్నాను",
+      "photo1": "ఆదివారం కిటికీ",
+      "photo2": "టీ కప్పు",
+      "photo3": "మన బెంచ్"
+    },
+    "countsLine": "{{voice}} వాయిస్ నోట్‌లు · {{photos}} ఓదార్పు ఫోటోలు",
+    "previousButton": "మునుపటిది",
+    "nextButton": "తదుపరిది"
+  },
+  "moodWeatherCard": {
+    "widgetLine": "ఈ రంగు హోమ్ విడ్జెట్‌పై చూపబడుతుంది.",
+    "syncOn": "మూడ్ సింక్ ఆన్‌లో ఉంది",
+    "syncOff": "మూడ్‌తో వాల్‌పేపర్‌ను సింక్ చేయండి"
+  },
+  "radarCard": {
+    "title": "రాడార్ & సగం హృదయం",
+    "distanceLine": "{{meters}} మీ · 5 కి.మీ లోపు",
+    "stageBehind": "మీ వెనుక చూడండి!",
+    "motifs": {
+      "locket": "లాకెట్",
+      "cassette": "క్యాసెట్",
+      "map": "మ్యాప్"
+    },
+    "pullApart": "సగాలను వేరు చేయండి",
+    "touchPhones": "ఫోన్‌లను కలిపి తాకండి"
+  },
+  "redHanded": {
+    "title": "అడ్డంగా పట్టుబడ్డారు & డిన్నర్ టేబుల్",
+    "shareSwitch": "కార్యకలాప బ్యాడ్జ్‌లను పంచుకోండి",
+    "privateLine": "మీరు ఎంచుకునే వరకు బ్యాడ్జ్‌లు ప్రైవేట్‌గా ఉంటాయి.",
+    "eatingSwitch": "ఇప్పుడు తింటోంది",
+    "candleLitButton": "భాగస్వామి కొవ్వొత్తి వెలిగింది",
+    "lightCandleButton": "భాగస్వామి కొవ్వొత్తిని వెలిగించండి",
+    "tableLit": "🕯️ టేబుల్ వెలిగింది",
+    "tableDark": "టేబుల్ చీకటిలో ఉంది",
+    "partnerEatingSuffix": " · భాగస్వామి తింటోంది"
+  },
+  "splitSnap": {
+    "title": "స్ప్లిట్-స్నాప్ & స్క్రాచ్-ఆఫ్",
+    "windowLine": "ఛాలెంజ్ విండో {{time}}",
+    "windowClosed": "విండో మూసివేయబడింది. 2-నిమిషాల BeReal-స్టైల్ స్నాప్‌ను ప్రారంభించండి.",
+    "startButton": "2-నిమిషాల విండోను ప్రారంభించండి",
+    "frontA11y": "ముందు కెమెరాను తీయండి",
+    "rearA11y": "వెనుక కెమెరాను తీయండి",
+    "partnerSnapped": "భాగస్వామి స్నాప్ తీశారు",
+    "markPartnerSnapped": "భాగస్వామి స్నాప్ తీసినట్లు గుర్తించండి",
+    "foils": {
+      "gold": "బంగారం",
+      "silver": "వెండి",
+      "rose": "రోజ్"
+    },
+    "scratchA11y": "ఫాయిల్‌ను గీకండి",
+    "keepScratching": "గీకుతూనే ఉండండి",
+    "resetButton": "ఫాయిల్‌ను రీసెట్ చేయండి"
+  },
+  "telepathy": {
+    "title": "టెలిపతి & స్టిక్కర్ తయారీదారు",
+    "answerField": "మీ సమాధానం",
+    "answerPlaceholder": "మామిడి",
+    "startButton": "10-సెకన్ల సింక్‌ను ప్రారంభించండి",
+    "revealWord": "బహిర్గతం చేయండి",
+    "youLine": "మీరు: {{entry}}",
+    "partnerLine": "భాగస్వామి: {{entry}}",
+    "matchBadge": "మ్యాచ్ బ్యాడ్జ్ అన్‌లాక్ అయింది",
+    "notMatch": "మ్యాచ్ కాలేదు",
+    "hiddenLine": "టైమర్ ముగిసే వరకు భాగస్వామి సమాధానం దాచబడి ఉంటుంది.",
+    "cutoutButton": "ఫన్నీ సెల్ఫీని కత్తిరించండి"
+  },
+  "widgets": {
+    "drawingCanvasA11y": "గీయడం కాన్వాస్",
+    "widgetPreviewA11y": "హోమ్ స్క్రీన్ విడ్జెట్ ప్రివ్యూ",
+    "playPreview": "ప్రివ్యూను ప్లే చేయండి",
+    "pausePreview": "ప్రివ్యూను పాజ్ చేయండి",
+    "addedCheck": "చేర్చబడింది ✓",
+    "addToPlaylist": "ఉమ్మడి ప్లేలిస్ట్‌కు చేర్చండి",
+    "playlistCount": "మీ ఉమ్మడి ప్లేలిస్ట్‌లో {{count}} పాటలు",
+    "preview30s": "{{position}} / {{duration}} · 30సె ప్రివ్యూ",
+    "vinylPlayingA11y": "వినైల్ ప్లే అవుతోంది {{title}}",
+    "vinylPausedA11y": "వినైల్ పాజ్ అయింది, {{title}}",
+    "defaultMixtapeTitle": "మిక్స్‌టేప్",
+    "yourPhotoA11y": "మీ ఫోటో. మార్చడానికి తాకండి",
+    "namePhotoA11y": "{{name}} ఫోటో",
+    "drawingCanvasHint": "గీయడానికి లాగండి"
+  },
+  "home": {
+    "unlinkedToast": "మీ ఉమ్మడి ఇల్లు అన్‌లింక్ చేయబడింది."
+  },
+  "formatting": {
+    "today": "ఈరోజు",
+    "yesterday": "నిన్న",
+    "justNow": "ఇప్పుడే"
+  },
+  "relative": {
+    "second_one": "{{count}} సెకను క్రితం",
+    "second_other": "{{count}} సెకన్ల క్రితం",
+    "minute_one": "{{count}} నిమిషం క్రితం",
+    "minute_other": "{{count}} నిమిషాల క్రితం",
+    "hour_one": "{{count}} గంట క్రితం",
+    "hour_other": "{{count}} గంటల క్రితం",
+    "day_one": "{{count}} రోజు క్రితం",
+    "day_other": "{{count}} రోజుల క్రితం",
+    "month_one": "{{count}} నెల క్రితం",
+    "month_other": "{{count}} నెలల క్రితం",
+    "year_one": "{{count}} సంవత్సరం క్రితం",
+    "year_other": "{{count}} సంవత్సరాల క్రితం"
+  }
+}

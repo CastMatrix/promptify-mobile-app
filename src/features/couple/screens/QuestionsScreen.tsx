@@ -12,6 +12,12 @@ import {
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { QaBackdrop } from '../components/QaBackdrop';
 import { SoftCard } from '../components/SoftCard';
+import { useToast } from '../../../design-system/components/AppToast';
+import {
+  useAnswerDailyQuestion,
+  useDailyQuestion,
+} from '../hooks/useDailyQuestion';
+import { usePartnerHome } from '../../vinyl/hooks/useVinylRecords';
 import { useCoupleStore } from '../store/useCoupleStore';
 
 export function QuestionsScreen() {
@@ -19,21 +25,27 @@ export function QuestionsScreen() {
   const { t } = useTranslation();
   const navigation = useNavigation();
   const canClose = navigation.canGoBack();
-  const questionNumber = useCoupleStore(state => state.questionNumber);
-  const streak = useCoupleStore(state => state.streak);
-  const prompt = useCoupleStore(state => state.prompt);
-  const partner = useCoupleStore(state => state.partner);
-  const you = useCoupleStore(state => state.you);
-  const partnerAnswer = useCoupleStore(state => state.partnerAnswer);
-  const yourAnswer = useCoupleStore(state => state.yourAnswer);
-  const answerSubmitted = useCoupleStore(state => state.answerSubmitted);
-  const submitAnswer = useCoupleStore(state => state.submitAnswer);
-  const addMemory = useCoupleStore(state => state.addMemory);
-  const [draft, setDraft] = useState(yourAnswer);
-  const reveal = useRef(new Animated.Value(answerSubmitted ? 1 : 0)).current;
+  const seedNumber = useCoupleStore(state => state.questionNumber);
+  const seedStreak = useCoupleStore(state => state.streak);
+  const seedPrompt = useCoupleStore(state => state.prompt);
+  const seedPartner = useCoupleStore(state => state.partner);
+  const seedYou = useCoupleStore(state => state.you);
+  const toast = useToast();
+  const { home } = usePartnerHome();
+  const you = home.data?.youName ?? seedYou;
+  const partner = home.data?.partnerName ?? seedPartner;
+  const { data: question } = useDailyQuestion();
+  const answerMutation = useAnswerDailyQuestion();
+  const questionNumber = question?.number ?? seedNumber;
+  const prompt = question?.prompt ?? seedPrompt;
+  const streak = question?.streak ?? seedStreak;
+  const submitted = question?.yourAnswer != null;
+  const partnerAnswer = question?.partnerAnswer ?? null;
+  const [draft, setDraft] = useState('');
+  const reveal = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    if (!answerSubmitted) {
+    if (!submitted) {
       return;
     }
     Animated.timing(reveal, {
@@ -41,21 +53,18 @@ export function QuestionsScreen() {
       duration: 420,
       useNativeDriver: true,
     }).start();
-  }, [answerSubmitted, reveal]);
+  }, [submitted, reveal]);
 
-  const submit = () => {
+  const submit = async () => {
     const answer = draft.trim();
-    if (answer.length === 0) {
+    if (answer.length === 0 || submitted) {
       return;
     }
-    submitAnswer(answer);
-    addMemory({
-      id: `mem-qa-${Date.now()}`,
-      kind: 'qa',
-      title: t('questions.memoryTitle', { number: questionNumber }),
-      createdAt: new Date().toISOString(),
-      note: answer,
-    });
+    try {
+      await answerMutation.mutateAsync({ answer });
+    } catch {
+      toast.show(t('questions.answerFailed'));
+    }
   };
 
   const promptWash = theme.mode === 'dark' ? '#2A2440' : '#F6F1FF';
@@ -122,33 +131,39 @@ export function QuestionsScreen() {
       </View>
       <AppTextArea
         label={t('questions.answerFieldLabel', { name: you })}
-        value={draft}
+        value={submitted ? question?.yourAnswer ?? draft : draft}
         onChangeText={setDraft}
-        editable={!answerSubmitted}
+        editable={!submitted}
         placeholder={t('questions.answerPlaceholder')}
       />
       <AppButton
         label={
-          answerSubmitted
+          submitted
             ? t('questions.unlockedButton')
             : t('questions.submitButton')
         }
-        disabled={answerSubmitted || draft.trim().length === 0}
-        onPress={submit}
+        disabled={
+          submitted || draft.trim().length === 0 || answerMutation.isPending
+        }
+        onPress={() => {
+          void submit();
+        }}
       />
-      {answerSubmitted ? (
+      {submitted ? (
         <Animated.View style={{ opacity: reveal, gap: theme.spacing.md }}>
           <SoftCard style={{ backgroundColor: partnerWash }}>
             <AppText variant="label" color={theme.colors.lavender}>
               {partner}
             </AppText>
-            <AppText>{partnerAnswer}</AppText>
+            <AppText>
+              {partnerAnswer ?? t('questions.waitingBody', { partner })}
+            </AppText>
           </SoftCard>
           <SoftCard style={{ backgroundColor: yoursWash }}>
             <AppText variant="label" color={theme.colors.primary}>
               {you}
             </AppText>
-            <AppText>{yourAnswer || draft}</AppText>
+            <AppText>{question?.yourAnswer ?? draft}</AppText>
           </SoftCard>
         </Animated.View>
       ) : (

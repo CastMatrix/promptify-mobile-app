@@ -26,9 +26,9 @@ import type {
   HapticPulses,
   KeepsakeBook,
   KeepsakeFormat,
-  MemoryItem,
   MemoryPin,
   Milestone,
+  SpecialMomentItem,
   MoodChip,
   MoodWeather,
   NowPlaying,
@@ -45,7 +45,6 @@ import type {
   SleepState,
   SleepStatus,
   SplitSnap,
-  SnapPreset,
   Stroke,
   TelepathyGame,
   Throwback,
@@ -67,12 +66,6 @@ export const MOOD_CHIPS: MoodChip[] = [
   { emoji: '💼', label: 'Busy' },
   { emoji: '😴', label: 'Sleepy' },
   { emoji: '🍜', label: 'Eating' },
-];
-
-export const SNAP_PRESETS: SnapPreset[] = [
-  { id: 'window', label: 'Window light', color: '#FFD7B5' },
-  { id: 'coffee', label: 'Coffee cup', color: '#C4A484' },
-  { id: 'dusk', label: 'Street at dusk', color: '#A78BFA' },
 ];
 
 const INVITE_CODE = 'K7P-92X';
@@ -122,35 +115,6 @@ function scoreTrivia(questions: TriviaSession['questions']): number {
 const INITIAL_MEETUP =
   Date.now() + 14 * 86_400_000 + 6 * 3_600_000 + 22 * 60_000;
 
-function seedMemories(): MemoryItem[] {
-  return [
-    {
-      id: 'mem-doodle-1',
-      kind: 'doodle',
-      title: 'Good-morning heart',
-      createdAt: daysAgo(1),
-      reaction: '❤️',
-      strokes: [seedHeart()],
-    },
-    {
-      id: 'mem-snap-1',
-      kind: 'snap',
-      title: 'Coffee cup',
-      createdAt: daysAgo(3),
-      reaction: '🔥',
-      snap: SNAP_PRESETS[1],
-      voiceNoteId: 'voice-seed-1',
-    },
-    {
-      id: 'mem-qa-1',
-      kind: 'qa',
-      title: 'Daily Question #41',
-      createdAt: daysAgo(4),
-      note: 'You always text me when your train is late.',
-    },
-  ];
-}
-
 interface CoupleState {
   role: PartnerRole;
   linked: boolean;
@@ -167,7 +131,6 @@ interface CoupleState {
   draftNote: string;
   mode: CanvasMode;
   strokes: Stroke[];
-  snap: SnapPreset | null;
   reactions: string[];
   questionNumber: number;
   streak: number;
@@ -179,7 +142,7 @@ interface CoupleState {
   meetupAt: number;
   togetherDays: number;
   milestones: Milestone[];
-  memories: MemoryItem[];
+  moments: SpecialMomentItem[];
   inviteCode: string;
   coDrawSession: CoDrawSession;
   voiceNotes: VoiceNote[];
@@ -231,10 +194,8 @@ interface CoupleState {
   addStroke: (stroke: Stroke) => void;
   undoStroke: () => void;
   clearStrokes: () => void;
-  setSnap: (snap: SnapPreset) => void;
   addReaction: (emoji: string) => void;
   submitAnswer: (answer: string) => void;
-  addMemory: (item: MemoryItem) => void;
   setPartnerDrawing: (active: boolean) => void;
   setPartnerCursor: (cursor: CoDrawSession['partnerCursor']) => void;
   addPartnerStroke: (stroke: Stroke) => void;
@@ -327,6 +288,7 @@ interface CoupleState {
   unlink: () => void;
   setMeetup: (title: string, meetupAt: number) => void;
   addMilestone: (label: string) => void;
+  addMoment: (item: SpecialMomentItem) => void;
 }
 
 export const useCoupleStore = create<CoupleState>(set => ({
@@ -345,7 +307,6 @@ export const useCoupleStore = create<CoupleState>(set => ({
   draftNote: '',
   mode: 'draw',
   strokes: [seedHeart()],
-  snap: null,
   reactions: [],
   questionNumber: 42,
   streak: 18,
@@ -359,7 +320,7 @@ export const useCoupleStore = create<CoupleState>(set => ({
   meetupAt: INITIAL_MEETUP,
   togetherDays: 412,
   milestones: [{ id: 'together', label: 'Days Together', days: 412 }],
-  memories: seedMemories(),
+  moments: [],
   inviteCode: INVITE_CODE,
   coDrawSession: {
     isPartnerActive: false,
@@ -752,12 +713,10 @@ export const useCoupleStore = create<CoupleState>(set => ({
   addStroke: stroke => set(state => ({ strokes: [...state.strokes, stroke] })),
   undoStroke: () => set(state => ({ strokes: state.strokes.slice(0, -1) })),
   clearStrokes: () => set({ strokes: [] }),
-  setSnap: snap => set({ snap, mode: 'snap' }),
   addReaction: emoji =>
     set(state => ({ reactions: [...state.reactions, emoji] })),
   submitAnswer: answer =>
     set({ yourAnswer: answer.trim(), answerSubmitted: true }),
-  addMemory: item => set(state => ({ memories: [item, ...state.memories] })),
   setPartnerDrawing: isPartnerActive =>
     set(state => ({
       coDrawSession: { ...state.coDrawSession, isPartnerActive },
@@ -1430,4 +1389,5 @@ export const useCoupleStore = create<CoupleState>(set => ({
         },
       ],
     })),
+  addMoment: item => set(state => ({ moments: [item, ...state.moments] })),
 }));

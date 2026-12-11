@@ -405,6 +405,12 @@ export function SettingsScreen() {
             { label: 'English', value: 'en' },
             { label: 'தமிழ்', value: 'ta' },
             { label: 'हिन्दी', value: 'hi' },
+            { label: 'Español', value: 'es' },
+            { label: 'മലയാളം', value: 'ml' },
+            { label: 'తెలుగు', value: 'te' },
+            { label: 'ಕನ್ನಡ', value: 'kn' },
+            { label: '中文', value: 'zh' },
+            { label: '日本語', value: 'ja' },
           ]}
         />
       </SoftCard>

@@ -1,0 +1,1171 @@
+{
+  "common": {
+    "cancel": "取消",
+    "confirm": "确认",
+    "delete": "删除",
+    "edit": "编辑",
+    "save": "保存",
+    "done": "完成",
+    "back": "返回",
+    "close": "关闭",
+    "retry": "重试",
+    "loading": "加载中…",
+    "send": "发送",
+    "title": "标题",
+    "note": "备注",
+    "goBack": "返回"
+  },
+  "errors": {
+    "generic": "出了些问题。请重试。",
+    "moodUpdateFailed": "无法更新你的心情，请重试。",
+    "doodleSendFailed": "无法发送你的涂鸦，请重试。",
+    "snapSendFailed": "照片发送失败，请重试。",
+    "snapPhotoFailed": "无法添加该照片，请重试。",
+    "reactionFailed": "反应保存失败，请重试。",
+    "network": "没有连接。请检查网络后重试。",
+    "server": "服务器响应太慢。请重试。",
+    "unauthorized": "您的会话已过期。请重新登录。",
+    "validation": "请检查标红的字段。",
+    "notFound": "找不到该内容。",
+    "conflict": "内容已更新。请刷新后重试。",
+    "timeout": "耗时太久。请重试。",
+    "storage": "此设备上出了些问题。",
+    "configuration": "此设备上的 Promptify 配置不正确。",
+    "boundaryTitle": "出了些问题",
+    "boundaryMessage": "无法显示该界面。请重新启动此视图后重试。",
+    "boundaryAction": "重试",
+    "spotifyLink": "连接 Spotify 后，再放下唱针。",
+    "spotifyUnavailable": "Spotify 无法播放这首歌。",
+    "maintenanceTitle": "维护中",
+    "maintenanceBody": "Promptify 暂时无法使用。",
+    "updateRequiredTitle": "需要更新",
+    "updateRequiredBody": "请安装最新版 Promptify 以继续使用。"
+  },
+  "tabs": {
+    "today": "今天",
+    "mixtape": "混音带",
+    "vault": "珍藏",
+    "play": "玩",
+    "settings": "设置"
+  },
+  "auth": {
+    "tagline": "登录以打开你们的共享家。",
+    "email": "电子邮箱",
+    "password": "密码",
+    "name": "姓名",
+    "signIn": "登录",
+    "createAccount": "创建账户",
+    "createAnAccount": "创建账户",
+    "alreadyHaveAccount": "我已经有账户了",
+    "show": "显示",
+    "hide": "隐藏",
+    "showPassword": "显示密码",
+    "hidePassword": "隐藏密码"
+  },
+  "validation": {
+    "emailInvalid": "请输入有效的电子邮箱地址。",
+    "passwordRequired": "请输入密码。",
+    "passwordTooShort": "至少使用 12 个字符。",
+    "passwordLowercase": "请包含一个小写字母。",
+    "passwordUppercase": "请包含一个大写字母。",
+    "passwordNumber": "请包含一个数字。",
+    "passwordSymbol": "请包含一个符号。",
+    "nameRequired": "请输入姓名。"
+  },
+  "onboarding": {
+    "kicker": "共享家",
+    "linkedTitle": "你们已连接",
+    "linkedBody": "正在打开你们共享的家，放你们的语音唱片。",
+    "pendingTitle": "邀请伴侣",
+    "pendingBody": "把你们的代码分享给伴侣，让 TA 加入这个家。你们的黑胶唱片会在你们两人的唱机之间流转。",
+    "defaultTitle": "连接你们的共享家",
+    "defaultBody": "与伴侣配对，打开你们的共享家，互发压制在黑胶上的语音唱片。",
+    "loadError": "无法加载你们的家。请检查网络后重试。",
+    "checking": "正在检查你们的家…",
+    "tryAgain": "重试",
+    "pairFirst": "语音唱片需要你们的共享家，所以先完成配对。",
+    "footer": "伴侣用自己的账户登录，用你们的代码加入即可。"
+  },
+  "partnerLink": {
+    "inviteShareMessage": "用代码 {{code}} 加入我的 Promptify 共享家。进来以后，我们就能互发压制在黑胶上的语音唱片了。",
+    "linkedTitle": "你们的家已连接",
+    "linkedBodyWithName": "你和 {{partner}} 现在共享一个家了。你发的语音唱片会直接送到对方的唱机上。",
+    "linkedBody": "你发的语音唱片会直接送到对方的唱机上。",
+    "shareTitle": "把这个代码分享给伴侣",
+    "waitingCode": "等待伴侣",
+    "shareHint": "伴侣打开 Promptify，选择“我有代码”，输入它。TA 加入的瞬间，这个界面会自动变成你们的共享家。",
+    "shareCode": "分享邀请码",
+    "whatsapp": "通过 WhatsApp 发送",
+    "waitingJoin": "等待伴侣加入…",
+    "checkAgain": "再检查一次",
+    "startTitle": "创建你们的共享家",
+    "startBody": "创建一个家并分享它的代码，或输入伴侣发给你的代码。连接后，你们共享的家就会打开，语音唱片可以在你们两人的唱机之间流转。",
+    "createHome": "创建家",
+    "createFailed": "操作失败。请重试。",
+    "alreadyHaveCode": "已经有代码了？",
+    "partnerCode": "伴侣代码",
+    "codeHelper": "三个字符，一个连字符，再三个字符。例如 K7P-92X。",
+    "joinHome": "加入家"
+  },
+  "chat": {
+    "online": "在线",
+    "offline": "离线",
+    "typing": "正在输入…",
+    "emptyTitle": "向 {{name}} 打个招呼",
+    "emptyBody": "这里的消息只属于你们两个人。",
+    "placeholder": "输入消息",
+    "inputLabel": "消息",
+    "sendLabel": "发送消息",
+    "saveEditLabel": "保存编辑",
+    "deletedMessage": "此消息已删除",
+    "edited": "已编辑",
+    "failedRetry": "发送失败 · 点按重试",
+    "sendFailed": "消息发送失败。点按消息重试。",
+    "editFailed": "无法保存你的编辑。",
+    "deleteFailed": "无法删除这条消息。",
+    "optionsTitle": "消息选项",
+    "editMessage": "编辑消息",
+    "deleteMessage": "删除消息",
+    "deleteConfirmTitle": "删除这条消息？",
+    "deleteConfirmBody": "它会从你们两人的界面删除，并替换为已删除占位符。",
+    "editingMessage": "正在编辑消息",
+    "cancelEditing": "取消编辑",
+    "youSaid": "你说：{{body}}",
+    "partnerSaid": "{{name}} 说：{{body}}",
+    "deletedLabel": "已删除的消息",
+    "fabLabel": "聊天",
+    "unreadLabel_one": "{{count}} 条未读消息",
+    "unreadLabel_other": "{{count}} 条未读消息",
+    "fabHint": "点按打开聊天。拖动按钮可把它移到屏幕任意位置。",
+    "backLabel": "返回"
+  },
+  "settings": {
+    "language": "语言",
+    "languageSystem": "跟随系统",
+    "languageUpdated": "语言已更新",
+    "languageTitle": "选择语言",
+    "thisPhone": "这台手机",
+    "title": "设置",
+    "tapPhotoCaption": "点按照片即可更换。{{partner}} 的照片由 TA 自己更换。",
+    "onlyPartnerPhoto": "只有 {{partner}} 能更换那张照片。",
+    "removePhoto": "移除照片",
+    "signedInAs": "登录身份",
+    "noRole": "无角色",
+    "accountNotLoaded": "账户详情尚未从服务器加载。",
+    "photoStillLoading": "你的个人资料仍在加载中。稍后再试。",
+    "photoUpdated": "你的照片已更新。",
+    "photoUpdateFailed": "无法更新你的照片。请重试。",
+    "photoRemoved": "你的照片已移除。",
+    "photoRemoveFailed": "无法移除你的照片。请重试。",
+    "unlinkTitle": "要与 {{partner}} 解除连接吗？",
+    "unlinkMessage": "你们的共享家会在两台手机上立即关闭。位置共享停止，你们共享的唱片、回忆和问题历史都会被删除。此操作无法撤销。",
+    "unlinkAction": "解除连接",
+    "unlinkedToast": "已解除连接。准备好时可以创建一个新家。",
+    "unlinkFailed": "解除连接未完成。请重试。",
+    "signOutTitle": "要退出登录吗？",
+    "signOutMessage": "你可以随时重新登录。",
+    "signOutEverywhereTitle": "要退出所有设备的登录吗？",
+    "signOutEverywhereMessage": "已登录的每台设备都会立即退出登录。",
+    "signOut": "退出登录",
+    "signOutEverywhere": "退出所有设备",
+    "locationTitle": "位置",
+    "shareMyLocation": "共享我的位置",
+    "locationOff": "位置共享已关闭。",
+    "locationOffLocal": "这台手机的位置共享已关闭。",
+    "locationBuildUpdate": "请更新应用版本以共享位置。",
+    "locationPermissionOffSettings": "系统设置中位置权限已关闭。请在那里打开，然后开启共享。",
+    "locationPermissionAsk": "允许位置访问以共享你们的距离。",
+    "locationOn": "位置共享已开启。",
+    "locationLastKnown": "上次已知位置",
+    "locationPartnerIn": "{{partner}} 在 {{city}}",
+    "locationUpdated": "更新于 {{time}}",
+    "locationWaitingForPartner": "等待 {{partner}} 共享位置。",
+    "locationPartnerSharing": "{{partner}} 正在共享。开启开关即可看距离。",
+    "locationAccessOff": "位置权限已关闭。在系统设置中打开即可共享距离。",
+    "locationIdle": "开启后，伴侣可以看到你们之间的距离。",
+    "distanceUnit": "公里",
+    "appearance": "外观",
+    "appearanceSystem": "使用系统设置",
+    "appearanceLight": "浅色",
+    "appearanceDark": "深色",
+    "widgetTitle": "小组件",
+    "widgetThemes": "小组件主题",
+    "widgetStack": "小组件堆叠",
+    "accountTitle": "账户",
+    "unlinkFrom": "与 {{partner}} 解除连接"
+  },
+  "today": {
+    "togetherNow": "现在在一起",
+    "locating": "定位中…",
+    "partnerLocationOff": "伴侣位置已关闭",
+    "kmApart": "相距 {{value}} 公里",
+    "drawBeforeSending": "发送前先画一幅涂鸦。",
+    "snapBeforeSending": "发送前先拍张照片。",
+    "snapFor": "给 {{partner}} 的照片",
+    "sentToHome": "已发送到 {{partner}} 的主屏幕",
+    "reactionSent": "已发送 {{emoji}}",
+    "doodleFor": "给 {{partner}} 的涂鸦",
+    "partnerOnlineLabel": "伴侣在线",
+    "partnerOfflineLabel": "伴侣离线",
+    "openWidgetLabel": "打开小组件",
+    "closeWidgetLabel": "关闭小组件",
+    "widgetButton": "小组件",
+    "fromPartner": "来自 {{partner}}",
+    "microNoteLabel": "小便签",
+    "microNotePlaceholder": "一条小便签，40 个字",
+    "sendToHomeScreen": "发送到 {{partner}} 的主屏幕",
+    "widgetCaption": "长按手机主屏幕，然后选择“小组件”，再选 Promptify",
+    "lastKnownFrom": "{{partner}} 上次已知位置",
+    "partnerInCity": "{{partner}} 在 {{city}}",
+    "partnerLastLocation": "{{partner}} 的上次位置",
+    "updatedSuffix": "更新于 {{time}}"
+  },
+  "weather": {
+    "feelsLike": "体感 {{value}}°",
+    "wherePartner": "{{partner}} 的所在地",
+    "partnerWeatherTitle": "{{partner}} 的天气 · {{city}}",
+    "preview": "预览",
+    "previewingA11y": "正在预览 {{city}} 的 {{partner}} 那边的 {{condition}}。显示下一片天空。",
+    "liveA11y": "{{city}} 的 {{partner}} 天气 {{condition}}，{{temperature}} 度。显示下一片天空。",
+    "legacyA11y": "{{city}} 的 {{partner}} 天气，{{condition}}。显示 TA 那边的下一片天空。",
+    "moonLine": "月亮 · {{phase}} · 已亮 {{percent}}%",
+    "conditions": {
+      "clear-day": "晴天",
+      "clear-night": "晴夜",
+      "mostly-clear-day": "大部晴天",
+      "mostly-clear-night": "大部晴夜",
+      "partly-cloudy-day": "多云，白天",
+      "partly-cloudy-night": "多云，夜里",
+      "mostly-cloudy-day": "阴，白天",
+      "mostly-cloudy-night": "阴，夜里",
+      "cloudy-day": "多云，白天",
+      "cloudy-night": "多云的夜晚",
+      "overcast-day": "阴天，白天",
+      "overcast-night": "阴天，夜里",
+      "drizzle": "毛毛雨",
+      "freezing-drizzle": "冻毛毛雨",
+      "light-rain": "小雨",
+      "rain": "中雨",
+      "heavy-rain": "大雨",
+      "freezing-rain": "冻雨",
+      "rain-showers": "阵雨",
+      "heavy-rain-showers": "暴雨阵雨",
+      "thunderstorm": "雷暴雨",
+      "thunderstorm-rain": "雷雨大作",
+      "heavy-thunderstorm": "强雷暴",
+      "thunderstorm-hail": "雷暴冰雹",
+      "lightning": "闪电",
+      "light-snow": "小雪",
+      "snow": "中雪",
+      "heavy-snow": "大雪",
+      "snow-showers": "阵雪",
+      "sleet": "雨夹雪",
+      "ice-pellets": "冰丸",
+      "blowing-snow": "吹雪",
+      "hail": "冰雹",
+      "fog": "雾",
+      "freezing-fog": "冻雾",
+      "mist": "薄雾",
+      "haze": "霾",
+      "windy": "大风",
+      "dust-storm": "沙尘暴",
+      "sandstorm": "沙暴",
+      "smoke": "烟雾",
+      "tornado": "龙卷风",
+      "tropical-storm": "热带风暴",
+      "cyclone": "气旋",
+      "hurricane": "飓风",
+      "flood": "洪水",
+      "extreme-heat": "极端高温",
+      "extreme-cold": "极端严寒",
+      "sunrise": "日出",
+      "sunset": "日落"
+    },
+    "legacy": {
+      "CLEAR": "晴",
+      "MOSTLY_CLEAR": "大部晴",
+      "PARTLY_CLOUDY": "多云",
+      "MOSTLY_CLOUDY": "阴",
+      "CLOUDY": "多云",
+      "LIGHT_RAIN": "小雨",
+      "RAIN": "中雨",
+      "HEAVY_RAIN": "大雨",
+      "RAIN_SHOWERS": "阵雨",
+      "HEAVY_RAIN_SHOWERS": "暴雨阵雨",
+      "THUNDERSTORM": "雷暴雨",
+      "HEAVY_THUNDERSTORM": "强雷暴",
+      "SNOW": "雪",
+      "HAIL": "冰雹",
+      "FOG": "雾",
+      "WINDY": "大风"
+    },
+    "moon": {
+      "newMoon": "新月",
+      "waxingCrescent": "娥眉月",
+      "firstQuarter": "上弦月",
+      "waxingGibbous": "盈凸月",
+      "fullMoon": "满月",
+      "waningGibbous": "亏凸月",
+      "lastQuarter": "下弦月",
+      "waningCrescent": "残月"
+    },
+    "moonNamed": "月亮 · {{phase}}"
+  },
+  "haptics": {
+    "title": "想你了",
+    "tapTitle": "触觉轻拍",
+    "simulate": "模拟收到的脉冲",
+    "sentTo": "已把{{pattern}}发送给 {{partner}}",
+    "willReach": "{{partner}} 回来时，{{pattern}} 会送达",
+    "patterns": {
+      "heartbeat": {
+        "label": "心跳",
+        "meaning": "我在想你。"
+      },
+      "kiss": {
+        "label": "亲吻",
+        "meaning": "给你一个吻。"
+      },
+      "hug": {
+        "label": "拥抱",
+        "meaning": "想象我抱着你。"
+      },
+      "miss_you": {
+        "label": "想你",
+        "meaning": "真希望你就在这里。"
+      },
+      "love_you": {
+        "label": "爱你",
+        "meaning": "我爱你。"
+      },
+      "good_night": {
+        "label": "晚安",
+        "meaning": "好好睡。我就在这里。"
+      },
+      "gentle_touch": {
+        "label": "轻轻触碰",
+        "meaning": "给你一个轻轻的触碰。"
+      },
+      "reassurance": {
+        "label": "安心",
+        "meaning": "你很安全。我陪着你。"
+      }
+    }
+  },
+  "mood": {
+    "missU": "想你了",
+    "busy": "忙中",
+    "sleepy": "困了",
+    "eating": "吃饭中"
+  },
+  "modes": {
+    "draw": "🎨 涂鸦",
+    "snap": "📷 照片",
+    "setMood": "😊 设置心情"
+  },
+  "snapPresets": {
+    "window": "窗边光线",
+    "coffee": "咖啡杯",
+    "dusk": "黄昏街道"
+  },
+  "vinyl": {
+    "kicker": "语音唱片",
+    "openingDraft": "正在打开你的草稿",
+    "makeRecord": "制作唱片",
+    "recordsFull": "你已达到最多 {{max}} 张唱片的上限。删一张再做新的吧。",
+    "yourRecord": "你的唱片",
+    "unavailable": "这张唱片现在无法使用。",
+    "listUnavailable": "你的唱片现在无法使用。",
+    "sectionTitle": "语音唱片",
+    "sectionSubtitle": "把语音消息压到黑胶上，配上标签照片和结尾的惊喜，送给伴侣。",
+    "boxReceived": "给你的",
+    "boxSent": "你制作的",
+    "emptyReceived": "伴侣的唱片会到这里。",
+    "emptySent": "你制作的唱片会保存在这里。",
+    "madeByYou": "你制作的",
+    "fromPartner": "来自 {{name}}",
+    "yourPartner": "你的伴侣",
+    "statusDraft": "草稿",
+    "statusNew": "新",
+    "statusPlayed": "已播放",
+    "statusPlayedEnd": "已播到底",
+    "statusHeardEnd": "已听到底",
+    "statusSent": "已发送",
+    "trackCount_one": "{{count}} 首曲目",
+    "trackCount_other": "{{count}} 首曲目",
+    "editRecord": "编辑 {{title}}",
+    "labelHeading": "标签",
+    "recordName": "唱片名称",
+    "recordNamePlaceholder": "想你的时候",
+    "labelText": "标签文字",
+    "labelTextPlaceholder": "给漫漫长夜",
+    "labelTextHelper": "没有照片时显示在标签上。",
+    "labelColour": "标签颜色",
+    "labelColourA11y": "标签颜色 {{color}}",
+    "coverPhotoLabel": "标签照片",
+    "coverPhotoHint": "会在唱片中间旋转。",
+    "hiddenPhotoLabel": "隐藏照片",
+    "hiddenPhotoHint": "会随消息一起出现。",
+    "saveLabel": "保存标签",
+    "startRecord": "开始制作",
+    "tracksTitle": "曲目",
+    "sideLabel": "{{side}} 面",
+    "sideAEmpty": "你的第一条消息会放在这里。",
+    "sideBEmpty": "另一面还有空间。",
+    "sideFull": "{{side}} 面已满",
+    "remove": "移除",
+    "removeTrackTitle": "移除 {{title}}",
+    "changePhoto": "更换{{label}}",
+    "addPhoto": "添加{{label}}",
+    "removeVoiceTitle": "移除这条语音消息？",
+    "removeVoiceBody": "“{{title}}”会从这张唱片中永久移除。",
+    "removeVoiceBodyGeneric": "这条语音消息会从唱片中永久移除。",
+    "surpriseSaved": "惊喜已收进封套。",
+    "onItsWay": "你的唱片在路上了。",
+    "saveFailed": "没保存成功。请重试。",
+    "throwDraftTitle": "丢弃这份草稿？",
+    "throwRecordTitle": "丢弃这张唱片？",
+    "throwDraftBody": "这份草稿和其中的语音消息会被永久删除。",
+    "throwSentBody": "伴侣会立即失去这张唱片。此操作无法撤销。",
+    "throwAway": "丢弃",
+    "throwDraft": "丢弃草稿",
+    "throwRecord": "丢弃唱片",
+    "surpriseHeading": "隐藏惊喜",
+    "surpriseCaption": "最后一首播完时揭晓。",
+    "hiddenMessage": "隐藏消息",
+    "hiddenMessagePlaceholder": "看看你的枕头下面。",
+    "saveSurprise": "保存惊喜",
+    "playFirst": "先听一遍",
+    "sendTo": "发送给 {{partner}}",
+    "sentCaption": "伴侣已经有这张唱片了 — 新的语音消息会立刻加进去。",
+    "needTrackCaption": "录一条语音消息才能发送这张唱片。",
+    "readyCaption": "发送后，你随时可以继续添加语音消息。",
+    "linkFirstCaption": "等伴侣加入你们的家后就能开始发送了。",
+    "listeningTogether": "伴侣正和你一起听。",
+    "listenTogetherOn": "一起听已开启。打开这张唱片的瞬间，伴侣就会加入。",
+    "playingLocal": "正在这台手机上播放。等你回到线上，一起听会接管。",
+    "sideEmpty": "{{side}} 面是空的。",
+    "playingCaption": "{{title}} · {{duration}} 中的 {{position}}",
+    "pausedCaption": "已暂停 · {{title}} · {{position}}",
+    "dragHint": "把唱针拖到唱片上",
+    "endOfSideTitle": "这就是 {{side}} 面的结尾。",
+    "endOfSideBody": "{{side}} 面还有更多。",
+    "flipToSide": "翻到 {{side}} 面",
+    "draftPreview": "草稿预览",
+    "recorderHeading": "录制语音消息",
+    "bothSidesFull": "两面都满了。录新的前先移除一首。",
+    "startRecording": "开始录音",
+    "stopRecording": "停止录音",
+    "recordingOf": "正在录制，{{max}} 中的 {{elapsed}}",
+    "recorded": "已录制 {{duration}}",
+    "tapToRecord": "点按开始录音",
+    "stopPreview": "停止预览",
+    "listenBack": "回听",
+    "trackName": "曲目名称",
+    "trackNamePlaceholder": "语音消息",
+    "defaultTrackTitle": "语音消息",
+    "pressOntoSide": "压到 {{side}} 面",
+    "tooShort": "再坚持一会儿。消息至少要一秒。",
+    "micBusy": "麦克风正忙，请重试。",
+    "tonearm": "唱针",
+    "tucked": "已收进封套",
+    "tuckedBy": "{{name}} 已把惊喜收进封套",
+    "partnerDid": "伴侣 {{action}}。",
+    "partnerAction": {
+      "play": "放下了唱针",
+      "pause": "暂停了唱片",
+      "resume": "继续播放了唱片",
+      "seek": "移动了唱针",
+      "track": "切换了曲目",
+      "side": "翻了唱片",
+      "stop": "抬起了唱针"
+    },
+    "tonearmLiftHint": "双击抬起唱针",
+    "tonearmDropHint": "双击放下唱针",
+    "sideCount": "{{side}} 面 · {{max}} 首中的 {{count}} 首",
+    "trackAdded": "已加到 {{side}} 面"
+  },
+  "play": {
+    "kicker": "可以一起做的事",
+    "segments": {
+      "fun": "好玩的",
+      "dates": "约会",
+      "trip": "旅行",
+      "sync": "同步",
+      "gifts": "礼物"
+    },
+    "tiles": {
+      "decide": {
+        "title": "做决定",
+        "caption": "转盘上的名字"
+      },
+      "badges": {
+        "title": "徽章与晚餐",
+        "caption": "被抓个现行和烛光晚餐"
+      },
+      "walkie": {
+        "title": "对讲机",
+        "caption": "按住说话"
+      },
+      "suitcase": {
+        "title": "行李箱与关怀",
+        "caption": "把宠物带回来"
+      },
+      "splitSnap": {
+        "title": "分屏快拍",
+        "caption": "两分钟窗口加刮刮膜"
+      },
+      "telepathy": {
+        "title": "心电感应",
+        "caption": "十秒默契挑战"
+      },
+      "radar": {
+        "title": "雷达",
+        "caption": "距离和半颗心"
+      },
+      "dateJar": {
+        "title": "约会罐",
+        "caption": "电影、美食和旅行"
+      },
+      "trivia": {
+        "title": "冷知识问答",
+        "caption": "每周情侣小测验"
+      },
+      "timeCapsules": {
+        "title": "时光胶囊",
+        "caption": "给未来的信"
+      },
+      "specialMoment": {
+        "title": "特别时刻",
+        "caption": "留住你们分享的那一天"
+      },
+      "companion": {
+        "title": "陪伴宠物",
+        "caption": "看看小宠物"
+      },
+      "flight": {
+        "title": "航班",
+        "caption": "追踪航班号"
+      },
+      "freeTime": {
+        "title": "空闲时间",
+        "caption": "跨时区重叠时间"
+      },
+      "watchParty": {
+        "title": "一起看",
+        "caption": "播放倒计时"
+      },
+      "qa": {
+        "title": "今日问答",
+        "caption": "两人份的问题"
+      },
+      "coDraw": {
+        "title": "一起涂鸦",
+        "caption": "在同一画布上画画"
+      },
+      "ambient": {
+        "title": "日常同步",
+        "caption": "电量、步数、睡眠"
+      },
+      "haptics": {
+        "title": "触觉",
+        "caption": "发一个脉冲"
+      },
+      "onThisDay": {
+        "title": "那一天",
+        "caption": "置顶一段旧回忆"
+      },
+      "moodWeather": {
+        "title": "心情天气",
+        "caption": "小组件壁纸"
+      },
+      "memoryMap": {
+        "title": "回忆地图",
+        "caption": "来自你们旅行的标记"
+      },
+      "wrapped": {
+        "title": "年度回顾",
+        "caption": "年度与月度小结"
+      },
+      "keepsakeBook": {
+        "title": "纪念相册",
+        "caption": "预订一本印刷相册"
+      },
+      "wishlists": {
+        "title": "心愿单",
+        "caption": "小心愿和防剧透护盾"
+      }
+    }
+  },
+  "features": {
+    "nowPlayingTitle": "你们的混音带"
+  },
+  "viral": {
+    "badges": {
+      "scrolling": "刷了 45 分钟短视频 👀",
+      "coding": "在 VS Code 里写代码 💻",
+      "late_night": "又熬到了凌晨 2 点 🚨"
+    },
+    "weatherLook": {
+      "sunny_glow": "晴空微光",
+      "cozy_rain": "惬意雨天",
+      "late_neon": "夜半霓虹",
+      "date_sparks": "约会火花"
+    }
+  },
+  "dateJar": {
+    "filters": {
+      "all": "全部",
+      "movie": "电影",
+      "restaurant": "餐厅",
+      "trip": "旅行"
+    },
+    "addIdea": "添加一个想法",
+    "newIdea": "新的约会点子",
+    "itemMeta": "{{category}} · {{by}}"
+  },
+  "roulette": {
+    "frameTitle": "决定转盘",
+    "intro": "你能读到你自己的想法。转盘转到伴侣点中的那项之前，他们的想法都藏着。转盘和重置都要等另一个人同意。",
+    "addOneMore": "再加一个想法",
+    "needsTwo": "转盘需要两个想法，别人才可以要求转动。",
+    "waitingFor": "等待 {{partner}}",
+    "accepts": "{{partner}} 同意了",
+    "reset": "重置",
+    "askToSpin": "请对方转动",
+    "spinning": "转动中…",
+    "askToReset": "请对方重置",
+    "spin": "转动",
+    "acceptedOn": "{{partner}} 已同意。{{action}} 已开启。",
+    "askedLine": "{{askedBy}} 请求{{action}}。等 {{partner}} 同意。",
+    "actionReset": "重置",
+    "actionSpin": "转动",
+    "winnerCaption": "{{label}} 写的。你们俩都能看。",
+    "hiddenFromYou": "对你隐藏",
+    "onlyYouCaption": "{{name}} · 只有你能看",
+    "bothSeeCaption": "{{name}} · 你们俩都能看",
+    "addIdea": "添加一个想法",
+    "newIdeaModal": "新想法",
+    "ideaField": "想法",
+    "ideaHelper": "你能读到它。转盘转中它之前，伴侣看不到。"
+  },
+  "trivia": {
+    "scoreTitle": "{{score}}% 同步率",
+    "progress": "第 {{week}} 周 · {{current}} / {{total}}",
+    "matchText": "猜对了。你懂 {{partner}}。",
+    "partnerAnswerText": "{{partner}} 的答案是 {{answer}}。",
+    "hiddenAnswer": "已隐藏",
+    "thisWeek": "本周",
+    "finishedText": "你和 {{partner}} 在习惯与回忆上默契 {{score}}%。",
+    "playAgain": "再玩一次"
+  },
+  "capsule": {
+    "media": {
+      "letter": "信",
+      "photo": "照片",
+      "video": "视频"
+    },
+    "unlocked": "已解锁",
+    "unlocksIn": "{{days}} 天后解锁 • {{date}}",
+    "createTitle": "创建时光胶囊",
+    "unlockOccasion": "解锁场合",
+    "occasions": {
+      "anniversary": "纪念日",
+      "birthday": "生日",
+      "newYear": "新年",
+      "nextVisit": "下次见面"
+    },
+    "mediaHeading": "媒体",
+    "sealIt": "封上它",
+    "defaultPreview": "留给以后的一张条子。",
+    "revealFallback": "胶囊"
+  },
+  "specialMoment": {
+    "kicker": "值得留住的一天",
+    "occasions": {
+      "anniversary": "纪念日",
+      "trip": "旅行",
+      "first": "第一次",
+      "laugh": "大笑",
+      "rain": "下雨",
+      "home": "家",
+      "birthday": "生日",
+      "night": "夜晚",
+      "us": "我们"
+    },
+    "staysInVault": "它会和你还有 {{partner}} 一起留在珍藏里。",
+    "savedToast": "已为你和 {{partner}} 保存",
+    "nameField": "名称",
+    "nameHelper": "留空就用你选的纪念标识。",
+    "whatHappened": "发生了什么",
+    "notePlaceholder": "几行你想再读一次的话",
+    "whenField": "时间",
+    "saveMoment": "保存这个瞬间",
+    "alreadyKept": "已保存"
+  },
+  "wishlist": {
+    "shieldLabel": "防剧透护盾",
+    "shieldCaption": "护盾会藏起 {{partner}} 给你留的心愿，让生日礼物保持惊喜。",
+    "ideasToGift": "送礼点子",
+    "myHints": "我的心愿",
+    "hiddenSurprise": "隐藏的惊喜",
+    "claimedSecret": "已认领（保密）",
+    "addHint": "加一个心愿",
+    "linkHintField": "链接或店铺提示",
+    "sizeField": "尺寸或款式",
+    "sizePlaceholder": "尺码 M",
+    "occasions": {
+      "birthday": "生日",
+      "anniversary": "纪念日",
+      "justBecause": "没理由，就是想送"
+    },
+    "noNote": "无备注"
+  },
+  "vault": {
+    "kicker": "为你们两人保存",
+    "togetherDays": "❤️ {{days}} 天",
+    "nextTogether": "下次在一起",
+    "editDate": "编辑日期",
+    "addMilestone": "+ 添加里程碑",
+    "saveMomentButton": "保存一个特别瞬间",
+    "memoriesTitle": "回忆",
+    "filters": {
+      "all": "全部",
+      "doodle": "涂鸦",
+      "snap": "照片",
+      "qa": "问答",
+      "moment": "瞬间"
+    },
+    "nothingHere": "这个筛选下什么都没有",
+    "emptyMoment": "保存一个特别瞬间，它会留在这里。",
+    "emptyDefault": "从今天起发一幅涂鸦、一张照片或一个答案。",
+    "loading": "正在加载你的回忆…",
+    "loadFailed": "回忆加载失败，请重新打开珍藏重试。",
+    "editMeetupTitle": "编辑见面",
+    "dateField": "日期",
+    "addMilestoneTitle": "添加里程碑",
+    "nameField": "名称",
+    "milestonePlaceholder": "第一次见面",
+    "addButton": "添加",
+    "todayLine": "今天 · {{when}}",
+    "countDays": "天",
+    "countHours": "小时",
+    "countMinutes": "分钟",
+    "moodKind": "心情",
+    "reactionA11y": "反应 {{emoji}}"
+  },
+  "memoryMap": {
+    "filters": {
+      "all": "全部",
+      "meetup": "见面",
+      "snap": "照片"
+    },
+    "allCities": "所有城市",
+    "kindMeetup": "见面",
+    "kindSnap": "照片",
+    "noPins": "这个筛选下没有标记。"
+  },
+  "keepsake": {
+    "formats": {
+      "hardcover": "精装 8x8",
+      "softcover": "平装袖珍"
+    },
+    "coverMeta": "{{count}} 份回忆 · {{pages}} 页",
+    "formatHeading": "装帧",
+    "countsHeading": "所选回忆的页数",
+    "countsExplanation": "精装每份回忆两页，袖珍版一页。约 {{pages}} 页。",
+    "shipsTo": "寄送至",
+    "reservedLine": "为 {{name}} 预留 · {{city}}",
+    "reserveButton": "预览订单并预留"
+  },
+  "ambient": {
+    "batteryStepsTitle": "{{partner}} 的电量与步数",
+    "lowBattery": "电量低，剩 {{level}}%",
+    "chargingA11y": "充电中",
+    "chargingChip": "⚡ 充电中",
+    "stepsLine": "{{current}} / {{goal}} 步",
+    "lastSynced": "刚刚同步过",
+    "sharingPaused": "这台手机已暂停共享",
+    "shareSwitch": "共享我的电量和步数",
+    "simulateCharging": "模拟充电",
+    "simulateUnplugged": "模拟未充电",
+    "sleepTitle": "睡眠与苏醒",
+    "sleepSleeping": "正在睡 🌙",
+    "sleepAwakeUp": "醒来啦 ☀️",
+    "sleepAwake": "醒着",
+    "goingToSleep": "准备睡觉",
+    "goodMorning": "早安",
+    "autoDetectSwitch": "根据手机活动自动判断",
+    "autoDetectOn": "这次预览后会读取手机勿扰时间。还看不到活动量。",
+    "autoDetectOff": "入睡和起床时间只在你点上面的按钮时才会变。",
+    "lastSleepWake": "上次入睡 {{sleep}} · 上次醒来 {{wake}}",
+    "batteryPercent": "{{level}}%"
+  },
+  "questions": {
+    "headline": "问题 {{number}}",
+    "streakPill": "🔥 {{days}} 天",
+    "forBoth": "给你们俩的问题",
+    "yourAnswerTitle": "你的回答",
+    "unlockCaption": "把它发出去，就能解锁 {{partner}} 写的答案。",
+    "answerFieldLabel": "{{name}} 想说",
+    "answerPlaceholder": "写下你留意到的一件小事",
+    "submitButton": "提交并解锁",
+    "unlockedButton": "答案已解锁",
+    "lockedTitle": "{{partner}} 已经回答了",
+    "lockedBody": "提交你的答案，就能看 TA 的回答。",
+    "waitingBody": "你已回答，正在等待 {{partner}} 回答。",
+    "answerFailed": "答案保存失败，请重试。",
+    "memoryTitle": "每日一问 #{{number}}"
+  },
+  "mixtapeScreen": {
+    "emptySoon": "你们的混音带在路上了。很快再来看。"
+  },
+  "capsuleMail": {
+    "closedFor": "为 {{partner}} 封存到 {{date}}",
+    "unlocksIn": "{{days}} 天后解锁 · {{date}}",
+    "dragSealClosed": "向上拉封口 · 为 {{partner}} 封存中",
+    "dragSealUp": "向上拉封口",
+    "toPartner": "给 {{partner}}",
+    "dragA11y": "向上拉封口打开",
+    "yoursSignoff": "你的",
+    "albumLine": "专辑 · {{date}}",
+    "playWord": "PLAY",
+    "tapeWord": "磁带",
+    "standby": "● 待机",
+    "playingClock": "● {{clock}}",
+    "pressPlay": "按播放让磁带转起来",
+    "playRecordingA11y": "播放录音",
+    "pauseRecordingA11y": "暂停录音",
+    "playButton": "播放",
+    "pauseButton": "暂停"
+  },
+  "watchParty": {
+    "showField": "节目或电影",
+    "showPlaceholder": "犯罪惊悚剧某集",
+    "partnerReady": "{{partner}} 准备好一起按播放了",
+    "markReady": "标记 {{partner}} 已准备好",
+    "playHeadline": "播放！",
+    "readyHeadline": "准备好",
+    "startButton": "开始 3... 2... 1... 播放",
+    "replayButton": "再播一次"
+  },
+  "wrapped": {
+    "cardTopMood": "最常出现的心情",
+    "cardTopMoodBody": "{{count}} 次打卡带来了这个节奏。",
+    "cardSignatureDoodle": "标志涂鸦",
+    "cardSignatureBody": "{{count}} 幅涂鸦，大多是这个颜色。",
+    "cardStreak": "最长连续天数",
+    "cardStreakTitle": "{{days}} 天",
+    "cardStreakBody": "最难忘的共同回忆：{{title}}。",
+    "yearButton": "2026 年度回顾",
+    "monthButton": "月度小结",
+    "counterLine": "{{total}} 中的第 {{current}} 张",
+    "cardA11y": "{{kicker}}。向右滑看下一张，向左滑看上一张。",
+    "previousButton": "上一张",
+    "nextButton": "下一张",
+    "shareButton": "分享小结",
+    "shareSummary": "{{period}}：{{mood}}（{{moodCount}}次），{{color}} 涂鸦（{{doodleCount}}幅），连续 {{streak}} 天，高光：{{highlight}}。"
+  },
+  "coDraw": {
+    "drawTogetherToast": "保存前一起画画吧。",
+    "savedToast": "一起涂鸦已存入珍藏",
+    "memoryTitle": "和 {{partner}} 一起涂鸦",
+    "drawingWithYou": "{{partner}} 正在和你一起画",
+    "inviteToDraw": "邀请 {{partner}} 一起画",
+    "saveButton": "把一起涂鸦存入珍藏和小组件"
+  },
+  "widgetStack": {
+    "headline": "小组件堆叠",
+    "lockScreenSlot": "锁屏",
+    "homeWidgetA": "主屏小组件 A",
+    "homeWidgetB": "主屏小组件 B",
+    "lockScreenLabel": "锁屏",
+    "homeScreenLabel": "主屏幕",
+    "options": {
+      "Countdown": "倒计时",
+      "Mood": "心情",
+      "Doodle": "涂鸦",
+      "Photo Frame": "相框",
+      "Pet & Streak": "宠物与连续天数",
+      "Now Playing": "正在播放",
+      "Flight Tracker": "航班追踪"
+    },
+    "copyMood": "想你了",
+    "copyDoodle": "共享涂鸦",
+    "copyPhotoFrame": "最新照片",
+    "petStreakDetail": "{{name}} · {{days}}天"
+  },
+  "widgetThemes": {
+    "headline": "小组件主题",
+    "intro": "相框和字体会重新设计今天的主屏小组件预览。",
+    "fontHeading": "字体",
+    "frames": {
+      "classic": "经典",
+      "monsoon": "季风",
+      "winter": "冬日",
+      "valentines": "情人节",
+      "diwali": "排灯节",
+      "polaroid": "宝丽来"
+    },
+    "badges": {
+      "classic": "经典",
+      "monsoon": "季风",
+      "winter": "冬日",
+      "valentines": "情人节",
+      "diwali": "排灯节",
+      "polaroid": "宝丽来"
+    },
+    "fonts": {
+      "sans": "简洁无衬线",
+      "handwritten": "手写体",
+      "editorial": "杂志风"
+    }
+  },
+  "drawTools": {
+    "colorA11y": "颜色 {{color}}",
+    "brushA11y": "画笔粗细 {{size}}",
+    "undo": "撤销",
+    "clear": "清空"
+  },
+  "voiceSticker": {
+    "heading": "语音贴纸",
+    "readyText": "可以贴上去了。片段为 5 到 10 秒。",
+    "recordHint": "录 5 到 10 秒，贴到这幅涂鸦或照片上。",
+    "stopButton": "停止",
+    "recordButton": "录音",
+    "reRecordButton": "重录",
+    "attachButton": "贴上"
+  },
+  "snapCapture": {
+    "takePhoto": "拍照",
+    "choosePhoto": "从相册选择",
+    "retake": "重拍",
+    "removePhoto": "移除",
+    "hint": "为你的伴侣拍照或选择照片。"
+  },
+  "snapFinder": {
+    "savedSnap": "已保存的照片",
+    "previousA11y": "上一张模拟照片",
+    "nextA11y": "下一张模拟照片",
+    "captureA11y": "拍照"
+  },
+  "reaction": {
+    "reactA11y": "用 {{emoji}} 回应"
+  },
+  "spotifyVinyl": {
+    "sideUs": "我们",
+    "sideLater": "稍后",
+    "searchCloseA11y": "关闭搜索",
+    "searchPlaceholder": "搜索歌曲",
+    "typeAtLeast": "至少输入 3 个字符。",
+    "searching": "搜索中…",
+    "noTrack": "Spotify 里没有这个名字的曲目。",
+    "nameLabel": "名称",
+    "durationLabel": "时长",
+    "addButton": "添加",
+    "intro": "搜索 Spotify，给这一面加一首歌，然后把唱针拖到唱片上。Spotify 会播放这首曲目。",
+    "connectedLine": "Spotify · {{name}}",
+    "connectedWord": "已连接",
+    "connectButton": "连接 Spotify",
+    "tonearmHintDrag": "拖到唱片上开始播放",
+    "tonearmHintPick": "先选一首歌",
+    "askingPlay": "正在让 Spotify 播放…",
+    "dragArmVinyl": "把唱针拖到黑胶上",
+    "sideCaption": "{{side}} 面 · {{title}}",
+    "emptySide": "{{side}} 面是空的。从搜索结果里加一首歌吧。",
+    "addedBy": "{{name}} 加的",
+    "searchButton": "搜索 Spotify",
+    "sideFullNotice": "这一面已经有四首歌了。",
+    "addedNotice": "《{{title}}》已在你的 Spotify 曲库里，也在 {{side}} 面上。"
+  },
+  "pet": {
+    "stageLevel": "阶段 {{level}}：{{name}}",
+    "stages": {
+      "sprout": "嫩芽",
+      "leaf": "新叶",
+      "bloom": "开花",
+      "grove": "小树林"
+    },
+    "species": {
+      "fox": "盆景小狐狸",
+      "cat": "嫩芽小猫"
+    },
+    "streakPill": "🔥 {{days}}天",
+    "healthThriving": "长势喜人",
+    "healthHappy": "很开心",
+    "healthWilting": "快蔫了",
+    "youChecked": "你 ✓",
+    "youWaiting": "你 · 等待中",
+    "partnerChecked": "{{partner}} ✓",
+    "waitingOn": "等 {{partner}}",
+    "checkedInButton": "今天已打卡",
+    "checkInButton": "今日打卡",
+    "partnerCheckedButton": "{{partner}} 已经打卡了",
+    "simulateCheckInButton": "模拟 {{partner}} 打卡",
+    "reviveButton": "复活它",
+    "wiltButton": "测试蔫掉"
+  },
+  "flight": {
+    "heading": "航班追踪",
+    "numberField": "航班号",
+    "trackButton": "追踪航班",
+    "presets": {
+      "scheduled": "已排班",
+      "inAir": "飞行中 68%",
+      "landed": "已落地"
+    }
+  },
+  "throwback": {
+    "kindDoodle": "涂鸦",
+    "kindSnap": "照片",
+    "metaLine": "{{bucket}} · {{date}}",
+    "pinButton": "置顶到主屏小组件",
+    "pinnedButton": "已置顶到小组件",
+    "buckets": {
+      "oneMonth": "1 个月前",
+      "sixMonths": "6 个月前",
+      "oneYear": "1 年前"
+    }
+  },
+  "timezoneCard": {
+    "heading": "空闲时间重叠",
+    "apartLine": "{{tz}} · 相差 {{hours}} 小时",
+    "bestOverlap": "最适合打电话的重叠：{{start}} – {{end}}（你的时间）",
+    "noOverlap": "还没有重叠的空闲时间",
+    "hint": "点小时可切换你是否空闲。珊瑚色代表你们俩都空闲。"
+  },
+  "voicePill": {
+    "playA11y": "播放语音贴纸 {{duration}}"
+  },
+  "walkie": {
+    "holdToSpeakA11y": "按住说话",
+    "transmitting": "发送中",
+    "holdToSpeak": "按住说话",
+    "lastClip": "上次片段 {{seconds}} 秒",
+    "silentBanner": "静音动态 · 电台待命",
+    "incomingWave": "收到的电波",
+    "stopIncoming": "停止接收",
+    "previewIncoming": "预览收到的内容",
+    "ringerOn": "铃声已开",
+    "silentBannerButton": "静音横幅"
+  },
+  "suitcase": {
+    "title": "行李箱锁行与关怀包",
+    "ignoredLine": "被忽略的打卡：{{count}}",
+    "packedSwitch": "行李箱已收好",
+    "sendDoodleButton": "发幅涂鸦把宠物带回来",
+    "roughDaySwitch": "正经历难熬的一天",
+    "sweetNoteField": "甜蜜便签",
+    "slideLine": "{{kind}} {{current}} / {{total}}",
+    "slideVoice": "语音",
+    "slidePhoto": "照片",
+    "slideTitles": {
+      "voice1": "你在安全的地方",
+      "voice2": "跟我一起呼吸",
+      "voice3": "我就在这里",
+      "photo1": "周日的窗",
+      "photo2": "一杯茶",
+      "photo3": "我们的长椅"
+    },
+    "countsLine": "{{voice}} 条语音 · {{photos}} 张安抚照片",
+    "previousButton": "上一张",
+    "nextButton": "下一张"
+  },
+  "moodWeatherCard": {
+    "widgetLine": "这个颜色会出现在主屏小组件上。",
+    "syncOn": "心情同步已开启",
+    "syncOff": "把心情同步到壁纸"
+  },
+  "radarCard": {
+    "title": "雷达与半颗心",
+    "distanceLine": "{{meters}} 米 · 5 公里内",
+    "stageBehind": "回头看看！",
+    "motifs": {
+      "locket": "吊坠",
+      "cassette": "磁带",
+      "map": "地图"
+    },
+    "pullApart": "把两半分开",
+    "touchPhones": "把手机碰在一起"
+  },
+  "redHanded": {
+    "title": "被抓个现行与烛光晚餐",
+    "shareSwitch": "共享活动徽章",
+    "privateLine": "徽章默认私密，选了才共享。",
+    "eatingSwitch": "正在吃饭",
+    "candleLitButton": "伴侣点亮了蜡烛",
+    "lightCandleButton": "点亮伴侣的蜡烛",
+    "tableLit": "🕯️ 餐桌亮起来了",
+    "tableDark": "餐桌还暗着",
+    "partnerEatingSuffix": " · 伴侣正在吃饭"
+  },
+  "splitSnap": {
+    "title": "分屏快拍与刮刮膜",
+    "windowLine": "挑战窗口 {{time}}",
+    "windowClosed": "窗口已关闭。开始 2 分钟 BeReal 风快拍吧。",
+    "startButton": "开始 2 分钟窗口",
+    "frontA11y": "拍前置画面",
+    "rearA11y": "拍后置画面",
+    "partnerSnapped": "伴侣已经拍过了",
+    "markPartnerSnapped": "标记伴侣已拍",
+    "foils": {
+      "gold": "金色",
+      "silver": "银色",
+      "rose": "玫瑰金"
+    },
+    "scratchA11y": "刮开箔膜",
+    "keepScratching": "继续刮",
+    "resetButton": "重置箔膜"
+  },
+  "telepathy": {
+    "title": "心电感应与贴纸工坊",
+    "answerField": "你的答案",
+    "answerPlaceholder": "芒果",
+    "startButton": "开始 10 秒同步",
+    "revealWord": "揭晓",
+    "youLine": "你：{{entry}}",
+    "partnerLine": "伴侣：{{entry}}",
+    "matchBadge": "默契徽章已解锁",
+    "notMatch": "没对上",
+    "hiddenLine": "计时结束前，伴侣的答案是藏着的。",
+    "cutoutButton": "抠一张搞怪自拍"
+  },
+  "widgets": {
+    "drawingCanvasA11y": "涂鸦画布",
+    "widgetPreviewA11y": "主屏幕小组件预览",
+    "playPreview": "播放预览",
+    "pausePreview": "暂停预览",
+    "addedCheck": "已添加 ✓",
+    "addToPlaylist": "加入共享歌单",
+    "playlistCount": "你们的共享歌单里有 {{count}} 首歌",
+    "preview30s": "{{position}} / {{duration}} · 30 秒预览",
+    "vinylPlayingA11y": "黑胶正在播放 {{title}}",
+    "vinylPausedA11y": "黑胶已暂停，{{title}}",
+    "defaultMixtapeTitle": "混音带",
+    "yourPhotoA11y": "你的照片。点按更换",
+    "namePhotoA11y": "{{name}} 的照片",
+    "drawingCanvasHint": "拖动即可涂鸦"
+  },
+  "home": {
+    "unlinkedToast": "你们的共享家已解除连接。"
+  },
+  "formatting": {
+    "today": "今天",
+    "yesterday": "昨天",
+    "justNow": "刚刚"
+  },
+  "relative": {
+    "second_one": "{{count}} 秒前",
+    "second_other": "{{count}} 秒前",
+    "minute_one": "{{count}} 分钟前",
+    "minute_other": "{{count}} 分钟前",
+    "hour_one": "{{count}} 小时前",
+    "hour_other": "{{count}} 小时前",
+    "day_one": "{{count}} 天前",
+    "day_other": "{{count}} 天前",
+    "month_one": "{{count}} 个月前",
+    "month_other": "{{count}} 个月前",
+    "year_one": "{{count}} 年前",
+    "year_other": "{{count}} 年前"
+  }
+}

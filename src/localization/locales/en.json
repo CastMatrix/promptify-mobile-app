@@ -17,6 +17,11 @@
   },
   "errors": {
     "generic": "Something went wrong. Try again.",
+    "moodUpdateFailed": "Your mood could not be updated. Please try again.",
+    "doodleSendFailed": "Your doodle could not be sent. Please try again.",
+    "snapSendFailed": "Your snap could not be sent. Please try again.",
+    "snapPhotoFailed": "That photo could not be added. Please try again.",
+    "reactionFailed": "Your reaction could not be saved. Please try again.",
     "network": "No connection. Check your internet and try again.",
     "server": "The server took too long to respond. Try again.",
     "unauthorized": "Your session expired. Sign in again.",
@@ -196,6 +201,7 @@
     "kmApart": "{{value}} km apart",
     "drawBeforeSending": "Draw a doodle before sending.",
     "snapBeforeSending": "Capture a snap before sending.",
+    "snapFor": "Snap for {{partner}}",
     "sentToHome": "Sent to {{partner}}'s home screen",
     "reactionSent": "Sent {{emoji}}",
     "doodleFor": "Doodle for {{partner}}",
@@ -733,6 +739,8 @@
     "nothingHere": "Nothing in this filter",
     "emptyMoment": "Save a special moment and it will live here.",
     "emptyDefault": "Send a doodle, snap, or answer from Today.",
+    "loading": "Loading your memories…",
+    "loadFailed": "Your memories could not be loaded. Reopen Vault to try again.",
     "editMeetupTitle": "Edit meetup",
     "dateField": "Date",
     "addMilestoneTitle": "Add milestone",
@@ -805,6 +813,8 @@
     "unlockedButton": "Answer unlocked",
     "lockedTitle": "{{partner}} already answered",
     "lockedBody": "Submit yours to read their reply.",
+    "waitingBody": "You answered. Waiting for {{partner}} to answer too.",
+    "answerFailed": "Your answer could not be saved. Please try again.",
     "memoryTitle": "Daily Question #{{number}}"
   },
   "mixtapeScreen": {
@@ -925,6 +935,13 @@
     "recordButton": "Record",
     "reRecordButton": "Re-record",
     "attachButton": "Attach"
+  },
+  "snapCapture": {
+    "takePhoto": "Take photo",
+    "choosePhoto": "Choose from gallery",
+    "retake": "Retake",
+    "removePhoto": "Remove",
+    "hint": "Take or choose a photo for your partner."
   },
   "snapFinder": {
     "savedSnap": "Saved snap",

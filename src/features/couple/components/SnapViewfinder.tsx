@@ -1,28 +1,66 @@
-import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { Image, Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { AppText } from '../../../design-system/components';
-import { SNAP_PRESETS } from '../store/useCoupleStore';
-import type { SnapPreset } from '../model/types';
 
 export function SnapViewfinder({
   height,
-  selected,
-  onCapture,
+  photoUri,
+  onCamera,
+  onGallery,
+  onClear,
 }: {
   height: number;
-  selected: SnapPreset | null;
-  onCapture: (snap: SnapPreset) => void;
+  photoUri: string | null;
+  onCamera: () => void;
+  onGallery: () => void;
+  onClear: () => void;
 }) {
   const theme = useTheme();
   const { t } = useTranslation();
-  const [index, setIndex] = useState(0);
-  const current = SNAP_PRESETS[index] ?? SNAP_PRESETS[0];
 
-  if (!current) {
-    return null;
+  if (photoUri) {
+    return (
+      <View
+        style={{
+          height,
+          borderRadius: theme.radius.xl,
+          overflow: 'hidden',
+        }}
+      >
+        <Image
+          source={{ uri: photoUri }}
+          style={{ flex: 1 }}
+          resizeMode="cover"
+          accessibilityLabel={t('snapCapture.hint')}
+        />
+        <View
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            bottom: 0,
+            flexDirection: 'row',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
+            gap: theme.spacing.sm,
+            padding: theme.spacing.md,
+          }}
+        >
+          <SnapButton
+            label={t('snapCapture.retake')}
+            onPress={onCamera}
+            primary
+          />
+          <SnapButton
+            label={t('snapCapture.choosePhoto')}
+            onPress={onGallery}
+          />
+          <SnapButton label={t('snapCapture.removePhoto')} onPress={onClear} />
+        </View>
+      </View>
+    );
   }
 
   return (
@@ -30,71 +68,65 @@ export function SnapViewfinder({
       style={{
         height,
         borderRadius: theme.radius.xl,
-        overflow: 'hidden',
-        backgroundColor: current.color,
+        backgroundColor: theme.colors.surface,
+        borderWidth: 1,
+        borderColor: theme.colors.border,
         alignItems: 'center',
-        justifyContent: 'flex-end',
+        justifyContent: 'center',
         padding: theme.spacing.lg,
         gap: theme.spacing.md,
       }}
     >
-      <AppText variant="title" align="center">
-        {selected?.id === current.id
-          ? t('snapFinder.savedSnap')
-          : t(`snapPresets.${current.id}`, { defaultValue: current.label })}
+      <AppText variant="body" align="center" color={theme.colors.textSecondary}>
+        {t('snapCapture.hint')}
       </AppText>
       <View
         style={{
           flexDirection: 'row',
-          gap: theme.spacing.lg,
-          alignItems: 'center',
+          flexWrap: 'wrap',
+          justifyContent: 'center',
+          gap: theme.spacing.sm,
         }}
       >
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('snapFinder.previousA11y')}
-          onPress={() =>
-            setIndex(value =>
-              value === 0 ? SNAP_PRESETS.length - 1 : value - 1,
-            )
-          }
-          style={roundButton(theme.colors.surface)}
-        >
-          <AppText>‹</AppText>
-        </Pressable>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('snapFinder.captureA11y')}
-          onPress={() => onCapture(current)}
-          style={{
-            width: 68,
-            height: 68,
-            borderRadius: 34,
-            borderWidth: 4,
-            borderColor: theme.colors.surface,
-            backgroundColor: theme.colors.primary,
-          }}
+        <SnapButton
+          label={t('snapCapture.takePhoto')}
+          onPress={onCamera}
+          primary
         />
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('snapFinder.nextA11y')}
-          onPress={() => setIndex(value => (value + 1) % SNAP_PRESETS.length)}
-          style={roundButton(theme.colors.surface)}
-        >
-          <AppText>›</AppText>
-        </Pressable>
+        <SnapButton label={t('snapCapture.choosePhoto')} onPress={onGallery} />
       </View>
     </View>
   );
 }
 
-function roundButton(backgroundColor: string) {
-  return {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-    backgroundColor,
-  };
+function SnapButton({
+  label,
+  onPress,
+  primary = false,
+}: {
+  label: string;
+  onPress: () => void;
+  primary?: boolean;
+}) {
+  const theme = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      style={{
+        borderRadius: theme.radius.pill,
+        paddingHorizontal: theme.spacing.lg,
+        paddingVertical: theme.spacing.sm,
+        backgroundColor: primary ? theme.colors.primary : theme.colors.surface,
+      }}
+    >
+      <AppText
+        variant="label"
+        color={primary ? theme.colors.onPrimary : theme.colors.text}
+      >
+        {label}
+      </AppText>
+    </Pressable>
+  );
 }

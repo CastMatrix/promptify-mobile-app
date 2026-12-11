@@ -4,14 +4,21 @@ import { getLocales } from 'react-native-localize';
 
 import { localStorage } from '../core/storage/localStorage';
 import en from './locales/en.json';
+import es from './locales/es.json';
 import hi from './locales/hi.json';
+import ja from './locales/ja.json';
+import kn from './locales/kn.json';
+import ml from './locales/ml.json';
 import ta from './locales/ta.json';
+import te from './locales/te.json';
+import zh from './locales/zh.json';
 
 /**
  * Internationalization setup.
  *
- * Languages: English, Tamil, Hindi today; Telugu/Malayalam/Kannada can
- * be added by dropping in a locale file and registering it here — no
+ * Languages: English, Tamil, Hindi, Spanish, Malayalam, Telugu,
+ * Kannada, Chinese (Simplified) and Japanese today. New ones can be
+ * added by dropping in a locale file and registering it here — no
  * screen code changes needed.
  *
  * Language resolution order:
@@ -22,13 +29,23 @@ import ta from './locales/ta.json';
  * Fallback is always English.
  */
 
-export const SUPPORTED_LANGUAGES = ['en', 'ta', 'hi'] as const;
+export const SUPPORTED_LANGUAGES = [
+  'en',
+  'ta',
+  'hi',
+  'es',
+  'ml',
+  'kn',
+  'te',
+  'zh',
+  'ja',
+] as const;
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 
 const LANGUAGE_STORAGE_KEY = 'app.language';
 const FALLBACK_LANGUAGE: SupportedLanguage = 'en';
 
-/** 'ta-IN' | 'hi_Tamil' | 'EN' -> 'en' | 'ta' | 'hi' (or fallback). */
+/** 'ta-IN' | 'hi_Tamil' | 'es-MX' | 'EN' -> supported code (or fallback). */
 export function normalizeLanguage(
   input: string | null | undefined,
 ): SupportedLanguage {
@@ -51,7 +68,7 @@ export function deviceLanguage(): SupportedLanguage {
   }
 }
 
-/** Explicit in-app choice ('en' | 'ta' | 'hi'), or null for "system". */
+/** Explicit in-app choice (a supported code), or null for "system". */
 export function getExplicitLanguage(): SupportedLanguage | null {
   const stored = localStorage.getString(LANGUAGE_STORAGE_KEY);
   if (!stored || stored === 'system') {
@@ -69,6 +86,12 @@ void i18n.use(initReactI18next).init({
     en: { translation: en },
     ta: { translation: ta },
     hi: { translation: hi },
+    es: { translation: es },
+    ml: { translation: ml },
+    kn: { translation: kn },
+    te: { translation: te },
+    zh: { translation: zh },
+    ja: { translation: ja },
   },
   lng: resolveInitialLanguage(),
   fallbackLng: FALLBACK_LANGUAGE,
