@@ -3,6 +3,7 @@ import type {
   FeatureId,
 } from '../../../app/navigation/CoupleNavigator';
 import { useRoute, type RouteProp } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 
 import { PlayFrame } from '../components/PlayFrame';
 import { CompanionPetCard } from '../components/CompanionPetCard';
@@ -19,29 +20,70 @@ import { SuitcaseCareCard } from '../components/viral/SuitcaseCareCard';
 import { TelepathyStickerCard } from '../components/viral/TelepathyStickerCard';
 import { WalkieTalkieCard } from '../components/viral/WalkieTalkieCard';
 
-const FEATURE_COPY: Record<FeatureId, { kicker: string; title: string }> = {
-  pet: { kicker: 'Dates', title: 'Companion' },
-  flight: { kicker: 'Trip', title: 'Flight' },
-  timezone: { kicker: 'Trip', title: 'Free time' },
-  throwback: { kicker: 'Sync', title: 'On this day' },
-  'now-playing': { kicker: 'Sync', title: 'Your mixtape' },
-  haptics: { kicker: 'Sync', title: 'Haptics' },
-  weather: { kicker: 'Sync', title: 'Mood weather' },
-  badges: { kicker: 'Fun', title: 'Badges & dinner' },
-  walkie: { kicker: 'Fun', title: 'Walkie-talkie' },
-  suitcase: { kicker: 'Fun', title: 'Suitcase & care' },
-  'split-snap': { kicker: 'Fun', title: 'Split-snap' },
-  telepathy: { kicker: 'Fun', title: 'Telepathy' },
-  radar: { kicker: 'Fun', title: 'Radar' },
-};
+const FEATURE_COPY: Record<FeatureId, { kickerKey: string; titleKey: string }> =
+  {
+    pet: {
+      kickerKey: 'play.segments.dates',
+      titleKey: 'play.tiles.companion.title',
+    },
+    flight: {
+      kickerKey: 'play.segments.trip',
+      titleKey: 'play.tiles.flight.title',
+    },
+    timezone: {
+      kickerKey: 'play.segments.trip',
+      titleKey: 'play.tiles.freeTime.title',
+    },
+    throwback: {
+      kickerKey: 'play.segments.sync',
+      titleKey: 'play.tiles.onThisDay.title',
+    },
+    'now-playing': {
+      kickerKey: 'play.segments.sync',
+      titleKey: 'features.nowPlayingTitle',
+    },
+    haptics: {
+      kickerKey: 'play.segments.sync',
+      titleKey: 'play.tiles.haptics.title',
+    },
+    weather: {
+      kickerKey: 'play.segments.sync',
+      titleKey: 'play.tiles.moodWeather.title',
+    },
+    badges: {
+      kickerKey: 'play.segments.fun',
+      titleKey: 'play.tiles.badges.title',
+    },
+    walkie: {
+      kickerKey: 'play.segments.fun',
+      titleKey: 'play.tiles.walkie.title',
+    },
+    suitcase: {
+      kickerKey: 'play.segments.fun',
+      titleKey: 'play.tiles.suitcase.title',
+    },
+    'split-snap': {
+      kickerKey: 'play.segments.fun',
+      titleKey: 'play.tiles.splitSnap.title',
+    },
+    telepathy: {
+      kickerKey: 'play.segments.fun',
+      titleKey: 'play.tiles.telepathy.title',
+    },
+    radar: {
+      kickerKey: 'play.segments.fun',
+      titleKey: 'play.tiles.radar.title',
+    },
+  };
 
 export function FeatureScreen() {
   const route = useRoute<RouteProp<CoupleStackParamList, 'Feature'>>();
+  const { t } = useTranslation();
   const feature = route.params.feature;
   const copy = FEATURE_COPY[feature];
 
   return (
-    <PlayFrame kicker={copy.kicker} title={copy.title}>
+    <PlayFrame kicker={t(copy.kickerKey)} title={t(copy.titleKey)}>
       <FeatureBody feature={feature} />
     </PlayFrame>
   );

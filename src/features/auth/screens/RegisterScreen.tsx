@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 
 import { register } from '../../../core/auth/authManager';
 import { establishSession } from '../../../core/auth/sessionManager';
@@ -14,19 +15,21 @@ import {
 } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import {
-  registerSchema,
+  createRegisterSchema,
   type RegisterFormValues,
 } from '../schemas/authSchemas';
 
 export function RegisterScreen({ onLogin }: { onLogin: () => void }) {
   const theme = useTheme();
+  const { t } = useTranslation();
+  const schema = useMemo(() => createRegisterSchema(t), [t]);
   const [formError, setFormError] = useState<string | null>(null);
   const {
     control,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<RegisterFormValues>({
-    resolver: zodResolver(registerSchema),
+    resolver: zodResolver(schema),
     defaultValues: { name: '', email: '', password: '' },
   });
 
@@ -47,13 +50,13 @@ export function RegisterScreen({ onLogin }: { onLogin: () => void }) {
 
   return (
     <Screen>
-      <AppText variant="headline">Create account</AppText>
+      <AppText variant="headline">{t('auth.createAccount')}</AppText>
       <Controller
         control={control}
         name="name"
         render={({ field: { onChange, onBlur, value } }) => (
           <AppInput
-            label="Name"
+            label={t('auth.name')}
             value={value}
             onBlur={onBlur}
             onChangeText={onChange}
@@ -66,7 +69,7 @@ export function RegisterScreen({ onLogin }: { onLogin: () => void }) {
         name="email"
         render={({ field: { onChange, onBlur, value } }) => (
           <AppInput
-            label="Email"
+            label={t('auth.email')}
             autoCapitalize="none"
             keyboardType="email-address"
             value={value}
@@ -81,7 +84,7 @@ export function RegisterScreen({ onLogin }: { onLogin: () => void }) {
         name="password"
         render={({ field: { onChange, onBlur, value } }) => (
           <AppInput
-            label="Password"
+            label={t('auth.password')}
             secureTextEntry
             value={value}
             onBlur={onBlur}
@@ -94,12 +97,12 @@ export function RegisterScreen({ onLogin }: { onLogin: () => void }) {
         <AppText color={theme.colors.error}>{formError}</AppText>
       ) : null}
       <AppButton
-        label="Create account"
+        label={t('auth.createAccount')}
         loading={isSubmitting}
         onPress={() => void onSubmit()}
       />
       <AppButton
-        label="I already have an account"
+        label={t('auth.alreadyHaveAccount')}
         variant="ghost"
         onPress={onLogin}
       />

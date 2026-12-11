@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 
 import {
   AppButton,
@@ -13,28 +15,24 @@ import { CapsuleMail } from '../components/CapsuleMail';
 import { PlayFrame } from '../components/PlayFrame';
 import type { CapsuleMedia, TimeCapsule } from '../model/types';
 import { useCoupleStore } from '../store/useCoupleStore';
+import { formatNumber } from '../../../localization/formatting';
 
-const OCCASIONS: { label: string; days: number }[] = [
-  { label: 'Anniversary', days: 42 },
-  { label: 'Birthday', days: 18 },
-  { label: 'New Year', days: 24 },
-  { label: 'Next visit', days: 7 },
+const OCCASIONS: { labelKey: string; days: number }[] = [
+  { labelKey: 'capsule.occasions.anniversary', days: 42 },
+  { labelKey: 'capsule.occasions.birthday', days: 18 },
+  { labelKey: 'capsule.occasions.newYear', days: 24 },
+  { labelKey: 'capsule.occasions.nextVisit', days: 7 },
 ];
 
 const MEDIA: CapsuleMedia[] = ['letter', 'photo', 'video'];
 
-function mediaLabel(kind: CapsuleMedia): string {
-  if (kind === 'photo') {
-    return 'Photo';
-  }
-  if (kind === 'video') {
-    return 'Video';
-  }
-  return 'Letter';
+function mediaLabel(t: TFunction, kind: CapsuleMedia): string {
+  return t(`capsule.media.${kind}`);
 }
 
 export function TimeCapsuleScreen() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const partner = useCoupleStore(state => state.partner);
   const capsules = useCoupleStore(state => state.timeCapsules);
   const addTimeCapsule = useCoupleStore(state => state.addTimeCapsule);
@@ -43,7 +41,7 @@ export function TimeCapsuleScreen() {
   const [title, setTitle] = useState('');
   const [note, setNote] = useState('');
   const [occasion, setOccasion] = useState(
-    OCCASIONS[0] ?? { label: 'Anniversary', days: 42 },
+    OCCASIONS[0] ?? { labelKey: 'capsule.occasions.anniversary', days: 42 },
   );
   const [media, setMedia] = useState<CapsuleMedia>('letter');
   const opened = capsules.find(item => item.id === openId) ?? null;
@@ -51,7 +49,10 @@ export function TimeCapsuleScreen() {
   const letterWash = theme.mode === 'dark' ? '#2A2440' : '#F6F1FF';
 
   return (
-    <PlayFrame kicker="Dates" title="Time capsules">
+    <PlayFrame
+      kicker={t('play.segments.dates')}
+      title={t('play.tiles.timeCapsules.title')}
+    >
       {capsules.map(item => (
         <Pressable
           key={item.id}
@@ -69,25 +70,32 @@ export function TimeCapsuleScreen() {
           }}
         >
           <AppText variant="title">{item.title}</AppText>
-          <AppText variant="label">{mediaLabel(item.mediaType)}</AppText>
+          <AppText variant="label">{mediaLabel(t, item.mediaType)}</AppText>
           <AppText color={theme.colors.textSecondary}>
             {item.isUnlocked
-              ? 'Unlocked'
-              : `Unlocks in ${item.daysRemaining} days • ${item.unlockDateLabel}`}
+              ? t('capsule.unlocked')
+              : t('capsule.unlocksIn', {
+                  days: formatNumber(item.daysRemaining),
+                  date: item.unlockDateLabel,
+                })}
           </AppText>
         </Pressable>
       ))}
       <AppButton
-        label="Create Time Capsule"
+        label={t('capsule.createTitle')}
         onPress={() => setCreating(true)}
       />
       <AppModal
         visible={creating}
-        title="Create Time Capsule"
+        title={t('capsule.createTitle')}
         onClose={() => setCreating(false)}
       >
-        <AppInput label="Title" value={title} onChangeText={setTitle} />
-        <AppText variant="label">Unlock occasion</AppText>
+        <AppInput
+          label={t('common.title')}
+          value={title}
+          onChangeText={setTitle}
+        />
+        <AppText variant="label">{t('capsule.unlockOccasion')}</AppText>
         <View
           style={{
             flexDirection: 'row',
@@ -97,15 +105,17 @@ export function TimeCapsuleScreen() {
         >
           {OCCASIONS.map(option => (
             <AppButton
-              key={option.label}
-              label={option.label}
-              variant={occasion.label === option.label ? 'primary' : 'outline'}
+              key={option.labelKey}
+              label={t(option.labelKey)}
+              variant={
+                occasion.labelKey === option.labelKey ? 'primary' : 'outline'
+              }
               fullWidth={false}
               onPress={() => setOccasion(option)}
             />
           ))}
         </View>
-        <AppText variant="label">Media</AppText>
+        <AppText variant="label">{t('capsule.mediaHeading')}</AppText>
         <View
           style={{
             flexDirection: 'row',
@@ -116,26 +126,30 @@ export function TimeCapsuleScreen() {
           {MEDIA.map(option => (
             <AppButton
               key={option}
-              label={mediaLabel(option)}
+              label={mediaLabel(t, option)}
               variant={media === option ? 'primary' : 'outline'}
               fullWidth={false}
               onPress={() => setMedia(option)}
             />
           ))}
         </View>
-        <AppTextArea label="Note" value={note} onChangeText={setNote} />
+        <AppTextArea
+          label={t('common.note')}
+          value={note}
+          onChangeText={setNote}
+        />
         <AppButton
-          label="Seal it"
+          label={t('capsule.sealIt')}
           onPress={() => {
             if (title.trim().length === 0) {
               return;
             }
             addTimeCapsule({
               title: title.trim(),
-              unlockDateLabel: occasion.label,
+              unlockDateLabel: t(occasion.labelKey),
               daysRemaining: occasion.days,
               mediaType: media,
-              previewText: note.trim() || 'A note for later.',
+              previewText: note.trim() || t('capsule.defaultPreview'),
             });
             setTitle('');
             setNote('');
@@ -161,10 +175,11 @@ function Reveal({
   partner: string;
   onClose: () => void;
 }) {
+  const { t } = useTranslation();
   return (
     <AppModal
       visible={capsule !== null}
-      title={capsule?.title ?? 'Capsule'}
+      title={capsule?.title ?? t('capsule.revealFallback')}
       onClose={onClose}
     >
       {capsule ? <CapsuleMail capsule={capsule} partner={partner} /> : null}

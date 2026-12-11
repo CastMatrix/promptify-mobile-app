@@ -9,6 +9,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
+import { useTranslation } from 'react-i18next';
 
 import { AppText } from '../../../design-system/components';
 import { useReducedMotion } from '../../../shared/hooks/useReducedMotion';
@@ -54,6 +55,7 @@ export function DecisionWheel({
   onLand: (index: number) => void;
 }) {
   const reduced = useReducedMotion();
+  const { t } = useTranslation();
   const { width } = useWindowDimensions();
   const size = Math.min(320, Math.max(220, width - 72));
   const cx = size / 2;
@@ -145,7 +147,7 @@ export function DecisionWheel({
   return (
     <View
       accessibilityRole="image"
-      accessibilityLabel="Decision roulette"
+      accessibilityLabel={t('roulette.frameTitle')}
       style={{ width: size, height: size, alignSelf: 'center' }}
     >
       <Animated.View style={[{ width: size, height: size }, wheelStyle]}>

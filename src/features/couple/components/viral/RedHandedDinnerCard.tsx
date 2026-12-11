@@ -1,4 +1,5 @@
 import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import {
   AppButton,
@@ -19,6 +20,7 @@ const CATEGORIES: RedHandedBadge['category'][] = [
 
 export function RedHandedDinnerCard() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const badge = useCoupleStore(state => state.redHandedBadge);
   const dinner = useCoupleStore(state => state.dinnerTable);
   const setRedHandedOptIn = useCoupleStore(state => state.setRedHandedOptIn);
@@ -29,9 +31,9 @@ export function RedHandedDinnerCard() {
   const setPartnerEating = useCoupleStore(state => state.setPartnerEating);
 
   return (
-    <LabCard title="Caught red-handed & dinner table">
+    <LabCard title={t('redHanded.title')}>
       <AppSwitch
-        label="Share activity badges"
+        label={t('redHanded.shareSwitch')}
         value={badge.optIn}
         onValueChange={setRedHandedOptIn}
       />
@@ -45,7 +47,9 @@ export function RedHandedDinnerCard() {
         {CATEGORIES.map(category => (
           <AppButton
             key={category}
-            label={RED_HANDED_BADGES[category]}
+            label={t(`viral.badges.${category}`, {
+              defaultValue: RED_HANDED_BADGES[category],
+            })}
             variant={badge.category === category ? 'primary' : 'outline'}
             fullWidth={false}
             onPress={() => setRedHandedCategory(category)}
@@ -54,19 +58,21 @@ export function RedHandedDinnerCard() {
       </View>
       <AppText color={theme.colors.textSecondary}>
         {badge.optIn
-          ? badge.activeBadge
-          : 'Badges stay private until you opt in.'}
+          ? t(`viral.badges.${badge.category}`, {
+              defaultValue: badge.activeBadge,
+            })
+          : t('redHanded.privateLine')}
       </AppText>
       <AppSwitch
-        label="Eating now"
+        label={t('redHanded.eatingSwitch')}
         value={dinner.userEatingNow}
         onValueChange={setUserEating}
       />
       <AppButton
         label={
           dinner.partnerEatingNow
-            ? 'Partner candle is lit'
-            : 'Light partner candle'
+            ? t('redHanded.candleLitButton')
+            : t('redHanded.lightCandleButton')
         }
         variant={dinner.partnerEatingNow ? 'secondary' : 'outline'}
         onPress={() => setPartnerEating(!dinner.partnerEatingNow)}
@@ -81,12 +87,14 @@ export function RedHandedDinnerCard() {
         }}
       >
         <AppText>
-          {dinner.userEatingNow ? '🕯️ Table is lit' : 'Table is dark'}
+          {dinner.userEatingNow
+            ? t('redHanded.tableLit')
+            : t('redHanded.tableDark')}
         </AppText>
         <AppText variant="caption">{dinner.userMealLabel}</AppText>
         <AppText variant="caption" color={theme.colors.textSecondary}>
           {`${dinner.partnerMealLabel}${
-            dinner.partnerEatingNow ? ' · partner eating' : ''
+            dinner.partnerEatingNow ? t('redHanded.partnerEatingSuffix') : ''
           }`}
         </AppText>
       </View>

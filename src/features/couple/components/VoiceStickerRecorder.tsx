@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { AppButton, AppText } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
@@ -29,6 +30,7 @@ export function VoiceStickerRecorder({
   onAttach: (note: VoiceNote) => void;
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const [recording, setRecording] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [waveform, setWaveform] = useState<number[]>([]);
@@ -75,7 +77,7 @@ export function VoiceStickerRecorder({
         ...theme.shadows.sm,
       }}
     >
-      <AppText variant="label">Voice sticker</AppText>
+      <AppText variant="label">{t('voiceSticker.heading')}</AppText>
       <AppText variant="title">
         {clock(recording ? elapsed : draft?.durationSec ?? 0)}
       </AppText>
@@ -102,9 +104,7 @@ export function VoiceStickerRecorder({
         ))}
       </View>
       <AppText variant="caption" color={theme.colors.textSecondary}>
-        {ready
-          ? 'Ready to attach. Clips stay between 5 and 10 seconds.'
-          : 'Record 5 to 10 seconds, then attach it to this doodle or snap.'}
+        {ready ? t('voiceSticker.readyText') : t('voiceSticker.recordHint')}
       </AppText>
       <View
         style={{
@@ -114,7 +114,11 @@ export function VoiceStickerRecorder({
         }}
       >
         <AppButton
-          label={recording ? 'Stop' : 'Record'}
+          label={
+            recording
+              ? t('voiceSticker.stopButton')
+              : t('voiceSticker.recordButton')
+          }
           fullWidth={false}
           onPress={() => {
             if (recording) {
@@ -129,7 +133,7 @@ export function VoiceStickerRecorder({
           }}
         />
         <AppButton
-          label="Re-record"
+          label={t('voiceSticker.reRecordButton')}
           variant="ghost"
           fullWidth={false}
           disabled={recording || draft === null}
@@ -140,7 +144,7 @@ export function VoiceStickerRecorder({
           }}
         />
         <AppButton
-          label="Attach"
+          label={t('voiceSticker.attachButton')}
           variant="secondary"
           fullWidth={false}
           disabled={!ready || recording}

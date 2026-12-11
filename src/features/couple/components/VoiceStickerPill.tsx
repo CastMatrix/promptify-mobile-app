@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { AppText } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
@@ -12,6 +13,7 @@ function clock(seconds: number): string {
 
 export function VoiceStickerPill({ note }: { note: VoiceNote }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const [progress, setProgress] = useState(0);
   const [playing, setPlaying] = useState(false);
 
@@ -35,7 +37,9 @@ export function VoiceStickerPill({ note }: { note: VoiceNote }) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`Play voice sticker ${clock(note.durationSec)}`}
+      accessibilityLabel={t('voicePill.playA11y', {
+        duration: clock(note.durationSec),
+      })}
       onPress={() => {
         setProgress(0);
         setPlaying(true);

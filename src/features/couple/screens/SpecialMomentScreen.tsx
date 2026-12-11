@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
 
 import {
@@ -19,20 +20,24 @@ import { formatMemoryDate } from '../model/time';
 import { useCoupleStore } from '../store/useCoupleStore';
 
 const OCCASIONS = [
-  { emoji: '💍', label: 'Anniversary' },
-  { emoji: '✈️', label: 'Trip' },
-  { emoji: '💋', label: 'First' },
-  { emoji: '😂', label: 'Laugh' },
-  { emoji: '🌧️', label: 'Rain' },
-  { emoji: '🏠', label: 'Home' },
-  { emoji: '🎂', label: 'Birthday' },
-  { emoji: '🌙', label: 'Night' },
+  { emoji: '💍', labelKey: 'specialMoment.occasions.anniversary' },
+  { emoji: '✈️', labelKey: 'specialMoment.occasions.trip' },
+  { emoji: '💋', labelKey: 'specialMoment.occasions.first' },
+  { emoji: '😂', labelKey: 'specialMoment.occasions.laugh' },
+  { emoji: '🌧️', labelKey: 'specialMoment.occasions.rain' },
+  { emoji: '🏠', labelKey: 'specialMoment.occasions.home' },
+  { emoji: '🎂', labelKey: 'specialMoment.occasions.birthday' },
+  { emoji: '🌙', labelKey: 'specialMoment.occasions.night' },
 ] as const;
 
-const fallbackOccasion = { emoji: '✨', label: 'Us' };
+const fallbackOccasion = {
+  emoji: '✨',
+  labelKey: 'specialMoment.occasions.us',
+};
 
 export function SpecialMomentScreen() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const navigation = useNavigation();
   const toast = useToast();
   const partner = useCoupleStore(state => state.partner);
@@ -48,7 +53,7 @@ export function SpecialMomentScreen() {
 
   const save = () => {
     const typed = title.trim();
-    const name = typed.length > 0 ? typed : occasion.label;
+    const name = typed.length > 0 ? typed : t(occasion.labelKey);
     const story = note.trim();
     const occurred = Number.isNaN(when.getTime()) ? new Date() : when;
     addMemory({
@@ -61,7 +66,7 @@ export function SpecialMomentScreen() {
     });
     setTitle('');
     setNote('');
-    toast.show(`Saved for you and ${partner}`);
+    toast.show(t('specialMoment.savedToast', { partner }));
   };
 
   return (
@@ -76,12 +81,14 @@ export function SpecialMomentScreen() {
       >
         <View style={{ flex: 1, gap: theme.spacing.xs }}>
           <AppText variant="caption" color={theme.colors.textSecondary}>
-            A day worth keeping
+            {t('specialMoment.kicker')}
           </AppText>
-          <AppText variant="headline">Special moment</AppText>
+          <AppText variant="headline">
+            {t('play.tiles.specialMoment.title')}
+          </AppText>
         </View>
         <AppButton
-          label="Close"
+          label={t('common.close')}
           variant="ghost"
           fullWidth={false}
           onPress={() => navigation.goBack()}
@@ -89,13 +96,13 @@ export function SpecialMomentScreen() {
       </View>
       <SoftCard style={{ backgroundColor: wash, alignItems: 'center' }}>
         <AppText variant="headline">{occasion.emoji}</AppText>
-        <AppText variant="title">{occasion.label}</AppText>
+        <AppText variant="title">{t(occasion.labelKey)}</AppText>
         <AppText
           variant="caption"
           color={theme.colors.textSecondary}
           align="center"
         >
-          {`This stays in the vault for you and ${partner}.`}
+          {t('specialMoment.staysInVault', { partner })}
         </AppText>
       </SoftCard>
       <View
@@ -109,10 +116,10 @@ export function SpecialMomentScreen() {
           const selected = option.emoji === occasion.emoji;
           return (
             <Pressable
-              key={option.label}
+              key={option.labelKey}
               accessibilityRole="button"
               accessibilityState={{ selected }}
-              accessibilityLabel={option.label}
+              accessibilityLabel={t(option.labelKey)}
               onPress={() => setOccasion(option)}
               style={{
                 minHeight: Dimensions.touchTarget,
@@ -136,25 +143,29 @@ export function SpecialMomentScreen() {
         })}
       </View>
       <AppInput
-        label="Name"
+        label={t('specialMoment.nameField')}
         value={title}
         onChangeText={setTitle}
-        placeholder={occasion.label}
-        helperText="Leave this blank to use the mark you picked."
+        placeholder={t(occasion.labelKey)}
+        helperText={t('specialMoment.nameHelper')}
         maxLength={60}
       />
       <AppTextArea
-        label="What happened"
+        label={t('specialMoment.whatHappened')}
         value={note}
         onChangeText={setNote}
-        placeholder="A few lines you will want to read again"
+        placeholder={t('specialMoment.notePlaceholder')}
         maxLength={280}
       />
-      <AppDatePicker label="When" value={when} onChange={setWhen} />
-      <AppButton label="Save this moment" onPress={save} />
+      <AppDatePicker
+        label={t('specialMoment.whenField')}
+        value={when}
+        onChange={setWhen}
+      />
+      <AppButton label={t('specialMoment.saveMoment')} onPress={save} />
       {moments.length > 0 ? (
         <View style={{ gap: theme.spacing.sm }}>
-          <AppText variant="title">Already kept</AppText>
+          <AppText variant="title">{t('specialMoment.alreadyKept')}</AppText>
           {moments.map(item => (
             <SoftCard key={item.id}>
               <AppText variant="label">

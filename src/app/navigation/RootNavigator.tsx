@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   DarkTheme,
   DefaultTheme,
@@ -15,7 +16,9 @@ import { useTheme } from '../../design-system/themes/ThemeContext';
 import { useAuthStore } from '../../features/auth/store/authStore';
 import { AuthNavigator } from './AuthNavigator';
 import { CoupleNavigator } from './CoupleNavigator';
+import { fetchCurrentUser } from '../../core/api/usersApi';
 import { setNotificationOpenHandler } from '../../core/firebase/messaging';
+import { applyServerLocale } from '../../localization/i18n';
 import { linking } from './linking';
 import { deepestRouteName, setCurrentRouteName } from './currentRoute';
 import { navigationRef } from './navigationRef';
@@ -23,6 +26,7 @@ import { navigationRef } from './navigationRef';
 export function RootNavigator() {
   const status = useAuthStore(state => state.status);
   const theme = useTheme();
+  const { t } = useTranslation();
 
   // Push taps land here: chat messages open Chat, content pushes open
   // their tab. Registered once signed in; cleared on sign-out.
@@ -60,6 +64,25 @@ export function RootNavigator() {
     };
   }, [status]);
 
+  // Follow the account's language preference across devices, unless
+  // this device has an explicit in-app choice.
+  useEffect(() => {
+    if (status !== 'authenticated') {
+      return;
+    }
+    let cancelled = false;
+    fetchCurrentUser()
+      .then(user => {
+        if (!cancelled) {
+          applyServerLocale(user.locale);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [status]);
+
   const remote = getRemoteConfigValues();
   const base = theme.mode === 'dark' ? DarkTheme : DefaultTheme;
   const navigationTheme = {
@@ -79,8 +102,8 @@ export function RootNavigator() {
   if (remote.maintenanceMode) {
     return (
       <Screen scroll={false}>
-        <AppText variant="headline">Maintenance</AppText>
-        <AppText>Promptify is temporarily unavailable.</AppText>
+        <AppText variant="headline">{t('errors.maintenanceTitle')}</AppText>
+        <AppText>{t('errors.maintenanceBody')}</AppText>
       </Screen>
     );
   }
@@ -91,8 +114,8 @@ export function RootNavigator() {
   ) {
     return (
       <Screen scroll={false}>
-        <AppText variant="headline">Update required</AppText>
-        <AppText>Install the latest version of Promptify to continue.</AppText>
+        <AppText variant="headline">{t('errors.updateRequiredTitle')}</AppText>
+        <AppText>{t('errors.updateRequiredBody')}</AppText>
       </Screen>
     );
   }

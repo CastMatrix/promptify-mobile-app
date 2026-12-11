@@ -1,0 +1,1151 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "edit": "Edit",
+    "save": "Save",
+    "done": "Done",
+    "back": "Back",
+    "close": "Close",
+    "retry": "Retry",
+    "loading": "Loading…",
+    "send": "Send",
+    "title": "Title",
+    "note": "Note",
+    "goBack": "Go back"
+  },
+  "errors": {
+    "generic": "Something went wrong. Try again.",
+    "network": "No connection. Check your internet and try again.",
+    "server": "The server took too long to respond. Try again.",
+    "unauthorized": "Your session expired. Sign in again.",
+    "validation": "Please check the highlighted fields.",
+    "notFound": "We couldn’t find that.",
+    "conflict": "That’s already been updated. Refresh and try again.",
+    "timeout": "That took too long. Try again.",
+    "storage": "Something went wrong on this device.",
+    "configuration": "Promptify is misconfigured on this device.",
+    "boundaryTitle": "Something went wrong",
+    "boundaryMessage": "The screen could not be shown. Restart this view and try again.",
+    "boundaryAction": "Try again",
+    "spotifyLink": "Connect Spotify, then set the arm down again.",
+    "spotifyUnavailable": "Spotify could not play this song.",
+    "maintenanceTitle": "Maintenance",
+    "maintenanceBody": "Promptify is temporarily unavailable.",
+    "updateRequiredTitle": "Update required",
+    "updateRequiredBody": "Install the latest version of Promptify to continue."
+  },
+  "tabs": {
+    "today": "Today",
+    "mixtape": "Mixtape",
+    "vault": "Vault",
+    "play": "Play",
+    "settings": "Settings"
+  },
+  "auth": {
+    "tagline": "Sign in to open your shared home.",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "signIn": "Sign in",
+    "createAccount": "Create account",
+    "createAnAccount": "Create an account",
+    "alreadyHaveAccount": "I already have an account",
+    "show": "Show",
+    "hide": "Hide",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  },
+  "validation": {
+    "emailInvalid": "Enter a valid email address.",
+    "passwordRequired": "Enter your password.",
+    "passwordTooShort": "Use at least 12 characters.",
+    "passwordLowercase": "Include a lowercase letter.",
+    "passwordUppercase": "Include an uppercase letter.",
+    "passwordNumber": "Include a number.",
+    "passwordSymbol": "Include a symbol.",
+    "nameRequired": "Enter your name."
+  },
+  "onboarding": {
+    "kicker": "Shared home",
+    "linkedTitle": "You're linked",
+    "linkedBody": "Opening your shared home, with your voice records inside.",
+    "pendingTitle": "Invite your partner",
+    "pendingBody": "Share your code so your partner can join this home. Your vinyl records travel between your two turntables.",
+    "defaultTitle": "Link your shared home",
+    "defaultBody": "Pair up with your partner to open your shared home and send each other voice records pressed on vinyl.",
+    "loadError": "Your home could not be loaded. Check your connection and try again.",
+    "checking": "Checking your home…",
+    "tryAgain": "Try again",
+    "pairFirst": "Voice records need your shared home, so pairing comes first.",
+    "footer": "Your partner signs in with their own account, then joins with your code."
+  },
+  "partnerLink": {
+    "inviteShareMessage": "Join my Promptify home with code {{code}}. Once you're in, we can send each other voice records pressed on vinyl.",
+    "linkedTitle": "Your home is linked",
+    "linkedBodyWithName": "You and {{partner}} share one home now. Voice records you send travel straight to each other's turntable.",
+    "linkedBody": "Voice records you send travel straight to each other's turntable.",
+    "shareTitle": "Share this code with your partner",
+    "waitingCode": "Waiting for your partner",
+    "shareHint": "Your partner opens Promptify, chooses “I have a code”, and enters it. This screen moves into your shared home on its own the moment they join.",
+    "shareCode": "Share invite code",
+    "whatsapp": "Send on WhatsApp",
+    "waitingJoin": "Waiting for your partner to join…",
+    "checkAgain": "Check again",
+    "startTitle": "Start your shared home",
+    "startBody": "Create a home and share its code, or enter the code your partner sent you. Once linked, your shared home opens and voice records can travel between your two turntables.",
+    "createHome": "Create home",
+    "createFailed": "That did not work. Try again.",
+    "alreadyHaveCode": "Already have a code?",
+    "partnerCode": "Partner's code",
+    "codeHelper": "Three characters, a dash, then three more. For example K7P-92X.",
+    "joinHome": "Join home"
+  },
+  "chat": {
+    "online": "Online",
+    "offline": "Offline",
+    "typing": "typing…",
+    "emptyTitle": "Say hello to {{name}}",
+    "emptyBody": "Messages here are just between the two of you.",
+    "placeholder": "Message",
+    "inputLabel": "Message",
+    "sendLabel": "Send message",
+    "saveEditLabel": "Save edit",
+    "deletedMessage": "This message was deleted",
+    "edited": "edited",
+    "failedRetry": "Failed · tap to retry",
+    "sendFailed": "Message failed to send. Tap it to retry.",
+    "editFailed": "Your edit could not be saved.",
+    "deleteFailed": "This message could not be deleted.",
+    "optionsTitle": "Message options",
+    "editMessage": "Edit message",
+    "deleteMessage": "Delete message",
+    "deleteConfirmTitle": "Delete this message?",
+    "deleteConfirmBody": "It will be removed for both of you and replaced with a deleted placeholder.",
+    "editingMessage": "Editing message",
+    "cancelEditing": "Cancel editing",
+    "youSaid": "You said: {{body}}",
+    "partnerSaid": "{{name}} said: {{body}}",
+    "deletedLabel": "Deleted message",
+    "fabLabel": "Chat",
+    "unreadLabel_one": "{{count}} unread message",
+    "unreadLabel_other": "{{count}} unread messages",
+    "fabHint": "Tap to open chat. Drag to move the button anywhere on the screen.",
+    "backLabel": "Back"
+  },
+  "settings": {
+    "language": "Language",
+    "languageSystem": "System default",
+    "languageUpdated": "Language updated",
+    "languageTitle": "Choose language",
+    "thisPhone": "This phone",
+    "title": "Settings",
+    "tapPhotoCaption": "Tap your photo to change it. {{partner}}'s photo stays theirs.",
+    "onlyPartnerPhoto": "Only {{partner}} can change that photo.",
+    "removePhoto": "Remove photo",
+    "signedInAs": "Signed in as",
+    "noRole": "No role",
+    "accountNotLoaded": "Account details are not loaded from the server yet.",
+    "photoStillLoading": "Your profile is still loading. Try again in a moment.",
+    "photoUpdated": "Updated your photo.",
+    "photoUpdateFailed": "Your photo could not be updated. Try again.",
+    "photoRemoved": "Your photo is removed.",
+    "photoRemoveFailed": "Your photo could not be removed. Try again.",
+    "unlinkTitle": "Unlink from {{partner}}?",
+    "unlinkMessage": "Your shared home closes right away on both phones. Location sharing stops, and your shared records, memories, and question history are removed. This cannot be undone.",
+    "unlinkAction": "Unlink",
+    "unlinkedToast": "You are unlinked. Create a new home whenever you are ready.",
+    "unlinkFailed": "Unlinking did not finish. Try again.",
+    "signOutTitle": "Sign out?",
+    "signOutMessage": "You can sign back in anytime.",
+    "signOutEverywhereTitle": "Sign out everywhere?",
+    "signOutEverywhereMessage": "Every signed-in device will be signed out right away.",
+    "signOut": "Sign out",
+    "signOutEverywhere": "Sign out everywhere",
+    "locationTitle": "Location",
+    "shareMyLocation": "Share my location",
+    "locationOff": "Location sharing is off.",
+    "locationOffLocal": "Location sharing is off on this phone.",
+    "locationBuildUpdate": "Update the app build to share location.",
+    "locationPermissionOffSettings": "Location access is off in system Settings. Turn it on there, then switch sharing on.",
+    "locationPermissionAsk": "Allow location access to share your distance.",
+    "locationOn": "Location sharing is on.",
+    "locationLastKnown": "Last known",
+    "locationPartnerIn": "{{partner}} is in {{city}}",
+    "locationUpdated": "updated {{time}}",
+    "locationWaitingForPartner": "Waiting for {{partner}} to share their location.",
+    "locationPartnerSharing": "{{partner}} is sharing. Turn this on to see the distance.",
+    "locationAccessOff": "Location access is off. Turn it on in system Settings to share your distance.",
+    "locationIdle": "Your partner sees the distance between you while this is on.",
+    "distanceUnit": "km",
+    "appearance": "Appearance",
+    "appearanceSystem": "Use system setting",
+    "appearanceLight": "Light",
+    "appearanceDark": "Dark",
+    "widgetTitle": "Widget",
+    "widgetThemes": "Widget themes",
+    "widgetStack": "Widget stack",
+    "accountTitle": "Account",
+    "unlinkFrom": "Unlink from {{partner}}"
+  },
+  "today": {
+    "togetherNow": "Together now",
+    "locating": "Locating…",
+    "partnerLocationOff": "Partner location off",
+    "kmApart": "{{value}} km apart",
+    "drawBeforeSending": "Draw a doodle before sending.",
+    "snapBeforeSending": "Capture a snap before sending.",
+    "sentToHome": "Sent to {{partner}}'s home screen",
+    "reactionSent": "Sent {{emoji}}",
+    "doodleFor": "Doodle for {{partner}}",
+    "partnerOnlineLabel": "Partner is online",
+    "partnerOfflineLabel": "Partner is offline",
+    "openWidgetLabel": "Open widget",
+    "closeWidgetLabel": "Close widget",
+    "widgetButton": "Widget",
+    "fromPartner": "From {{partner}}",
+    "microNoteLabel": "Micro note",
+    "microNotePlaceholder": "A tiny note, 40 characters",
+    "sendToHomeScreen": "Send to {{partner}}'s Home Screen",
+    "widgetCaption": "Long-press the phone home screen, then Widgets, then Promptify",
+    "lastKnownFrom": "Last known from {{partner}}",
+    "partnerInCity": "{{partner}} is in {{city}}",
+    "partnerLastLocation": "{{partner}}'s last location",
+    "updatedSuffix": "updated {{time}}"
+  },
+  "weather": {
+    "feelsLike": "Feels like {{value}}°",
+    "wherePartner": "Where {{partner}} is",
+    "partnerWeatherTitle": "{{partner}}'s weather · {{city}}",
+    "preview": "Preview",
+    "previewingA11y": "Previewing {{condition}} at {{partner}}'s place in {{city}}. Show the next sky.",
+    "liveA11y": "{{partner}}'s weather in {{city}} is {{condition}}, {{temperature}} degrees. Show the next sky.",
+    "legacyA11y": "{{partner}}'s weather in {{city}}, {{condition}}. Show the next sky there.",
+    "moonLine": "Moon · {{phase}} · {{percent}}% lit",
+    "conditions": {
+      "clear-day": "Sunny",
+      "clear-night": "Clear Night",
+      "mostly-clear-day": "Mostly Sunny",
+      "mostly-clear-night": "Mostly Clear",
+      "partly-cloudy-day": "Partly Cloudy",
+      "partly-cloudy-night": "Partly Cloudy",
+      "mostly-cloudy-day": "Mostly Cloudy",
+      "mostly-cloudy-night": "Mostly Cloudy",
+      "cloudy-day": "Cloudy",
+      "cloudy-night": "Cloudy Night",
+      "overcast-day": "Overcast",
+      "overcast-night": "Overcast",
+      "drizzle": "Drizzle",
+      "freezing-drizzle": "Freezing Drizzle",
+      "light-rain": "Light Rain",
+      "rain": "Moderate Rain",
+      "heavy-rain": "Heavy Rain",
+      "freezing-rain": "Freezing Rain",
+      "rain-showers": "Rain Showers",
+      "heavy-rain-showers": "Heavy Rain Showers",
+      "thunderstorm": "Thunderstorm",
+      "thunderstorm-rain": "Thunderstorm with Rain",
+      "heavy-thunderstorm": "Heavy Thunderstorm",
+      "thunderstorm-hail": "Thunderstorm with Hail",
+      "lightning": "Lightning",
+      "light-snow": "Light Snow",
+      "snow": "Moderate Snow",
+      "heavy-snow": "Heavy Snow",
+      "snow-showers": "Snow Showers",
+      "sleet": "Sleet",
+      "ice-pellets": "Ice Pellets",
+      "blowing-snow": "Blowing Snow",
+      "hail": "Hail",
+      "fog": "Fog",
+      "freezing-fog": "Freezing Fog",
+      "mist": "Mist",
+      "haze": "Haze",
+      "windy": "Windy",
+      "dust-storm": "Dust Storm",
+      "sandstorm": "Sandstorm",
+      "smoke": "Smoke",
+      "tornado": "Tornado",
+      "tropical-storm": "Tropical Storm",
+      "cyclone": "Cyclone",
+      "hurricane": "Hurricane",
+      "flood": "Flood",
+      "extreme-heat": "Extreme Heat",
+      "extreme-cold": "Extreme Cold",
+      "sunrise": "Sunrise",
+      "sunset": "Sunset"
+    },
+    "legacy": {
+      "CLEAR": "Clear",
+      "MOSTLY_CLEAR": "Mostly clear",
+      "PARTLY_CLOUDY": "Partly cloudy",
+      "MOSTLY_CLOUDY": "Mostly cloudy",
+      "CLOUDY": "Cloudy",
+      "LIGHT_RAIN": "Light rain",
+      "RAIN": "Moderate rain",
+      "HEAVY_RAIN": "Heavy rain",
+      "RAIN_SHOWERS": "Rain showers",
+      "HEAVY_RAIN_SHOWERS": "Heavy rain showers",
+      "THUNDERSTORM": "Thunderstorm",
+      "HEAVY_THUNDERSTORM": "Heavy thunderstorm",
+      "SNOW": "Snow",
+      "HAIL": "Hail",
+      "FOG": "Fog",
+      "WINDY": "Windy"
+    },
+    "moon": {
+      "newMoon": "New Moon",
+      "waxingCrescent": "Waxing Crescent",
+      "firstQuarter": "First Quarter",
+      "waxingGibbous": "Waxing Gibbous",
+      "fullMoon": "Full Moon",
+      "waningGibbous": "Waning Gibbous",
+      "lastQuarter": "Last Quarter",
+      "waningCrescent": "Waning Crescent"
+    },
+    "moonNamed": "Moon · {{phase}}"
+  },
+  "haptics": {
+    "title": "Thinking of You",
+    "tapTitle": "Haptic tap",
+    "simulate": "Simulate Incoming Pulse",
+    "sentTo": "{{pattern}} sent to {{partner}}",
+    "willReach": "{{pattern}} will reach {{partner}} when they are back",
+    "patterns": {
+      "heartbeat": {
+        "label": "Heartbeat",
+        "meaning": "I'm thinking about you."
+      },
+      "kiss": {
+        "label": "Kiss",
+        "meaning": "Sending you a kiss."
+      },
+      "hug": {
+        "label": "Hug",
+        "meaning": "Imagine I'm hugging you."
+      },
+      "miss_you": {
+        "label": "Miss You",
+        "meaning": "I wish you were here."
+      },
+      "love_you": {
+        "label": "Love You",
+        "meaning": "I love you."
+      },
+      "good_night": {
+        "label": "Good Night",
+        "meaning": "Sleep well. I am here."
+      },
+      "gentle_touch": {
+        "label": "Gentle Touch",
+        "meaning": "Sending you a little touch."
+      },
+      "reassurance": {
+        "label": "Reassurance",
+        "meaning": "You are safe. I am with you."
+      }
+    }
+  },
+  "mood": {
+    "missU": "Miss u",
+    "busy": "Busy",
+    "sleepy": "Sleepy",
+    "eating": "Eating"
+  },
+  "modes": {
+    "draw": "🎨 Draw",
+    "snap": "📷 Snap",
+    "setMood": "😊 Set Mood"
+  },
+  "snapPresets": {
+    "window": "Window light",
+    "coffee": "Coffee cup",
+    "dusk": "Street at dusk"
+  },
+  "vinyl": {
+    "kicker": "Voice record",
+    "openingDraft": "Opening your draft",
+    "makeRecord": "Make a record",
+    "yourRecord": "Your record",
+    "unavailable": "This record is out of reach right now.",
+    "listUnavailable": "Your records are out of reach right now.",
+    "sectionTitle": "Voice records",
+    "sectionSubtitle": "Press a voice message onto vinyl for your partner, with a photo on the label and a surprise at the end.",
+    "boxReceived": "For you",
+    "boxSent": "Made by you",
+    "emptyReceived": "Records from your partner will land here.",
+    "emptySent": "Records you make will be kept here.",
+    "madeByYou": "Made by you",
+    "fromPartner": "From {{name}}",
+    "yourPartner": "your partner",
+    "statusDraft": "Draft",
+    "statusNew": "New",
+    "statusPlayed": "Played",
+    "statusPlayedEnd": "Played to the end",
+    "statusHeardEnd": "Heard to the end",
+    "statusSent": "Sent",
+    "trackCount_one": "{{count}} track",
+    "trackCount_other": "{{count}} tracks",
+    "editRecord": "Edit {{title}}",
+    "labelHeading": "The label",
+    "recordName": "Record name",
+    "recordNamePlaceholder": "When I Miss You",
+    "labelText": "Label text",
+    "labelTextPlaceholder": "For the long nights",
+    "labelTextHelper": "Shows on the label when there is no photo.",
+    "labelColour": "Label colour",
+    "labelColourA11y": "Label colour {{color}}",
+    "coverPhotoLabel": "Label photo",
+    "coverPhotoHint": "Spins in the middle of the record.",
+    "hiddenPhotoLabel": "Hidden photo",
+    "hiddenPhotoHint": "Appears with the message.",
+    "saveLabel": "Save the label",
+    "startRecord": "Start the record",
+    "tracksTitle": "Tracks",
+    "sideLabel": "Side {{side}}",
+    "sideAEmpty": "Your first message goes here.",
+    "sideBEmpty": "Room for a second side.",
+    "sideFull": "Side {{side}} is full",
+    "remove": "Remove",
+    "removeTrackTitle": "Remove {{title}}",
+    "changePhoto": "Change {{label}}",
+    "addPhoto": "Add {{label}}",
+    "removeVoiceTitle": "Remove this voice message?",
+    "removeVoiceBody": "\"{{title}}\" will be removed from this record for good.",
+    "removeVoiceBodyGeneric": "This voice message will be removed from the record for good.",
+    "surpriseSaved": "The surprise is tucked into the sleeve.",
+    "onItsWay": "Your record is on its way.",
+    "saveFailed": "That did not save. Try again.",
+    "throwDraftTitle": "Throw away this draft?",
+    "throwRecordTitle": "Throw away this record?",
+    "throwDraftBody": "This draft and its voice messages will be removed for good.",
+    "throwSentBody": "Your partner loses this record right away. This cannot be undone.",
+    "throwAway": "Throw away",
+    "throwDraft": "Throw away this draft",
+    "throwRecord": "Throw away this record",
+    "surpriseHeading": "The hidden surprise",
+    "surpriseCaption": "Revealed when the last track finishes playing.",
+    "hiddenMessage": "Hidden message",
+    "hiddenMessagePlaceholder": "Look under your pillow.",
+    "saveSurprise": "Save the surprise",
+    "playFirst": "Play it first",
+    "sendTo": "Send to {{partner}}",
+    "sentCaption": "Your partner has this record — new voice messages join it right away.",
+    "needTrackCaption": "Record a voice message to send this record.",
+    "readyCaption": "Once it is sent, you can keep adding voice messages to it any time.",
+    "linkFirstCaption": "Sending opens up once your partner joins your home.",
+    "listeningTogether": "Your partner is listening with you.",
+    "listenTogetherOn": "Listen Together is on. Your partner joins the moment they open this record.",
+    "playingLocal": "Playing on this phone. Listen Together picks up when you are back online.",
+    "sideEmpty": "Side {{side}} is empty.",
+    "playingCaption": "{{title}} · {{position}} of {{duration}}",
+    "pausedCaption": "Paused · {{title}} · {{position}}",
+    "dragHint": "Drag the arm onto the record",
+    "endOfSideTitle": "That's side {{side}}.",
+    "endOfSideBody": "There's more on side {{side}}.",
+    "flipToSide": "Flip to side {{side}}",
+    "draftPreview": "Draft preview",
+    "recorderHeading": "Record a voice message",
+    "bothSidesFull": "Both sides are full. Remove a track to record another.",
+    "startRecording": "Start recording",
+    "stopRecording": "Stop recording",
+    "recordingOf": "Recording {{elapsed}} of {{max}}",
+    "recorded": "Recorded {{duration}}",
+    "tapToRecord": "Tap to start recording",
+    "stopPreview": "Stop preview",
+    "listenBack": "Listen back",
+    "trackName": "Track name",
+    "trackNamePlaceholder": "Voice message",
+    "defaultTrackTitle": "Voice message",
+    "pressOntoSide": "Press onto side {{side}}",
+    "tooShort": "Hold on a little longer. Messages need at least a second.",
+    "micBusy": "The microphone is busy. Try again.",
+    "tonearm": "Tonearm",
+    "tucked": "Tucked in the sleeve",
+    "tuckedBy": "Tucked in the sleeve by {{name}}",
+    "partnerDid": "Your partner {{action}}.",
+    "partnerAction": {
+      "play": "dropped the needle",
+      "pause": "paused the record",
+      "resume": "started the record again",
+      "seek": "moved the needle",
+      "track": "changed the track",
+      "side": "flipped the record",
+      "stop": "lifted the needle"
+    },
+    "tonearmLiftHint": "Double tap to lift the needle",
+    "tonearmDropHint": "Double tap to drop the needle"
+  },
+  "play": {
+    "kicker": "Things to do together",
+    "segments": {
+      "fun": "Fun",
+      "dates": "Dates",
+      "trip": "Trip",
+      "sync": "Sync",
+      "gifts": "Gifts"
+    },
+    "tiles": {
+      "decide": {
+        "title": "Decide",
+        "caption": "Names on the wheel"
+      },
+      "badges": {
+        "title": "Badges & dinner",
+        "caption": "Red-handed and the candle"
+      },
+      "walkie": {
+        "title": "Walkie-talkie",
+        "caption": "Hold to speak"
+      },
+      "suitcase": {
+        "title": "Suitcase & care",
+        "caption": "Bring the pet back"
+      },
+      "splitSnap": {
+        "title": "Split-snap",
+        "caption": "Two-minute window and foil"
+      },
+      "telepathy": {
+        "title": "Telepathy",
+        "caption": "Ten-second match"
+      },
+      "radar": {
+        "title": "Radar",
+        "caption": "Distance and half-heart"
+      },
+      "dateJar": {
+        "title": "Date jar",
+        "caption": "Movies, food, and trips"
+      },
+      "trivia": {
+        "title": "Trivia",
+        "caption": "Weekly couple quiz"
+      },
+      "timeCapsules": {
+        "title": "Time capsules",
+        "caption": "Letters for later"
+      },
+      "specialMoment": {
+        "title": "Special moment",
+        "caption": "Save a day you shared"
+      },
+      "companion": {
+        "title": "Companion",
+        "caption": "Check in with the pet"
+      },
+      "flight": {
+        "title": "Flight",
+        "caption": "Track a flight code"
+      },
+      "freeTime": {
+        "title": "Free time",
+        "caption": "Overlap across time zones"
+      },
+      "watchParty": {
+        "title": "Watch party",
+        "caption": "Count down to play"
+      },
+      "qa": {
+        "title": "Q&A",
+        "caption": "Today's question for two"
+      },
+      "coDraw": {
+        "title": "Co-draw",
+        "caption": "Draw on one canvas"
+      },
+      "ambient": {
+        "title": "Ambient",
+        "caption": "Battery, steps, sleep"
+      },
+      "haptics": {
+        "title": "Haptics",
+        "caption": "Send a pulse"
+      },
+      "onThisDay": {
+        "title": "On this day",
+        "caption": "Pin a throwback"
+      },
+      "moodWeather": {
+        "title": "Mood weather",
+        "caption": "Wallpaper for the widget"
+      },
+      "memoryMap": {
+        "title": "Memory map",
+        "caption": "Pins from your trips"
+      },
+      "wrapped": {
+        "title": "Wrapped",
+        "caption": "Year and month recap"
+      },
+      "keepsakeBook": {
+        "title": "Keepsake book",
+        "caption": "Reserve a printed book"
+      },
+      "wishlists": {
+        "title": "Wishlists",
+        "caption": "Hints and spoiler shield"
+      }
+    }
+  },
+  "features": {
+    "nowPlayingTitle": "Your mixtape"
+  },
+  "viral": {
+    "badges": {
+      "scrolling": "Scrolling Reels for 45 mins 👀",
+      "coding": "Grinding on VS Code 💻",
+      "late_night": "Up past 2 AM again 🚨"
+    },
+    "weatherLook": {
+      "sunny_glow": "Sunny Glow",
+      "cozy_rain": "Cozy Rain",
+      "late_neon": "Late-Night Neon",
+      "date_sparks": "Date Sparks"
+    }
+  },
+  "dateJar": {
+    "filters": {
+      "all": "All",
+      "movie": "Movies",
+      "restaurant": "Restaurants",
+      "trip": "Trips"
+    },
+    "addIdea": "Add an idea",
+    "newIdea": "New date idea",
+    "itemMeta": "{{category}} · {{by}}"
+  },
+  "roulette": {
+    "frameTitle": "Decision roulette",
+    "intro": "You can read your own ideas. Your partner's stay hidden until a spin lands on one. Spin and reset each wait for the other person to accept.",
+    "addOneMore": "Add one more idea",
+    "needsTwo": "The wheel needs two ideas before anyone can ask to spin.",
+    "waitingFor": "Waiting for {{partner}}",
+    "accepts": "{{partner}} accepts",
+    "reset": "Reset",
+    "askToSpin": "Ask to spin",
+    "spinning": "Spinning…",
+    "askToReset": "Ask to reset",
+    "spin": "Spin",
+    "acceptedOn": "{{partner}} accepted. {{action}} is on.",
+    "askedLine": "{{askedBy}} asked to {{action}}. {{partner}} has to accept.",
+    "actionReset": "reset",
+    "actionSpin": "spin",
+    "winnerCaption": "{{label}} wrote this. You can both read it.",
+    "hiddenFromYou": "Hidden from you",
+    "onlyYouCaption": "{{name}} · only you can see this",
+    "bothSeeCaption": "{{name}} · you can both see this",
+    "addIdea": "Add an idea",
+    "newIdeaModal": "New idea",
+    "ideaField": "Idea",
+    "ideaHelper": "You can read this. Your partner cannot, until a spin lands on it."
+  },
+  "trivia": {
+    "scoreTitle": "{{score}}% Sync",
+    "progress": "Week {{week}} · {{current}} / {{total}}",
+    "matchText": "Match. You know {{partner}}.",
+    "partnerAnswerText": "{{partner}}'s answer was {{answer}}.",
+    "hiddenAnswer": "hidden",
+    "thisWeek": "This week",
+    "finishedText": "You matched {{score}}% of {{partner}}'s habits and memories.",
+    "playAgain": "Play Again"
+  },
+  "capsule": {
+    "media": {
+      "letter": "Letter",
+      "photo": "Photo",
+      "video": "Video"
+    },
+    "unlocked": "Unlocked",
+    "unlocksIn": "Unlocks in {{days}} days • {{date}}",
+    "createTitle": "Create Time Capsule",
+    "unlockOccasion": "Unlock occasion",
+    "occasions": {
+      "anniversary": "Anniversary",
+      "birthday": "Birthday",
+      "newYear": "New Year",
+      "nextVisit": "Next visit"
+    },
+    "mediaHeading": "Media",
+    "sealIt": "Seal it",
+    "defaultPreview": "A note for later.",
+    "revealFallback": "Capsule"
+  },
+  "specialMoment": {
+    "kicker": "A day worth keeping",
+    "occasions": {
+      "anniversary": "Anniversary",
+      "trip": "Trip",
+      "first": "First",
+      "laugh": "Laugh",
+      "rain": "Rain",
+      "home": "Home",
+      "birthday": "Birthday",
+      "night": "Night",
+      "us": "Us"
+    },
+    "staysInVault": "This stays in the vault for you and {{partner}}.",
+    "savedToast": "Saved for you and {{partner}}",
+    "nameField": "Name",
+    "nameHelper": "Leave this blank to use the mark you picked.",
+    "whatHappened": "What happened",
+    "notePlaceholder": "A few lines you will want to read again",
+    "whenField": "When",
+    "saveMoment": "Save this moment",
+    "alreadyKept": "Already kept"
+  },
+  "wishlist": {
+    "shieldLabel": "Spoiler Shield",
+    "shieldCaption": "Shield hides hints {{partner}} left for you, so a birthday gift stays a surprise.",
+    "ideasToGift": "Ideas to Gift",
+    "myHints": "My Hints",
+    "hiddenSurprise": "Hidden surprise",
+    "claimedSecret": "Claimed (Secret)",
+    "addHint": "Add a hint",
+    "linkHintField": "Link or store hint",
+    "sizeField": "Size or variant",
+    "sizePlaceholder": "Size M",
+    "occasions": {
+      "birthday": "Birthday",
+      "anniversary": "Anniversary",
+      "justBecause": "Just Because"
+    },
+    "noNote": "No note"
+  },
+  "vault": {
+    "kicker": "Kept for both of you",
+    "togetherDays": "❤️ {{days}} days",
+    "nextTogether": "Next time together",
+    "editDate": "Edit date",
+    "addMilestone": "+ Add Milestone",
+    "saveMomentButton": "Save a special moment",
+    "memoriesTitle": "Memories",
+    "filters": {
+      "all": "All",
+      "doodle": "Doodles",
+      "snap": "Snaps",
+      "qa": "Q&A",
+      "moment": "Moments"
+    },
+    "nothingHere": "Nothing in this filter",
+    "emptyMoment": "Save a special moment and it will live here.",
+    "emptyDefault": "Send a doodle, snap, or answer from Today.",
+    "editMeetupTitle": "Edit meetup",
+    "dateField": "Date",
+    "addMilestoneTitle": "Add milestone",
+    "nameField": "Name",
+    "milestonePlaceholder": "First visit",
+    "addButton": "Add",
+    "todayLine": "Today · {{when}}",
+    "countDays": "Days",
+    "countHours": "Hours",
+    "countMinutes": "Minutes",
+    "moodKind": "Mood",
+    "reactionA11y": "Reaction {{emoji}}"
+  },
+  "memoryMap": {
+    "filters": {
+      "all": "All",
+      "meetup": "Meetups",
+      "snap": "Snaps"
+    },
+    "allCities": "All cities",
+    "kindMeetup": "Meetup",
+    "kindSnap": "Snap",
+    "noPins": "No pins in this filter."
+  },
+  "keepsake": {
+    "formats": {
+      "hardcover": "Hardcover 8x8",
+      "softcover": "Softcover Mini"
+    },
+    "coverMeta": "{{count}} memories · {{pages}} pages",
+    "formatHeading": "Format",
+    "countsHeading": "Pages from selected memories",
+    "countsExplanation": "Hardcover uses two pages per memory. Mini uses one. About {{pages}} pages.",
+    "shipsTo": "Ships to",
+    "reservedLine": "Reserved for {{name}} · {{city}}",
+    "reserveButton": "Preview Order & Reserve"
+  },
+  "ambient": {
+    "batteryStepsTitle": "{{partner}}'s battery and steps",
+    "lowBattery": "{{level}}% Low Battery",
+    "chargingA11y": "Charging",
+    "chargingChip": "⚡ Charging",
+    "stepsLine": "{{current}} / {{goal}} steps",
+    "lastSynced": "Last synced just now",
+    "sharingPaused": "Sharing is paused on this phone",
+    "shareSwitch": "Share my battery and steps",
+    "simulateCharging": "Simulate charging",
+    "simulateUnplugged": "Simulate unplugged",
+    "sleepTitle": "Sleep and wake",
+    "sleepSleeping": "Sleeping 🌙",
+    "sleepAwakeUp": "Awake & Up ☀️",
+    "sleepAwake": "Awake",
+    "goingToSleep": "Going to Sleep",
+    "goodMorning": "Good Morning",
+    "autoDetectSwitch": "Auto-detect from phone activity",
+    "autoDetectOn": "This preview will later read quiet hours from the phone. It does not read activity yet.",
+    "autoDetectOff": "Bedtime and wake-up change only when you tap the buttons above.",
+    "lastSleepWake": "Last sleep {{sleep}} · Last wake {{wake}}",
+    "batteryPercent": "{{level}}%"
+  },
+  "questions": {
+    "headline": "Question {{number}}",
+    "streakPill": "🔥 {{days}} days",
+    "forBoth": "For both of you",
+    "yourAnswerTitle": "Your answer",
+    "unlockCaption": "Sending it unlocks what {{partner}} wrote.",
+    "answerFieldLabel": "What {{name}} wants to say",
+    "answerPlaceholder": "Write the small thing you noticed",
+    "submitButton": "Submit & unlock",
+    "unlockedButton": "Answer unlocked",
+    "lockedTitle": "{{partner}} already answered",
+    "lockedBody": "Submit yours to read their reply.",
+    "memoryTitle": "Daily Question #{{number}}"
+  },
+  "mixtapeScreen": {
+    "emptySoon": "Your mixtape is on its way. Check back soon."
+  },
+  "capsuleMail": {
+    "closedFor": "Closed for {{partner}} until {{date}}",
+    "unlocksIn": "Unlocks in {{days}} days · {{date}}",
+    "dragSealClosed": "Drag the seal up · closed for {{partner}}",
+    "dragSealUp": "Drag the seal upward",
+    "toPartner": "To {{partner}}",
+    "dragA11y": "Drag the seal upward to open",
+    "yoursSignoff": "Yours",
+    "albumLine": "Album · {{date}}",
+    "playWord": "PLAY",
+    "tapeWord": "TAPE",
+    "standby": "● STANDBY",
+    "playingClock": "● {{clock}}",
+    "pressPlay": "Press play to run the tape",
+    "playRecordingA11y": "Play recording",
+    "pauseRecordingA11y": "Pause recording",
+    "playButton": "Play",
+    "pauseButton": "Pause"
+  },
+  "watchParty": {
+    "showField": "Show or film",
+    "showPlaceholder": "Crime thriller episode",
+    "partnerReady": "{{partner}} is ready to hit play",
+    "markReady": "Mark {{partner}} ready",
+    "playHeadline": "PLAY!",
+    "readyHeadline": "Ready",
+    "startButton": "Start 3... 2... 1... Play",
+    "replayButton": "Replay"
+  },
+  "wrapped": {
+    "cardTopMood": "Top mood",
+    "cardTopMoodBody": "{{count}} check-ins carried this rhythm.",
+    "cardSignatureDoodle": "Signature doodle",
+    "cardSignatureBody": "{{count}} drawings, most of them in this color.",
+    "cardStreak": "Longest streak",
+    "cardStreakTitle": "{{days}} days",
+    "cardStreakBody": "Top shared memory: {{title}}.",
+    "yearButton": "2026 Wrapped",
+    "monthButton": "Monthly Recap",
+    "counterLine": "{{current}} of {{total}}",
+    "cardA11y": "{{kicker}}. Tap the right side for next, left for previous.",
+    "previousButton": "Previous",
+    "nextButton": "Next",
+    "shareButton": "Share summary",
+    "shareSummary": "{{period}}: {{mood}} ({{moodCount}}), {{color}} doodles ({{doodleCount}}), {{streak}}-day streak, {{highlight}}."
+  },
+  "coDraw": {
+    "drawTogetherToast": "Draw together before saving.",
+    "savedToast": "Saved co-doodle to the vault",
+    "memoryTitle": "Co-doodle with {{partner}}",
+    "drawingWithYou": "{{partner}} is drawing with you",
+    "inviteToDraw": "Invite {{partner}} to draw",
+    "saveButton": "Save Co-Doodle to Vault & Widget"
+  },
+  "widgetStack": {
+    "headline": "Widget stack",
+    "lockScreenSlot": "Lock Screen",
+    "homeWidgetA": "Home Widget A",
+    "homeWidgetB": "Home Widget B",
+    "lockScreenLabel": "Lock screen",
+    "homeScreenLabel": "Home screen",
+    "options": {
+      "Countdown": "Countdown",
+      "Mood": "Mood",
+      "Doodle": "Doodle",
+      "Photo Frame": "Photo Frame",
+      "Pet & Streak": "Pet & Streak",
+      "Now Playing": "Now Playing",
+      "Flight Tracker": "Flight Tracker"
+    },
+    "copyMood": "Miss u",
+    "copyDoodle": "Shared doodle",
+    "copyPhotoFrame": "Latest snap",
+    "petStreakDetail": "{{name}} · {{days}}d"
+  },
+  "widgetThemes": {
+    "headline": "Widget themes",
+    "intro": "Frames and fonts restyle the home widget preview on Today.",
+    "fontHeading": "Font",
+    "frames": {
+      "classic": "Classic",
+      "monsoon": "Monsoon",
+      "winter": "Winter",
+      "valentines": "Valentine's",
+      "diwali": "Diwali",
+      "polaroid": "Polaroid"
+    },
+    "badges": {
+      "classic": "Classic",
+      "monsoon": "Monsoon",
+      "winter": "Winter",
+      "valentines": "Valentine",
+      "diwali": "Diwali",
+      "polaroid": "Polaroid"
+    },
+    "fonts": {
+      "sans": "Clean Sans",
+      "handwritten": "Handwritten",
+      "editorial": "Editorial"
+    }
+  },
+  "drawTools": {
+    "colorA11y": "Color {{color}}",
+    "brushA11y": "Brush size {{size}}",
+    "undo": "Undo",
+    "clear": "Clear"
+  },
+  "voiceSticker": {
+    "heading": "Voice sticker",
+    "readyText": "Ready to attach. Clips stay between 5 and 10 seconds.",
+    "recordHint": "Record 5 to 10 seconds, then attach it to this doodle or snap.",
+    "stopButton": "Stop",
+    "recordButton": "Record",
+    "reRecordButton": "Re-record",
+    "attachButton": "Attach"
+  },
+  "snapFinder": {
+    "savedSnap": "Saved snap",
+    "previousA11y": "Previous mock photo",
+    "nextA11y": "Next mock photo",
+    "captureA11y": "Capture snap"
+  },
+  "reaction": {
+    "reactA11y": "React with {{emoji}}"
+  },
+  "spotifyVinyl": {
+    "sideUs": "Us",
+    "sideLater": "Later",
+    "searchCloseA11y": "Close search",
+    "searchPlaceholder": "Search songs",
+    "typeAtLeast": "Type at least 3 letters.",
+    "searching": "Searching…",
+    "noTrack": "Spotify has no track with that name.",
+    "nameLabel": "Name",
+    "durationLabel": "Duration",
+    "addButton": "Add",
+    "intro": "Search Spotify, add a song to this side, then drag the arm onto the record. Spotify plays that track.",
+    "connectedLine": "Spotify · {{name}}",
+    "connectedWord": "Connected",
+    "connectButton": "Connect Spotify",
+    "tonearmHintDrag": "Drag onto the record to start",
+    "tonearmHintPick": "Pick a song first",
+    "askingPlay": "Asking Spotify to play…",
+    "dragArmVinyl": "Drag the arm onto the vinyl",
+    "sideCaption": "Side {{side}} · {{title}}",
+    "emptySide": "Side {{side}} is empty. Add a song from the search results.",
+    "addedBy": "{{name}} added this",
+    "searchButton": "Search Spotify",
+    "sideFullNotice": "This side already has four songs.",
+    "addedNotice": "{{title}} is in your Spotify library and on side {{side}}."
+  },
+  "pet": {
+    "stageLevel": "Stage {{level}}: {{name}}",
+    "stages": {
+      "sprout": "Sprout",
+      "leaf": "Leaf",
+      "bloom": "Bloom",
+      "grove": "Grove"
+    },
+    "species": {
+      "fox": "Bonsai Fox",
+      "cat": "Sprout Cat"
+    },
+    "streakPill": "🔥 {{days}}d",
+    "healthThriving": "Thriving",
+    "healthHappy": "Happy",
+    "healthWilting": "Wilting",
+    "youChecked": "You ✓",
+    "youWaiting": "You · waiting",
+    "partnerChecked": "{{partner}} ✓",
+    "waitingOn": "Waiting on {{partner}}",
+    "checkedInButton": "Checked in today",
+    "checkInButton": "Log daily check-in",
+    "partnerCheckedButton": "{{partner}} already checked in",
+    "simulateCheckInButton": "Simulate {{partner}}'s check-in",
+    "reviveButton": "Revive",
+    "wiltButton": "Test wilt"
+  },
+  "flight": {
+    "heading": "Flight tracker",
+    "numberField": "Flight number",
+    "trackButton": "Track Flight",
+    "presets": {
+      "scheduled": "Scheduled",
+      "inAir": "In Air 68%",
+      "landed": "Landed"
+    }
+  },
+  "throwback": {
+    "kindDoodle": "Doodle",
+    "kindSnap": "Snap",
+    "metaLine": "{{bucket}} · {{date}}",
+    "pinButton": "Pin to home widget",
+    "pinnedButton": "Pinned to widget",
+    "buckets": {
+      "oneMonth": "1 Month Ago",
+      "sixMonths": "6 Months Ago",
+      "oneYear": "1 Year Ago"
+    }
+  },
+  "timezoneCard": {
+    "heading": "Free time overlap",
+    "apartLine": "{{tz}} · {{hours}}h apart",
+    "bestOverlap": "Best call overlap: {{start}} – {{end}} your time",
+    "noOverlap": "No overlapping free hours yet",
+    "hint": "Tap an hour to change whether you are free. Coral means both of you are free."
+  },
+  "voicePill": {
+    "playA11y": "Play voice sticker {{duration}}"
+  },
+  "walkie": {
+    "holdToSpeakA11y": "Hold to speak",
+    "transmitting": "Transmitting",
+    "holdToSpeak": "Hold to speak",
+    "lastClip": "Last clip {{seconds}}s",
+    "silentBanner": "Silent Live Activity · radio waiting",
+    "incomingWave": "Incoming radio wave",
+    "stopIncoming": "Stop incoming",
+    "previewIncoming": "Preview incoming",
+    "ringerOn": "Ringer on",
+    "silentBannerButton": "Silent banner"
+  },
+  "suitcase": {
+    "title": "Suitcase lock-out & care package",
+    "ignoredLine": "Ignored check-ins: {{count}}",
+    "packedSwitch": "Suitcase packed",
+    "sendDoodleButton": "Send Doodle to Bring Back",
+    "roughDaySwitch": "Having a rough day",
+    "sweetNoteField": "Sweet note",
+    "slideLine": "{{kind}} {{current}} of {{total}}",
+    "slideVoice": "Voice",
+    "slidePhoto": "Photo",
+    "slideTitles": {
+      "voice1": "You are safe",
+      "voice2": "Breathe with me",
+      "voice3": "I am here",
+      "photo1": "Sunday window",
+      "photo2": "Tea cup",
+      "photo3": "Our bench"
+    },
+    "countsLine": "{{voice}} voice notes · {{photos}} comfort photos",
+    "previousButton": "Previous",
+    "nextButton": "Next"
+  },
+  "moodWeatherCard": {
+    "widgetLine": "This wash shows on the home widget.",
+    "syncOn": "Mood sync on",
+    "syncOff": "Sync wallpaper with mood"
+  },
+  "radarCard": {
+    "title": "Radar & half-heart",
+    "distanceLine": "{{meters}} m · within 5 km",
+    "stageBehind": "Look behind you!",
+    "motifs": {
+      "locket": "locket",
+      "cassette": "cassette",
+      "map": "map"
+    },
+    "pullApart": "Pull halves apart",
+    "touchPhones": "Touch Phones Together"
+  },
+  "redHanded": {
+    "title": "Caught red-handed & dinner table",
+    "shareSwitch": "Share activity badges",
+    "privateLine": "Badges stay private until you opt in.",
+    "eatingSwitch": "Eating now",
+    "candleLitButton": "Partner candle is lit",
+    "lightCandleButton": "Light partner candle",
+    "tableLit": "🕯️ Table is lit",
+    "tableDark": "Table is dark",
+    "partnerEatingSuffix": " · partner eating"
+  },
+  "splitSnap": {
+    "title": "Split-snap & scratch-off",
+    "windowLine": "Challenge window {{time}}",
+    "windowClosed": "Window closed. Start a 2-minute BeReal-style snap.",
+    "startButton": "Start 2-minute window",
+    "frontA11y": "Capture front camera",
+    "rearA11y": "Capture rear camera",
+    "partnerSnapped": "Partner snapped",
+    "markPartnerSnapped": "Mark partner snapped",
+    "foils": {
+      "gold": "gold",
+      "silver": "silver",
+      "rose": "rose"
+    },
+    "scratchA11y": "Scratch the foil",
+    "keepScratching": "Keep scratching",
+    "resetButton": "Reset foil"
+  },
+  "telepathy": {
+    "title": "Telepathy & sticker maker",
+    "answerField": "Your answer",
+    "answerPlaceholder": "Mango",
+    "startButton": "Start 10-second sync",
+    "revealWord": "Reveal",
+    "youLine": "You: {{entry}}",
+    "partnerLine": "Partner: {{entry}}",
+    "matchBadge": "Match badge unlocked",
+    "notMatch": "Not a match",
+    "hiddenLine": "Partner answer stays hidden until the timer ends.",
+    "cutoutButton": "Cut Out Goofy Selfie"
+  },
+  "widgets": {
+    "drawingCanvasA11y": "Drawing canvas",
+    "widgetPreviewA11y": "Home screen widget preview",
+    "playPreview": "Play preview",
+    "pausePreview": "Pause preview",
+    "addedCheck": "Added ✓",
+    "addToPlaylist": "Add to Shared Playlist",
+    "playlistCount": "{{count}} songs in your shared playlist",
+    "preview30s": "{{position}} / {{duration}} · 30s preview",
+    "vinylPlayingA11y": "Vinyl playing {{title}}",
+    "vinylPausedA11y": "Vinyl paused, {{title}}",
+    "defaultMixtapeTitle": "Mixtape",
+    "yourPhotoA11y": "Your photo. Tap to change",
+    "namePhotoA11y": "{{name}}'s photo",
+    "drawingCanvasHint": "Drag to sketch"
+  },
+  "home": {
+    "unlinkedToast": "Your shared home was unlinked."
+  },
+  "formatting": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "justNow": "Just now"
+  },
+  "relative": {
+    "second_one": "{{count}} second ago",
+    "second_other": "{{count}} seconds ago",
+    "minute_one": "{{count}} minute ago",
+    "minute_other": "{{count}} minutes ago",
+    "hour_one": "{{count}} hour ago",
+    "hour_other": "{{count}} hours ago",
+    "day_one": "{{count}} day ago",
+    "day_other": "{{count}} days ago",
+    "month_one": "{{count}} month ago",
+    "month_other": "{{count}} months ago",
+    "year_one": "{{count}} year ago",
+    "year_other": "{{count}} years ago"
+  }
+}

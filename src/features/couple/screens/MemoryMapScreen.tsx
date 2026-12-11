@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { AppButton, AppText } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
@@ -7,11 +8,13 @@ import { PlayFrame } from '../components/PlayFrame';
 import type { MemoryPin, MemoryPinKind } from '../model/types';
 import { useCoupleStore } from '../store/useCoupleStore';
 
-const KIND_FILTERS: { id: 'all' | MemoryPinKind; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'meetup', label: 'Meetups' },
-  { id: 'snap', label: 'Snaps' },
+const KIND_FILTERS: { id: 'all' | MemoryPinKind; labelKey: string }[] = [
+  { id: 'all', labelKey: 'memoryMap.filters.all' },
+  { id: 'meetup', labelKey: 'memoryMap.filters.meetup' },
+  { id: 'snap', labelKey: 'memoryMap.filters.snap' },
 ];
+
+const ALL_CITIES = '__all__';
 
 const PIN_LAYOUT: Record<string, { top: `${number}%`; left: `${number}%` }> = {
   'pin-blr': { top: '58%', left: '28%' },
@@ -22,14 +25,15 @@ const PIN_LAYOUT: Record<string, { top: `${number}%`; left: `${number}%` }> = {
 
 export function MemoryMapScreen() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const pins = useCoupleStore(state => state.memoryPins);
   const [kind, setKind] = useState<'all' | MemoryPinKind>('all');
-  const [city, setCity] = useState('All cities');
+  const [city, setCity] = useState(ALL_CITIES);
   const [selectedId, setSelectedId] = useState(pins[0]?.id ?? '');
-  const cities = ['All cities', ...new Set(pins.map(pin => pin.cityLabel))];
+  const cities = [ALL_CITIES, ...new Set(pins.map(pin => pin.cityLabel))];
   const visible = pins.filter(pin => {
     const kindOk = kind === 'all' || pin.kind === kind;
-    const cityOk = city === 'All cities' || pin.cityLabel === city;
+    const cityOk = city === ALL_CITIES || pin.cityLabel === city;
     return kindOk && cityOk;
   });
   const selected =
@@ -38,7 +42,10 @@ export function MemoryMapScreen() {
   const mapWash = theme.mode === 'dark' ? '#3A3020' : '#FFF6DE';
 
   return (
-    <PlayFrame kicker="Gifts" title="Memory map">
+    <PlayFrame
+      kicker={t('play.segments.gifts')}
+      title={t('play.tiles.memoryMap.title')}
+    >
       <View
         style={{
           flexDirection: 'row',
@@ -49,7 +56,7 @@ export function MemoryMapScreen() {
         {KIND_FILTERS.map(option => (
           <AppButton
             key={option.id}
-            label={option.label}
+            label={t(option.labelKey)}
             variant={kind === option.id ? 'primary' : 'outline'}
             fullWidth={false}
             onPress={() => setKind(option.id)}
@@ -66,7 +73,7 @@ export function MemoryMapScreen() {
         {cities.map(label => (
           <AppButton
             key={label}
-            label={label}
+            label={label === ALL_CITIES ? t('memoryMap.allCities') : label}
             variant={city === label ? 'secondary' : 'outline'}
             fullWidth={false}
             onPress={() => setCity(label)}
@@ -121,7 +128,9 @@ export function MemoryMapScreen() {
           }}
         >
           <AppText variant="label">
-            {selected.kind === 'meetup' ? 'Meetup' : 'Snap'}
+            {selected.kind === 'meetup'
+              ? t('memoryMap.kindMeetup')
+              : t('memoryMap.kindSnap')}
           </AppText>
           <AppText variant="title">
             {`${selected.placeName}, ${selected.cityLabel}`}
@@ -134,7 +143,7 @@ export function MemoryMapScreen() {
         </View>
       ) : (
         <AppText color={theme.colors.textSecondary}>
-          No pins in this filter.
+          {t('memoryMap.noPins')}
         </AppText>
       )}
     </PlayFrame>

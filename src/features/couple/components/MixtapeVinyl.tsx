@@ -35,6 +35,10 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import Svg, { Circle, Path } from 'react-native-svg';
+import { useTranslation } from 'react-i18next';
+
+import i18n from '../../../localization/i18n';
+import { toUserMessage } from '../../../core/errors/AppError';
 
 import {
   connectSpotify,
@@ -119,12 +123,12 @@ function clock(ms: number): string {
 
 function noticeFrom(error: unknown): string {
   if (error instanceof AppError) {
-    return error.userMessage;
+    return toUserMessage(error);
   }
   if (error instanceof Error && error.message.trim().length > 0) {
     return error.message;
   }
-  return 'Spotify could not play this song.';
+  return i18n.t('errors.spotifyUnavailable');
 }
 
 function DiscFace({ side, imageUrl }: { side: Side; imageUrl: string | null }) {
@@ -251,6 +255,7 @@ function SpotifySearchSheet({
   inputRef: RefObject<TextInputInstance | null>;
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const window = useWindowDimensions();
   const sheet = useSyncExternalStore(store.subscribe, store.get, store.get);
@@ -273,7 +278,7 @@ function SpotifySearchSheet({
     >
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Close search"
+        accessibilityLabel={t('spotifyVinyl.searchCloseA11y')}
         onPress={sheet.onClose}
         style={{
           position: 'absolute',
@@ -310,7 +315,7 @@ function SpotifySearchSheet({
               showSoftInputOnFocus
               value={sheet.query}
               onChangeText={sheet.onChangeQuery}
-              placeholder="Search songs"
+              placeholder={t('spotifyVinyl.searchPlaceholder')}
               placeholderTextColor={theme.colors.textSecondary}
               autoCapitalize="none"
               autoCorrect={false}
@@ -337,7 +342,7 @@ function SpotifySearchSheet({
               paddingHorizontal: theme.spacing.lg,
             }}
           >
-            <AppText variant="label">Cancel</AppText>
+            <AppText variant="label">{t('common.cancel')}</AppText>
           </Pressable>
         </View>
         <ScrollView
@@ -357,19 +362,19 @@ function SpotifySearchSheet({
         >
           {sheet.query.trim().length < 3 ? (
             <AppText variant="caption" color="#FFFFFF">
-              Type at least 3 letters.
+              {t('spotifyVinyl.typeAtLeast')}
             </AppText>
           ) : null}
           {sheet.searching ? (
             <AppText variant="caption" color="#FFFFFF">
-              Searching…
+              {t('spotifyVinyl.searching')}
             </AppText>
           ) : null}
           {!sheet.searching &&
           sheet.query.trim().length >= 3 &&
           sheet.results.length === 0 ? (
             <AppText variant="caption" color="#FFFFFF">
-              Spotify has no track with that name.
+              {t('spotifyVinyl.noTrack')}
             </AppText>
           ) : null}
           {sheet.notice && sheet.open ? (
@@ -409,13 +414,13 @@ function SpotifySearchSheet({
               </View>
               <View style={{ flex: 1, gap: 2 }}>
                 <AppText variant="caption" color={theme.colors.textSecondary}>
-                  Name
+                  {t('spotifyVinyl.nameLabel')}
                 </AppText>
                 <AppText variant="label" numberOfLines={1}>
                   {match.title}
                 </AppText>
                 <AppText variant="caption" color={theme.colors.textSecondary}>
-                  Duration
+                  {t('spotifyVinyl.durationLabel')}
                 </AppText>
                 <AppText variant="label">{clock(match.durationMs)}</AppText>
               </View>
@@ -434,7 +439,7 @@ function SpotifySearchSheet({
                 }}
               >
                 <AppText variant="label" color={sheet.sideInk}>
-                  Add
+                  {t('spotifyVinyl.addButton')}
                 </AppText>
               </Pressable>
             </View>
@@ -447,6 +452,7 @@ function SpotifySearchSheet({
 
 export function MixtapeVinyl() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const reduced = useReducedMotion();
   const you = useCoupleStore(state => state.you);
   const [sideId, setSideId] = useState<SideId>('A');
@@ -650,10 +656,9 @@ export function MixtapeVinyl() {
         }
         setLink(current);
         if (!current.connected) {
-          throw new AppError(
-            'spotify_link',
-            'Connect Spotify, then set the arm down again.',
-          );
+          // Singleton i18n (not the hook t) so this effect does not
+          // re-run — and restart playback — when the language changes.
+          throw new AppError('spotify_link', i18n.t('errors.spotifyLink'));
         }
         await playSpotifyTrack(track.uri);
         if (cancel) {
@@ -869,7 +874,7 @@ export function MixtapeVinyl() {
       return;
     }
     if (saved[sideId].length >= 4) {
-      setNotice('This side already has four songs.');
+      setNotice(t('spotifyVinyl.sideFullNotice'));
       return;
     }
     const track: Track = {
@@ -892,7 +897,7 @@ export function MixtapeVinyl() {
     try {
       await saveSpotifyTrack(match.uri);
       setNotice(
-        `${match.title} is in your Spotify library and on side ${sideId}.`,
+        t('spotifyVinyl.addedNotice', { title: match.title, side: sideId }),
       );
     } catch (error) {
       setNotice(noticeFrom(error));
@@ -945,12 +950,13 @@ export function MixtapeVinyl() {
   return (
     <View style={{ gap: theme.spacing.lg }}>
       <AppText variant="body" color={theme.colors.textSecondary}>
-        Search Spotify, add a song to this side, then drag the arm onto the
-        record. Spotify plays that track.
+        {t('spotifyVinyl.intro')}
       </AppText>
       {link?.connected ? (
         <AppText variant="caption" color={theme.colors.textSecondary}>
-          {`Spotify · ${link.displayName ?? 'Connected'}`}
+          {t('spotifyVinyl.connectedLine', {
+            name: link.displayName ?? t('spotifyVinyl.connectedWord'),
+          })}
         </AppText>
       ) : (
         <Pressable
@@ -967,7 +973,7 @@ export function MixtapeVinyl() {
           }}
         >
           <AppText variant="label" color="#FFFFFF">
-            Connect Spotify
+            {t('spotifyVinyl.connectButton')}
           </AppText>
         </Pressable>
       )}
@@ -1005,7 +1011,7 @@ export function MixtapeVinyl() {
                 variant="label"
                 color={selected ? look.ink : theme.colors.text}
               >
-                {`Side ${id}`}
+                {t('vinyl.sideLabel', { side: id })}
               </AppText>
             </Pressable>
           );
@@ -1063,9 +1069,11 @@ export function MixtapeVinyl() {
             <Animated.View
               collapsable={false}
               accessibilityRole="adjustable"
-              accessibilityLabel="Tonearm"
+              accessibilityLabel={t('vinyl.tonearm')}
               accessibilityHint={
-                active ? 'Drag onto the record to start' : 'Pick a song first'
+                active
+                  ? t('spotifyVinyl.tonearmHintDrag')
+                  : t('spotifyVinyl.tonearmHintPick')
               }
               style={[
                 {
@@ -1128,14 +1136,20 @@ export function MixtapeVinyl() {
         {spinning && playback
           ? `${playback.artist} · ${playback.title} · ${clock(positionMs)}`
           : playing && active
-          ? 'Asking Spotify to play…'
+          ? t('spotifyVinyl.askingPlay')
           : active
-          ? 'Drag the arm onto the vinyl'
-          : `Side ${side.id} · ${side.title}`}
+          ? t('spotifyVinyl.dragArmVinyl')
+          : t('spotifyVinyl.sideCaption', {
+              side: side.id,
+              title:
+                side.id === 'A'
+                  ? t('spotifyVinyl.sideUs')
+                  : t('spotifyVinyl.sideLater'),
+            })}
       </AppText>
       {side.tracks.length === 0 ? (
         <AppText variant="caption" color={theme.colors.textSecondary}>
-          {`Side ${side.id} is empty. Add a song from the search results.`}
+          {t('spotifyVinyl.emptySide', { side: side.id })}
         </AppText>
       ) : null}
       {side.tracks.map((track, index) => {
@@ -1168,14 +1182,16 @@ export function MixtapeVinyl() {
               variant="caption"
               color={selected ? side.ink : theme.colors.textSecondary}
             >
-              {`${track.artist} · ${track.by} added this`}
+              {`${track.artist} · ${t('spotifyVinyl.addedBy', {
+                name: track.by,
+              })}`}
             </AppText>
           </Pressable>
         );
       })}
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Search Spotify"
+        accessibilityLabel={t('spotifyVinyl.searchButton')}
         onPress={openSearch}
         style={{
           minHeight: 48,
@@ -1188,7 +1204,7 @@ export function MixtapeVinyl() {
         }}
       >
         <AppText variant="body" color={theme.colors.textSecondary}>
-          Search Spotify
+          {t('spotifyVinyl.searchButton')}
         </AppText>
       </Pressable>
     </View>

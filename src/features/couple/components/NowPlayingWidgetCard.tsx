@@ -1,5 +1,8 @@
 import { useEffect } from 'react';
 import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import { formatNumber } from '../../../localization/formatting';
 
 import { AppButton, AppText } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
@@ -12,6 +15,7 @@ function clock(total: number): string {
 
 export function NowPlayingWidgetCard() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const partner = useCoupleStore(state => state.partner);
   const track = useCoupleStore(state => state.nowPlaying);
   const togglePreview = useCoupleStore(state => state.togglePreview);
@@ -87,9 +91,10 @@ export function NowPlayingWidgetCard() {
         />
       </View>
       <AppText variant="caption" color={theme.colors.textSecondary}>
-        {`${clock(track.progressSec)} / ${clock(
-          track.durationSec,
-        )} · 30s preview`}
+        {t('widgets.preview30s', {
+          position: clock(track.progressSec),
+          duration: clock(track.durationSec),
+        })}
       </AppText>
       <View
         style={{
@@ -99,13 +104,19 @@ export function NowPlayingWidgetCard() {
         }}
       >
         <AppButton
-          label={track.isPlayingPreview ? 'Pause preview' : 'Play preview'}
+          label={
+            track.isPlayingPreview
+              ? t('widgets.pausePreview')
+              : t('widgets.playPreview')
+          }
           fullWidth={false}
           onPress={() => togglePreview(!track.isPlayingPreview)}
         />
         <AppButton
           label={
-            track.addedToSharedPlaylist ? 'Added ✓' : 'Add to Shared Playlist'
+            track.addedToSharedPlaylist
+              ? t('widgets.addedCheck')
+              : t('widgets.addToPlaylist')
           }
           variant="secondary"
           fullWidth={false}
@@ -114,7 +125,9 @@ export function NowPlayingWidgetCard() {
         />
       </View>
       <AppText variant="caption" color={theme.colors.textSecondary}>
-        {`${track.sharedPlaylistCount} songs in your shared playlist`}
+        {t('widgets.playlistCount', {
+          count: formatNumber(track.sharedPlaylistCount),
+        })}
       </AppText>
     </View>
   );

@@ -1,4 +1,5 @@
 import { Pressable, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { AppText } from '../../../../design-system/components';
 import { useTheme } from '../../../../design-system/themes/ThemeContext';
@@ -16,8 +17,10 @@ import {
   isNightCondition,
   moonIlluminationForPhase,
   moonLabelForPhase,
+  moonPhaseKey,
   skyConditionById,
 } from '../../model/skyCondition';
+import { formatNumber } from '../../../../localization/formatting';
 
 interface WeatherInfoCardProps {
   condition: GoogleWeatherId;
@@ -40,6 +43,7 @@ export function WeatherInfoCard({
   previewCondition,
 }: WeatherInfoCardProps) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const legacySky = skyById(condition);
   const legacyScene = skyScene(condition);
   const reading = skyReading(condition, partner);
@@ -65,11 +69,17 @@ export function WeatherInfoCard({
     ? Math.round(weather.temperatureC)
     : reading.celsius;
   const emoji = info ? info.emoji : legacySky.emoji;
-  const label = info ? info.label : legacySky.label;
+  const label = info
+    ? t(`weather.conditions.${info.id}`, { defaultValue: info.label })
+    : t(`weather.legacy.${legacySky.id}`, {
+        defaultValue: legacySky.label,
+      });
   const subline =
     liveInfo && weather?.feelsLikeC != null
-      ? `Feels like ${Math.round(weather.feelsLikeC)}° · Where ${partner} is`
-      : `Where ${partner} is`;
+      ? `${t('weather.feelsLike', {
+          value: formatNumber(Math.round(weather.feelsLikeC)),
+        })} · ${t('weather.wherePartner', { partner })}`
+      : t('weather.wherePartner', { partner });
 
   const moonLine = (() => {
     if (!info || !isNightCondition(info.id)) {
@@ -80,25 +90,44 @@ export function WeatherInfoCard({
       if (phase == null) {
         return null;
       }
-      return `Moon · ${moonLabelForPhase(phase)} · ${Math.round(
-        moonIlluminationForPhase(phase) * 100,
-      )}% lit`;
+      return t('weather.moonLine', {
+        phase: t(`weather.moon.${moonPhaseKey(phase)}`, {
+          defaultValue: moonLabelForPhase(phase),
+        }),
+        percent: formatNumber(
+          Math.round(moonIlluminationForPhase(phase) * 100),
+        ),
+      });
     }
     if (weather?.moonLabel) {
-      const pct =
-        weather.moonIllumination != null
-          ? ` · ${Math.round(weather.moonIllumination * 100)}% lit`
-          : '';
-      return `Moon · ${weather.moonLabel}${pct}`;
+      return weather.moonIllumination != null
+        ? t('weather.moonLine', {
+            phase: weather.moonLabel,
+            percent: formatNumber(Math.round(weather.moonIllumination * 100)),
+          })
+        : t('weather.moonNamed', { phase: weather.moonLabel });
     }
     return null;
   })();
 
   const accessibilityLabel = previewInfo
-    ? `Previewing ${info?.label} at ${partner}'s place in ${locationLabel}. Show the next sky.`
+    ? t('weather.previewingA11y', {
+        condition: label,
+        partner,
+        city: locationLabel,
+      })
     : liveInfo
-    ? `${partner}'s weather in ${locationLabel} is ${label}, ${temperature} degrees. Show the next sky.`
-    : `${partner}'s weather in ${locationLabel}, ${legacySky.label}. Show the next sky there.`;
+    ? t('weather.liveA11y', {
+        partner,
+        city: locationLabel,
+        condition: label,
+        temperature: formatNumber(temperature),
+      })
+    : t('weather.legacyA11y', {
+        partner,
+        city: locationLabel,
+        condition: label,
+      });
 
   return (
     <View
@@ -125,7 +154,7 @@ export function WeatherInfoCard({
           color={muted}
           style={{ flex: 1, flexShrink: 1 }}
         >
-          {`${partner}'s weather · ${locationLabel}`}
+          {t('weather.partnerWeatherTitle', { partner, city: locationLabel })}
         </AppText>
         {previewInfo ? (
           <View
@@ -139,7 +168,7 @@ export function WeatherInfoCard({
             }}
           >
             <AppText variant="label" color={ink}>
-              Preview
+              {t('weather.preview')}
             </AppText>
           </View>
         ) : null}
@@ -155,7 +184,7 @@ export function WeatherInfoCard({
         }}
       >
         <AppText variant="display" color={ink}>
-          {`${temperature}°`}
+          {`${formatNumber(temperature)}°`}
         </AppText>
         <View style={{ flex: 1, gap: theme.spacing.xs }}>
           <AppText variant="title" color={ink}>

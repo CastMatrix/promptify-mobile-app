@@ -3,6 +3,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useTranslation } from 'react-i18next';
 
 import {
   AppButton,
@@ -23,7 +24,11 @@ import { WeatherEffects } from '../components/weather/WeatherEffects';
 import { WeatherInfoCard } from '../components/weather/WeatherInfoCard';
 import { WidgetBloomPopup } from '../components/WidgetBloomPopup';
 import { WidgetPreviewCard } from '../components/WidgetPreviewCard';
-import { ModeSwitcher, MoodSelector } from '../components/MoodSelector';
+import {
+  ModeSwitcher,
+  MoodSelector,
+  moodDisplayLabel,
+} from '../components/MoodSelector';
 import { ReactionBar } from '../components/ReactionBar';
 import { SnapViewfinder } from '../components/SnapViewfinder';
 import { DOODLE_COLORS } from '../model/doodle';
@@ -41,14 +46,16 @@ import {
   useDistanceView,
   usePartnerWeather,
 } from '../../location/hooks/useLocationSharing';
+import { isStaleLocation } from '../../location/model/geo';
 import {
-  formatDistanceKm,
-  isStaleLocation,
-  lastUpdatedLabel,
-} from '../../location/model/geo';
+  formatDistanceKm as formatKmLocalized,
+  formatNumber,
+  formatRelativeTime,
+} from '../../../localization/formatting';
 
 export function TodayScreen() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const toast = useToast();
   const responsive = useResponsive();
   const you = useCoupleStore(state => state.you);
@@ -119,14 +126,16 @@ export function TodayScreen() {
     : activeInfo.demo.moonPhase;
   const partnerOnline = distanceView?.isPartnerOnline ?? online;
   const distanceLabel = together
-    ? 'Together now'
+    ? t('today.togetherNow')
     : distanceView?.distanceKm != null
-    ? formatDistanceKm(distanceView.distanceKm)
+    ? `${formatKmLocalized(distanceView.distanceKm)} ${t(
+        'settings.distanceUnit',
+      )}`
     : distanceView?.partnerSharing
-    ? 'Locating…'
+    ? t('today.locating')
     : distanceView
-    ? 'Partner location off'
-    : `${distanceKm} km apart`;
+    ? t('today.partnerLocationOff')
+    : t('today.kmApart', { value: formatNumber(distanceKm) });
 
   const canvasHeight = responsive.isLandscape
     ? Math.min(260, Math.round(responsive.height * 0.4))
@@ -134,11 +143,11 @@ export function TodayScreen() {
 
   const send = () => {
     if (mode === 'draw' && strokes.length === 0) {
-      toast.show('Draw a doodle before sending.');
+      toast.show(t('today.drawBeforeSending'));
       return;
     }
     if (mode === 'snap' && !snap) {
-      toast.show('Capture a snap before sending.');
+      toast.show(t('today.snapBeforeSending'));
       return;
     }
     const note = draftNote.trim();
@@ -154,7 +163,7 @@ export function TodayScreen() {
           ? snap.label
           : mode === 'mood'
           ? moodLabel
-          : `Doodle for ${displayPartner}`,
+          : t('today.doodleFor', { partner: displayPartner }),
       createdAt: new Date().toISOString(),
       note: note || undefined,
       strokes: mode === 'draw' ? strokes : undefined,
@@ -167,7 +176,7 @@ export function TodayScreen() {
       attachVoiceNote(item.voiceNoteId, item.id);
     }
     addMemory(item);
-    toast.show(`Sent to ${displayPartner}'s home screen`);
+    toast.show(t('today.sentToHome', { partner: displayPartner }));
   };
 
   const draftVoice = voiceNotes.find(note => note.id === draftVoiceNoteId);
@@ -181,19 +190,25 @@ export function TodayScreen() {
   };
   const glassInk = onDarkSky ? '#FAF7F2' : '#2C2420';
   const glassMuted = onDarkSky ? 'rgba(250,247,242,0.76)' : '#5C534C';
-  const updatedAgo = lastUpdatedLabel(
-    distanceView?.lastUpdatedAt ?? null,
-    Date.now(),
-  );
+  const updatedAgo = distanceView?.lastUpdatedAt
+    ? formatRelativeTime(distanceView.lastUpdatedAt)
+    : '';
   const distanceCaption =
     distanceView?.partnerSharing && distanceView.lastUpdatedAt
       ? `${
           isStaleLocation(distanceView.lastUpdatedAt, Date.now())
-            ? `Last known from ${displayPartner}`
+            ? t('today.lastKnownFrom', { partner: displayPartner })
             : distanceView.partnerCity
-            ? `${displayPartner} is in ${distanceView.partnerCity}`
-            : `${displayPartner}'s last location`
-        }${updatedAgo ? ` · updated ${updatedAgo}` : ''}`
+            ? t('today.partnerInCity', {
+                partner: displayPartner,
+                city: distanceView.partnerCity,
+              })
+            : t('today.partnerLastLocation', { partner: displayPartner })
+        }${
+          updatedAgo
+            ? ` · ${t('today.updatedSuffix', { time: updatedAgo })}`
+            : ''
+        }`
       : null;
 
   return (
@@ -263,7 +278,9 @@ export function TodayScreen() {
           >
             <View
               accessibilityLabel={
-                partnerOnline ? 'Partner is online' : 'Partner is offline'
+                partnerOnline
+                  ? t('today.partnerOnlineLabel')
+                  : t('today.partnerOfflineLabel')
               }
               style={{
                 width: 10,
@@ -279,7 +296,11 @@ export function TodayScreen() {
             </AppText>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={widgetOpen ? 'Close widget' : 'Open widget'}
+              accessibilityLabel={
+                widgetOpen
+                  ? t('today.closeWidgetLabel')
+                  : t('today.openWidgetLabel')
+              }
               accessibilityState={{ expanded: widgetOpen }}
               onPress={() => setWidgetOpen(open => !open)}
               style={{
@@ -297,7 +318,7 @@ export function TodayScreen() {
                 variant="label"
                 color={widgetOpen ? theme.colors.onPrimary : theme.colors.text}
               >
-                {widgetOpen ? 'Close' : 'Widget'}
+                {widgetOpen ? t('common.close') : t('today.widgetButton')}
               </AppText>
             </Pressable>
           </View>
@@ -338,7 +359,7 @@ export function TodayScreen() {
               }}
             >
               <AppText variant="caption" color={glassMuted}>
-                {`From ${displayPartner}`}
+                {t('today.fromPartner', { partner: displayPartner })}
               </AppText>
               <AppText color={glassInk}>{partnerMood}</AppText>
             </View>
@@ -377,7 +398,7 @@ export function TodayScreen() {
                     {draftMood.emoji}
                   </AppText>
                   <AppText variant="title" align="center" color={glassInk}>
-                    {draftMood.label}
+                    {moodDisplayLabel(t, draftMood.label)}
                   </AppText>
                   {draftNote ? (
                     <AppText align="center" color={glassMuted}>
@@ -393,7 +414,7 @@ export function TodayScreen() {
                 <ReactionBar
                   onReact={emoji => {
                     addReaction(emoji);
-                    toast.show(`Sent ${emoji}`);
+                    toast.show(t('today.reactionSent', { emoji }));
                   }}
                 />
               ) : null}
@@ -423,11 +444,11 @@ export function TodayScreen() {
               />
             )}
             <AppInput
-              label="Micro note"
+              label={t('today.microNoteLabel')}
               value={draftNote}
               onChangeText={setDraftNote}
               maxLength={40}
-              placeholder="A tiny note, 40 characters"
+              placeholder={t('today.microNotePlaceholder')}
             />
           </ScrollView>
           <View
@@ -441,7 +462,7 @@ export function TodayScreen() {
             }}
           >
             <AppButton
-              label={`Send to ${displayPartner}'s Home Screen`}
+              label={t('today.sendToHomeScreen', { partner: displayPartner })}
               onPress={send}
             />
           </View>
@@ -454,7 +475,7 @@ export function TodayScreen() {
               snap={mode === 'snap' ? snap : null}
               popover
               height={responsive.isLandscape ? 84 : 96}
-              caption="Long-press the phone home screen, then Widgets, then Promptify"
+              caption={t('today.widgetCaption')}
             />
           </WidgetBloomPopup>
         </View>

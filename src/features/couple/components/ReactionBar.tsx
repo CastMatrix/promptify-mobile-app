@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { Animated, Pressable, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { AppText } from '../../../design-system/components';
@@ -36,12 +37,13 @@ function ReactionButton({
   onPress: () => void;
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const scale = useRef(new Animated.Value(1)).current;
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`React with ${emoji}`}
+      accessibilityLabel={t('reaction.reactA11y', { emoji })}
       onPress={() => {
         scale.setValue(0.8);
         Animated.spring(scale, {

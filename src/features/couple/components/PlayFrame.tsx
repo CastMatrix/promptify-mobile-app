@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 
 import { AppButton, AppText, Screen } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
@@ -16,6 +17,7 @@ export function PlayFrame({
   children: ReactNode;
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const navigation = useNavigation();
 
   return (
@@ -35,7 +37,7 @@ export function PlayFrame({
           <AppText variant="headline">{title}</AppText>
         </View>
         <AppButton
-          label="Close"
+          label={t('common.close')}
           variant="ghost"
           fullWidth={false}
           onPress={() => navigation.goBack()}

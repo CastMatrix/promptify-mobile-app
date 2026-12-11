@@ -45,3 +45,27 @@ jest.mock('@react-native-community/netinfo', () => ({
     type: 'wifi',
   }),
 }));
+
+jest.mock('react-native-localize', () => ({
+  getLocales: () => [
+    {
+      languageCode: 'en',
+      countryCode: 'US',
+      languageTag: 'en-US',
+      isRTL: false,
+    },
+  ],
+  getNumberFormatSettings: () => ({
+    decimalSeparator: '.',
+    groupingSeparator: ',',
+  }),
+  getCalendar: () => 'gregorian',
+  getCountry: () => 'US',
+  getCurrencies: () => ['USD'],
+  getTemperatureUnit: () => 'celsius',
+  getTimeZone: () => 'UTC',
+  uses24HourClock: () => false,
+  usesMetricSystem: () => true,
+  addEventListener: () => {},
+  removeEventListener: () => {},
+}));

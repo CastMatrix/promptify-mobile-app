@@ -7,6 +7,7 @@ const userSchema = z.object({
   id: z.string().min(1),
   email: z.string().min(1),
   name: z.string(),
+  locale: z.string().optional(),
   avatarUrl: z.string().nullable().optional(),
   status: z.enum(['active', 'suspended', 'deleted']),
   roles: z.array(z.string()),
@@ -25,6 +26,7 @@ export function parseUser(payload: unknown): UserAccount {
   }
   return {
     ...parsed.data,
+    locale: parsed.data.locale ?? 'en',
     avatarUrl: parsed.data.avatarUrl ?? null,
     permissions: parsed.data.permissions ?? [],
     lastLoginAt: parsed.data.lastLoginAt ?? null,

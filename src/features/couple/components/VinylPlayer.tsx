@@ -9,6 +9,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import Svg, { Circle, Path, Text as SvgText } from 'react-native-svg';
+import { useTranslation } from 'react-i18next';
 
 import { useReducedMotion } from '../../../shared/hooks/useReducedMotion';
 
@@ -23,6 +24,7 @@ export function VinylPlayer({
   label: string;
 }) {
   const reduced = useReducedMotion();
+  const { t } = useTranslation();
   const spin = useSharedValue(0);
   const arm = useSharedValue(0);
 
@@ -56,13 +58,16 @@ export function VinylPlayer({
     transform: [{ rotate: `${32 - arm.value * 40}deg` }],
   }));
 
-  const title = label.trim().length > 0 ? label.trim() : 'Mixtape';
+  const title =
+    label.trim().length > 0 ? label.trim() : t('widgets.defaultMixtapeTitle');
 
   return (
     <View
       accessibilityRole="image"
       accessibilityLabel={
-        playing ? `Vinyl playing ${title}` : `Vinyl paused, ${title}`
+        playing
+          ? t('widgets.vinylPlayingA11y', { title })
+          : t('widgets.vinylPausedA11y', { title })
       }
       style={{
         width: 248,

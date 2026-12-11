@@ -1,22 +1,19 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, Pressable, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { AppButton, AppText } from '../../../design-system/components';
 import { useToast } from '../../../design-system/components/AppToast';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { realtimeClient } from '../../../core/realtime/socketClient';
 import { useReducedMotion } from '../../../shared/hooks/useReducedMotion';
-import {
-  HAPTIC_OPTIONS,
-  hapticMeaning,
-  hapticTitle,
-  playHapticPattern,
-} from '../model/haptics';
+import { HAPTIC_OPTIONS, playHapticPattern } from '../model/haptics';
 import type { HapticPattern } from '../model/types';
 import { useCoupleStore } from '../store/useCoupleStore';
 
 export function HapticPulseCard() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const toast = useToast();
   const reducedMotion = useReducedMotion();
   const partner = useCoupleStore(state => state.partner);
@@ -45,22 +42,26 @@ export function HapticPulseCard() {
   const send = (pattern: HapticPattern) => {
     sendHaptic(pattern);
     playHapticPattern(pattern);
-    const title = hapticTitle(pattern);
+    const patternLabel = t(`haptics.patterns.${pattern}.label`, {
+      defaultValue: pattern,
+    });
     realtimeClient
       .request<{ delivered: boolean }>('haptic:send', { pattern })
       .then(ack =>
         toast.show(
           ack.delivered
-            ? `${title} sent to ${partner}`
-            : `${title} will reach ${partner} when they are back`,
+            ? t('haptics.sentTo', { pattern: patternLabel, partner })
+            : t('haptics.willReach', { pattern: patternLabel, partner }),
         ),
       )
-      .catch(() => toast.show(`${title} sent to ${partner}`));
+      .catch(() =>
+        toast.show(t('haptics.sentTo', { pattern: patternLabel, partner })),
+      );
   };
 
   return (
     <View style={{ gap: theme.spacing.md }}>
-      <AppText variant="label">Thinking of You</AppText>
+      <AppText variant="label">{t('haptics.title')}</AppText>
       <View style={{ alignItems: 'flex-start', justifyContent: 'center' }}>
         {pulses.incomingPulseActive ? (
           <Animated.View
@@ -87,13 +88,15 @@ export function HapticPulseCard() {
             }}
           />
         ) : null}
-        <AppText variant="title">Haptic tap</AppText>
+        <AppText variant="title">{t('haptics.tapTitle')}</AppText>
       </View>
       <AppText variant="caption" color={theme.colors.textSecondary}>
-        {hapticMeaning(
-          pulses.incomingPulseActive
-            ? pulses.lastReceivedPattern
-            : pulses.lastSentPattern,
+        {t(
+          `haptics.patterns.${
+            pulses.incomingPulseActive
+              ? pulses.lastReceivedPattern
+              : pulses.lastSentPattern
+          }.meaning`,
         )}
       </AppText>
       <View
@@ -116,7 +119,7 @@ export function HapticPulseCard() {
         ))}
       </View>
       <AppButton
-        label="Simulate Incoming Pulse"
+        label={t('haptics.simulate')}
         variant="secondary"
         onPress={() => {
           receiveHaptic(pulses.lastSentPattern);
@@ -157,6 +160,13 @@ function HapticOptionButton({
   onPress: () => void;
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
+  const patternLabel = t(`haptics.patterns.${option.id}.label`, {
+    defaultValue: option.label,
+  });
+  const patternMeaning = t(`haptics.patterns.${option.id}.meaning`, {
+    defaultValue: option.meaning,
+  });
   const scale = useRef(new Animated.Value(1)).current;
   const float = useRef(new Animated.Value(0)).current;
   const floater = FLOATERS[option.id];
@@ -200,8 +210,8 @@ function HapticOptionButton({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={option.label}
-      accessibilityHint={option.meaning}
+      accessibilityLabel={patternLabel}
+      accessibilityHint={patternMeaning}
       accessibilityState={{ selected }}
       onPress={() => {
         startFloat();
@@ -278,7 +288,7 @@ function HapticOptionButton({
         }}
       >
         <AppText variant="label" color={theme.colors.text} align="center">
-          {`${option.emoji}  ${option.label}`}
+          {`${option.emoji}  ${patternLabel}`}
         </AppText>
         <AppText
           variant="caption"
@@ -286,7 +296,7 @@ function HapticOptionButton({
           numberOfLines={2}
           align="center"
         >
-          {option.meaning}
+          {patternMeaning}
         </AppText>
       </Animated.View>
     </Pressable>

@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import { formatNumber } from '../../../../localization/formatting';
 
 import { AppButton, AppText } from '../../../../design-system/components';
 import { useTheme } from '../../../../design-system/themes/ThemeContext';
@@ -8,6 +11,7 @@ import { LabCard } from './LabCard';
 
 export function WalkieTalkieCard() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const walkie = useCoupleStore(state => state.walkieTalkie);
   const setTransmitting = useCoupleStore(state => state.setTransmitting);
   const setIncomingWalkie = useCoupleStore(state => state.setIncomingWalkie);
@@ -28,10 +32,10 @@ export function WalkieTalkieCard() {
   }, [walkie.incomingActive, walkie.isTransmitting]);
 
   return (
-    <LabCard title="Walkie-talkie">
+    <LabCard title={t('play.tiles.walkie.title')}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Hold to speak"
+        accessibilityLabel={t('walkie.holdToSpeakA11y')}
         onPressIn={() => {
           startedAt.current = Date.now();
           setTransmitting(true);
@@ -61,7 +65,9 @@ export function WalkieTalkieCard() {
             walkie.isTransmitting ? theme.colors.onPrimary : theme.colors.text
           }
         >
-          {walkie.isTransmitting ? 'Transmitting' : 'Hold to speak'}
+          {walkie.isTransmitting
+            ? t('walkie.transmitting')
+            : t('walkie.holdToSpeak')}
         </AppText>
       </Pressable>
       <View
@@ -90,14 +96,16 @@ export function WalkieTalkieCard() {
         ))}
       </View>
       <AppText color={theme.colors.textSecondary}>
-        {`Last clip ${walkie.lastClipDurationSec}s`}
+        {t('walkie.lastClip', {
+          seconds: formatNumber(walkie.lastClipDurationSec),
+        })}
       </AppText>
       {walkie.silentModeBanner ? (
-        <AppText variant="label">Silent Live Activity · radio waiting</AppText>
+        <AppText variant="label">{t('walkie.silentBanner')}</AppText>
       ) : null}
       {walkie.incomingActive ? (
         <AppText variant="label" color={theme.colors.lavender}>
-          Incoming radio wave
+          {t('walkie.incomingWave')}
         </AppText>
       ) : null}
       <View
@@ -108,13 +116,21 @@ export function WalkieTalkieCard() {
         }}
       >
         <AppButton
-          label={walkie.incomingActive ? 'Stop incoming' : 'Preview incoming'}
+          label={
+            walkie.incomingActive
+              ? t('walkie.stopIncoming')
+              : t('walkie.previewIncoming')
+          }
           variant="outline"
           fullWidth={false}
           onPress={() => setIncomingWalkie(!walkie.incomingActive)}
         />
         <AppButton
-          label={walkie.silentModeBanner ? 'Ringer on' : 'Silent banner'}
+          label={
+            walkie.silentModeBanner
+              ? t('walkie.ringerOn')
+              : t('walkie.silentBannerButton')
+          }
           variant="secondary"
           fullWidth={false}
           onPress={() => setSilentWalkie(!walkie.silentModeBanner)}

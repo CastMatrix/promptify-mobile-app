@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import type { CoupleStackParamList } from '../../../app/navigation/CoupleNavigator';
@@ -10,13 +11,14 @@ import { useRecordList } from '../hooks/useVinylRecords';
 import type { RecordBox } from '../model/types';
 import { RecordCard } from './RecordCard';
 
-const BOXES: { id: Exclude<RecordBox, 'all'>; label: string }[] = [
-  { id: 'received', label: 'For you' },
-  { id: 'sent', label: 'Made by you' },
+const BOXES: { id: Exclude<RecordBox, 'all'>; labelKey: string }[] = [
+  { id: 'received', labelKey: 'vinyl.boxReceived' },
+  { id: 'sent', labelKey: 'vinyl.boxSent' },
 ];
 
 export function RecordsSection() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const navigation =
     useNavigation<NativeStackNavigationProp<CoupleStackParamList>>();
   const [box, setBox] = useState<Exclude<RecordBox, 'all'>>('received');
@@ -27,14 +29,13 @@ export function RecordsSection() {
   return (
     <View style={{ gap: theme.spacing.md }}>
       <View style={{ gap: theme.spacing.xs }}>
-        <AppText variant="title">Voice records</AppText>
+        <AppText variant="title">{t('vinyl.sectionTitle')}</AppText>
         <AppText variant="caption" color={theme.colors.textSecondary}>
-          Press a voice message onto vinyl for your partner, with a photo on the
-          label and a surprise at the end.
+          {t('vinyl.sectionSubtitle')}
         </AppText>
       </View>
       <AppButton
-        label="Make a record"
+        label={t('vinyl.makeRecord')}
         onPress={() => navigation.navigate('RecordComposer', {})}
       />
       <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
@@ -63,7 +64,7 @@ export function RecordsSection() {
                 variant="label"
                 color={selected ? theme.colors.onPrimary : theme.colors.text}
               >
-                {option.label}
+                {t(option.labelKey)}
               </AppText>
             </Pressable>
           );
@@ -74,10 +75,10 @@ export function RecordsSection() {
       ) : records.isError ? (
         <View style={{ gap: theme.spacing.sm }}>
           <AppText variant="caption" color={theme.colors.textSecondary}>
-            Your records are out of reach right now.
+            {t('vinyl.listUnavailable')}
           </AppText>
           <AppButton
-            label="Try again"
+            label={t('common.retry')}
             variant="outline"
             fullWidth={false}
             onPress={() => {
@@ -113,9 +114,7 @@ export function RecordsSection() {
         </View>
       ) : (
         <AppText variant="caption" color={theme.colors.textSecondary}>
-          {box === 'received'
-            ? 'Records from your partner will land here.'
-            : 'Records you make will be kept here.'}
+          {box === 'received' ? t('vinyl.emptyReceived') : t('vinyl.emptySent')}
         </AppText>
       )}
     </View>

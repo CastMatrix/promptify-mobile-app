@@ -14,6 +14,8 @@ export interface UserAccount {
   id: string;
   email: string;
   name: string;
+  /** Language preference: 'en' | 'ta' | 'hi'. */
+  locale: string;
   avatarUrl: string | null;
   status: UserStatus;
   roles: string[];

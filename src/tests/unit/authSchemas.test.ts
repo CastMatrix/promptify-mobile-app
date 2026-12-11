@@ -1,7 +1,14 @@
+import type { TFunction } from 'i18next';
+
 import {
-  loginSchema,
-  registerSchema,
+  createLoginSchema,
+  createRegisterSchema,
 } from '../../features/auth/schemas/authSchemas';
+import i18n from '../../localization/i18n';
+
+const t = i18n.t.bind(i18n) as TFunction;
+const loginSchema = createLoginSchema(t);
+const registerSchema = createRegisterSchema(t);
 
 describe('loginSchema', () => {
   it('rejects an empty password', () => {

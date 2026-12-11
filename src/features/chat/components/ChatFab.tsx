@@ -6,6 +6,7 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTranslation } from 'react-i18next';
 
 import {
   getCurrentRouteName,
@@ -42,6 +43,7 @@ import {
  */
 export function ChatFab() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   // This button lives outside the stack navigator, so the current
@@ -149,9 +151,11 @@ export function ChatFab() {
     <Animated.View
       accessibilityRole="button"
       accessibilityLabel={
-        unread > 0 ? `Chat, ${unread} unread messages` : 'Chat'
+        unread > 0
+          ? t('chat.unreadLabel', { count: unread })
+          : t('chat.fabLabel')
       }
-      accessibilityHint="Tap to open chat. Drag to move the button anywhere on the screen."
+      accessibilityHint={t('chat.fabHint')}
       {...panResponderRef.current.panHandlers}
       style={{
         position: 'absolute',

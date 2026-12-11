@@ -1,29 +1,35 @@
 import { z } from 'zod';
+import type { TFunction } from 'i18next';
 
-export const emailSchema = z.email({ error: 'Enter a valid email address.' });
+/**
+ * Validation schemas built with the active translator so error copy
+ * follows the user's language. Screens memoize these on `t`.
+ */
+export function createLoginSchema(t: TFunction) {
+  return z.object({
+    email: z.email({ error: t('validation.emailInvalid') }),
+    password: z.string().min(1, { error: t('validation.passwordRequired') }),
+  });
+}
 
-export const loginPasswordSchema = z
-  .string()
-  .min(1, { error: 'Enter your password.' });
+export function createRegisterSchema(t: TFunction) {
+  return z.object({
+    name: z
+      .string()
+      .trim()
+      .min(1, { error: t('validation.nameRequired') }),
+    email: z.email({ error: t('validation.emailInvalid') }),
+    password: z
+      .string()
+      .min(12, { error: t('validation.passwordTooShort') })
+      .regex(/[a-z]/, { error: t('validation.passwordLowercase') })
+      .regex(/[A-Z]/, { error: t('validation.passwordUppercase') })
+      .regex(/[0-9]/, { error: t('validation.passwordNumber') })
+      .regex(/[^A-Za-z0-9]/, { error: t('validation.passwordSymbol') }),
+  });
+}
 
-export const registerPasswordSchema = z
-  .string()
-  .min(12, { error: 'Use at least 12 characters.' })
-  .regex(/[a-z]/, { error: 'Include a lowercase letter.' })
-  .regex(/[A-Z]/, { error: 'Include an uppercase letter.' })
-  .regex(/[0-9]/, { error: 'Include a number.' })
-  .regex(/[^A-Za-z0-9]/, { error: 'Include a symbol.' });
-
-export const loginSchema = z.object({
-  email: emailSchema,
-  password: loginPasswordSchema,
-});
-
-export const registerSchema = z.object({
-  name: z.string().trim().min(1, { error: 'Enter your name.' }),
-  email: emailSchema,
-  password: registerPasswordSchema,
-});
-
-export type LoginFormValues = z.infer<typeof loginSchema>;
-export type RegisterFormValues = z.infer<typeof registerSchema>;
+export type LoginFormValues = z.infer<ReturnType<typeof createLoginSchema>>;
+export type RegisterFormValues = z.infer<
+  ReturnType<typeof createRegisterSchema>
+>;

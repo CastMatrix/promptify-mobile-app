@@ -1,21 +1,25 @@
 import { Image, Pressable, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 
 import { AppText } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { clock } from '../hooks/useLivePosition';
 import type { RecordSummary } from '../model/types';
 
-function statusText(record: RecordSummary): string {
+function statusText(record: RecordSummary, t: TFunction): string {
   if (record.status === 'draft') {
-    return 'Draft';
+    return t('vinyl.statusDraft');
   }
   if (record.direction === 'received') {
     if (!record.firstPlayedAt) {
-      return 'New';
+      return t('vinyl.statusNew');
     }
-    return record.completedAt ? 'Played to the end' : 'Played';
+    return record.completedAt
+      ? t('vinyl.statusPlayedEnd')
+      : t('vinyl.statusPlayed');
   }
-  return record.completedAt ? 'Heard to the end' : 'Sent';
+  return record.completedAt ? t('vinyl.statusHeardEnd') : t('vinyl.statusSent');
 }
 
 function MiniDisc({ record }: { record: RecordSummary }) {
@@ -64,14 +68,17 @@ export function RecordCard({
   onEdit?: () => void;
 }) {
   const theme = useTheme();
-  const status = statusText(record);
-  const fresh = status === 'New';
+  const { t } = useTranslation();
+  const status = statusText(record, t);
+  const fresh =
+    record.direction === 'received' &&
+    !record.firstPlayedAt &&
+    record.status !== 'draft';
   const byline =
     record.direction === 'received'
-      ? `From ${record.from.name}`
-      : 'Made by you';
-  const length =
-    record.trackCount === 1 ? '1 track' : `${record.trackCount} tracks`;
+      ? t('vinyl.fromPartner', { name: record.from.name })
+      : t('vinyl.madeByYou');
+  const length = t('vinyl.trackCount', { count: record.trackCount });
 
   return (
     <Pressable
@@ -113,7 +120,7 @@ export function RecordCard({
         {onEdit ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`Edit ${record.title}`}
+            accessibilityLabel={t('vinyl.editRecord', { title: record.title })}
             hitSlop={theme.spacing.xs}
             onPress={onEdit}
             style={({ pressed }) => ({
@@ -126,7 +133,7 @@ export function RecordCard({
             })}
           >
             <AppText variant="label" color={theme.colors.primary}>
-              Edit
+              {t('common.edit')}
             </AppText>
           </Pressable>
         ) : null}

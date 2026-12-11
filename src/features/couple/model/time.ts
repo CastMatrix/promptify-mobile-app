@@ -1,3 +1,5 @@
+import { formatShortDate } from '../../../localization/formatting';
+
 export interface CountdownParts {
   days: number;
   hours: number;
@@ -26,10 +28,7 @@ export function padTime(value: number): string {
 }
 
 export function formatMemoryDate(iso: string): string {
-  return new Date(iso).toLocaleDateString(undefined, {
-    month: 'short',
-    day: 'numeric',
-  });
+  return formatShortDate(iso);
 }
 
 export function daysAgo(days: number): string {

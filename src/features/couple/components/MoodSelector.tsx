@@ -1,9 +1,24 @@
 import { Pressable, ScrollView, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { Dimensions } from '../../../design-system/tokens/dimensions';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { AppText } from '../../../design-system/components';
 import type { MoodChip } from '../model/types';
+import type { TFunction } from 'i18next';
+
+/** Stored mood labels stay as data; display maps them to locale keys. */
+const MOOD_LABEL_KEYS: Record<string, string> = {
+  'Miss u': 'mood.missU',
+  Busy: 'mood.busy',
+  Sleepy: 'mood.sleepy',
+  Eating: 'mood.eating',
+};
+
+export function moodDisplayLabel(t: TFunction, label: string): string {
+  const key = MOOD_LABEL_KEYS[label];
+  return key ? t(key, { defaultValue: label }) : label;
+}
 
 export function MoodSelector({
   options,
@@ -15,6 +30,7 @@ export function MoodSelector({
   onChange: (mood: MoodChip) => void;
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   return (
     <ScrollView
       horizontal
@@ -29,7 +45,10 @@ export function MoodSelector({
             key={option.label}
             accessibilityRole="button"
             accessibilityState={{ selected }}
-            accessibilityLabel={`${option.emoji} ${option.label}`}
+            accessibilityLabel={`${option.emoji} ${moodDisplayLabel(
+              t,
+              option.label,
+            )}`}
             onPress={() => onChange(option)}
             style={{
               minHeight: Dimensions.touchTarget,
@@ -48,7 +67,7 @@ export function MoodSelector({
             <AppText
               color={selected ? theme.colors.onSecondary : theme.colors.text}
             >
-              {`${option.emoji} ${option.label}`}
+              {`${option.emoji} ${moodDisplayLabel(t, option.label)}`}
             </AppText>
           </Pressable>
         );
@@ -65,10 +84,11 @@ export function ModeSwitcher({
   onChange: (mode: 'draw' | 'snap' | 'mood') => void;
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const options = [
-    { id: 'draw' as const, label: '🎨 Draw' },
-    { id: 'snap' as const, label: '📷 Snap' },
-    { id: 'mood' as const, label: '😊 Set Mood' },
+    { id: 'draw' as const, label: t('modes.draw') },
+    { id: 'snap' as const, label: t('modes.snap') },
+    { id: 'mood' as const, label: t('modes.setMood') },
   ];
   return (
     <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>

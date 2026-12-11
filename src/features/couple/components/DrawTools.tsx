@@ -1,4 +1,7 @@
 import { Pressable, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import { formatNumber } from '../../../localization/formatting';
 
 import { Dimensions } from '../../../design-system/tokens/dimensions';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
@@ -21,6 +24,7 @@ export function DrawTools({
   onClear: () => void;
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   return (
     <View style={{ gap: theme.spacing.md }}>
       <View
@@ -36,7 +40,7 @@ export function DrawTools({
             <Pressable
               key={swatch}
               accessibilityRole="button"
-              accessibilityLabel={`Color ${swatch}`}
+              accessibilityLabel={t('drawTools.colorA11y', { color: swatch })}
               accessibilityState={{ selected }}
               onPress={() => onColor(swatch)}
               style={{
@@ -65,7 +69,9 @@ export function DrawTools({
               key={size}
               accessibilityRole="button"
               accessibilityState={{ selected }}
-              accessibilityLabel={`Brush size ${size}`}
+              accessibilityLabel={t('drawTools.brushA11y', {
+                size: formatNumber(size),
+              })}
               onPress={() => onBrush(size)}
               style={{
                 minHeight: Dimensions.touchTarget,
@@ -82,26 +88,26 @@ export function DrawTools({
               <AppText
                 color={selected ? theme.colors.onPrimary : theme.colors.text}
               >
-                {size}
+                {formatNumber(size)}
               </AppText>
             </Pressable>
           );
         })}
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Undo"
+          accessibilityLabel={t('drawTools.undo')}
           onPress={onUndo}
           style={toolStyle(theme.colors.surface, theme.colors.border)}
         >
-          <AppText>Undo</AppText>
+          <AppText>{t('drawTools.undo')}</AppText>
         </Pressable>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Clear"
+          accessibilityLabel={t('drawTools.clear')}
           onPress={onClear}
           style={toolStyle(theme.colors.surface, theme.colors.border)}
         >
-          <AppText>Clear</AppText>
+          <AppText>{t('drawTools.clear')}</AppText>
         </Pressable>
       </View>
     </View>

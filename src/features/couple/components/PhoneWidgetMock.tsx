@@ -1,4 +1,5 @@
 import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { AppText } from '../../../design-system/components';
@@ -8,6 +9,7 @@ import { WidgetPreviewCard } from './WidgetPreviewCard';
 
 export function PhoneWidgetMock({ strokes }: { strokes: Stroke[] }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const responsive = useResponsive();
   const width = Math.min(responsive.size(300), 360);
   const widgetHeight = Math.round(width * 0.62);
@@ -15,7 +17,7 @@ export function PhoneWidgetMock({ strokes }: { strokes: Stroke[] }) {
   return (
     <View style={{ alignItems: 'center' }}>
       <View
-        accessibilityLabel="Home screen widget preview"
+        accessibilityLabel={t('widgets.widgetPreviewA11y')}
         style={{
           width,
           borderRadius: 36,

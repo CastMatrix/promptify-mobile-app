@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Pressable, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 
 import { AppButton, AppText } from '../../../design-system/components';
 import { useToast } from '../../../design-system/components/AppToast';
@@ -16,6 +17,7 @@ import { useCoupleStore } from '../store/useCoupleStore';
 
 export function CoDrawCanvasModal() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const toast = useToast();
   const navigation = useNavigation();
   const responsive = useResponsive();
@@ -110,22 +112,25 @@ export function CoDrawCanvasModal() {
   const save = () => {
     const strokes = [...session.partnerStrokes, ...localStrokes];
     if (strokes.length === 0) {
-      toast.show('Draw together before saving.');
+      toast.show(t('coDraw.drawTogetherToast'));
       return;
     }
     addMemory({
       id: `mem-codraw-${Date.now()}`,
       kind: 'doodle',
-      title: `Co-doodle with ${partner}`,
+      title: t('coDraw.memoryTitle', { partner }),
       createdAt: new Date().toISOString(),
       strokes,
     });
-    toast.show('Saved co-doodle to the vault');
+    toast.show(t('coDraw.savedToast'));
     navigation.goBack();
   };
 
   return (
-    <PlayFrame kicker="Sync" title="Co-draw">
+    <PlayFrame
+      kicker={t('play.segments.sync')}
+      title={t('play.tiles.coDraw.title')}
+    >
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ selected: session.isPartnerActive }}
@@ -158,8 +163,8 @@ export function CoDrawCanvasModal() {
         />
         <AppText variant="label">
           {session.isPartnerActive
-            ? `${partner} is drawing with you`
-            : `Invite ${partner} to draw`}
+            ? t('coDraw.drawingWithYou', { partner })
+            : t('coDraw.inviteToDraw', { partner })}
         </AppText>
       </Pressable>
       <View style={{ height: canvasHeight }}>
@@ -204,7 +209,7 @@ export function CoDrawCanvasModal() {
         onUndo={undo}
         onClear={clear}
       />
-      <AppButton label="Save Co-Doodle to Vault & Widget" onPress={save} />
+      <AppButton label={t('coDraw.saveButton')} onPress={save} />
     </PlayFrame>
   );
 }

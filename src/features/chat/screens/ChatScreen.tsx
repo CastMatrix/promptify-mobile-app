@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTranslation } from 'react-i18next';
 
 import {
   AppButton,
@@ -21,7 +22,8 @@ import {
   useToast,
 } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
-import { AppError } from '../../../core/errors/AppError';
+import { AppError, toUserMessage } from '../../../core/errors/AppError';
+import { formatClockTime } from '../../../localization/formatting';
 import { initials } from '../../couple/model/initials';
 import { usePartnerHome } from '../../vinyl/hooks/useVinylRecords';
 import {
@@ -31,7 +33,6 @@ import {
 } from '../hooks/useChat';
 import {
   canEditMessage,
-  clockTimeLabel,
   tickState,
   withDateSeparators,
   type ChatRow,
@@ -44,6 +45,7 @@ const READ_TICK_COLOR = '#53BDEB';
 
 export function ChatScreen() {
   const theme = useTheme();
+  const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
   const toast = useToast();
@@ -79,10 +81,10 @@ export function ChatScreen() {
   const partnerName =
     summary?.partnerName ?? home.data?.partnerName ?? 'Your partner';
   const subtitle = partnerTyping
-    ? 'typing…'
+    ? t('chat.typing')
     : summary?.partnerOnline
-    ? 'Online'
-    : 'Offline';
+    ? t('chat.online')
+    : t('chat.offline');
 
   useEffect(() => {
     void markAllRead();
@@ -133,13 +135,17 @@ export function ChatScreen() {
     [],
   );
 
+  // `i18n.language` is an intentional dependency: withDateSeparators
+  // formats day labels in the active locale, so the memoized rows must
+  // recompute when the user switches language.
   const rows = useMemo<DisplayRow[]>(() => {
     const display = withDateSeparators(messages) as DisplayRow[];
     if (partnerTyping) {
       display.push({ kind: 'typing', key: 'typing' });
     }
     return display.reverse();
-  }, [messages, partnerTyping]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- locale-reactive memo, see above
+  }, [messages, partnerTyping, i18n.language]);
 
   const signalTyping = (text: string) => {
     setDraft(text);
@@ -181,8 +187,8 @@ export function ChatScreen() {
       void edit(target.id, text).catch(error => {
         toast.show(
           error instanceof AppError
-            ? error.userMessage
-            : 'Your edit could not be saved.',
+            ? toUserMessage(error)
+            : t('chat.editFailed'),
         );
         setEditing(target);
         setDraft(text);
@@ -192,9 +198,7 @@ export function ChatScreen() {
     setDraft('');
     void send(text).catch(error => {
       toast.show(
-        error instanceof AppError
-          ? error.userMessage
-          : 'Message failed to send. Tap it to retry.',
+        error instanceof AppError ? toUserMessage(error) : t('chat.sendFailed'),
       );
     });
   };
@@ -222,10 +226,9 @@ export function ChatScreen() {
       return;
     }
     const agreed = await confirm({
-      title: 'Delete this message?',
-      message:
-        'It will be removed for both of you and replaced with a deleted placeholder.',
-      confirmLabel: 'Delete',
+      title: t('chat.deleteConfirmTitle'),
+      message: t('chat.deleteConfirmBody'),
+      confirmLabel: t('common.delete'),
       destructive: true,
     });
     if (!agreed) {
@@ -234,8 +237,8 @@ export function ChatScreen() {
     void remove(target.id).catch(error => {
       toast.show(
         error instanceof AppError
-          ? error.userMessage
-          : 'This message could not be deleted.',
+          ? toUserMessage(error)
+          : t('chat.deleteFailed'),
       );
     });
   };
@@ -303,10 +306,10 @@ export function ChatScreen() {
           accessibilityRole="button"
           accessibilityLabel={
             message.deleted
-              ? 'Deleted message'
+              ? t('chat.deletedLabel')
               : mine
-              ? `You said: ${message.body}`
-              : `${partnerName} said: ${message.body}`
+              ? t('chat.youSaid', { body: message.body })
+              : t('chat.partnerSaid', { name: partnerName, body: message.body })
           }
           disabled={!mine || message.deleted}
           onLongPress={() => openMenu(message)}
@@ -334,7 +337,7 @@ export function ChatScreen() {
               color={theme.colors.textSecondary}
               style={{ fontStyle: 'italic' }}
             >
-              This message was deleted
+              {t('chat.deletedMessage')}
             </AppText>
           ) : (
             <AppText
@@ -359,7 +362,7 @@ export function ChatScreen() {
                   mine ? 'rgba(255,255,255,0.75)' : theme.colors.textSecondary
                 }
               >
-                edited
+                {t('chat.edited')}
               </AppText>
             ) : null}
             <AppText
@@ -368,7 +371,7 @@ export function ChatScreen() {
                 mine ? 'rgba(255,255,255,0.75)' : theme.colors.textSecondary
               }
             >
-              {clockTimeLabel(message.createdAt)}
+              {formatClockTime(message.createdAt)}
             </AppText>
             {mine && !message.deleted ? (
               <AppText
@@ -388,7 +391,7 @@ export function ChatScreen() {
             color={theme.colors.error}
             style={{ marginTop: 2 }}
           >
-            Failed · tap to retry
+            {t('chat.failedRetry')}
           </AppText>
         ) : null}
       </View>
@@ -412,7 +415,7 @@ export function ChatScreen() {
       >
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Back"
+          accessibilityLabel={t('chat.backLabel')}
           onPress={() => navigation.goBack()}
           hitSlop={12}
         >
@@ -488,14 +491,14 @@ export function ChatScreen() {
                 }}
               >
                 <AppText variant="title" align="center">
-                  {`Say hello to ${partnerName}`}
+                  {t('chat.emptyTitle', { name: partnerName })}
                 </AppText>
                 <AppText
                   variant="body"
                   color={theme.colors.textSecondary}
                   align="center"
                 >
-                  Messages here are just between the two of you.
+                  {t('chat.emptyBody')}
                 </AppText>
               </View>
             }
@@ -521,11 +524,11 @@ export function ChatScreen() {
               color={theme.colors.textSecondary}
               style={{ flex: 1 }}
             >
-              Editing message
+              {t('chat.editingMessage')}
             </AppText>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Cancel editing"
+              accessibilityLabel={t('chat.cancelEditing')}
               hitSlop={8}
               onPress={() => {
                 setEditing(null);
@@ -552,10 +555,10 @@ export function ChatScreen() {
         >
           <TextInput
             ref={inputRef}
-            accessibilityLabel="Message"
+            accessibilityLabel={t('chat.inputLabel')}
             value={draft}
             onChangeText={signalTyping}
-            placeholder="Message"
+            placeholder={t('chat.placeholder')}
             placeholderTextColor={theme.colors.textSecondary}
             multiline
             maxLength={4000}
@@ -576,7 +579,9 @@ export function ChatScreen() {
           />
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={editing ? 'Save edit' : 'Send message'}
+            accessibilityLabel={
+              editing ? t('chat.saveEditLabel') : t('chat.sendLabel')
+            }
             disabled={draft.trim().length === 0}
             onPress={submit}
             style={{
@@ -601,7 +606,7 @@ export function ChatScreen() {
 
       <AppModal
         visible={menuFor !== null}
-        title="Message options"
+        title={t('chat.optionsTitle')}
         onClose={() => setMenuFor(null)}
       >
         <View style={{ gap: theme.spacing.md }}>
@@ -616,20 +621,20 @@ export function ChatScreen() {
           ) : null}
           {menuFor && canEditMessage(menuFor, youId) ? (
             <AppButton
-              label="Edit message"
+              label={t('chat.editMessage')}
               variant="secondary"
               onPress={startEdit}
             />
           ) : null}
           <AppButton
-            label="Delete message"
+            label={t('chat.deleteMessage')}
             variant="danger"
             onPress={() => {
               void confirmDelete();
             }}
           />
           <AppButton
-            label="Cancel"
+            label={t('common.cancel')}
             variant="outline"
             onPress={() => setMenuFor(null)}
           />

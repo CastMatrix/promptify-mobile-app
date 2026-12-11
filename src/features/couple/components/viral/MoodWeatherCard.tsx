@@ -1,4 +1,5 @@
 import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { AppButton, AppText } from '../../../../design-system/components';
 import { useTheme } from '../../../../design-system/themes/ThemeContext';
@@ -15,6 +16,7 @@ const WEATHERS: MoodWeather['weatherMode'][] = [
 
 export function MoodWeatherCard() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const weather = useCoupleStore(state => state.moodWeather);
   const setWeatherMode = useCoupleStore(state => state.setWeatherMode);
   const setAutoMoodWeather = useCoupleStore(state => state.setAutoMoodWeather);
@@ -30,13 +32,15 @@ export function MoodWeatherCard() {
       }}
     >
       <AppText variant="label" color={look.accent}>
-        Mood weather
+        {t('play.tiles.moodWeather.title')}
       </AppText>
       <AppText variant="title" color={theme.colors.onSecondary}>
-        {look.label}
+        {t(`viral.weatherLook.${weather.weatherMode}`, {
+          defaultValue: look.label,
+        })}
       </AppText>
       <AppText color={theme.colors.onSecondary}>
-        This wash shows on the home widget.
+        {t('moodWeatherCard.widgetLine')}
       </AppText>
       <View
         style={{
@@ -48,7 +52,9 @@ export function MoodWeatherCard() {
         {WEATHERS.map(mode => (
           <AppButton
             key={mode}
-            label={WEATHER_LOOK[mode].label}
+            label={t(`viral.weatherLook.${mode}`, {
+              defaultValue: WEATHER_LOOK[mode].label,
+            })}
             variant={weather.weatherMode === mode ? 'primary' : 'outline'}
             fullWidth={false}
             onPress={() => setWeatherMode(mode)}
@@ -58,8 +64,8 @@ export function MoodWeatherCard() {
       <AppButton
         label={
           weather.autoSyncWithMoods
-            ? 'Mood sync on'
-            : 'Sync wallpaper with mood'
+            ? t('moodWeatherCard.syncOn')
+            : t('moodWeatherCard.syncOff')
         }
         variant={weather.autoSyncWithMoods ? 'secondary' : 'ghost'}
         onPress={() => setAutoMoodWeather(!weather.autoSyncWithMoods)}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pressable, useWindowDimensions, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import type {
@@ -25,9 +26,35 @@ type HubScreen = Exclude<
   | 'RecordPlayer'
 >;
 
+type TileSlug =
+  | 'decide'
+  | 'badges'
+  | 'walkie'
+  | 'suitcase'
+  | 'splitSnap'
+  | 'telepathy'
+  | 'radar'
+  | 'dateJar'
+  | 'trivia'
+  | 'timeCapsules'
+  | 'specialMoment'
+  | 'companion'
+  | 'flight'
+  | 'freeTime'
+  | 'watchParty'
+  | 'qa'
+  | 'coDraw'
+  | 'ambient'
+  | 'haptics'
+  | 'onThisDay'
+  | 'moodWeather'
+  | 'memoryMap'
+  | 'wrapped'
+  | 'keepsakeBook'
+  | 'wishlists';
+
 type Tile = {
-  title: string;
-  caption: string;
+  slug: TileSlug;
   icon: PlayIconName;
 } & (
   | {
@@ -42,37 +69,31 @@ type Tile = {
 
 const SEGMENTS: {
   id: Segment;
-  label: string;
   wash: string;
   washDark: string;
 }[] = [
   {
     id: 'fun',
-    label: 'Fun',
     wash: '#FFF1F0',
     washDark: '#3A2428',
   },
   {
     id: 'dates',
-    label: 'Dates',
     wash: '#F6F1FF',
     washDark: '#2A2440',
   },
   {
     id: 'trip',
-    label: 'Trip',
     wash: '#FFF6DE',
     washDark: '#3A3020',
   },
   {
     id: 'sync',
-    label: 'Sync',
     wash: '#F3F7FF',
     washDark: '#1E2A3A',
   },
   {
     id: 'gifts',
-    label: 'Gifts',
     wash: '#FFF4EA',
     washDark: '#3A2A24',
   },
@@ -82,50 +103,43 @@ const TILES: Record<Segment, Tile[]> = {
   fun: [
     {
       icon: 'wheel',
-      title: 'Decide',
-      caption: 'Names on the wheel',
+      slug: 'decide',
       kind: 'screen',
       screen: 'DecisionRoulette',
     },
     {
       icon: 'badge',
-      title: 'Badges & dinner',
-      caption: 'Red-handed and the candle',
+      slug: 'badges',
       kind: 'feature',
       feature: 'badges',
     },
     {
       icon: 'walkie',
-      title: 'Walkie-talkie',
-      caption: 'Hold to speak',
+      slug: 'walkie',
       kind: 'feature',
       feature: 'walkie',
     },
     {
       icon: 'suitcase',
-      title: 'Suitcase & care',
-      caption: 'Bring the pet back',
+      slug: 'suitcase',
       kind: 'feature',
       feature: 'suitcase',
     },
     {
       icon: 'camera',
-      title: 'Split-snap',
-      caption: 'Two-minute window and foil',
+      slug: 'splitSnap',
       kind: 'feature',
       feature: 'split-snap',
     },
     {
       icon: 'telepathy',
-      title: 'Telepathy',
-      caption: 'Ten-second match',
+      slug: 'telepathy',
       kind: 'feature',
       feature: 'telepathy',
     },
     {
       icon: 'radar',
-      title: 'Radar',
-      caption: 'Distance and half-heart',
+      slug: 'radar',
       kind: 'feature',
       feature: 'radar',
     },
@@ -133,36 +147,31 @@ const TILES: Record<Segment, Tile[]> = {
   dates: [
     {
       icon: 'jar',
-      title: 'Date jar',
-      caption: 'Movies, food, and trips',
+      slug: 'dateJar',
       kind: 'screen',
       screen: 'DateJar',
     },
     {
       icon: 'trivia',
-      title: 'Trivia',
-      caption: 'Weekly couple quiz',
+      slug: 'trivia',
       kind: 'screen',
       screen: 'TriviaQuiz',
     },
     {
       icon: 'envelope',
-      title: 'Time capsules',
-      caption: 'Letters for later',
+      slug: 'timeCapsules',
       kind: 'screen',
       screen: 'TimeCapsule',
     },
     {
       icon: 'spark',
-      title: 'Special moment',
-      caption: 'Save a day you shared',
+      slug: 'specialMoment',
       kind: 'screen',
       screen: 'SpecialMoment',
     },
     {
       icon: 'cat',
-      title: 'Companion',
-      caption: 'Check in with the pet',
+      slug: 'companion',
       kind: 'feature',
       feature: 'pet',
     },
@@ -170,22 +179,19 @@ const TILES: Record<Segment, Tile[]> = {
   trip: [
     {
       icon: 'plane',
-      title: 'Flight',
-      caption: 'Track a flight code',
+      slug: 'flight',
       kind: 'feature',
       feature: 'flight',
     },
     {
       icon: 'clock',
-      title: 'Free time',
-      caption: 'Overlap across time zones',
+      slug: 'freeTime',
       kind: 'feature',
       feature: 'timezone',
     },
     {
       icon: 'film',
-      title: 'Watch party',
-      caption: 'Count down to play',
+      slug: 'watchParty',
       kind: 'screen',
       screen: 'WatchParty',
     },
@@ -193,43 +199,37 @@ const TILES: Record<Segment, Tile[]> = {
   sync: [
     {
       icon: 'chat',
-      title: 'Q&A',
-      caption: "Today's question for two",
+      slug: 'qa',
       kind: 'screen',
       screen: 'Questions',
     },
     {
       icon: 'pencil',
-      title: 'Co-draw',
-      caption: 'Draw on one canvas',
+      slug: 'coDraw',
       kind: 'screen',
       screen: 'CoDraw',
     },
     {
       icon: 'battery',
-      title: 'Ambient',
-      caption: 'Battery, steps, sleep',
+      slug: 'ambient',
       kind: 'screen',
       screen: 'AmbientSync',
     },
     {
       icon: 'pulse',
-      title: 'Haptics',
-      caption: 'Send a pulse',
+      slug: 'haptics',
       kind: 'feature',
       feature: 'haptics',
     },
     {
       icon: 'calendar',
-      title: 'On this day',
-      caption: 'Pin a throwback',
+      slug: 'onThisDay',
       kind: 'feature',
       feature: 'throwback',
     },
     {
       icon: 'weather',
-      title: 'Mood weather',
-      caption: 'Wallpaper for the widget',
+      slug: 'moodWeather',
       kind: 'feature',
       feature: 'weather',
     },
@@ -237,29 +237,25 @@ const TILES: Record<Segment, Tile[]> = {
   gifts: [
     {
       icon: 'pin',
-      title: 'Memory map',
-      caption: 'Pins from your trips',
+      slug: 'memoryMap',
       kind: 'screen',
       screen: 'MemoryMap',
     },
     {
       icon: 'burst',
-      title: 'Wrapped',
-      caption: 'Year and month recap',
+      slug: 'wrapped',
       kind: 'screen',
       screen: 'WrappedRecap',
     },
     {
       icon: 'book',
-      title: 'Keepsake book',
-      caption: 'Reserve a printed book',
+      slug: 'keepsakeBook',
       kind: 'screen',
       screen: 'KeepsakeBook',
     },
     {
       icon: 'gift',
-      title: 'Wishlists',
-      caption: 'Hints and spoiler shield',
+      slug: 'wishlists',
       kind: 'screen',
       screen: 'Wishlist',
     },
@@ -268,6 +264,7 @@ const TILES: Record<Segment, Tile[]> = {
 
 export function PlayScreen() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const responsive = useResponsive();
   const { width } = useWindowDimensions();
   const navigation =
@@ -302,9 +299,9 @@ export function PlayScreen() {
     <Screen edges={['top', 'left', 'right']} backdrop={<QaBackdrop />}>
       <View style={{ gap: theme.spacing.xs }}>
         <AppText variant="caption" color={theme.colors.textSecondary}>
-          Things to do together
+          {t('play.kicker')}
         </AppText>
-        <AppText variant="headline">Play</AppText>
+        <AppText variant="headline">{t('tabs.play')}</AppText>
       </View>
       <View
         style={{
@@ -339,7 +336,7 @@ export function PlayScreen() {
                 variant="label"
                 color={selected ? theme.colors.onPrimary : theme.colors.text}
               >
-                {option.label}
+                {t(`play.segments.${option.id}`)}
               </AppText>
             </Pressable>
           );
@@ -348,7 +345,7 @@ export function PlayScreen() {
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
         {tiles.map(tile => (
           <Pressable
-            key={tile.title}
+            key={tile.slug}
             accessibilityRole="button"
             onPress={() => open(tile)}
             style={{
@@ -362,9 +359,11 @@ export function PlayScreen() {
           >
             <PlayTileIcon name={tile.icon} />
             <View style={{ gap: 2 }}>
-              <AppText variant="label">{tile.title}</AppText>
+              <AppText variant="label">
+                {t(`play.tiles.${tile.slug}.title`)}
+              </AppText>
               <AppText variant="caption" color={theme.colors.textSecondary}>
-                {tile.caption}
+                {t(`play.tiles.${tile.slug}.caption`)}
               </AppText>
             </View>
           </Pressable>

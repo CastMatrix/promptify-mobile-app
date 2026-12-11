@@ -1,7 +1,6 @@
 import {
   applyDeleted,
   canEditMessage,
-  clockTimeLabel,
   latestPartnerMessageId,
   tickState,
   upsertMessage,
@@ -124,10 +123,6 @@ describe('date separators and times', () => {
     expect(labels[1]).toBe('Yesterday');
     expect(labels[2]).toBe('Today');
     expect(labels[0]).toContain('2026');
-  });
-
-  it('formats clock times', () => {
-    expect(clockTimeLabel(at(11, 9)).length).toBeGreaterThan(3);
   });
 });
 

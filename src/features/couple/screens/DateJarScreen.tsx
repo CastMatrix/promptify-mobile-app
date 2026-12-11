@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import type { CoupleStackParamList } from '../../../app/navigation/CoupleNavigator';
@@ -16,15 +17,16 @@ import { PlayFrame } from '../components/PlayFrame';
 import type { DateJarCategory } from '../model/types';
 import { useCoupleStore } from '../store/useCoupleStore';
 
-const FILTERS: { id: 'all' | DateJarCategory; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'movie', label: 'Movies' },
-  { id: 'restaurant', label: 'Restaurants' },
-  { id: 'trip', label: 'Trips' },
+const FILTERS: { id: 'all' | DateJarCategory; labelKey: string }[] = [
+  { id: 'all', labelKey: 'dateJar.filters.all' },
+  { id: 'movie', labelKey: 'dateJar.filters.movie' },
+  { id: 'restaurant', labelKey: 'dateJar.filters.restaurant' },
+  { id: 'trip', labelKey: 'dateJar.filters.trip' },
 ];
 
 export function DateJarScreen() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const navigation = useNavigation();
   const items = useCoupleStore(state => state.dateJarItems);
   const addDateIdea = useCoupleStore(state => state.addDateIdea);
@@ -45,9 +47,12 @@ export function DateJarScreen() {
   const jarWash = theme.mode === 'dark' ? '#2A2440' : '#F6F1FF';
 
   return (
-    <PlayFrame kicker="Dates" title="Date jar">
+    <PlayFrame
+      kicker={t('play.segments.dates')}
+      title={t('play.tiles.dateJar.title')}
+    >
       <AppButton
-        label="Watch party"
+        label={t('play.tiles.watchParty.title')}
         variant="secondary"
         onPress={() => {
           const parent =
@@ -87,7 +92,7 @@ export function DateJarScreen() {
               }}
             >
               <AppText color={selected ? '#2C2420' : theme.colors.text}>
-                {option.label}
+                {t(option.labelKey)}
               </AppText>
             </Pressable>
           );
@@ -117,21 +122,30 @@ export function DateJarScreen() {
             {`${item.completed ? '✓ ' : ''}${item.title}`}
           </AppText>
           <AppText variant="caption" color={theme.colors.textSecondary}>
-            {`${item.category} · ${item.addedBy}`}
+            {t('dateJar.itemMeta', {
+              category: t(`dateJar.filters.${item.category}`, {
+                defaultValue: item.category,
+              }),
+              by: item.addedBy,
+            })}
           </AppText>
         </Pressable>
       ))}
       <AppButton
-        label="Add an idea"
+        label={t('dateJar.addIdea')}
         variant="outline"
         onPress={() => setAdding(true)}
       />
       <AppModal
         visible={adding}
-        title="New date idea"
+        title={t('dateJar.newIdea')}
         onClose={() => setAdding(false)}
       >
-        <AppInput label="Title" value={title} onChangeText={setTitle} />
+        <AppInput
+          label={t('common.title')}
+          value={title}
+          onChangeText={setTitle}
+        />
         <View
           style={{
             flexDirection: 'row',
@@ -142,7 +156,7 @@ export function DateJarScreen() {
           {FILTERS.filter(option => option.id !== 'all').map(option => (
             <AppButton
               key={option.id}
-              label={option.label}
+              label={t(option.labelKey)}
               variant={category === option.id ? 'primary' : 'outline'}
               fullWidth={false}
               onPress={() => setCategory(option.id as DateJarCategory)}
@@ -150,7 +164,7 @@ export function DateJarScreen() {
           ))}
         </View>
         <AppButton
-          label="Save"
+          label={t('common.save')}
           onPress={() => {
             if (title.trim().length === 0) {
               return;

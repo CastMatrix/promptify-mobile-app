@@ -7,6 +7,12 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
+import { useTranslation } from 'react-i18next';
+
+import {
+  formatNumber,
+  formatPaddedNumber,
+} from '../../../localization/formatting';
 
 import { AppText } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
@@ -75,13 +81,20 @@ function Envelope({
   onOpen: () => void;
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const reduced = useReducedMotion();
   const [width, setWidth] = useState(0);
   const progress = useSharedValue(0);
   const reducedMotion = useSharedValue(reduced);
   const waiting = capsule.authoredByYou
-    ? `Closed for ${partner} until ${capsule.unlockDateLabel}`
-    : `Unlocks in ${capsule.daysRemaining} days · ${capsule.unlockDateLabel}`;
+    ? t('capsuleMail.closedFor', {
+        partner,
+        date: capsule.unlockDateLabel,
+      })
+    : t('capsuleMail.unlocksIn', {
+        days: formatNumber(capsule.daysRemaining),
+        date: capsule.unlockDateLabel,
+      });
 
   useEffect(() => {
     progress.value = 0;
@@ -135,8 +148,8 @@ function Envelope({
 
   const hint = canRead
     ? capsule.authoredByYou && !capsule.isUnlocked
-      ? `Drag the seal up · closed for ${partner}`
-      : 'Drag the seal upward'
+      ? t('capsuleMail.dragSealClosed', { partner })
+      : t('capsuleMail.dragSealUp')
     : waiting;
 
   return (
@@ -168,7 +181,7 @@ function Envelope({
             }}
           >
             <AppText variant="caption" color="#8A7568">
-              {`To ${partner}`}
+              {t('capsuleMail.toPartner', { partner })}
             </AppText>
             <AppText variant="label" color={INK}>
               {capsule.title}
@@ -177,7 +190,7 @@ function Envelope({
         </View>
         <View
           accessibilityRole="adjustable"
-          accessibilityLabel={canRead ? 'Drag the seal upward to open' : hint}
+          accessibilityLabel={canRead ? t('capsuleMail.dragA11y') : hint}
           collapsable={false}
           {...(canRead ? pan.panHandlers : {})}
           style={{
@@ -248,6 +261,7 @@ function Envelope({
 
 function HandwrittenLetter({ capsule }: { capsule: TimeCapsule }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   return (
     <View
       style={{
@@ -295,7 +309,7 @@ function HandwrittenLetter({ capsule }: { capsule: TimeCapsule }) {
         align="right"
         style={{ fontFamily: 'serif', fontStyle: 'italic' }}
       >
-        Yours
+        {t('capsuleMail.yoursSignoff')}
       </AppText>
     </View>
   );
@@ -303,6 +317,7 @@ function HandwrittenLetter({ capsule }: { capsule: TimeCapsule }) {
 
 function PhotoAlbum({ capsule }: { capsule: TimeCapsule }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   return (
     <View
       style={{
@@ -314,7 +329,7 @@ function PhotoAlbum({ capsule }: { capsule: TimeCapsule }) {
       }}
     >
       <AppText variant="caption" color="#8A7568">
-        {`Album · ${capsule.unlockDateLabel}`}
+        {t('capsuleMail.albumLine', { date: capsule.unlockDateLabel })}
       </AppText>
       <View
         style={{
@@ -360,6 +375,7 @@ function PhotoAlbum({ capsule }: { capsule: TimeCapsule }) {
 
 function Camcorder({ capsule }: { capsule: TimeCapsule }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const [playing, setPlaying] = useState(false);
   const [second, setSecond] = useState(0);
 
@@ -373,9 +389,9 @@ function Camcorder({ capsule }: { capsule: TimeCapsule }) {
     return () => clearInterval(timer);
   }, [playing]);
 
-  const clock = `${String(Math.floor(second / 60)).padStart(2, '0')}:${String(
-    second % 60,
-  ).padStart(2, '0')}`;
+  const clock = `${formatPaddedNumber(
+    Math.floor(second / 60),
+  )}:${formatPaddedNumber(second % 60)}`;
 
   return (
     <View
@@ -394,10 +410,12 @@ function Camcorder({ capsule }: { capsule: TimeCapsule }) {
         }}
       >
         <AppText variant="caption" color="#F6E7C1">
-          {playing ? 'PLAY' : 'TAPE'}
+          {playing ? t('capsuleMail.playWord') : t('capsuleMail.tapeWord')}
         </AppText>
         <AppText variant="caption" color={playing ? '#FF6B6B' : '#8A7568'}>
-          {playing ? `● ${clock}` : '● STANDBY'}
+          {playing
+            ? t('capsuleMail.playingClock', { clock })
+            : `● ${t('capsuleMail.standby')}`}
         </AppText>
       </View>
       <View
@@ -420,13 +438,17 @@ function Camcorder({ capsule }: { capsule: TimeCapsule }) {
           </AppText>
         ) : (
           <AppText variant="label" color="#9FBEA4">
-            Press play to run the tape
+            {t('capsuleMail.pressPlay')}
           </AppText>
         )}
       </View>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={playing ? 'Pause recording' : 'Play recording'}
+        accessibilityLabel={
+          playing
+            ? t('capsuleMail.pauseRecordingA11y')
+            : t('capsuleMail.playRecordingA11y')
+        }
         onPress={() => setPlaying(current => !current)}
         style={{
           alignSelf: 'center',
@@ -439,7 +461,7 @@ function Camcorder({ capsule }: { capsule: TimeCapsule }) {
         }}
       >
         <AppText variant="label" color="#FFF8F2">
-          {playing ? 'Pause' : 'Play'}
+          {playing ? t('capsuleMail.pauseButton') : t('capsuleMail.playButton')}
         </AppText>
       </Pressable>
     </View>

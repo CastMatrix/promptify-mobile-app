@@ -1,5 +1,8 @@
 import { View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
+
+import { formatNumber } from '../../../localization/formatting';
 
 import { AppButton, AppText, Screen } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
@@ -25,6 +28,7 @@ const SECONDARY: DashboardStack['homeSecondaryWidget'][] = [
 
 export function MultiWidgetStackScreen() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const navigation = useNavigation();
   const stack = useCoupleStore(state => state.dashboardStack);
   const widgetTheme = useCoupleStore(state => state.widgetTheme);
@@ -42,10 +46,13 @@ export function MultiWidgetStackScreen() {
   const font = fontPreset(widgetTheme.fontStyle);
   const copy: Record<string, string> = {
     Countdown: meetupTitle,
-    Mood: 'Miss u',
-    Doodle: 'Shared doodle',
-    'Photo Frame': 'Latest snap',
-    'Pet & Streak': `${pet.name} · ${pet.streakDays}d`,
+    Mood: t('widgetStack.copyMood'),
+    Doodle: t('widgetStack.copyDoodle'),
+    'Photo Frame': t('widgetStack.copyPhotoFrame'),
+    'Pet & Streak': t('widgetStack.petStreakDetail', {
+      name: pet.name,
+      days: formatNumber(pet.streakDays),
+    }),
     'Now Playing': track.trackTitle,
     'Flight Tracker': `${flight.originCode} → ${flight.destinationCode}`,
   };
@@ -59,28 +66,28 @@ export function MultiWidgetStackScreen() {
           alignItems: 'center',
         }}
       >
-        <AppText variant="headline">Widget stack</AppText>
+        <AppText variant="headline">{t('widgetStack.headline')}</AppText>
         <AppButton
-          label="Close"
+          label={t('common.close')}
           variant="ghost"
           fullWidth={false}
           onPress={() => navigation.goBack()}
         />
       </View>
       <SlotPicker
-        title="Lock Screen"
+        title={t('widgetStack.lockScreenSlot')}
         options={LOCK}
         selected={stack.lockScreenWidget}
         onSelect={setLockWidget}
       />
       <SlotPicker
-        title="Home Widget A"
+        title={t('widgetStack.homeWidgetA')}
         options={PRIMARY}
         selected={stack.homePrimaryWidget}
         onSelect={setHomePrimaryWidget}
       />
       <SlotPicker
-        title="Home Widget B"
+        title={t('widgetStack.homeWidgetB')}
         options={SECONDARY}
         selected={stack.homeSecondaryWidget}
         onSelect={setHomeSecondaryWidget}
@@ -94,7 +101,7 @@ export function MultiWidgetStackScreen() {
         }}
       >
         <AppText variant="label" color={theme.colors.background}>
-          Lock screen
+          {t('widgetStack.lockScreenLabel')}
         </AppText>
         <MiniTile
           label={stack.lockScreenWidget}
@@ -102,7 +109,7 @@ export function MultiWidgetStackScreen() {
           font={font}
         />
         <AppText variant="label" color={theme.colors.background}>
-          Home screen
+          {t('widgetStack.homeScreenLabel')}
         </AppText>
         <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
           <MiniTile
@@ -134,6 +141,7 @@ function SlotPicker<T extends string>({
   onSelect: (value: T) => void;
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
 
   return (
     <View style={{ gap: theme.spacing.sm }}>
@@ -148,7 +156,9 @@ function SlotPicker<T extends string>({
         {options.map(option => (
           <AppButton
             key={option}
-            label={option}
+            label={t(`widgetStack.options.${option}`, {
+              defaultValue: option,
+            })}
             variant={selected === option ? 'primary' : 'outline'}
             fullWidth={false}
             onPress={() => onSelect(option)}
@@ -171,6 +181,7 @@ function MiniTile({
   framed?: boolean;
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const widgetTheme = useCoupleStore(state => state.widgetTheme);
 
   return (
@@ -189,7 +200,7 @@ function MiniTile({
       ]}
     >
       <AppText variant="caption" style={font}>
-        {label}
+        {t(`widgetStack.options.${label}`, { defaultValue: label })}
       </AppText>
       <AppText variant="label" style={font}>
         {detail}

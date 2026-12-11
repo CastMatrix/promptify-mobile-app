@@ -1,12 +1,27 @@
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useQueryClient } from '@tanstack/react-query';
 
 import type { CoupleStackParamList } from '../../../app/navigation/CoupleNavigator';
-import { AppError } from '../../../core/errors/AppError';
-import { fetchCurrentUser, updateUserAvatar } from '../../../core/api/usersApi';
+import { AppError, toUserMessage } from '../../../core/errors/AppError';
+import {
+  fetchCurrentUser,
+  updateUserAvatar,
+  updateUserLocale,
+} from '../../../core/api/usersApi';
+import {
+  deviceLanguage,
+  getExplicitLanguage,
+  setLanguage,
+  type SupportedLanguage,
+} from '../../../localization/i18n';
+import {
+  formatDistanceKm as formatKm,
+  formatRelativeTime,
+} from '../../../localization/formatting';
 import type { UserAccount } from '../../../core/api/apiTypes';
 import { appConfig } from '../../../core/config/appConfig';
 import { logAnalyticsEvent } from '../../../core/firebase/analytics';
@@ -32,11 +47,7 @@ import {
   sendStopSharing,
   useDistanceView,
 } from '../../location/hooks/useLocationSharing';
-import {
-  formatDistanceKm,
-  isStaleLocation,
-  lastUpdatedLabel,
-} from '../../location/model/geo';
+import { isStaleLocation } from '../../location/model/geo';
 import { useLocationSharingStore } from '../../location/store/locationStore';
 import { QaBackdrop } from '../../couple/components/QaBackdrop';
 import { SoftCard } from '../../couple/components/SoftCard';
@@ -49,6 +60,7 @@ import {
 
 export function SettingsScreen() {
   const ui = useTheme();
+  const { t, i18n } = useTranslation();
   const theme = usePreferencesStore(state => state.theme);
   const setTheme = usePreferencesStore(state => state.setTheme);
   const you = useCoupleStore(state => state.you);
@@ -63,6 +75,9 @@ export function SettingsScreen() {
     useNavigation<NativeStackNavigationProp<CoupleStackParamList>>();
   const [busy, setBusy] = useState(false);
   const [unlinkBusy, setUnlinkBusy] = useState(false);
+  const [languageChoice, setLanguageChoice] = useState<
+    'system' | SupportedLanguage
+  >(() => getExplicitLanguage() ?? 'system');
   const [account, setAccount] = useState<UserAccount | null>(null);
   const [photoBusy, setPhotoBusy] = useState(false);
   const yourPortrait = portraits[coupleName(you)];
@@ -92,6 +107,21 @@ export function SettingsScreen() {
     };
   }, []);
 
+  const changeLanguage = (next: 'system' | SupportedLanguage) => {
+    setLanguageChoice(next);
+    setLanguage(next);
+    const userId = account?.id ?? home.data?.youId;
+    if (userId) {
+      void updateUserLocale(
+        userId,
+        next === 'system' ? deviceLanguage() : next,
+      ).catch(() => undefined);
+    }
+    setTimeout(() => {
+      toast.show(i18n.t('settings.languageUpdated'));
+    }, 60);
+  };
+
   const open = (screen: 'ThemeStudio' | 'WidgetStack') => {
     const parent =
       navigation.getParent<NativeStackNavigationProp<CoupleStackParamList>>();
@@ -100,10 +130,9 @@ export function SettingsScreen() {
 
   const confirmUnlink = async () => {
     const agreed = await confirm({
-      title: `Unlink from ${displayPartner}?`,
-      message:
-        'Your shared home closes right away on both phones. Location sharing stops, and your shared records, memories, and question history are removed. This cannot be undone.',
-      confirmLabel: 'Unlink',
+      title: t('settings.unlinkTitle', { partner: displayPartner }),
+      message: t('settings.unlinkMessage'),
+      confirmLabel: t('settings.unlinkAction'),
       destructive: true,
     });
     if (!agreed) {
@@ -113,12 +142,12 @@ export function SettingsScreen() {
     try {
       await unlinkPartnerHome();
       await queryClient.invalidateQueries({ queryKey: vinylKeys.home });
-      toast.show('You are unlinked. Create a new home whenever you are ready.');
+      toast.show(t('settings.unlinkedToast'));
     } catch (error) {
       toast.show(
         error instanceof AppError
-          ? error.userMessage
-          : 'Unlinking did not finish. Try again.',
+          ? toUserMessage(error)
+          : t('settings.unlinkFailed'),
       );
     } finally {
       setUnlinkBusy(false);
@@ -128,11 +157,13 @@ export function SettingsScreen() {
   const signOut = (everywhere: boolean) => {
     void (async () => {
       const agreed = await confirm({
-        title: everywhere ? 'Sign out everywhere?' : 'Sign out?',
+        title: everywhere
+          ? t('settings.signOutEverywhereTitle')
+          : t('settings.signOutTitle'),
         message: everywhere
-          ? 'Every signed-in device will be signed out right away.'
-          : 'You can sign back in anytime.',
-        confirmLabel: 'Sign out',
+          ? t('settings.signOutEverywhereMessage')
+          : t('settings.signOutMessage'),
+        confirmLabel: t('settings.signOut'),
         destructive: true,
       });
       if (!agreed) {
@@ -156,7 +187,7 @@ export function SettingsScreen() {
       return;
     }
     if (!userId) {
-      toast.show('Your profile is still loading. Try again in a moment.');
+      toast.show(t('settings.photoStillLoading'));
       return;
     }
     setPhotoBusy(true);
@@ -172,12 +203,12 @@ export function SettingsScreen() {
       });
       await updateUserAvatar(userId, key);
       await queryClient.invalidateQueries({ queryKey: vinylKeys.home });
-      toast.show('Updated your photo.');
+      toast.show(t('settings.photoUpdated'));
     } catch (error) {
       toast.show(
         error instanceof AppError
-          ? error.userMessage
-          : 'Your photo could not be updated. Try again.',
+          ? toUserMessage(error)
+          : t('settings.photoUpdateFailed'),
       );
     } finally {
       setPhotoBusy(false);
@@ -193,12 +224,12 @@ export function SettingsScreen() {
     try {
       await updateUserAvatar(userId, null);
       await queryClient.invalidateQueries({ queryKey: vinylKeys.home });
-      toast.show('Your photo is removed.');
+      toast.show(t('settings.photoRemoved'));
     } catch (error) {
       toast.show(
         error instanceof AppError
-          ? error.userMessage
-          : 'Your photo could not be removed. Try again.',
+          ? toUserMessage(error)
+          : t('settings.photoRemoveFailed'),
       );
     } finally {
       setPhotoBusy(false);
@@ -236,16 +267,16 @@ export function SettingsScreen() {
       setLocationBusy(true);
       try {
         await sendStopSharing();
-        toast.show('Location sharing is off.');
+        toast.show(t('settings.locationOff'));
       } catch {
-        toast.show('Location sharing is off on this phone.');
+        toast.show(t('settings.locationOffLocal'));
       } finally {
         setLocationBusy(false);
       }
       return;
     }
     if (!isLocationAvailable()) {
-      toast.show('Update the app build to share location.');
+      toast.show(t('settings.locationBuildUpdate'));
       return;
     }
     setLocationBusy(true);
@@ -256,42 +287,48 @@ export function SettingsScreen() {
       if (!granted) {
         toast.show(
           permissionAsked
-            ? 'Location access is off in system Settings. Turn it on there, then switch sharing on.'
-            : 'Allow location access to share your distance.',
+            ? t('settings.locationPermissionOffSettings')
+            : t('settings.locationPermissionAsk'),
         );
         return;
       }
       setSharingEnabled(true);
-      toast.show('Location sharing is on.');
+      toast.show(t('settings.locationOn'));
     } finally {
       setLocationBusy(false);
     }
   };
 
-  const updatedAgo = lastUpdatedLabel(
-    distanceView?.lastUpdatedAt ?? null,
-    Date.now(),
-  );
+  const updatedAgo = distanceView?.lastUpdatedAt
+    ? formatRelativeTime(distanceView.lastUpdatedAt)
+    : '';
   const sharingStatus =
     distanceView?.sharing &&
     distanceView.partnerSharing &&
     distanceView.distanceKm != null
       ? `${
           isStaleLocation(distanceView.lastUpdatedAt, Date.now())
-            ? 'Last known · '
+            ? `${t('settings.locationLastKnown')} · `
             : ''
-        }${formatDistanceKm(distanceView.distanceKm)}${
+        }${formatKm(distanceView.distanceKm)} ${t('settings.distanceUnit')}${
           distanceView.partnerCity
-            ? ` · ${displayPartner} is in ${distanceView.partnerCity}`
+            ? ` · ${t('settings.locationPartnerIn', {
+                partner: displayPartner,
+                city: distanceView.partnerCity,
+              })}`
             : ''
-        }${updatedAgo ? ` · updated ${updatedAgo}` : ''}`
+        }${
+          updatedAgo
+            ? ` · ${t('settings.locationUpdated', { time: updatedAgo })}`
+            : ''
+        }`
       : distanceView?.sharing
-      ? `Waiting for ${displayPartner} to share their location.`
+      ? t('settings.locationWaitingForPartner', { partner: displayPartner })
       : distanceView?.partnerSharing
-      ? `${displayPartner} is sharing. Turn this on to see the distance.`
+      ? t('settings.locationPartnerSharing', { partner: displayPartner })
       : permissionAsked && !permissionGranted
-      ? 'Location access is off. Turn it on in system Settings to share your distance.'
-      : 'Your partner sees the distance between you while this is on.';
+      ? t('settings.locationAccessOff')
+      : t('settings.locationIdle');
 
   const profileWash = ui.mode === 'dark' ? '#2A2440' : '#F6F1FF';
 
@@ -299,9 +336,9 @@ export function SettingsScreen() {
     <Screen edges={['top', 'left', 'right']} backdrop={<QaBackdrop />}>
       <View style={{ gap: ui.spacing.xs }}>
         <AppText variant="caption" color={ui.colors.textSecondary}>
-          This phone
+          {t('settings.thisPhone')}
         </AppText>
-        <AppText variant="headline">Settings</AppText>
+        <AppText variant="headline">{t('settings.title')}</AppText>
       </View>
       <SoftCard style={{ backgroundColor: profileWash }}>
         <CouplePortrait
@@ -314,35 +351,39 @@ export function SettingsScreen() {
           ringColor={profileWash}
           onEditOwn={changeOwnPhoto}
           onPartnerPress={() =>
-            toast.show(`Only ${displayPartner} can change that photo.`)
+            toast.show(
+              t('settings.onlyPartnerPhoto', { partner: displayPartner }),
+            )
           }
         />
         <AppText variant="caption" color={ui.colors.textSecondary}>
-          {`Tap your photo to change it. ${displayPartner}'s photo stays theirs.`}
+          {t('settings.tapPhotoCaption', { partner: displayPartner })}
         </AppText>
         {home.data?.youAvatarUrl ? (
           <AppButton
-            label="Remove photo"
+            label={t('settings.removePhoto')}
             variant="ghost"
             loading={photoBusy}
             onPress={removeOwnPhoto}
           />
         ) : null}
         <AppText variant="caption" color={ui.colors.lavender}>
-          Signed in as
+          {t('settings.signedInAs')}
         </AppText>
         <AppText variant="title">{account?.name ?? you}</AppText>
         <AppText variant="caption" color={ui.colors.textSecondary}>
           {account
-            ? `${account.email} · ${account.roles.join(', ') || 'No role'}`
-            : 'Account details are not loaded from the server yet.'}
+            ? `${account.email} · ${
+                account.roles.join(', ') || t('settings.noRole')
+              }`
+            : t('settings.accountNotLoaded')}
         </AppText>
       </SoftCard>
       {locationEnabled ? (
         <SoftCard>
-          <AppText variant="title">Location</AppText>
+          <AppText variant="title">{t('settings.locationTitle')}</AppText>
           <AppSwitch
-            label="Share my location"
+            label={t('settings.shareMyLocation')}
             value={sharingEnabled}
             disabled={locationBusy}
             onValueChange={next => {
@@ -355,35 +396,48 @@ export function SettingsScreen() {
         </SoftCard>
       ) : null}
       <SoftCard>
-        <AppRadioGroup<ThemePreference>
-          label="Appearance"
-          value={theme}
-          onChange={setTheme}
+        <AppRadioGroup<'system' | SupportedLanguage>
+          label={t('settings.language')}
+          value={languageChoice}
+          onChange={changeLanguage}
           options={[
-            { label: 'Use system setting', value: 'system' },
-            { label: 'Light', value: 'light' },
-            { label: 'Dark', value: 'dark' },
+            { label: t('settings.languageSystem'), value: 'system' },
+            { label: 'English', value: 'en' },
+            { label: 'தமிழ்', value: 'ta' },
+            { label: 'हिन्दी', value: 'hi' },
           ]}
         />
       </SoftCard>
       <SoftCard>
-        <AppText variant="title">Widget</AppText>
+        <AppRadioGroup<ThemePreference>
+          label={t('settings.appearance')}
+          value={theme}
+          onChange={setTheme}
+          options={[
+            { label: t('settings.appearanceSystem'), value: 'system' },
+            { label: t('settings.appearanceLight'), value: 'light' },
+            { label: t('settings.appearanceDark'), value: 'dark' },
+          ]}
+        />
+      </SoftCard>
+      <SoftCard>
+        <AppText variant="title">{t('settings.widgetTitle')}</AppText>
         <AppButton
-          label="Widget themes"
+          label={t('settings.widgetThemes')}
           variant="secondary"
           onPress={() => open('ThemeStudio')}
         />
         <AppButton
-          label="Widget stack"
+          label={t('settings.widgetStack')}
           variant="outline"
           onPress={() => open('WidgetStack')}
         />
       </SoftCard>
       <SoftCard>
-        <AppText variant="title">Account</AppText>
+        <AppText variant="title">{t('settings.accountTitle')}</AppText>
         {home.data?.status === 'linked' ? (
           <AppButton
-            label={`Unlink from ${displayPartner}`}
+            label={t('settings.unlinkFrom', { partner: displayPartner })}
             variant="danger"
             loading={unlinkBusy}
             disabled={busy}
@@ -393,13 +447,13 @@ export function SettingsScreen() {
           />
         ) : null}
         <AppButton
-          label="Sign out"
+          label={t('settings.signOut')}
           variant="danger"
           loading={busy}
           onPress={() => signOut(false)}
         />
         <AppButton
-          label="Sign out everywhere"
+          label={t('settings.signOutEverywhere')}
           variant="ghost"
           disabled={busy}
           onPress={() => signOut(true)}

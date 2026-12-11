@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 
 import { AppButton, AppText, Screen } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
@@ -8,6 +9,7 @@ import { useCoupleStore } from '../store/useCoupleStore';
 
 export function ThemeCustomizerSheet() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const navigation = useNavigation();
   const widgetTheme = useCoupleStore(state => state.widgetTheme);
   const setWidgetFrame = useCoupleStore(state => state.setWidgetFrame);
@@ -22,16 +24,16 @@ export function ThemeCustomizerSheet() {
           alignItems: 'center',
         }}
       >
-        <AppText variant="headline">Widget themes</AppText>
+        <AppText variant="headline">{t('widgetThemes.headline')}</AppText>
         <AppButton
-          label="Close"
+          label={t('common.close')}
           variant="ghost"
           fullWidth={false}
           onPress={() => navigation.goBack()}
         />
       </View>
       <AppText color={theme.colors.textSecondary}>
-        Frames and fonts restyle the home widget preview on Today.
+        {t('widgetThemes.intro')}
       </AppText>
       <View
         style={{
@@ -45,7 +47,9 @@ export function ThemeCustomizerSheet() {
           return (
             <AppButton
               key={option.id}
-              label={option.label}
+              label={t(`widgetThemes.frames.${option.id}`, {
+                defaultValue: option.label,
+              })}
               variant={selected ? 'primary' : 'outline'}
               fullWidth={false}
               onPress={() => setWidgetFrame(option.id)}
@@ -65,11 +69,15 @@ export function ThemeCustomizerSheet() {
         ]}
       >
         <AppText variant="label">
-          {FRAME_CHOICES.find(option => option.id === widgetTheme.activeFrame)
-            ?.badge ?? 'Classic'}
+          {t(`widgetThemes.badges.${widgetTheme.activeFrame}`, {
+            defaultValue:
+              FRAME_CHOICES.find(
+                option => option.id === widgetTheme.activeFrame,
+              )?.badge ?? t('widgetThemes.badges.classic'),
+          })}
         </AppText>
       </View>
-      <AppText variant="label">Font</AppText>
+      <AppText variant="label">{t('widgetThemes.fontHeading')}</AppText>
       <View
         style={{
           flexDirection: 'row',
@@ -80,7 +88,9 @@ export function ThemeCustomizerSheet() {
         {FONT_CHOICES.map(option => (
           <AppButton
             key={option.id}
-            label={option.label}
+            label={t(`widgetThemes.fonts.${option.id}`, {
+              defaultValue: option.label,
+            })}
             variant={
               widgetTheme.fontStyle === option.id ? 'secondary' : 'outline'
             }

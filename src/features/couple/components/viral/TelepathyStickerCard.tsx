@@ -1,5 +1,8 @@
 import { useEffect } from 'react';
 import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import { formatNumber } from '../../../../localization/formatting';
 
 import {
   AppButton,
@@ -12,6 +15,7 @@ import { LabCard } from './LabCard';
 
 export function TelepathyStickerCard() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const game = useCoupleStore(state => state.telepathyGame);
   const stickers = useCoupleStore(state => state.customStickers);
   const setTelepathyEntry = useCoupleStore(state => state.setTelepathyEntry);
@@ -19,11 +23,11 @@ export function TelepathyStickerCard() {
   const tickTelepathy = useCoupleStore(state => state.tickTelepathy);
   const addCutoutSticker = useCoupleStore(state => state.addCutoutSticker);
   const revealed = !game.isRunning && game.secondsLeft === 0;
-  let timerLabel = '10';
+  let timerLabel = formatNumber(10);
   if (game.isRunning) {
-    timerLabel = String(game.secondsLeft);
+    timerLabel = formatNumber(game.secondsLeft);
   } else if (revealed) {
-    timerLabel = 'Reveal';
+    timerLabel = t('telepathy.revealWord');
   }
 
   useEffect(() => {
@@ -35,18 +39,18 @@ export function TelepathyStickerCard() {
   }, [game.isRunning, tickTelepathy]);
 
   return (
-    <LabCard title="Telepathy & sticker maker">
+    <LabCard title={t('telepathy.title')}>
       <AppText variant="label">{game.prompt}</AppText>
       <AppText variant="display">{timerLabel}</AppText>
       <AppInput
-        label="Your answer"
+        label={t('telepathy.answerField')}
         value={game.myEntry}
         onChangeText={setTelepathyEntry}
-        placeholder="Mango"
+        placeholder={t('telepathy.answerPlaceholder')}
         editable={!game.isRunning || game.secondsLeft > 0}
       />
       <AppButton
-        label="Start 10-second sync"
+        label={t('telepathy.startButton')}
         disabled={game.isRunning}
         onPress={startTelepathy}
       />
@@ -59,8 +63,12 @@ export function TelepathyStickerCard() {
             backgroundColor: theme.colors.surfaceElevated,
           }}
         >
-          <AppText>{`You: ${game.myEntry || '—'}`}</AppText>
-          <AppText>{`Partner: ${game.partnerEntry}`}</AppText>
+          <AppText>
+            {t('telepathy.youLine', { entry: game.myEntry || '—' })}
+          </AppText>
+          <AppText>
+            {t('telepathy.partnerLine', { entry: game.partnerEntry })}
+          </AppText>
           <AppText
             variant="label"
             color={
@@ -69,15 +77,20 @@ export function TelepathyStickerCard() {
                 : theme.colors.textSecondary
             }
           >
-            {game.matchedBadgeUnlocked ? 'Match badge unlocked' : 'Not a match'}
+            {game.matchedBadgeUnlocked
+              ? t('telepathy.matchBadge')
+              : t('telepathy.notMatch')}
           </AppText>
         </View>
       ) : (
         <AppText color={theme.colors.textSecondary}>
-          Partner answer stays hidden until the timer ends.
+          {t('telepathy.hiddenLine')}
         </AppText>
       )}
-      <AppButton label="Cut Out Goofy Selfie" onPress={addCutoutSticker} />
+      <AppButton
+        label={t('telepathy.cutoutButton')}
+        onPress={addCutoutSticker}
+      />
       <View
         style={{
           flexDirection: 'row',

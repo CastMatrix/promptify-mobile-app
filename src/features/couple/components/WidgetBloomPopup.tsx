@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { useResponsive } from '../../../shared/hooks/useResponsive';
 import { useReducedMotion } from '../../../shared/hooks/useReducedMotion';
@@ -16,6 +17,7 @@ export function WidgetBloomPopup({
   children,
 }: WidgetBloomPopupProps) {
   const responsive = useResponsive();
+  const { t } = useTranslation();
   const reducedMotion = useReducedMotion();
   const [shown, setShown] = useState(visible);
   const scale = useRef(new Animated.Value(0.86)).current;
@@ -119,7 +121,7 @@ export function WidgetBloomPopup({
       />
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Close widget"
+        accessibilityLabel={t('today.closeWidgetLabel')}
         onPress={onClose}
         style={styles.dismiss}
       />

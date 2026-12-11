@@ -1,4 +1,7 @@
 import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import { formatNumber } from '../../../../localization/formatting';
 
 import {
   AppButton,
@@ -19,8 +22,18 @@ const SLIDES = [
   { kind: 'Photo', title: 'Our bench' },
 ];
 
+const SLIDE_TITLE_KEYS = [
+  'suitcase.slideTitles.voice1',
+  'suitcase.slideTitles.voice2',
+  'suitcase.slideTitles.voice3',
+  'suitcase.slideTitles.photo1',
+  'suitcase.slideTitles.photo2',
+  'suitcase.slideTitles.photo3',
+] as const;
+
 export function SuitcaseCareCard() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const suitcase = useCoupleStore(state => state.petSuitcase);
   const care = useCoupleStore(state => state.carePackage);
   const setSuitcasePacked = useCoupleStore(state => state.setSuitcasePacked);
@@ -31,28 +44,30 @@ export function SuitcaseCareCard() {
   const slide = SLIDES[care.activeSlideIndex] ?? SLIDES[0];
 
   return (
-    <LabCard title="Suitcase lock-out & care package">
+    <LabCard title={t('suitcase.title')}>
       <AppText>{suitcase.reason}</AppText>
       <AppText variant="caption" color={theme.colors.textSecondary}>
-        {`Ignored check-ins: ${suitcase.partnerIgnoredCount}`}
+        {t('suitcase.ignoredLine', {
+          count: formatNumber(suitcase.partnerIgnoredCount),
+        })}
       </AppText>
       <AppSwitch
-        label="Suitcase packed"
+        label={t('suitcase.packedSwitch')}
         value={suitcase.suitcasePacked}
         onValueChange={setSuitcasePacked}
       />
       <AppButton
-        label="Send Doodle to Bring Back"
+        label={t('suitcase.sendDoodleButton')}
         disabled={!suitcase.suitcasePacked}
         onPress={bringPetHome}
       />
       <AppSwitch
-        label="Having a rough day"
+        label={t('suitcase.roughDaySwitch')}
         value={care.roughDayActive}
         onValueChange={setRoughDay}
       />
       <AppInput
-        label="Sweet note"
+        label={t('suitcase.sweetNoteField')}
         value={care.sweetNote}
         onChangeText={setSweetNote}
       />
@@ -69,23 +84,37 @@ export function SuitcaseCareCard() {
           }}
         >
           <AppText variant="label">
-            {`${slide.kind} ${care.activeSlideIndex + 1} of ${SLIDES.length}`}
+            {t('suitcase.slideLine', {
+              kind:
+                slide.kind === 'Photo'
+                  ? t('suitcase.slidePhoto')
+                  : t('suitcase.slideVoice'),
+              current: formatNumber(care.activeSlideIndex + 1),
+              total: formatNumber(SLIDES.length),
+            })}
           </AppText>
-          <AppText variant="title">{slide.title}</AppText>
+          <AppText variant="title">
+            {t(SLIDE_TITLE_KEYS[care.activeSlideIndex] ?? SLIDE_TITLE_KEYS[0], {
+              defaultValue: slide.title,
+            })}
+          </AppText>
         </View>
       ) : null}
       <AppText variant="caption" color={theme.colors.textSecondary}>
-        {`${care.voiceCount} voice notes · ${care.photoCount} comfort photos`}
+        {t('suitcase.countsLine', {
+          voice: formatNumber(care.voiceCount),
+          photos: formatNumber(care.photoCount),
+        })}
       </AppText>
       <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
         <AppButton
-          label="Previous"
+          label={t('suitcase.previousButton')}
           variant="outline"
           disabled={care.activeSlideIndex === 0}
           onPress={() => setCareSlide(care.activeSlideIndex - 1)}
         />
         <AppButton
-          label="Next"
+          label={t('suitcase.nextButton')}
           disabled={care.activeSlideIndex >= SLIDES.length - 1}
           onPress={() => setCareSlide(care.activeSlideIndex + 1)}
         />

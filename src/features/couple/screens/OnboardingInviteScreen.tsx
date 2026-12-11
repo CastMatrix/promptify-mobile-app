@@ -1,35 +1,40 @@
 import { ActivityIndicator, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 
-import { AppError } from '../../../core/errors/AppError';
+import { AppError, toUserMessage } from '../../../core/errors/AppError';
 import { AppButton, AppText, Screen } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { PartnerLinkCard } from '../../vinyl/components/PartnerLinkCard';
 import { usePartnerHome } from '../../vinyl/hooks/useVinylRecords';
 import { QaBackdrop } from '../components/QaBackdrop';
 
-function welcomeCopy(status: string | undefined): {
+function welcomeCopy(
+  t: TFunction,
+  status: string | undefined,
+): {
   kicker: string;
   title: string;
   body: string;
 } {
   if (status === 'linked') {
     return {
-      kicker: 'Shared home',
-      title: "You're linked",
-      body: 'Opening your shared home, with your voice records inside.',
+      kicker: t('onboarding.kicker'),
+      title: t('onboarding.linkedTitle'),
+      body: t('onboarding.linkedBody'),
     };
   }
   if (status === 'pending') {
     return {
-      kicker: 'Shared home',
-      title: 'Invite your partner',
-      body: 'Share your code so your partner can join this home. Your vinyl records travel between your two turntables.',
+      kicker: t('onboarding.kicker'),
+      title: t('onboarding.pendingTitle'),
+      body: t('onboarding.pendingBody'),
     };
   }
   return {
-    kicker: 'Shared home',
-    title: 'Link your shared home',
-    body: 'Pair up with your partner to open your shared home and send each other voice records pressed on vinyl.',
+    kicker: t('onboarding.kicker'),
+    title: t('onboarding.defaultTitle'),
+    body: t('onboarding.defaultBody'),
   };
 }
 
@@ -40,13 +45,14 @@ function welcomeCopy(status: string | undefined): {
  */
 export function OnboardingInviteScreen() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const { home } = usePartnerHome();
   const status = home.data?.status;
-  const copy = welcomeCopy(status);
+  const copy = welcomeCopy(t, status);
   const errorMessage =
     home.error instanceof AppError
-      ? home.error.userMessage
-      : 'Your home could not be loaded. Check your connection and try again.';
+      ? toUserMessage(home.error)
+      : t('onboarding.loadError');
 
   return (
     <Screen edges={['top', 'left', 'right']} backdrop={<QaBackdrop />}>
@@ -70,7 +76,7 @@ export function OnboardingInviteScreen() {
         >
           <ActivityIndicator color={theme.colors.primary} />
           <AppText variant="caption" color={theme.colors.textSecondary}>
-            Checking your home…
+            {t('onboarding.checking')}
           </AppText>
         </View>
       ) : home.isError ? (
@@ -79,7 +85,7 @@ export function OnboardingInviteScreen() {
             {errorMessage}
           </AppText>
           <AppButton
-            label="Try again"
+            label={t('common.retry')}
             variant="outline"
             fullWidth={false}
             loading={home.isFetching}
@@ -88,7 +94,7 @@ export function OnboardingInviteScreen() {
             }}
           />
           <AppText variant="caption" color={theme.colors.textSecondary}>
-            Voice records need your shared home, so pairing comes first.
+            {t('onboarding.pairFirst')}
           </AppText>
         </View>
       ) : (
@@ -105,7 +111,7 @@ export function OnboardingInviteScreen() {
         color={theme.colors.textSecondary}
         align="center"
       >
-        Your partner signs in with their own account, then joins with your code.
+        {t('onboarding.footer')}
       </AppText>
     </Screen>
   );

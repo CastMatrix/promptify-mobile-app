@@ -64,6 +64,17 @@ export async function updateUserAvatar(
   return parseUser(readSuccessData(response.data));
 }
 
+export async function updateUserLocale(
+  id: string,
+  locale: string,
+): Promise<UserAccount> {
+  const response = await apiClient.patch(
+    fillPath(apiContract.users.update.path, { id }),
+    { locale },
+  );
+  return parseUser(readSuccessData(response.data));
+}
+
 export async function deleteUser(id: string): Promise<void> {
   await apiClient.delete(fillPath(apiContract.users.remove.path, { id }));
 }

@@ -1,5 +1,8 @@
 import { useEffect } from 'react';
 import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import { formatNumber } from '../../../localization/formatting';
 
 import {
   AppButton,
@@ -20,6 +23,7 @@ const PLATFORMS: WatchPlatform[] = [
 
 export function WatchPartyTimerModal() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const partner = useCoupleStore(state => state.partner);
   const party = useCoupleStore(state => state.watchParty);
   const setWatchPlatform = useCoupleStore(state => state.setWatchPlatform);
@@ -46,13 +50,16 @@ export function WatchPartyTimerModal() {
 
   const headline =
     party.status === 'playing'
-      ? 'PLAY!'
+      ? t('watchParty.playHeadline')
       : party.countdownValue === null
-      ? 'Ready'
-      : String(party.countdownValue);
+      ? t('watchParty.readyHeadline')
+      : formatNumber(party.countdownValue);
 
   return (
-    <PlayFrame kicker="Trip" title="Watch party">
+    <PlayFrame
+      kicker={t('play.segments.trip')}
+      title={t('play.tiles.watchParty.title')}
+    >
       <View
         style={{
           flexDirection: 'row',
@@ -73,16 +80,16 @@ export function WatchPartyTimerModal() {
         ))}
       </View>
       <AppInput
-        label="Show or film"
+        label={t('watchParty.showField')}
         value={party.titleHint}
         onChangeText={setWatchTitle}
-        placeholder="Crime thriller episode"
+        placeholder={t('watchParty.showPlaceholder')}
       />
       <AppButton
         label={
           party.partnerReady
-            ? `${partner} is ready to hit play`
-            : `Mark ${partner} ready`
+            ? t('watchParty.partnerReady', { partner })
+            : t('watchParty.markReady', { partner })
         }
         variant={party.partnerReady ? 'secondary' : 'outline'}
         onPress={() => setPartnerReady(!party.partnerReady)}
@@ -103,12 +110,12 @@ export function WatchPartyTimerModal() {
         </AppText>
       </View>
       <AppButton
-        label="Start 3... 2... 1... Play"
+        label={t('watchParty.startButton')}
         disabled={party.status === 'counting' || !party.partnerReady}
         onPress={() => setWatchCountdown('counting', 3)}
       />
       <AppButton
-        label="Replay"
+        label={t('watchParty.replayButton')}
         variant="ghost"
         disabled={party.status === 'counting'}
         onPress={() => setWatchCountdown('idle', null)}

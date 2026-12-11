@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Image, Pressable, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { AppText } from '../../../design-system/components';
 import { initials } from '../model/initials';
@@ -56,6 +57,7 @@ export function CouplePortrait({
   onPartnerPress,
   showEditBadge = true,
 }: CouplePortraitProps) {
+  const { t } = useTranslation();
   const overlap = Math.round(size * 0.22);
   const width = size * 2 - overlap;
   const yours = lookFor(yourPortrait);
@@ -75,7 +77,11 @@ export function CouplePortrait({
         front
         showBadge={showEditBadge}
         onPress={onEditOwn}
-        label={onEditOwn ? `Your photo. Tap to change` : `${you}'s photo`}
+        label={
+          onEditOwn
+            ? t('widgets.yourPhotoA11y')
+            : t('widgets.namePhotoA11y', { name: you })
+        }
       />
       <Circle
         name={partner}
@@ -87,7 +93,7 @@ export function CouplePortrait({
         ringColor={ringColor}
         left={size - overlap}
         onPress={onPartnerPress}
-        label={`${partner}'s photo`}
+        label={t('widgets.namePhotoA11y', { name: partner })}
       />
     </View>
   );
@@ -120,6 +126,7 @@ function Circle({
   onPress?: () => void;
   label: string;
 }) {
+  const { t } = useTranslation();
   const [imageFailed, setImageFailed] = useState(false);
   const showImage = Boolean(imageUrl) && !imageFailed;
   const disc = (
@@ -142,7 +149,7 @@ function Circle({
         <Image
           source={{ uri: imageUrl ?? undefined }}
           onError={() => setImageFailed(true)}
-          accessibilityLabel={`${name}'s photo`}
+          accessibilityLabel={t('widgets.namePhotoA11y', { name })}
           style={{
             position: 'absolute',
             top: 0,
@@ -190,7 +197,7 @@ function Circle({
     return (
       <View
         accessibilityRole="image"
-        accessibilityLabel={`${name}'s photo`}
+        accessibilityLabel={t('widgets.namePhotoA11y', { name })}
         style={position}
       >
         {disc}

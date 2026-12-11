@@ -1,5 +1,6 @@
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTranslation } from 'react-i18next';
 
 import { Dimensions } from '../tokens/dimensions';
 import { useTheme } from '../themes/ThemeContext';
@@ -12,6 +13,7 @@ interface AppHeaderProps {
 
 export function AppHeader({ title, onBack }: AppHeaderProps) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
 
   return (
@@ -31,7 +33,7 @@ export function AppHeader({ title, onBack }: AppHeaderProps) {
       {onBack ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Go back"
+          accessibilityLabel={t('common.goBack')}
           onPress={onBack}
           style={{
             minWidth: Dimensions.touchTarget,
@@ -39,7 +41,7 @@ export function AppHeader({ title, onBack }: AppHeaderProps) {
             justifyContent: 'center',
           }}
         >
-          <AppText variant="bodyStrong">Back</AppText>
+          <AppText variant="bodyStrong">{t('common.back')}</AppText>
         </Pressable>
       ) : null}
       <AppText variant="title" style={{ flex: 1 }} numberOfLines={1}>

@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 
 import type { CoupleStackParamList } from '../../../app/navigation/CoupleNavigator';
-import { AppError } from '../../../core/errors/AppError';
+import { AppError, toUserMessage } from '../../../core/errors/AppError';
+import i18n from '../../../localization/i18n';
 import {
   AppButton,
   AppInput,
@@ -46,8 +48,8 @@ type Busy = 'label' | 'track' | 'reveal' | 'send' | 'delete' | null;
 
 function failure(error: unknown): string {
   return error instanceof AppError
-    ? error.userMessage
-    : 'That did not save. Try again.';
+    ? toUserMessage(error)
+    : i18n.t('vinyl.saveFailed');
 }
 
 function PhotoField({
@@ -64,6 +66,7 @@ function PhotoField({
   onClear: () => void;
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   return (
     <View
       style={{
@@ -76,8 +79,8 @@ function PhotoField({
         accessibilityRole="button"
         accessibilityLabel={
           photoUri
-            ? `Change ${label.toLowerCase()}`
-            : `Add ${label.toLowerCase()}`
+            ? t('vinyl.changePhoto', { label })
+            : t('vinyl.addPhoto', { label })
         }
         onPress={onPick}
         style={{
@@ -108,7 +111,7 @@ function PhotoField({
       </View>
       {photoUri ? (
         <AppButton
-          label="Remove"
+          label={t('vinyl.remove')}
           variant="ghost"
           size="sm"
           fullWidth={false}
@@ -131,15 +134,14 @@ function SideList({
   onRemove: (trackId: string) => void;
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const tracks = record.sides[side];
   return (
     <View style={{ gap: theme.spacing.xs }}>
-      <AppText variant="label">{`Side ${side}`}</AppText>
+      <AppText variant="label">{t('vinyl.sideLabel', { side })}</AppText>
       {tracks.length === 0 ? (
         <AppText variant="caption" color={theme.colors.textSecondary}>
-          {side === 'A'
-            ? 'Your first message goes here.'
-            : 'Room for a second side.'}
+          {side === 'A' ? t('vinyl.sideAEmpty') : t('vinyl.sideBEmpty')}
         </AppText>
       ) : (
         tracks.map(track => (
@@ -158,12 +160,14 @@ function SideList({
               {clock(track.durationMs)}
             </AppText>
             <AppButton
-              label="Remove"
+              label={t('vinyl.remove')}
               variant="ghost"
               size="sm"
               fullWidth={false}
               disabled={disabled}
-              accessibilityLabel={`Remove ${track.title}`}
+              accessibilityLabel={t('vinyl.removeTrackTitle', {
+                title: track.title,
+              })}
               onPress={() => onRemove(track.id)}
             />
           </View>
@@ -175,6 +179,7 @@ function SideList({
 
 export function RecordComposerScreen({ route, navigation }: Props) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const toast = useToast();
   const { confirm } = useConfirm();
   const client = useQueryClient();
@@ -306,11 +311,11 @@ export function RecordComposerScreen({ route, navigation }: Props) {
     );
     void (async () => {
       const agreed = await confirm({
-        title: 'Remove this voice message?',
+        title: t('vinyl.removeVoiceTitle'),
         message: track
-          ? `"${track.title}" will be removed from this record for good.`
-          : 'This voice message will be removed from the record for good.',
-        confirmLabel: 'Remove',
+          ? t('vinyl.removeVoiceBody', { title: track.title })
+          : t('vinyl.removeVoiceBodyGeneric'),
+        confirmLabel: t('vinyl.remove'),
         destructive: true,
       });
       if (agreed) {
@@ -340,7 +345,7 @@ export function RecordComposerScreen({ route, navigation }: Props) {
         }),
       );
       setRevealPhoto(null);
-      toast.show('The surprise is tucked into the sleeve.');
+      toast.show(t('vinyl.surpriseSaved'));
     });
 
   const clearRevealPhoto = () => {
@@ -362,7 +367,7 @@ export function RecordComposerScreen({ route, navigation }: Props) {
       }
       const sent = await sendRecord(record.id);
       storeRecord(client, sent);
-      toast.show('Your record is on its way.');
+      toast.show(t('vinyl.onItsWay'));
       navigation.replace('RecordPlayer', { recordId: sent.id });
     });
 
@@ -380,11 +385,9 @@ export function RecordComposerScreen({ route, navigation }: Props) {
 
   const confirmDiscard = async () => {
     const agreed = await confirm({
-      title: isSent ? 'Throw away this record?' : 'Throw away this draft?',
-      message: isSent
-        ? 'Your partner loses this record right away. This cannot be undone.'
-        : 'This draft and its voice messages will be removed for good.',
-      confirmLabel: 'Throw away',
+      title: isSent ? t('vinyl.throwRecordTitle') : t('vinyl.throwDraftTitle'),
+      message: isSent ? t('vinyl.throwSentBody') : t('vinyl.throwDraftBody'),
+      confirmLabel: t('vinyl.throwAway'),
       destructive: true,
     });
     if (agreed) {
@@ -394,7 +397,7 @@ export function RecordComposerScreen({ route, navigation }: Props) {
 
   if (recordId && recordQuery.isLoading) {
     return (
-      <PlayFrame kicker="Voice record" title="Opening your draft">
+      <PlayFrame kicker={t('vinyl.kicker')} title={t('vinyl.openingDraft')}>
         <ActivityIndicator color={theme.colors.primary} />
       </PlayFrame>
     );
@@ -407,35 +410,35 @@ export function RecordComposerScreen({ route, navigation }: Props) {
     B: (record?.sides.B.length ?? 0) < limits.maxTracksPerSide,
   };
   const linked = home.data?.status === 'linked';
-  const partnerName = home.data?.partnerName ?? 'your partner';
+  const partnerName = home.data?.partnerName ?? t('vinyl.yourPartner');
   const working = busy !== null;
   const shownCover = cover?.uri ?? record?.coverPhotoUrl ?? null;
   const shownReveal = revealPhoto?.uri ?? record?.reveal?.photoUrl ?? null;
 
   return (
     <PlayFrame
-      kicker="Voice record"
-      title={record ? record.title : 'Make a record'}
+      kicker={t('vinyl.kicker')}
+      title={record ? record.title : t('vinyl.makeRecord')}
     >
       <SoftCard>
-        <AppText variant="bodyStrong">The label</AppText>
+        <AppText variant="bodyStrong">{t('vinyl.labelHeading')}</AppText>
         <AppInput
-          label="Record name"
-          placeholder="When I Miss You"
+          label={t('vinyl.recordName')}
+          placeholder={t('vinyl.recordNamePlaceholder')}
           maxLength={60}
           value={title}
           onChangeText={setTitle}
         />
         <AppInput
-          label="Label text"
-          placeholder="For the long nights"
+          label={t('vinyl.labelText')}
+          placeholder={t('vinyl.labelTextPlaceholder')}
           maxLength={40}
           value={labelText}
           onChangeText={setLabelText}
-          helperText="Shows on the label when there is no photo."
+          helperText={t('vinyl.labelTextHelper')}
         />
         <View style={{ gap: theme.spacing.xs }}>
-          <AppText variant="label">Label colour</AppText>
+          <AppText variant="label">{t('vinyl.labelColour')}</AppText>
           <View
             style={{
               flexDirection: 'row',
@@ -449,7 +452,7 @@ export function RecordComposerScreen({ route, navigation }: Props) {
                 <Pressable
                   key={color}
                   accessibilityRole="radio"
-                  accessibilityLabel={`Label colour ${color}`}
+                  accessibilityLabel={t('vinyl.labelColourA11y', { color })}
                   accessibilityState={{ selected }}
                   onPress={() => setLabelColor(color)}
                   style={{
@@ -466,8 +469,8 @@ export function RecordComposerScreen({ route, navigation }: Props) {
           </View>
         </View>
         <PhotoField
-          label="Label photo"
-          hint="Spins in the middle of the record."
+          label={t('vinyl.coverPhotoLabel')}
+          hint={t('vinyl.coverPhotoHint')}
           photoUri={shownCover}
           onPick={() => {
             choosePhoto(setCover).catch(() => undefined);
@@ -475,7 +478,7 @@ export function RecordComposerScreen({ route, navigation }: Props) {
           onClear={clearCover}
         />
         <AppButton
-          label={record ? 'Save the label' : 'Start the record'}
+          label={record ? t('vinyl.saveLabel') : t('vinyl.startRecord')}
           disabled={title.trim().length === 0 || working}
           loading={busy === 'label'}
           onPress={() => {
@@ -487,7 +490,7 @@ export function RecordComposerScreen({ route, navigation }: Props) {
       {record ? (
         <>
           <SoftCard>
-            <AppText variant="bodyStrong">Tracks</AppText>
+            <AppText variant="bodyStrong">{t('vinyl.tracksTitle')}</AppText>
             <SideList
               record={record}
               side="A"
@@ -510,20 +513,20 @@ export function RecordComposerScreen({ route, navigation }: Props) {
           />
 
           <SoftCard>
-            <AppText variant="bodyStrong">The hidden surprise</AppText>
+            <AppText variant="bodyStrong">{t('vinyl.surpriseHeading')}</AppText>
             <AppText variant="caption" color={theme.colors.textSecondary}>
-              Revealed when the last track finishes playing.
+              {t('vinyl.surpriseCaption')}
             </AppText>
             <AppTextArea
-              label="Hidden message"
-              placeholder="Look under your pillow."
+              label={t('vinyl.hiddenMessage')}
+              placeholder={t('vinyl.hiddenMessagePlaceholder')}
               maxLength={500}
               value={revealMessage}
               onChangeText={setRevealMessage}
             />
             <PhotoField
-              label="Hidden photo"
-              hint="Appears with the message."
+              label={t('vinyl.hiddenPhotoLabel')}
+              hint={t('vinyl.hiddenPhotoHint')}
               photoUri={shownReveal}
               onPick={() => {
                 choosePhoto(setRevealPhoto).catch(() => undefined);
@@ -531,7 +534,7 @@ export function RecordComposerScreen({ route, navigation }: Props) {
               onClear={clearRevealPhoto}
             />
             <AppButton
-              label="Save the surprise"
+              label={t('vinyl.saveSurprise')}
               variant="secondary"
               disabled={working}
               loading={busy === 'reveal'}
@@ -543,7 +546,7 @@ export function RecordComposerScreen({ route, navigation }: Props) {
 
           <View style={{ gap: theme.spacing.sm }}>
             <AppButton
-              label="Play it first"
+              label={t('vinyl.playFirst')}
               variant="outline"
               disabled={trackCount === 0 || working}
               onPress={() =>
@@ -552,7 +555,7 @@ export function RecordComposerScreen({ route, navigation }: Props) {
             />
             {isSent ? null : (
               <AppButton
-                label={`Send to ${partnerName}`}
+                label={t('vinyl.sendTo', { partner: partnerName })}
                 disabled={trackCount === 0 || !linked || working}
                 loading={busy === 'send'}
                 onPress={() => {
@@ -566,17 +569,15 @@ export function RecordComposerScreen({ route, navigation }: Props) {
               align="center"
             >
               {isSent
-                ? `Your partner has this record — new voice messages join it right away.`
+                ? t('vinyl.sentCaption')
                 : trackCount === 0
-                ? 'Record a voice message to send this record.'
+                ? t('vinyl.needTrackCaption')
                 : linked
-                ? 'Once it is sent, you can keep adding voice messages to it any time.'
-                : 'Sending opens up once your partner joins your home.'}
+                ? t('vinyl.readyCaption')
+                : t('vinyl.linkFirstCaption')}
             </AppText>
             <AppButton
-              label={
-                isSent ? 'Throw away this record' : 'Throw away this draft'
-              }
+              label={isSent ? t('vinyl.throwRecord') : t('vinyl.throwDraft')}
               disabled={working}
               loading={busy === 'delete'}
               onPress={() => {

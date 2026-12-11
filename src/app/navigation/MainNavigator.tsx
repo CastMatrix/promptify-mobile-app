@@ -1,4 +1,5 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { useTranslation } from 'react-i18next';
 
 import { AppIcon, type IconName } from '../../design-system/components/AppIcon';
 import { FontSize, FontWeight } from '../../design-system/tokens/typography';
@@ -22,10 +23,12 @@ const ICONS: Record<keyof MainTabParamList, IconName> = {
 
 export function MainNavigator() {
   const theme = useTheme();
+  const { t } = useTranslation();
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
+        tabBarLabel: t(`tabs.${route.name.toLowerCase()}`),
         tabBarActiveTintColor: theme.colors.primary,
         tabBarInactiveTintColor: theme.colors.textSecondary,
         tabBarStyle: {

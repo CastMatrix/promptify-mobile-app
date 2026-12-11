@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Pressable, TextInput, View, type TextInputProps } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { Dimensions } from '../tokens/dimensions';
 import { useTheme } from '../themes/ThemeContext';
@@ -20,6 +21,7 @@ export function AppInput({
   ...props
 }: AppInputProps) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const [hidden, setHidden] = useState(Boolean(secureTextEntry));
   const describedBy = error ?? helperText;
 
@@ -57,7 +59,9 @@ export function AppInput({
         {secureTextEntry ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={hidden ? 'Show password' : 'Hide password'}
+            accessibilityLabel={
+              hidden ? t('auth.showPassword') : t('auth.hidePassword')
+            }
             onPress={() => setHidden(value => !value)}
             style={{
               paddingHorizontal: theme.spacing.md,
@@ -66,7 +70,7 @@ export function AppInput({
             }}
           >
             <AppText variant="label" color={theme.colors.accent}>
-              {hidden ? 'Show' : 'Hide'}
+              {hidden ? t('auth.show') : t('auth.hide')}
             </AppText>
           </Pressable>
         ) : null}

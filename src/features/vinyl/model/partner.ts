@@ -1,3 +1,4 @@
+import i18n from '../../../localization/i18n';
 import type { PlaybackCommand, RecordSummary } from './types';
 
 /**
@@ -16,18 +17,23 @@ export function isPartner(
     : userId !== record.from.id;
 }
 
-const PARTNER_ACTIONS: Record<PlaybackCommand['type'], string> = {
-  play: 'dropped the needle',
-  pause: 'paused the record',
-  resume: 'started the record again',
-  seek: 'moved the needle',
-  track: 'changed the track',
-  side: 'flipped the record',
-  stop: 'lifted the needle',
-};
+const PARTNER_ACTION_TYPES: ReadonlySet<string> = new Set([
+  'play',
+  'pause',
+  'resume',
+  'seek',
+  'track',
+  'side',
+  'stop',
+]);
+
+export type PartnerActionType = PlaybackCommand['type'];
 
 export function partnerActionText(type: string): string | null {
-  return type in PARTNER_ACTIONS
-    ? `Your partner ${PARTNER_ACTIONS[type as PlaybackCommand['type']]}.`
-    : null;
+  if (!PARTNER_ACTION_TYPES.has(type)) {
+    return null;
+  }
+  return i18n.t('vinyl.partnerDid', {
+    action: i18n.t(`vinyl.partnerAction.${type}`),
+  });
 }

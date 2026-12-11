@@ -1,0 +1,1151 @@
+{
+  "common": {
+    "cancel": "रद्द करें",
+    "confirm": "पुष्टि करें",
+    "delete": "हटाएँ",
+    "edit": "संपादित करें",
+    "save": "सहेजें",
+    "done": "हो गया",
+    "back": "वापस",
+    "close": "बंद करें",
+    "retry": "फिर प्रयास करें",
+    "loading": "लोड हो रहा है…",
+    "send": "भेजें",
+    "title": "शीर्षक",
+    "note": "नोट",
+    "goBack": "वापस जाएँ"
+  },
+  "errors": {
+    "generic": "कुछ गलत हो गया। फिर से प्रयास करें।",
+    "network": "कोई कनेक्शन नहीं है। अपना इंटरनेट जाँचकर फिर प्रयास करें।",
+    "server": "सर्वर को जवाब देने में बहुत समय लगा। फिर प्रयास करें।",
+    "unauthorized": "आपका सत्र समाप्त हो गया। फिर से साइन इन करें।",
+    "validation": "कृपया हाइलाइट किए गए फ़ील्ड जाँचें।",
+    "notFound": "हमें वह नहीं मिला।",
+    "conflict": "वह पहले से अपडेट हो चुका है। ताज़ा करके फिर प्रयास करें।",
+    "timeout": "इसमें बहुत समय लगा। फिर प्रयास करें।",
+    "storage": "इस डिवाइस पर कुछ गलत हो गया।",
+    "configuration": "इस डिवाइस पर Promptify गलत तरीके से सेट है।",
+    "boundaryTitle": "कुछ गलत हो गया",
+    "boundaryMessage": "स्क्रीन दिखाई नहीं जा सकी। इस व्यू को फिर शुरू करके फिर प्रयास करें।",
+    "boundaryAction": "फिर प्रयास करें",
+    "spotifyLink": "Spotify जोड़ें, फिर आर्म फिर नीचे रखें।",
+    "spotifyUnavailable": "Spotify यह गाना नहीं चला सका।",
+    "maintenanceTitle": "रखरखाव",
+    "maintenanceBody": "Promptify अस्थायी रूप से अनुपलब्ध है।",
+    "updateRequiredTitle": "अपडेट आवश्यक है",
+    "updateRequiredBody": "जारी रखने के लिए Promptify का नवीनतम संस्करण स्थापित करें।"
+  },
+  "tabs": {
+    "today": "आज",
+    "mixtape": "मिक्सटेप",
+    "vault": "तिजोरी",
+    "play": "खेलें",
+    "settings": "सेटिंग्स"
+  },
+  "auth": {
+    "tagline": "अपना साझा घर खोलने के लिए साइन इन करें।",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "name": "नाम",
+    "signIn": "साइन इन करें",
+    "createAccount": "खाता बनाएँ",
+    "createAnAccount": "खाता बनाएँ",
+    "alreadyHaveAccount": "मेरा पहले से खाता है",
+    "show": "दिखाएँ",
+    "hide": "छिपाएँ",
+    "showPassword": "पासवर्ड दिखाएँ",
+    "hidePassword": "पासवर्ड छिपाएँ"
+  },
+  "validation": {
+    "emailInvalid": "एक मान्य ईमेल पता दर्ज करें।",
+    "passwordRequired": "अपना पासवर्ड दर्ज करें।",
+    "passwordTooShort": "कम से कम 12 अक्षर उपयोग करें।",
+    "passwordLowercase": "एक छोटा अक्षर शामिल करें।",
+    "passwordUppercase": "एक बड़ा अक्षर शामिल करें।",
+    "passwordNumber": "एक अंक शामिल करें।",
+    "passwordSymbol": "एक प्रतीक शामिल करें।",
+    "nameRequired": "अपना नाम दर्ज करें।"
+  },
+  "onboarding": {
+    "kicker": "साझा घर",
+    "linkedTitle": "आप जुड़ गए हैं",
+    "linkedBody": "आपका साझा घर खुल रहा है, आपके अंदर वॉइस रिकॉर्ड के साथ।",
+    "pendingTitle": "अपने साथी को आमंत्रित करें",
+    "pendingBody": "अपने साथी को इस घर में शामिल होने के लिए अपना कोड साझा करें। आपके विनाइल रिकॉर्ड आपके दोनों टर्नटेबल के बीच यात्रा करेंगे।",
+    "defaultTitle": "अपना साझा घर जोड़ें",
+    "defaultBody": "अपने साझा घर को खोलने और एक-दूसरे को विनाइल पर दबे वॉइस रिकॉर्ड भेजने के लिए अपने साथी के साथ जुड़ें।",
+    "loadError": "आपका घर लोड नहीं हो सका। अपना कनेक्शन जाँचकर फिर प्रयास करें।",
+    "checking": "आपका घर जाँचा जा रहा है…",
+    "tryAgain": "फिर प्रयास करें",
+    "pairFirst": "वॉइस रिकॉर्ड को आपका साझा घर चाहिए, इसलिए पहले जोड़ना आता है।",
+    "footer": "आपका साथी अपने खाते से साइन इन करता है, फिर आपके कोड से जुड़ता है।"
+  },
+  "partnerLink": {
+    "inviteShareMessage": "कोड {{code}} से मेरे Promptify घर में शामिल हों। अंदर आने के बाद, हम एक-दूसरे को विनाइल पर दबे वॉइस रिकॉर्ड भेज सकते हैं।",
+    "linkedTitle": "आपका घर जुड़ गया है",
+    "linkedBodyWithName": "आप और {{partner}} अब एक घर साझा करते हैं। आपके भेजे वॉइस रिकॉर्ड सीधे एक-दूसरे के टर्नटेबल तक जाते हैं।",
+    "linkedBody": "आपके भेजे वॉइस रिकॉर्ड सीधे एक-दूसरे के टर्नटेबल तक जाते हैं।",
+    "shareTitle": "यह कोड अपने साथी के साथ साझा करें",
+    "waitingCode": "आपके साथी की प्रतीक्षा है",
+    "shareHint": "आपका साथी Promptify खोलता है, “मेरे पास कोड है” चुनता है और उसे दर्ज करता है। उनके जुड़ते ही यह स्क्रीन अपने आप आपके साझा घर में बदल जाती है।",
+    "shareCode": "आमंत्रण कोड साझा करें",
+    "whatsapp": "WhatsApp पर भेजें",
+    "waitingJoin": "आपके साथी के जुड़ने की प्रतीक्षा है…",
+    "checkAgain": "फिर जाँचें",
+    "startTitle": "अपना साझा घर शुरू करें",
+    "startBody": "एक घर बनाएँ और उसका कोड साझा करें, या अपने साथी का भेजा कोड दर्ज करें। जुड़ने के बाद, आपका साझा घर खुलता है और वॉइस रिकॉर्ड आपके दोनों टर्नटेबल के बीच यात्रा कर सकते हैं।",
+    "createHome": "घर बनाएँ",
+    "createFailed": "यह काम नहीं किया। फिर प्रयास करें।",
+    "alreadyHaveCode": "पहले से कोड है?",
+    "partnerCode": "साथी का कोड",
+    "codeHelper": "तीन अक्षर, एक डैश, फिर तीन और। उदाहरण K7P-92X।",
+    "joinHome": "घर में शामिल हों"
+  },
+  "chat": {
+    "online": "ऑनलाइन",
+    "offline": "ऑफ़लाइन",
+    "typing": "टाइप कर रहे हैं…",
+    "emptyTitle": "{{name}} को नमस्ते कहें",
+    "emptyBody": "ये संदेश सिर्फ़ आप दोनों के बीच हैं।",
+    "placeholder": "संदेश",
+    "inputLabel": "संदेश",
+    "sendLabel": "संदेश भेजें",
+    "saveEditLabel": "संपादन सहेजें",
+    "deletedMessage": "यह संदेश हटा दिया गया",
+    "edited": "संपादित",
+    "failedRetry": "विफल · फिर भेजने के लिए टैप करें",
+    "sendFailed": "संदेश भेजा नहीं जा सका। फिर भेजने के लिए टैप करें।",
+    "editFailed": "आपका संपादन सहेजा नहीं जा सका।",
+    "deleteFailed": "यह संदेश हटाया नहीं जा सका।",
+    "optionsTitle": "संदेश विकल्प",
+    "editMessage": "संदेश संपादित करें",
+    "deleteMessage": "संदेश हटाएँ",
+    "deleteConfirmTitle": "यह संदेश हटाएँ?",
+    "deleteConfirmBody": "यह आप दोनों से हटा दिया जाएगा और हटाए गए संदेश के स्थान से बदल दिया जाएगा।",
+    "editingMessage": "संदेश संपादित कर रहे हैं",
+    "cancelEditing": "संपादन रद्द करें",
+    "youSaid": "आपने कहा: {{body}}",
+    "partnerSaid": "{{name}} ने कहा: {{body}}",
+    "deletedLabel": "हटाया गया संदेश",
+    "fabLabel": "चैट",
+    "unreadLabel_one": "{{count}} अपठित संदेश",
+    "unreadLabel_other": "{{count}} अपठित संदेश",
+    "fabHint": "चैट खोलने के लिए टैप करें। बटन को स्क्रीन पर कहीं भी ले जाने के लिए खींचें।",
+    "backLabel": "वापस"
+  },
+  "settings": {
+    "language": "भाषा",
+    "languageSystem": "सिस्टम डिफ़ॉल्ट",
+    "languageUpdated": "भाषा अपडेट हो गई",
+    "languageTitle": "भाषा चुनें",
+    "thisPhone": "यह फ़ोन",
+    "title": "सेटिंग्स",
+    "tapPhotoCaption": "अपनी तस्वीर बदलने के लिए टैप करें। {{partner}} की तस्वीर उनकी ही रहती है।",
+    "onlyPartnerPhoto": "उस तस्वीर को केवल {{partner}} बदल सकते हैं।",
+    "removePhoto": "तस्वीर हटाएँ",
+    "signedInAs": "इसके रूप में साइन इन",
+    "noRole": "कोई भूमिका नहीं",
+    "accountNotLoaded": "खाता विवरण सर्वर से अभी लोड नहीं हुए।",
+    "photoStillLoading": "आपकी प्रोफ़ाइल अभी लोड हो रही है। थोड़ी देर में फिर प्रयास करें।",
+    "photoUpdated": "आपकी तस्वीर अपडेट हो गई।",
+    "photoUpdateFailed": "आपकी तस्वीर अपडेट नहीं हो सकी। फिर प्रयास करें।",
+    "photoRemoved": "आपकी तस्वीर हटा दी गई।",
+    "photoRemoveFailed": "आपकी तस्वीर हटाई नहीं जा सकी। फिर प्रयास करें।",
+    "unlinkTitle": "{{partner}} से अनलिंक करें?",
+    "unlinkMessage": "आपका साझा घर दोनों फ़ोन पर तुरंत बंद हो जाता है। स्थान साझा करना रुक जाता है, और आपके साझा रिकॉर्ड, यादें और प्रश्न इतिहास हटा दिए जाते हैं। यह वापस नहीं किया जा सकता।",
+    "unlinkAction": "अनलिंक करें",
+    "unlinkedToast": "आप अनलिंक हो गए हैं। जब तैयार हों, नया घर बनाएँ।",
+    "unlinkFailed": "अनलिंक पूरा नहीं हुआ। फिर प्रयास करें।",
+    "signOutTitle": "साइन आउट करें?",
+    "signOutMessage": "आप कभी भी वापस साइन इन कर सकते हैं।",
+    "signOutEverywhereTitle": "हर जगह से साइन आउट करें?",
+    "signOutEverywhereMessage": "साइन इन किया हर डिवाइस तुरंत साइन आउट हो जाएगा।",
+    "signOut": "साइन आउट करें",
+    "signOutEverywhere": "हर जगह से साइन आउट करें",
+    "locationTitle": "स्थान",
+    "shareMyLocation": "मेरा स्थान साझा करें",
+    "locationOff": "स्थान साझा करना बंद है।",
+    "locationOffLocal": "इस फ़ोन पर स्थान साझा करना बंद है।",
+    "locationBuildUpdate": "स्थान साझा करने के लिए ऐप बिल्ड अपडेट करें।",
+    "locationPermissionOffSettings": "सिस्टम सेटिंग्स में स्थान पहुँच बंद है। वहाँ चालू करें, फिर साझा करना चालू करें।",
+    "locationPermissionAsk": "अपनी दूरी साझा करने के लिए स्थान पहुँच की अनुमति दें।",
+    "locationOn": "स्थान साझा करना चालू है।",
+    "locationLastKnown": "अंतिम ज्ञात",
+    "locationPartnerIn": "{{partner}}, {{city}} में हैं",
+    "locationUpdated": "अपडेट किया {{time}}",
+    "locationWaitingForPartner": "{{partner}} के अपने स्थान साझा करने की प्रतीक्षा है।",
+    "locationPartnerSharing": "{{partner}} साझा कर रहे हैं। दूरी देखने के लिए इसे चालू करें।",
+    "locationAccessOff": "स्थान पहुँच बंद है। अपनी दूरी साझा करने के लिए सिस्टम सेटिंग्स में चालू करें।",
+    "locationIdle": "जब यह चालू हो, आपका साथी आपके बीच की दूरी देखता है।",
+    "distanceUnit": "किमी",
+    "appearance": "दिखावट",
+    "appearanceSystem": "सिस्टम सेटिंग उपयोग करें",
+    "appearanceLight": "हल्का",
+    "appearanceDark": "गहरा",
+    "widgetTitle": "विजेट",
+    "widgetThemes": "विजेट थीम",
+    "widgetStack": "विजेट स्टैक",
+    "accountTitle": "खाता",
+    "unlinkFrom": "{{partner}} से अनलिंक करें"
+  },
+  "today": {
+    "togetherNow": "अभी साथ हैं",
+    "locating": "स्थान खोजा जा रहा है…",
+    "partnerLocationOff": "पार्टनर का स्थान बंद है",
+    "kmApart": "{{value}} किमी दूर",
+    "drawBeforeSending": "भेजने से पहले एक डूडल बनाएँ।",
+    "snapBeforeSending": "भेजने से पहले एक तस्वीर लें।",
+    "sentToHome": "{{partner}} की होम स्क्रीन पर भेजा गया",
+    "reactionSent": "{{emoji}} भेजा गया",
+    "doodleFor": "{{partner}} के लिए डूडल",
+    "partnerOnlineLabel": "पार्टनर ऑनलाइन हैं",
+    "partnerOfflineLabel": "पार्टनर ऑफलाइन हैं",
+    "openWidgetLabel": "विजेट खोलें",
+    "closeWidgetLabel": "विजेट बंद करें",
+    "widgetButton": "विजेट",
+    "fromPartner": "{{partner}} से",
+    "microNoteLabel": "छोटा नोट",
+    "microNotePlaceholder": "एक छोटा नोट, 40 अक्षर",
+    "sendToHomeScreen": "{{partner}} की होम स्क्रीन पर भेजें",
+    "widgetCaption": "फ़ोन की होम स्क्रीन को देर तक दबाएँ, फिर विजेट चुनें, फिर Promptify चुनें",
+    "lastKnownFrom": "{{partner}} का अंतिम ज्ञात स्थान",
+    "partnerInCity": "{{partner}} {{city}} में हैं",
+    "partnerLastLocation": "{{partner}} का अंतिम स्थान",
+    "updatedSuffix": "{{time}} अपडेट किया गया"
+  },
+  "weather": {
+    "feelsLike": "महसूस {{value}}°",
+    "wherePartner": "{{partner}} जहाँ हैं",
+    "partnerWeatherTitle": "{{partner}} का मौसम · {{city}}",
+    "preview": "पूर्वावलोकन",
+    "previewingA11y": "{{city}} में {{partner}} के स्थान पर {{condition}} का पूर्वावलोकन। अगला आसमान दिखाएँ।",
+    "liveA11y": "{{city}} में {{partner}} का मौसम {{condition}} है, {{temperature}} डिग्री। अगला आसमान दिखाएँ।",
+    "legacyA11y": "{{city}} में {{partner}} का मौसम, {{condition}}। वहाँ अगला आसमान दिखाएँ।",
+    "moonLine": "चाँद · {{phase}} · {{percent}}% प्रकाशित",
+    "conditions": {
+      "clear-day": "धूप",
+      "clear-night": "साफ़ रात",
+      "mostly-clear-day": "ज़्यादातर धूप",
+      "mostly-clear-night": "ज़्यादातर साफ़",
+      "partly-cloudy-day": "आंशिक बादल",
+      "partly-cloudy-night": "आंशिक बादल",
+      "mostly-cloudy-day": "ज़्यादातर बादल",
+      "mostly-cloudy-night": "ज़्यादातर बादल",
+      "cloudy-day": "बादल",
+      "cloudy-night": "बादल वाली रात",
+      "overcast-day": "घने बादल",
+      "overcast-night": "घने बादल",
+      "drizzle": "बूँदाबाँदी",
+      "freezing-drizzle": "जमने वाली बूँदाबाँदी",
+      "light-rain": "हल्की बारिश",
+      "rain": "मध्यम बारिश",
+      "heavy-rain": "तेज़ बारिश",
+      "freezing-rain": "जमने वाली बारिश",
+      "rain-showers": "बारिश की बौछारें",
+      "heavy-rain-showers": "तेज़ बारिश की बौछारें",
+      "thunderstorm": "गरज-बारिश",
+      "thunderstorm-rain": "गरज के साथ बारिश",
+      "heavy-thunderstorm": "तेज़ गरज-बारिश",
+      "thunderstorm-hail": "गरज के साथ ओले",
+      "lightning": "बिजली",
+      "light-snow": "हल्की बर्फ़",
+      "snow": "मध्यम बर्फ़",
+      "heavy-snow": "तेज़ बर्फ़",
+      "snow-showers": "बर्फ़ की बौछारें",
+      "sleet": "कीचड़ बर्फ़",
+      "ice-pellets": "बर्फ़ के गोले",
+      "blowing-snow": "उड़ती बर्फ़",
+      "hail": "ओले",
+      "fog": "कोहरा",
+      "freezing-fog": "जमने वाला कोहरा",
+      "mist": "हल्का कोहरा",
+      "haze": "धुंध",
+      "windy": "तेज़ हवा",
+      "dust-storm": "धूल तूफ़ान",
+      "sandstorm": "रेत तूफ़ान",
+      "smoke": "धुआँ",
+      "tornado": "बवंडर",
+      "tropical-storm": "उष्णकटिबंधीय तूफ़ान",
+      "cyclone": "चक्रवात",
+      "hurricane": "तूफ़ान",
+      "flood": "बाढ़",
+      "extreme-heat": "भीषण गर्मी",
+      "extreme-cold": "भीषण ठंड",
+      "sunrise": "सूर्योदय",
+      "sunset": "सूर्यास्त"
+    },
+    "legacy": {
+      "CLEAR": "साफ़",
+      "MOSTLY_CLEAR": "ज़्यादातर साफ़",
+      "PARTLY_CLOUDY": "आंशिक बादल",
+      "MOSTLY_CLOUDY": "ज़्यादातर बादल",
+      "CLOUDY": "बादल",
+      "LIGHT_RAIN": "हल्की बारिश",
+      "RAIN": "मध्यम बारिश",
+      "HEAVY_RAIN": "तेज़ बारिश",
+      "RAIN_SHOWERS": "बारिश की बौछारें",
+      "HEAVY_RAIN_SHOWERS": "तेज़ बारिश की बौछारें",
+      "THUNDERSTORM": "गरज-बारिश",
+      "HEAVY_THUNDERSTORM": "तेज़ गरज-बारिश",
+      "SNOW": "बर्फ़",
+      "HAIL": "ओले",
+      "FOG": "कोहरा",
+      "WINDY": "तेज़ हवा"
+    },
+    "moon": {
+      "newMoon": "अमावस्या",
+      "waxingCrescent": "बढ़ता अर्धचंद्र",
+      "firstQuarter": "पहला चौथाई",
+      "waxingGibbous": "बढ़ता उभार",
+      "fullMoon": "पूर्णिमा",
+      "waningGibbous": "घटता उभार",
+      "lastQuarter": "अंतिम चौथाई",
+      "waningCrescent": "घटता अर्धचंद्र"
+    },
+    "moonNamed": "चाँद · {{phase}}"
+  },
+  "haptics": {
+    "title": "आपको याद करते हुए",
+    "tapTitle": "हैप्टिक टैप",
+    "simulate": "आने वाली धड़कन का अनुकरण करें",
+    "sentTo": "{{pattern}} {{partner}} को भेजा गया",
+    "willReach": "{{pattern}} {{partner}} के लौटने पर पहुँचेगा",
+    "patterns": {
+      "heartbeat": {
+        "label": "धड़कन",
+        "meaning": "मैं आपको याद कर रहा हूँ।"
+      },
+      "kiss": {
+        "label": "चुंबन",
+        "meaning": "आपको चुंबन भेज रहा हूँ।"
+      },
+      "hug": {
+        "label": "गले लगाना",
+        "meaning": "कल्पना करें कि मैं आपको गले लगा रहा हूँ।"
+      },
+      "miss_you": {
+        "label": "याद आ रही है",
+        "meaning": "काश आप यहाँ होते।"
+      },
+      "love_you": {
+        "label": "प्यार",
+        "meaning": "मैं आपसे प्यार करता हूँ।"
+      },
+      "good_night": {
+        "label": "शुभ रात्रि",
+        "meaning": "अच्छी नींद लें। मैं यहाँ हूँ।"
+      },
+      "gentle_touch": {
+        "label": "हल्का स्पर्श",
+        "meaning": "आपको एक छोटा सा स्पर्श भेज रहा हूँ।"
+      },
+      "reassurance": {
+        "label": "आश्वासन",
+        "meaning": "आप सुरक्षित हैं। मैं आपके साथ हूँ।"
+      }
+    }
+  },
+  "mood": {
+    "missU": "याद आ रहे हो",
+    "busy": "व्यस्त",
+    "sleepy": "नींद आ रही है",
+    "eating": "खा रहा हूँ"
+  },
+  "modes": {
+    "draw": "🎨 बनाएँ",
+    "snap": "📷 तस्वीर",
+    "setMood": "😊 मूड सेट करें"
+  },
+  "snapPresets": {
+    "window": "खिड़की की रोशनी",
+    "coffee": "कॉफ़ी कप",
+    "dusk": "शाम की गली"
+  },
+  "vinyl": {
+    "kicker": "वॉइस रिकॉर्ड",
+    "openingDraft": "आपका ड्राफ़्ट खोला जा रहा है",
+    "makeRecord": "रिकॉर्ड बनाएँ",
+    "yourRecord": "आपका रिकॉर्ड",
+    "unavailable": "यह रिकॉर्ड अभी उपलब्ध नहीं है।",
+    "listUnavailable": "आपके रिकॉर्ड अभी उपलब्ध नहीं हैं।",
+    "sectionTitle": "वॉइस रिकॉर्ड",
+    "sectionSubtitle": "लेबल पर फ़ोटो और अंत में एक सरप्राइज़ के साथ, अपने पार्टनर के लिए वॉइस मैसेज को विनाइल पर रिकॉर्ड करें।",
+    "boxReceived": "आपके लिए",
+    "boxSent": "आपके द्वारा बनाया गया",
+    "emptyReceived": "आपके पार्टनर के रिकॉर्ड यहाँ दिखाई देंगे।",
+    "emptySent": "आपके बनाए रिकॉर्ड यहाँ रखे जाएँगे।",
+    "madeByYou": "आपके द्वारा बनाया गया",
+    "fromPartner": "{{name}} से",
+    "yourPartner": "आपका पार्टनर",
+    "statusDraft": "ड्राफ़्ट",
+    "statusNew": "नया",
+    "statusPlayed": "सुना गया",
+    "statusPlayedEnd": "अंत तक सुना गया",
+    "statusHeardEnd": "अंत तक सुना गया",
+    "statusSent": "भेजा गया",
+    "trackCount_one": "{{count}} ट्रैक",
+    "trackCount_other": "{{count}} ट्रैक",
+    "editRecord": "{{title}} संपादित करें",
+    "labelHeading": "लेबल",
+    "recordName": "रिकॉर्ड का नाम",
+    "recordNamePlaceholder": "जब मैं तुम्हें याद करता हूँ",
+    "labelText": "लेबल टेक्स्ट",
+    "labelTextPlaceholder": "लंबी रातों के लिए",
+    "labelTextHelper": "फ़ोटो न होने पर लेबल पर दिखाई देता है।",
+    "labelColour": "लेबल का रंग",
+    "labelColourA11y": "लेबल रंग {{color}}",
+    "coverPhotoLabel": "लेबल फ़ोटो",
+    "coverPhotoHint": "रिकॉर्ड के बीच में घूमता है।",
+    "hiddenPhotoLabel": "छिपी फ़ोटो",
+    "hiddenPhotoHint": "संदेश के साथ दिखाई देगा।",
+    "saveLabel": "लेबल सहेजें",
+    "startRecord": "रिकॉर्ड शुरू करें",
+    "tracksTitle": "ट्रैक",
+    "sideLabel": "पक्ष {{side}}",
+    "sideAEmpty": "आपका पहला मैसेज यहाँ आएगा।",
+    "sideBEmpty": "दूसरे पक्ष के लिए जगह है।",
+    "sideFull": "पक्ष {{side}} भरा है",
+    "remove": "हटाएँ",
+    "removeTrackTitle": "{{title}} हटाएँ",
+    "changePhoto": "{{label}} बदलें",
+    "addPhoto": "{{label}} जोड़ें",
+    "removeVoiceTitle": "यह वॉइस मैसेज हटाएँ?",
+    "removeVoiceBody": "\"{{title}}\" इस रिकॉर्ड से हमेशा के लिए हट जाएगा।",
+    "removeVoiceBodyGeneric": "यह वॉइस मैसेज रिकॉर्ड से हमेशा के लिए हट जाएगा।",
+    "surpriseSaved": "सरप्राइज़ स्लीव में रखा गया है।",
+    "onItsWay": "आपका रिकॉर्ड रास्ते में है।",
+    "saveFailed": "सहेजा नहीं जा सका। फिर कोशिश करें।",
+    "throwDraftTitle": "यह ड्राफ़्ट फेंक दें?",
+    "throwRecordTitle": "यह रिकॉर्ड फेंक दें?",
+    "throwDraftBody": "यह ड्राफ़्ट और उसके वॉइस मैसेज हमेशा के लिए हट जाएँगे।",
+    "throwSentBody": "आपका पार्टनर यह रिकॉर्ड तुरंत खो देगा। इसे वापस नहीं लिया जा सकता।",
+    "throwAway": "फेंक दें",
+    "throwDraft": "यह ड्राफ़्ट फेंक दें",
+    "throwRecord": "यह रिकॉर्ड फेंक दें",
+    "surpriseHeading": "छिपा सरप्राइज़",
+    "surpriseCaption": "आखिरी ट्रैक ख़त्म होने पर सामने आएगा।",
+    "hiddenMessage": "छिपा संदेश",
+    "hiddenMessagePlaceholder": "अपने तकिए के नीचे देखें।",
+    "saveSurprise": "सरप्राइज़ सहेजें",
+    "playFirst": "पहले सुनें",
+    "sendTo": "{{partner}} को भेजें",
+    "sentCaption": "आपके पार्टनर के पास यह रिकॉर्ड है — नए वॉइस मैसेज तुरंत जुड़ जाते हैं।",
+    "needTrackCaption": "यह रिकॉर्ड भेजने के लिए वॉइस मैसेज रिकॉर्ड करें।",
+    "readyCaption": "भेजने के बाद, आप कभी भी वॉइस मैसेज जोड़ सकते हैं।",
+    "linkFirstCaption": "आपके पार्टनर के आपके घर से जुड़ने पर भेजना शुरू हो जाएगा।",
+    "listeningTogether": "आपका पार्टनर आपके साथ सुन रहा है।",
+    "listenTogetherOn": "Listen Together चालू है। आपके पार्टनर के इस रिकॉर्ड को खोलते ही वे जुड़ जाएँगे।",
+    "playingLocal": "इस फ़ोन पर चल रहा है। आपके ऑनलाइन लौटने पर Listen Together फिर शुरू हो जाएगा।",
+    "sideEmpty": "पक्ष {{side}} खाली है।",
+    "playingCaption": "{{title}} · {{position}} / {{duration}}",
+    "pausedCaption": "रुका हुआ · {{title}} · {{position}}",
+    "dragHint": "आर्म को रिकॉर्ड पर खींचें",
+    "endOfSideTitle": "यह पक्ष {{side}} था।",
+    "endOfSideBody": "पक्ष {{side}} में और भी है।",
+    "flipToSide": "पक्ष {{side}} पर पलटें",
+    "draftPreview": "ड्राफ़्ट पूर्वावलोकन",
+    "recorderHeading": "वॉइस मैसेज रिकॉर्ड करें",
+    "bothSidesFull": "दोनों पक्ष भरे हैं। दूसरा रिकॉर्ड करने के लिए ट्रैक हटाएँ।",
+    "startRecording": "रिकॉर्डिंग शुरू करें",
+    "stopRecording": "रिकॉर्डिंग रोकें",
+    "recordingOf": "रिकॉर्डिंग: {{elapsed}} / {{max}}",
+    "recorded": "रिकॉर्ड किया {{duration}}",
+    "tapToRecord": "रिकॉर्डिंग शुरू करने के लिए टैप करें",
+    "stopPreview": "पूर्वावलोकन रोकें",
+    "listenBack": "वापस सुनें",
+    "trackName": "ट्रैक का नाम",
+    "trackNamePlaceholder": "वॉइस मैसेज",
+    "defaultTrackTitle": "वॉइस मैसेज",
+    "pressOntoSide": "पक्ष {{side}} पर रखें",
+    "tooShort": "थोड़ा और रुकें। मैसेज के लिए कम से कम एक सेकंड चाहिए।",
+    "micBusy": "माइक्रोफ़ोन व्यस्त है। फिर कोशिश करें।",
+    "tonearm": "टोनार्म",
+    "tucked": "स्लीव में रखा गया",
+    "tuckedBy": "{{name}} द्वारा स्लीव में रखा गया",
+    "partnerDid": "आपके पार्टनर ने {{action}}।",
+    "partnerAction": {
+      "play": "सुई गिराई",
+      "pause": "रिकॉर्ड रोका",
+      "resume": "रिकॉर्ड फिर शुरू किया",
+      "seek": "सुई हिलाई",
+      "track": "ट्रैक बदला",
+      "side": "रिकॉर्ड पलटा",
+      "stop": "सुई उठाई"
+    },
+    "tonearmLiftHint": "सुई उठाने के लिए दो बार टैप करें",
+    "tonearmDropHint": "सुई गिराने के लिए दो बार टैप करें"
+  },
+  "play": {
+    "kicker": "साथ मिलकर करने वाली चीज़ें",
+    "segments": {
+      "fun": "मज़ा",
+      "dates": "डेट आइडियाज़",
+      "trip": "यात्रा",
+      "sync": "सिंक",
+      "gifts": "उपहार"
+    },
+    "tiles": {
+      "decide": {
+        "title": "तय करें",
+        "caption": "पहिये पर नाम"
+      },
+      "badges": {
+        "title": "बैज और डिनर",
+        "caption": "रेड-हैंडेड और मोमबत्ती"
+      },
+      "walkie": {
+        "title": "वॉकी-टॉकी",
+        "caption": "बोलने के लिए दबाए रखें"
+      },
+      "suitcase": {
+        "title": "सूटकेस और देखभाल",
+        "caption": "पालतू को वापस लाएँ"
+      },
+      "splitSnap": {
+        "title": "स्प्लिट-स्नैप",
+        "caption": "दो-मिनट विंडो और फ़ॉइल"
+      },
+      "telepathy": {
+        "title": "टेलीपैथी",
+        "caption": "दस-सेकंड मैच"
+      },
+      "radar": {
+        "title": "रडार",
+        "caption": "दूरी और आधा दिल"
+      },
+      "dateJar": {
+        "title": "डेट जार",
+        "caption": "फ़िल्में, खाना और यात्राएँ"
+      },
+      "trivia": {
+        "title": "ट्रिविया",
+        "caption": "साप्ताहिक कपल क्विज़"
+      },
+      "timeCapsules": {
+        "title": "टाइम कैप्सूल",
+        "caption": "बाद के लिए पत्र"
+      },
+      "specialMoment": {
+        "title": "ख़ास पल",
+        "caption": "साझा किया दिन सहेजें"
+      },
+      "companion": {
+        "title": "साथी",
+        "caption": "पालतू का हाल देखें"
+      },
+      "flight": {
+        "title": "फ़्लाइट",
+        "caption": "फ़्लाइट कोड ट्रैक करें"
+      },
+      "freeTime": {
+        "title": "ख़ाली समय",
+        "caption": "टाइम ज़ोन में मेल"
+      },
+      "watchParty": {
+        "title": "वॉच पार्टी",
+        "caption": "चलाने के लिए उलटी गिनती"
+      },
+      "qa": {
+        "title": "प्रश्न-उत्तर",
+        "caption": "दोनों के लिए आज का सवाल"
+      },
+      "coDraw": {
+        "title": "साथ बनाएँ",
+        "caption": "एक कैनवस पर बनाएँ"
+      },
+      "ambient": {
+        "title": "एम्बिएंट",
+        "caption": "बैटरी, क़दम, नींद"
+      },
+      "haptics": {
+        "title": "हैप्टिक्स",
+        "caption": "धड़कन भेजें"
+      },
+      "onThisDay": {
+        "title": "इस दिन",
+        "caption": "पुरानी याद पिन करें"
+      },
+      "moodWeather": {
+        "title": "मूड मौसम",
+        "caption": "विजेट के लिए वॉलपेपर"
+      },
+      "memoryMap": {
+        "title": "यादों का नक्शा",
+        "caption": "आपकी यात्राओं के पिन"
+      },
+      "wrapped": {
+        "title": "रैप्ड",
+        "caption": "साल और महीने का सार"
+      },
+      "keepsakeBook": {
+        "title": "कीपसेक बुक",
+        "caption": "छपी किताब आरक्षित करें"
+      },
+      "wishlists": {
+        "title": "विश-लिस्ट",
+        "caption": "संकेत और स्पॉइलर ढाल"
+      }
+    }
+  },
+  "features": {
+    "nowPlayingTitle": "आपका मिक्सटेप"
+  },
+  "viral": {
+    "badges": {
+      "scrolling": "45 मिनट से रील्स स्क्रॉल कर रहे हैं 👀",
+      "coding": "VS Code पर काम कर रहे हैं 💻",
+      "late_night": "फिर से रात 2 बजे के बाद तक जाग रहे हैं 🚨"
+    },
+    "weatherLook": {
+      "sunny_glow": "धूप की चमक",
+      "cozy_rain": "आरामदायक बारिश",
+      "late_neon": "देर रात नियॉन",
+      "date_sparks": "डेट चिंगारियाँ"
+    }
+  },
+  "dateJar": {
+    "filters": {
+      "all": "सभी",
+      "movie": "फ़िल्में",
+      "restaurant": "रेस्टोरेंट",
+      "trip": "यात्राएँ"
+    },
+    "addIdea": "आइडिया जोड़ें",
+    "newIdea": "नया डेट आइडिया",
+    "itemMeta": "{{category}} · {{by}}"
+  },
+  "roulette": {
+    "frameTitle": "निर्णय पहिया",
+    "intro": "आप अपने आइडिया पढ़ सकते हैं। स्पिन आने तक आपके पार्टनर के आइडिया छिपे रहते हैं। स्पिन और रीसेट, दूसरे व्यक्ति के स्वीकार करने की प्रतीक्षा करते हैं।",
+    "addOneMore": "एक और आइडिया जोड़ें",
+    "needsTwo": "स्पिन माँगने से पहले पहिये को दो आइडिया चाहिए।",
+    "waitingFor": "{{partner}} की प्रतीक्षा",
+    "accepts": "{{partner}} स्वीकार करते हैं",
+    "reset": "रीसेट",
+    "askToSpin": "स्पिन माँगें",
+    "spinning": "घूम रहा है…",
+    "askToReset": "रीसेट माँगें",
+    "spin": "स्पिन करें",
+    "acceptedOn": "{{partner}} ने स्वीकार किया। {{action}} चालू है।",
+    "askedLine": "{{askedBy}} ने {{action}} माँगा। {{partner}} को स्वीकार करना होगा।",
+    "actionReset": "रीसेट",
+    "actionSpin": "स्पिन",
+    "winnerCaption": "{{label}} ने यह लिखा। आप दोनों इसे पढ़ सकते हैं।",
+    "hiddenFromYou": "आपसे छिपा हुआ",
+    "onlyYouCaption": "{{name}} · यह केवल आप देख सकते हैं",
+    "bothSeeCaption": "{{name}} · आप दोनों देख सकते हैं",
+    "addIdea": "आइडिया जोड़ें",
+    "newIdeaModal": "नया आइडिया",
+    "ideaField": "आइडिया",
+    "ideaHelper": "यह आप पढ़ सकते हैं। स्पिन आने तक आपके पार्टनर नहीं पढ़ सकते।"
+  },
+  "trivia": {
+    "scoreTitle": "{{score}}% तालमेल",
+    "progress": "सप्ताह {{week}} · {{current}} / {{total}}",
+    "matchText": "मेल! आप {{partner}} को जानते हैं।",
+    "partnerAnswerText": "{{partner}} का जवाब था {{answer}}।",
+    "hiddenAnswer": "छिपा हुआ",
+    "thisWeek": "यह सप्ताह",
+    "finishedText": "आपने {{partner}} की आदतों और यादों का {{score}}% मिलान किया।",
+    "playAgain": "फिर से खेलें"
+  },
+  "capsule": {
+    "media": {
+      "letter": "पत्र",
+      "photo": "फ़ोटो",
+      "video": "वीडियो"
+    },
+    "unlocked": "खुला हुआ",
+    "unlocksIn": "{{days}} दिनों में खुलेगा • {{date}}",
+    "createTitle": "टाइम कैप्सूल बनाएँ",
+    "unlockOccasion": "खुलने का अवसर",
+    "occasions": {
+      "anniversary": "सालगिरह",
+      "birthday": "जन्मदिन",
+      "newYear": "नया साल",
+      "nextVisit": "अगली मुलाक़ात"
+    },
+    "mediaHeading": "मीडिया",
+    "sealIt": "सील करें",
+    "defaultPreview": "बाद के लिए नोट।",
+    "revealFallback": "कैप्सूल"
+  },
+  "specialMoment": {
+    "kicker": "सँभालकर रखने लायक दिन",
+    "occasions": {
+      "anniversary": "सालगिरह",
+      "trip": "यात्रा",
+      "first": "पहली बार",
+      "laugh": "हंसी",
+      "rain": "बारिश",
+      "home": "घर",
+      "birthday": "जन्मदिन",
+      "night": "रात",
+      "us": "हम"
+    },
+    "staysInVault": "यह आपके और {{partner}} के लिए वॉल्ट में रहेगा।",
+    "savedToast": "आपके और {{partner}} के लिए सहेजा गया",
+    "nameField": "नाम",
+    "nameHelper": "चुना हुआ चिह्न उपयोग करने के लिए इसे खाली छोड़ें।",
+    "whatHappened": "क्या हुआ",
+    "notePlaceholder": "कुछ पंक्तियाँ जिन्हें आप फिर पढ़ना चाहें",
+    "whenField": "कब",
+    "saveMoment": "यह पल सहेजें",
+    "alreadyKept": "पहले से सहेजा गया"
+  },
+  "wishlist": {
+    "shieldLabel": "स्पॉइलर शील्ड",
+    "shieldCaption": "शील्ड {{partner}} के आपके लिए छोड़े संकेत छिपाता है, ताकि जन्मदिन का तोहफ़ा सरप्राइज़ रहे।",
+    "ideasToGift": "तोहफ़े के आइडिया",
+    "myHints": "मेरे संकेत",
+    "hiddenSurprise": "छिपा सरप्राइज़",
+    "claimedSecret": "लिया गया (गुप्त)",
+    "addHint": "संकेत जोड़ें",
+    "linkHintField": "लिंक या स्टोर संकेत",
+    "sizeField": "आकार या वैरिएंट",
+    "sizePlaceholder": "आकार M",
+    "occasions": {
+      "birthday": "जन्मदिन",
+      "anniversary": "सालगिरह",
+      "justBecause": "बस ऐसे ही"
+    },
+    "noNote": "कोई नोट नहीं"
+  },
+  "vault": {
+    "kicker": "आप दोनों के लिए सहेजा गया",
+    "togetherDays": "❤️ {{days}} दिन",
+    "nextTogether": "अगली मुलाक़ात",
+    "editDate": "तारीख़ बदलें",
+    "addMilestone": "+ माइलस्टोन जोड़ें",
+    "saveMomentButton": "ख़ास पल सहेजें",
+    "memoriesTitle": "यादें",
+    "filters": {
+      "all": "सभी",
+      "doodle": "डूडल",
+      "snap": "तस्वीरें",
+      "qa": "प्रश्न-उत्तर",
+      "moment": "पल"
+    },
+    "nothingHere": "इस फ़िल्टर में कुछ नहीं",
+    "emptyMoment": "ख़ास पल सहेजें और वह यहाँ रहेगा।",
+    "emptyDefault": "Today से डूडल, तस्वीर या जवाब भेजें।",
+    "editMeetupTitle": "मुलाक़ात बदलें",
+    "dateField": "तारीख़",
+    "addMilestoneTitle": "माइलस्टोन जोड़ें",
+    "nameField": "नाम",
+    "milestonePlaceholder": "पहली मुलाक़ात",
+    "addButton": "जोड़ें",
+    "todayLine": "आज · {{when}}",
+    "countDays": "दिन",
+    "countHours": "घंटे",
+    "countMinutes": "मिनट",
+    "moodKind": "मूड",
+    "reactionA11y": "प्रतिक्रिया {{emoji}}"
+  },
+  "memoryMap": {
+    "filters": {
+      "all": "सभी",
+      "meetup": "मुलाक़ातें",
+      "snap": "तस्वीरें"
+    },
+    "allCities": "सभी शहर",
+    "kindMeetup": "मुलाक़ात",
+    "kindSnap": "तस्वीर",
+    "noPins": "इस फ़िल्टर में कोई पिन नहीं है।"
+  },
+  "keepsake": {
+    "formats": {
+      "hardcover": "हार्डकवर 8x8",
+      "softcover": "सॉफ़्टकवर मिनी"
+    },
+    "coverMeta": "{{count}} यादें · {{pages}} पृष्ठ",
+    "formatHeading": "प्रारूप",
+    "countsHeading": "चुनी यादों से पृष्ठ",
+    "countsExplanation": "हार्डकवर प्रति याद दो पृष्ठ उपयोग करता है। मिनी एक। लगभग {{pages}} पृष्ठ।",
+    "shipsTo": "भेजा जाएगा",
+    "reservedLine": "{{name}} के लिए आरक्षित · {{city}}",
+    "reserveButton": "ऑर्डर पूर्वावलोकन और आरक्षित करें"
+  },
+  "ambient": {
+    "batteryStepsTitle": "{{partner}} की बैटरी और क़दम",
+    "lowBattery": "{{level}}% कम बैटरी",
+    "chargingA11y": "चार्ज हो रहा है",
+    "chargingChip": "⚡ चार्ज हो रहा है",
+    "stepsLine": "{{current}} / {{goal}} क़दम",
+    "lastSynced": "अभी सिंक हुआ",
+    "sharingPaused": "इस फ़ोन पर साझा करना रुका है",
+    "shareSwitch": "मेरी बैटरी और क़दम साझा करें",
+    "simulateCharging": "चार्जिंग का अनुकरण करें",
+    "simulateUnplugged": "अनप्लग का अनुकरण करें",
+    "sleepTitle": "नींद और जागना",
+    "sleepSleeping": "सो रहे हैं 🌙",
+    "sleepAwakeUp": "जाग गए ☀️",
+    "sleepAwake": "जाग रहे हैं",
+    "goingToSleep": "सोने जा रहे हैं",
+    "goodMorning": "शुभ प्रभात",
+    "autoDetectSwitch": "फ़ोन गतिविधि से ऑटो पहचानें",
+    "autoDetectOn": "यह पूर्वावलोकन बाद में फ़ोन के शांत घंटों को पढ़ेगा। अभी गतिविधि नहीं पढ़ता।",
+    "autoDetectOff": "सोने और जागने का समय केवल ऊपर के बटन दबाने पर बदलता है।",
+    "lastSleepWake": "आखिरी नींद {{sleep}} · आखिरी जागना {{wake}}",
+    "batteryPercent": "{{level}}%"
+  },
+  "questions": {
+    "headline": "प्रश्न {{number}}",
+    "streakPill": "🔥 {{days}} दिन",
+    "forBoth": "आप दोनों के लिए",
+    "yourAnswerTitle": "आपका जवाब",
+    "unlockCaption": "भेजने से {{partner}} का लिखा खुल जाएगा।",
+    "answerFieldLabel": "{{name}} क्या कहना चाहते हैं",
+    "answerPlaceholder": "छोटी सी बात लिखें जो आपने देखी",
+    "submitButton": "जमा करें और खोलें",
+    "unlockedButton": "जवाब खुल गया",
+    "lockedTitle": "{{partner}} ने पहले ही जवाब दिया",
+    "lockedBody": "उनका जवाब पढ़ने के लिए अपना जमा करें।",
+    "memoryTitle": "दैनिक प्रश्न #{{number}}"
+  },
+  "mixtapeScreen": {
+    "emptySoon": "आपका मिक्सटेप रास्ते में है। जल्द वापस आएँ।"
+  },
+  "capsuleMail": {
+    "closedFor": "{{partner}} के लिए {{date}} तक बंद",
+    "unlocksIn": "{{days}} दिनों में खुलेगा · {{date}}",
+    "dragSealClosed": "सील ऊपर खींचें · {{partner}} के लिए बंद",
+    "dragSealUp": "सील ऊपर खींचें",
+    "toPartner": "{{partner}} के लिए",
+    "dragA11y": "खोलने के लिए सील ऊपर खींचें",
+    "yoursSignoff": "आपका",
+    "albumLine": "एल्बम · {{date}}",
+    "playWord": "PLAY",
+    "tapeWord": "टेप",
+    "standby": "● तैयार",
+    "playingClock": "● {{clock}}",
+    "pressPlay": "टेप चलाने के लिए Play दबाएँ",
+    "playRecordingA11y": "रिकॉर्डिंग चलाएँ",
+    "pauseRecordingA11y": "रिकॉर्डिंग रोकें",
+    "playButton": "चलाएँ",
+    "pauseButton": "रोकें"
+  },
+  "watchParty": {
+    "showField": "शो या फ़िल्म",
+    "showPlaceholder": "क्राइम थ्रिलर एपिसोड",
+    "partnerReady": "{{partner}} चलाने के लिए तैयार हैं",
+    "markReady": "{{partner}} को तैयार चिह्नित करें",
+    "playHeadline": "PLAY!",
+    "readyHeadline": "तैयार",
+    "startButton": "शुरू करें 3... 2... 1... Play",
+    "replayButton": "फिर चलाएँ"
+  },
+  "wrapped": {
+    "cardTopMood": "शीर्ष मूड",
+    "cardTopMoodBody": "{{count}} चेक-इन ने यह लय बनाई।",
+    "cardSignatureDoodle": "हस्ताक्षर डूडल",
+    "cardSignatureBody": "{{count}} चित्र, ज़्यादातर इसी रंग में।",
+    "cardStreak": "सबसे लंबी श्रृंखला",
+    "cardStreakTitle": "{{days}} दिन",
+    "cardStreakBody": "शीर्ष साझा याद: {{title}}।",
+    "yearButton": "2026 रैप्ड",
+    "monthButton": "मासिक सार",
+    "counterLine": "{{total}} में से {{current}}",
+    "cardA11y": "{{kicker}}। अगले के लिए दायाँ पक्ष, पिछले के लिए बायाँ पक्ष टैप करें।",
+    "previousButton": "पिछला",
+    "nextButton": "अगला",
+    "shareButton": "सार साझा करें",
+    "shareSummary": "{{period}}: {{mood}} ({{moodCount}}), {{color}} डूडल ({{doodleCount}}), {{streak}}-दिन श्रृंखला, {{highlight}}।"
+  },
+  "coDraw": {
+    "drawTogetherToast": "सहेजने से पहले साथ बनाएँ।",
+    "savedToast": "सह-डूडल वॉल्ट में सहेजा गया",
+    "memoryTitle": "{{partner}} के साथ सह-डूडल",
+    "drawingWithYou": "{{partner}} आपके साथ बना रहे हैं",
+    "inviteToDraw": "{{partner}} को बनाने के लिए आमंत्रित करें",
+    "saveButton": "सह-डूडल वॉल्ट और विजेट में सहेजें"
+  },
+  "widgetStack": {
+    "headline": "विजेट स्टैक",
+    "lockScreenSlot": "लॉक स्क्रीन",
+    "homeWidgetA": "होम विजेट A",
+    "homeWidgetB": "होम विजेट B",
+    "lockScreenLabel": "लॉक स्क्रीन",
+    "homeScreenLabel": "होम स्क्रीन",
+    "options": {
+      "Countdown": "उलटी गिनती",
+      "Mood": "मूड",
+      "Doodle": "डूडल",
+      "Photo Frame": "फ़ोटो फ़्रेम",
+      "Pet & Streak": "पालतू और श्रृंखला",
+      "Now Playing": "अभी चल रहा है",
+      "Flight Tracker": "फ़्लाइट ट्रैकर"
+    },
+    "copyMood": "याद आ रहे हो",
+    "copyDoodle": "साझा डूडल",
+    "copyPhotoFrame": "ताज़ा तस्वीर",
+    "petStreakDetail": "{{name}} · {{days}}दि"
+  },
+  "widgetThemes": {
+    "headline": "विजेट थीम",
+    "intro": "फ़्रेम और फ़ॉन्ट Today पर होम विजेट पूर्वावलोकन बदलते हैं।",
+    "fontHeading": "फ़ॉन्ट",
+    "frames": {
+      "classic": "क्लासिक",
+      "monsoon": "मानसून",
+      "winter": "सर्दी",
+      "valentines": "वैलेंटाइन",
+      "diwali": "दिवाली",
+      "polaroid": "पोलरॉइड"
+    },
+    "badges": {
+      "classic": "क्लासिक",
+      "monsoon": "मानसून",
+      "winter": "सर्दी",
+      "valentines": "वैलेंटाइन",
+      "diwali": "दिवाली",
+      "polaroid": "पोलरॉइड"
+    },
+    "fonts": {
+      "sans": "क्लीन सैन्स",
+      "handwritten": "हस्तलिखित",
+      "editorial": "एडिटोरियल"
+    }
+  },
+  "drawTools": {
+    "colorA11y": "रंग {{color}}",
+    "brushA11y": "ब्रश आकार {{size}}",
+    "undo": "पूर्ववत करें",
+    "clear": "साफ़ करें"
+  },
+  "voiceSticker": {
+    "heading": "वॉइस स्टिकर",
+    "readyText": "जोड़ने के लिए तैयार। क्लिप 5 से 10 सेकंड के बीच रहते हैं।",
+    "recordHint": "5 से 10 सेकंड रिकॉर्ड करें, फिर इस डूडल या तस्वीर से जोड़ें।",
+    "stopButton": "रोकें",
+    "recordButton": "रिकॉर्ड करें",
+    "reRecordButton": "फिर रिकॉर्ड करें",
+    "attachButton": "जोड़ें"
+  },
+  "snapFinder": {
+    "savedSnap": "सहेजी तस्वीर",
+    "previousA11y": "पिछली नकली तस्वीर",
+    "nextA11y": "अगली नकली तस्वीर",
+    "captureA11y": "तस्वीर लें"
+  },
+  "reaction": {
+    "reactA11y": "{{emoji}} के साथ प्रतिक्रिया दें"
+  },
+  "spotifyVinyl": {
+    "sideUs": "हम",
+    "sideLater": "बाद में",
+    "searchCloseA11y": "खोज बंद करें",
+    "searchPlaceholder": "गाने खोजें",
+    "typeAtLeast": "कम से कम 3 अक्षर लिखें।",
+    "searching": "खोजा जा रहा है…",
+    "noTrack": "उस नाम का कोई Spotify ट्रैक नहीं है।",
+    "nameLabel": "नाम",
+    "durationLabel": "अवधि",
+    "addButton": "जोड़ें",
+    "intro": "Spotify खोजें, इस पक्ष में गाना जोड़ें, फिर आर्म को रिकॉर्ड पर खींचें। Spotify वह ट्रैक चलाएगा।",
+    "connectedLine": "Spotify · {{name}}",
+    "connectedWord": "जुड़ा हुआ",
+    "connectButton": "Spotify जोड़ें",
+    "tonearmHintDrag": "शुरू करने के लिए रिकॉर्ड पर खींचें",
+    "tonearmHintPick": "पहले गाना चुनें",
+    "askingPlay": "Spotify से चलाने को कहा जा रहा है…",
+    "dragArmVinyl": "आर्म को विनाइल पर खींचें",
+    "sideCaption": "पक्ष {{side}} · {{title}}",
+    "emptySide": "पक्ष {{side}} खाली है। खोज परिणामों से गाना जोड़ें।",
+    "addedBy": "{{name}} ने यह जोड़ा",
+    "searchButton": "Spotify खोजें",
+    "sideFullNotice": "इस पक्ष में पहले से चार गाने हैं।",
+    "addedNotice": "{{title}} आपकी Spotify लाइब्रेरी और पक्ष {{side}} में है।"
+  },
+  "pet": {
+    "stageLevel": "चरण {{level}}: {{name}}",
+    "stages": {
+      "sprout": "अंकुर",
+      "leaf": "पत्ता",
+      "bloom": "फूल",
+      "grove": "कुंज"
+    },
+    "species": {
+      "fox": "बोनसाई लोमड़ी",
+      "cat": "अंकुर बिल्ली"
+    },
+    "streakPill": "🔥 {{days}}दि",
+    "healthThriving": "खिल रहा है",
+    "healthHappy": "खुश है",
+    "healthWilting": "मुरझा रहा है",
+    "youChecked": "आप ✓",
+    "youWaiting": "आप · प्रतीक्षा",
+    "partnerChecked": "{{partner}} ✓",
+    "waitingOn": "{{partner}} की प्रतीक्षा",
+    "checkedInButton": "आज चेक-इन हुआ",
+    "checkInButton": "दैनिक चेक-इन दर्ज करें",
+    "partnerCheckedButton": "{{partner}} ने पहले ही चेक-इन किया",
+    "simulateCheckInButton": "{{partner}} के चेक-इन का अनुकरण करें",
+    "reviveButton": "पुनर्जीवित करें",
+    "wiltButton": "मुरझाना परखें"
+  },
+  "flight": {
+    "heading": "फ़्लाइट ट्रैकर",
+    "numberField": "फ़्लाइट नंबर",
+    "trackButton": "फ़्लाइट ट्रैक करें",
+    "presets": {
+      "scheduled": "निर्धारित",
+      "inAir": "हवा में 68%",
+      "landed": "उतरी"
+    }
+  },
+  "throwback": {
+    "kindDoodle": "डूडल",
+    "kindSnap": "तस्वीर",
+    "metaLine": "{{bucket}} · {{date}}",
+    "pinButton": "होम विजेट पर पिन करें",
+    "pinnedButton": "विजेट पर पिन किया",
+    "buckets": {
+      "oneMonth": "1 महीना पहले",
+      "sixMonths": "6 महीने पहले",
+      "oneYear": "1 साल पहले"
+    }
+  },
+  "timezoneCard": {
+    "heading": "ख़ाली समय मेल",
+    "apartLine": "{{tz}} · {{hours}} घंटे का अंतर",
+    "bestOverlap": "सबसे अच्छा कॉल मेल: आपके समय से {{start}} – {{end}}",
+    "noOverlap": "अभी कोई मेल ख़ाली समय नहीं",
+    "hint": "अपना ख़ाली समय बदलने के लिए घंटा टैप करें। कोरल का मतलब है आप दोनों ख़ाली हैं।"
+  },
+  "voicePill": {
+    "playA11y": "वॉइस स्टिकर {{duration}} चलाएँ"
+  },
+  "walkie": {
+    "holdToSpeakA11y": "बोलने के लिए दबाए रखें",
+    "transmitting": "प्रसारित हो रहा है",
+    "holdToSpeak": "बोलने के लिए दबाए रखें",
+    "lastClip": "आखिरी क्लिप {{seconds}}से",
+    "silentBanner": "साइलेंट लाइव एक्टिविटी · रेडियो प्रतीक्षा",
+    "incomingWave": "आने वाली रेडियो तरंग",
+    "stopIncoming": "आने वाली रोकें",
+    "previewIncoming": "आने वाली का पूर्वावलोकन",
+    "ringerOn": "रिंगर चालू",
+    "silentBannerButton": "साइलेंट बैनर"
+  },
+  "suitcase": {
+    "title": "सूटकेस लॉक-आउट और देखभाल पैकेज",
+    "ignoredLine": "अनदेखे चेक-इन: {{count}}",
+    "packedSwitch": "सूटकेस पैक है",
+    "sendDoodleButton": "वापस लाने के लिए डूडल भेजें",
+    "roughDaySwitch": "कठिन दिन है",
+    "sweetNoteField": "मीठा नोट",
+    "slideLine": "{{kind}} {{total}} में से {{current}}",
+    "slideVoice": "वॉइस",
+    "slidePhoto": "फ़ोटो",
+    "slideTitles": {
+      "voice1": "आप सुरक्षित हैं",
+      "voice2": "मेरे साथ साँस लें",
+      "voice3": "मैं यहाँ हूँ",
+      "photo1": "रविवार खिड़की",
+      "photo2": "चाय कप",
+      "photo3": "हमारी बेंच"
+    },
+    "countsLine": "{{voice}} वॉइस नोट · {{photos}} आराम फ़ोटो",
+    "previousButton": "पिछला",
+    "nextButton": "अगला"
+  },
+  "moodWeatherCard": {
+    "widgetLine": "यह रंग होम विजेट पर दिखाई देगा।",
+    "syncOn": "मूड सिंक चालू",
+    "syncOff": "वॉलपेपर मूड से सिंक करें"
+  },
+  "radarCard": {
+    "title": "रडार और आधा दिल",
+    "distanceLine": "{{meters}} मी · 5 किमी के भीतर",
+    "stageBehind": "पीछे देखें!",
+    "motifs": {
+      "locket": "लॉकेट",
+      "cassette": "कैसेट",
+      "map": "नक्शा"
+    },
+    "pullApart": "आधे अलग करें",
+    "touchPhones": "फ़ोन एक साथ छुएँ"
+  },
+  "redHanded": {
+    "title": "रेड-हैंडेड पकड़े गए और डिनर टेबल",
+    "shareSwitch": "गतिविधि बैज साझा करें",
+    "privateLine": "ऑप्ट-इन तक बैज निजी रहते हैं।",
+    "eatingSwitch": "अभी खा रहे हैं",
+    "candleLitButton": "पार्टनर की मोमबत्ती जली है",
+    "lightCandleButton": "पार्टनर की मोमबत्ती जलाएँ",
+    "tableLit": "🕯️ टेबल जली है",
+    "tableDark": "टेबल अँधेरी है",
+    "partnerEatingSuffix": " · पार्टनर खा रहे हैं"
+  },
+  "splitSnap": {
+    "title": "स्प्लिट-स्नैप और स्क्रैच-ऑफ़",
+    "windowLine": "चैलेंज विंडो {{time}}",
+    "windowClosed": "विंडो बंद। 2-मिनट BeReal जैसी तस्वीर शुरू करें।",
+    "startButton": "2-मिनट विंडो शुरू करें",
+    "frontA11y": "सामने का कैमरा कैप्चर करें",
+    "rearA11y": "पीछे का कैमरा कैप्चर करें",
+    "partnerSnapped": "पार्टनर ने तस्वीर ली",
+    "markPartnerSnapped": "पार्टनर ने तस्वीर ली चिह्नित करें",
+    "foils": {
+      "gold": "सोना",
+      "silver": "चाँदी",
+      "rose": "गुलाब"
+    },
+    "scratchA11y": "फ़ॉइल खरोंचें",
+    "keepScratching": "खरोंचते रहें",
+    "resetButton": "फ़ॉइल रीसेट करें"
+  },
+  "telepathy": {
+    "title": "टेलीपैथी और स्टिकर निर्माता",
+    "answerField": "आपका जवाब",
+    "answerPlaceholder": "आम",
+    "startButton": "10-सेकंड सिंक शुरू करें",
+    "revealWord": "प्रकट",
+    "youLine": "आप: {{entry}}",
+    "partnerLine": "पार्टनर: {{entry}}",
+    "matchBadge": "मेल बैज खुला",
+    "notMatch": "मेल नहीं",
+    "hiddenLine": "टाइमर ख़त्म होने तक पार्टनर का जवाब छिपा रहता है।",
+    "cutoutButton": "मज़ेदार सेल्फ़ी काटें"
+  },
+  "widgets": {
+    "drawingCanvasA11y": "ड्राइंग कैनवस",
+    "widgetPreviewA11y": "होम स्क्रीन विजेट पूर्वावलोकन",
+    "playPreview": "पूर्वावलोकन चलाएँ",
+    "pausePreview": "पूर्वावलोकन रोकें",
+    "addedCheck": "जोड़ा गया ✓",
+    "addToPlaylist": "साझा प्लेलिस्ट में जोड़ें",
+    "playlistCount": "आपकी साझा प्लेलिस्ट में {{count}} गाने",
+    "preview30s": "{{position}} / {{duration}} · 30से पूर्वावलोकन",
+    "vinylPlayingA11y": "विनाइल चल रहा है {{title}}",
+    "vinylPausedA11y": "विनाइल रुका है, {{title}}",
+    "defaultMixtapeTitle": "मिक्सटेप",
+    "yourPhotoA11y": "आपकी फ़ोटो। बदलने के लिए टैप करें",
+    "namePhotoA11y": "{{name}} की फ़ोटो",
+    "drawingCanvasHint": "खींचने के लिए खींचें"
+  },
+  "home": {
+    "unlinkedToast": "आपका साझा घर अनलिंक कर दिया गया।"
+  },
+  "formatting": {
+    "today": "आज",
+    "yesterday": "कल",
+    "justNow": "अभी अभी"
+  },
+  "relative": {
+    "second_one": "{{count}} सेकंड पहले",
+    "second_other": "{{count}} सेकंड पहले",
+    "minute_one": "{{count}} मिनट पहले",
+    "minute_other": "{{count}} मिनट पहले",
+    "hour_one": "{{count}} घंटा पहले",
+    "hour_other": "{{count}} घंटे पहले",
+    "day_one": "{{count}} दिन पहले",
+    "day_other": "{{count}} दिन पहले",
+    "month_one": "{{count}} महीना पहले",
+    "month_other": "{{count}} महीने पहले",
+    "year_one": "{{count}} साल पहले",
+    "year_other": "{{count}} साल पहले"
+  }
+}

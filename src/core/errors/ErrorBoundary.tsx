@@ -1,6 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 
 import { AppErrorState } from '../../design-system/components';
+import i18n from '../../localization/i18n';
 import { recordError } from '../firebase/crashlytics';
 import { logger } from '../logging/logger';
 
@@ -33,9 +34,9 @@ export class ErrorBoundary extends Component<
     if (this.state.hasError) {
       return (
         <AppErrorState
-          title="Something went wrong"
-          message="The screen could not be shown. Restart this view and try again."
-          actionLabel="Try again"
+          title={i18n.t('errors.boundaryTitle')}
+          message={i18n.t('errors.boundaryMessage')}
+          actionLabel={i18n.t('errors.boundaryAction')}
           onAction={() => this.setState({ hasError: false })}
         />
       );

@@ -696,11 +696,30 @@ const MOON_LABELS = [
   'Waning Crescent',
 ] as const;
 
+const MOON_KEYS = [
+  'newMoon',
+  'waxingCrescent',
+  'firstQuarter',
+  'waxingGibbous',
+  'fullMoon',
+  'waningGibbous',
+  'lastQuarter',
+  'waningCrescent',
+] as const;
+
+function moonPhaseIndex(phase: number): number {
+  const normalized = ((phase % 1) + 1) % 1;
+  return Math.floor(((normalized + 1 / 16) % 1) * 8);
+}
+
+/** Localization key suffix for a moon phase (weather.moon.<key>). */
+export function moonPhaseKey(phase: number): string {
+  return MOON_KEYS[moonPhaseIndex(phase)] ?? 'newMoon';
+}
+
 /** Mirrors the backend moon-phase naming so previews read the same as live data. */
 export function moonLabelForPhase(phase: number): string {
-  const normalized = ((phase % 1) + 1) % 1;
-  const index = Math.floor(((normalized + 1 / 16) % 1) * 8);
-  return MOON_LABELS[index] ?? 'New Moon';
+  return MOON_LABELS[moonPhaseIndex(phase)] ?? 'New Moon';
 }
 
 export function moonIlluminationForPhase(phase: number): number {

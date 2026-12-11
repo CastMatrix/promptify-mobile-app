@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 
+import i18n from '../../../localization/i18n';
 import { realtimeClient } from '../../../core/realtime/socketClient';
 import { useToast } from '../../../design-system/components/AppToast';
 import type { PartnerHome } from '../../vinyl/model/types';
@@ -28,7 +29,7 @@ export function useHomeUnlinkWatch(): void {
       const byUserId = (payload as { byUserId?: unknown } | null)?.byUserId;
       const youId = client.getQueryData<PartnerHome>(vinylKeys.home)?.youId;
       if (byUserId !== youId) {
-        toast.show('Your shared home was unlinked.');
+        toast.show(i18n.t('home.unlinkedToast'));
       }
     });
     return unsubscribe;

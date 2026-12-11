@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Image, useWindowDimensions } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -22,6 +23,7 @@ export function RevealCard({
   fromName: string | null;
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const reduced = useReducedMotion();
   const { width } = useWindowDimensions();
   const shown = useSharedValue(reduced ? 1 : 0);
@@ -48,12 +50,12 @@ export function RevealCard({
       <SoftCard>
         <AppText variant="caption" color={theme.colors.textSecondary}>
           {fromName
-            ? `Tucked in the sleeve by ${fromName}`
-            : 'Tucked in the sleeve'}
+            ? t('vinyl.tuckedBy', { name: fromName })
+            : t('vinyl.tucked')}
         </AppText>
         {reveal.photoUrl ? (
           <Image
-            accessibilityLabel="Hidden photo"
+            accessibilityLabel={t('vinyl.hiddenPhotoLabel')}
             source={{ uri: reveal.photoUrl }}
             style={{
               width: photoSize,

@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import { Pressable, Share, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import { formatNumber } from '../../../localization/formatting';
 
 import { AppButton, AppText } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
@@ -8,41 +11,58 @@ import { useCoupleStore } from '../store/useCoupleStore';
 
 export function WrappedRecapModal() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const wrapped = useCoupleStore(state => state.relationshipWrapped);
   const setWrappedPeriod = useCoupleStore(state => state.setWrappedPeriod);
   const [index, setIndex] = useState(0);
   const cards = [
     {
-      kicker: 'Top mood',
+      kicker: t('wrapped.cardTopMood'),
       title: wrapped.topMood,
-      body: `${wrapped.topMoodCount} check-ins carried this rhythm.`,
+      body: t('wrapped.cardTopMoodBody', {
+        count: formatNumber(wrapped.topMoodCount),
+      }),
       swatch: theme.colors.secondary,
     },
     {
-      kicker: 'Signature doodle',
+      kicker: t('wrapped.cardSignatureDoodle'),
       title: wrapped.topDoodleColor,
-      body: `${wrapped.totalDoodles} drawings, most of them in this color.`,
+      body: t('wrapped.cardSignatureBody', {
+        count: formatNumber(wrapped.totalDoodles),
+      }),
       swatch: wrapped.topDoodleHex,
     },
     {
-      kicker: 'Longest streak',
-      title: `${wrapped.longestStreakDays} days`,
-      body: `Top shared memory: ${wrapped.highlightMemoryTitle}.`,
+      kicker: t('wrapped.cardStreak'),
+      title: t('wrapped.cardStreakTitle', {
+        days: formatNumber(wrapped.longestStreakDays),
+      }),
+      body: t('wrapped.cardStreakBody', {
+        title: wrapped.highlightMemoryTitle,
+      }),
       swatch: theme.colors.lavender,
     },
   ];
   const card = cards[index] ?? cards[0];
-  const summary = `${wrapped.periodLabel}: ${wrapped.topMood} (${wrapped.topMoodCount}), ${wrapped.topDoodleColor} doodles (${wrapped.totalDoodles}), ${wrapped.longestStreakDays}-day streak, ${wrapped.highlightMemoryTitle}.`;
+  const summary = t('wrapped.shareSummary', {
+    period: wrapped.periodLabel,
+    mood: wrapped.topMood,
+    moodCount: formatNumber(wrapped.topMoodCount),
+    color: wrapped.topDoodleColor,
+    doodleCount: formatNumber(wrapped.totalDoodles),
+    streak: formatNumber(wrapped.longestStreakDays),
+    highlight: wrapped.highlightMemoryTitle,
+  });
 
   if (!card) {
     return null;
   }
 
   return (
-    <PlayFrame kicker="Gifts" title={wrapped.periodLabel}>
+    <PlayFrame kicker={t('play.segments.gifts')} title={wrapped.periodLabel}>
       <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
         <AppButton
-          label="2026 Wrapped"
+          label={t('wrapped.yearButton')}
           variant={
             wrapped.periodLabel === '2026 Wrapped' ? 'primary' : 'outline'
           }
@@ -53,7 +73,7 @@ export function WrappedRecapModal() {
           }}
         />
         <AppButton
-          label="Monthly Recap"
+          label={t('wrapped.monthButton')}
           variant={
             wrapped.periodLabel === 'December Recap' ? 'primary' : 'outline'
           }
@@ -80,7 +100,7 @@ export function WrappedRecapModal() {
       </View>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${card.kicker}. Tap the right side for next, left for previous.`}
+        accessibilityLabel={t('wrapped.cardA11y', { kicker: card.kicker })}
         onPress={event => {
           const next = event.nativeEvent.locationX > 140;
           setIndex(current => {
@@ -100,7 +120,10 @@ export function WrappedRecapModal() {
         }}
       >
         <AppText variant="label" color={theme.colors.onSecondary}>
-          {`${index + 1} of ${cards.length}`}
+          {t('wrapped.counterLine', {
+            current: formatNumber(index + 1),
+            total: formatNumber(cards.length),
+          })}
         </AppText>
         <AppText variant="label" color={theme.colors.onSecondary}>
           {card.kicker}
@@ -112,13 +135,13 @@ export function WrappedRecapModal() {
       </Pressable>
       <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
         <AppButton
-          label="Previous"
+          label={t('wrapped.previousButton')}
           variant="outline"
           disabled={index === 0}
           onPress={() => setIndex(current => Math.max(0, current - 1))}
         />
         <AppButton
-          label="Next"
+          label={t('wrapped.nextButton')}
           disabled={index === cards.length - 1}
           onPress={() =>
             setIndex(current => Math.min(cards.length - 1, current + 1))
@@ -126,7 +149,7 @@ export function WrappedRecapModal() {
         />
       </View>
       <AppButton
-        label="Share summary"
+        label={t('wrapped.shareButton')}
         variant="secondary"
         onPress={() => {
           void Share.share({ message: summary });

@@ -1,5 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { Animated, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import { formatNumber } from '../../../../localization/formatting';
 
 import { AppButton, AppText } from '../../../../design-system/components';
 import { useTheme } from '../../../../design-system/themes/ThemeContext';
@@ -18,6 +21,7 @@ const MOTIFS: HalfHeartPair['motif'][] = ['locket', 'cassette', 'map'];
 
 export function RadarHalfHeartCard() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const reducedMotion = useReducedMotion();
   const radar = useCoupleStore(state => state.proximityRadar);
   const heart = useCoupleStore(state => state.halfHeartPair);
@@ -57,9 +61,11 @@ export function RadarHalfHeartCard() {
     inputRange: [0, 1],
     outputRange: [16, 0],
   });
+  const stageDisplay = (stage: string) =>
+    stage === 'Look behind you!' ? t('radarCard.stageBehind') : stage;
 
   return (
-    <LabCard title="Radar & half-heart">
+    <LabCard title={t('radarCard.title')}>
       <View
         style={{
           height: 140,
@@ -93,10 +99,12 @@ export function RadarHalfHeartCard() {
             }}
           />
         ))}
-        <AppText variant="title">{radar.stageLabel}</AppText>
+        <AppText variant="title">{stageDisplay(radar.stageLabel)}</AppText>
       </View>
       <AppText color={theme.colors.textSecondary}>
-        {`${radar.distanceMeters} m · within 5 km`}
+        {t('radarCard.distanceLine', {
+          meters: formatNumber(radar.distanceMeters),
+        })}
       </AppText>
       <View
         style={{
@@ -108,7 +116,7 @@ export function RadarHalfHeartCard() {
         {STAGES.map(stage => (
           <AppButton
             key={stage}
-            label={stage}
+            label={stageDisplay(stage)}
             variant={radar.stageLabel === stage ? 'primary' : 'outline'}
             fullWidth={false}
             onPress={() => setRadarStage(stage)}
@@ -125,7 +133,7 @@ export function RadarHalfHeartCard() {
         {MOTIFS.map(motif => (
           <AppButton
             key={motif}
-            label={motif}
+            label={t(`radarCard.motifs.${motif}`, { defaultValue: motif })}
             variant={heart.motif === motif ? 'secondary' : 'outline'}
             fullWidth={false}
             onPress={() => setHalfMotif(motif)}
@@ -140,8 +148,8 @@ export function RadarHalfHeartCard() {
       <AppButton
         label={
           heart.phonesSnappedTogether
-            ? 'Pull halves apart'
-            : 'Touch Phones Together'
+            ? t('radarCard.pullApart')
+            : t('radarCard.touchPhones')
         }
         onPress={() => snapPhones(!heart.phonesSnappedTogether)}
       />

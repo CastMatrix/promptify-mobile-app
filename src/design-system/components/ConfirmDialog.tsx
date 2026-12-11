@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from 'react';
 import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { useTheme } from '../themes/ThemeContext';
 import { AppButton } from './AppButton';
@@ -36,6 +37,7 @@ const ConfirmContext = createContext<ConfirmContextValue | null>(null);
 
 export function ConfirmProvider({ children }: { children: ReactNode }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const [options, setOptions] = useState<ConfirmOptions | null>(null);
   const resolver = useRef<((value: boolean) => void) | null>(null);
 
@@ -78,14 +80,14 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
             >
               <View style={{ flex: 1 }}>
                 <AppButton
-                  label={options.cancelLabel ?? 'Cancel'}
+                  label={options.cancelLabel ?? t('common.cancel')}
                   variant="outline"
                   onPress={() => settle(false)}
                 />
               </View>
               <View style={{ flex: 1 }}>
                 <AppButton
-                  label={options.confirmLabel ?? 'Confirm'}
+                  label={options.confirmLabel ?? t('common.confirm')}
                   variant={options.destructive ? 'danger' : 'primary'}
                   onPress={() => settle(true)}
                 />

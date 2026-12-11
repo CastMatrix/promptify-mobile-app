@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 
 import { login } from '../../../core/auth/authManager';
 import { establishSession } from '../../../core/auth/sessionManager';
@@ -13,17 +14,22 @@ import {
   Screen,
 } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
-import { loginSchema, type LoginFormValues } from '../schemas/authSchemas';
+import {
+  createLoginSchema,
+  type LoginFormValues,
+} from '../schemas/authSchemas';
 
 export function LoginScreen({ onRegister }: { onRegister: () => void }) {
   const theme = useTheme();
+  const { t } = useTranslation();
+  const schema = useMemo(() => createLoginSchema(t), [t]);
   const [formError, setFormError] = useState<string | null>(null);
   const {
     control,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
-    resolver: zodResolver(loginSchema),
+    resolver: zodResolver(schema),
     defaultValues: { email: '', password: '' },
   });
 
@@ -44,15 +50,13 @@ export function LoginScreen({ onRegister }: { onRegister: () => void }) {
   return (
     <Screen>
       <AppText variant="display">Promptify</AppText>
-      <AppText color={theme.colors.textSecondary}>
-        Sign in to open your shared home.
-      </AppText>
+      <AppText color={theme.colors.textSecondary}>{t('auth.tagline')}</AppText>
       <Controller
         control={control}
         name="email"
         render={({ field: { onChange, onBlur, value } }) => (
           <AppInput
-            label="Email"
+            label={t('auth.email')}
             autoCapitalize="none"
             autoComplete="email"
             keyboardType="email-address"
@@ -68,7 +72,7 @@ export function LoginScreen({ onRegister }: { onRegister: () => void }) {
         name="password"
         render={({ field: { onChange, onBlur, value } }) => (
           <AppInput
-            label="Password"
+            label={t('auth.password')}
             secureTextEntry
             autoComplete="password"
             value={value}
@@ -84,12 +88,12 @@ export function LoginScreen({ onRegister }: { onRegister: () => void }) {
         </AppText>
       ) : null}
       <AppButton
-        label="Sign in"
+        label={t('auth.signIn')}
         loading={isSubmitting}
         onPress={() => void onSubmit()}
       />
       <AppButton
-        label="Create an account"
+        label={t('auth.createAnAccount')}
         variant="ghost"
         onPress={onRegister}
       />

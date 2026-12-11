@@ -1,4 +1,5 @@
 import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import {
   AppButton,
@@ -10,13 +11,11 @@ import { PlayFrame } from '../components/PlayFrame';
 import { SoftCard } from '../components/SoftCard';
 import { formatMemoryDate } from '../model/time';
 import { useCoupleStore } from '../store/useCoupleStore';
-
-function formatSteps(value: number): string {
-  return value.toLocaleString();
-}
+import { formatNumber } from '../../../localization/formatting';
 
 export function AmbientSyncScreen() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const partner = useCoupleStore(state => state.partner);
   const telemetry = useCoupleStore(state => state.partnerTelemetry);
   const sleep = useCoupleStore(state => state.sleepState);
@@ -33,18 +32,23 @@ export function AmbientSyncScreen() {
   );
   const sleepLabel =
     sleep.status === 'sleeping'
-      ? 'Sleeping 🌙'
+      ? t('ambient.sleepSleeping')
       : sleep.status === 'good_morning'
-      ? 'Awake & Up ☀️'
-      : 'Awake';
+      ? t('ambient.sleepAwakeUp')
+      : t('ambient.sleepAwake');
 
   const syncWash = theme.mode === 'dark' ? '#1E2A3A' : '#F3F7FF';
   const sleepWash = theme.mode === 'dark' ? '#2A2440' : '#F6F1FF';
 
   return (
-    <PlayFrame kicker="Sync" title="Ambient">
+    <PlayFrame
+      kicker={t('play.segments.sync')}
+      title={t('play.tiles.ambient.title')}
+    >
       <SoftCard style={{ backgroundColor: syncWash }}>
-        <AppText variant="title">{`${partner}'s battery and steps`}</AppText>
+        <AppText variant="title">
+          {t('ambient.batteryStepsTitle', { partner })}
+        </AppText>
         <View
           style={{
             flexDirection: 'row',
@@ -53,7 +57,9 @@ export function AmbientSyncScreen() {
             gap: theme.spacing.sm,
           }}
         >
-          <AppText variant="display">{`${telemetry.batteryLevel}%`}</AppText>
+          <AppText variant="display">
+            {t('ambient.batteryPercent', { level: telemetry.batteryLevel })}
+          </AppText>
           {lowBattery ? (
             <View
               style={{
@@ -64,12 +70,14 @@ export function AmbientSyncScreen() {
               }}
             >
               <AppText variant="label" color={theme.colors.onPrimary}>
-                {`${telemetry.batteryLevel}% Low Battery`}
+                {t('ambient.lowBattery', { level: telemetry.batteryLevel })}
               </AppText>
             </View>
           ) : null}
           {telemetry.isCharging ? (
-            <AppText accessibilityLabel="Charging">⚡ Charging</AppText>
+            <AppText accessibilityLabel={t('ambient.chargingA11y')}>
+              {t('ambient.chargingChip')}
+            </AppText>
           ) : null}
         </View>
         <View
@@ -95,42 +103,45 @@ export function AmbientSyncScreen() {
           />
         </View>
         <AppText>
-          {`${formatSteps(telemetry.stepsToday)} / ${formatSteps(
-            telemetry.stepGoal,
-          )} steps`}
+          {t('ambient.stepsLine', {
+            current: formatNumber(telemetry.stepsToday),
+            goal: formatNumber(telemetry.stepGoal),
+          })}
         </AppText>
         <AppText variant="caption" color={theme.colors.textSecondary}>
           {telemetry.syncEnabled
-            ? 'Last synced just now'
-            : 'Sharing is paused on this phone'}
+            ? t('ambient.lastSynced')
+            : t('ambient.sharingPaused')}
         </AppText>
         <AppSwitch
-          label="Share my battery and steps"
+          label={t('ambient.shareSwitch')}
           value={telemetry.syncEnabled}
           onValueChange={setTelemetrySharing}
         />
         <AppButton
           label={
-            telemetry.isCharging ? 'Simulate unplugged' : 'Simulate charging'
+            telemetry.isCharging
+              ? t('ambient.simulateUnplugged')
+              : t('ambient.simulateCharging')
           }
           variant="outline"
           onPress={() => setPartnerCharging(!telemetry.isCharging)}
         />
       </SoftCard>
       <SoftCard style={{ backgroundColor: sleepWash }}>
-        <AppText variant="title">Sleep and wake</AppText>
+        <AppText variant="title">{t('ambient.sleepTitle')}</AppText>
         <AppText variant="headline">{sleepLabel}</AppText>
         <AppButton
-          label="Going to Sleep"
+          label={t('ambient.goingToSleep')}
           onPress={() => setSleepStatus('sleeping')}
         />
         <AppButton
-          label="Good Morning"
+          label={t('ambient.goodMorning')}
           variant="secondary"
           onPress={() => setSleepStatus('good_morning')}
         />
         <AppSwitch
-          label="Auto-detect from phone activity"
+          label={t('ambient.autoDetectSwitch')}
           value={sleep.autoDetectEnabled}
           onValueChange={setAutoDetectSleep}
         />
@@ -143,14 +154,15 @@ export function AmbientSyncScreen() {
         >
           <AppText variant="caption" color={theme.colors.textSecondary}>
             {sleep.autoDetectEnabled
-              ? 'This preview will later read quiet hours from the phone. It does not read activity yet.'
-              : 'Bedtime and wake-up change only when you tap the buttons above.'}
+              ? t('ambient.autoDetectOn')
+              : t('ambient.autoDetectOff')}
           </AppText>
         </View>
         <AppText variant="caption" color={theme.colors.textSecondary}>
-          {`Last sleep ${formatMemoryDate(
-            sleep.lastSleepAt,
-          )} · Last wake ${formatMemoryDate(sleep.lastWakeAt)}`}
+          {t('ambient.lastSleepWake', {
+            sleep: formatMemoryDate(sleep.lastSleepAt),
+            wake: formatMemoryDate(sleep.lastWakeAt),
+          })}
         </AppText>
       </SoftCard>
     </PlayFrame>

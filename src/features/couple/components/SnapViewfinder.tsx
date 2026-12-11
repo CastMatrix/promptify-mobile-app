@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { AppText } from '../../../design-system/components';
@@ -16,6 +17,7 @@ export function SnapViewfinder({
   onCapture: (snap: SnapPreset) => void;
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const [index, setIndex] = useState(0);
   const current = SNAP_PRESETS[index] ?? SNAP_PRESETS[0];
 
@@ -37,7 +39,9 @@ export function SnapViewfinder({
       }}
     >
       <AppText variant="title" align="center">
-        {selected?.id === current.id ? 'Saved snap' : current.label}
+        {selected?.id === current.id
+          ? t('snapFinder.savedSnap')
+          : t(`snapPresets.${current.id}`, { defaultValue: current.label })}
       </AppText>
       <View
         style={{
@@ -48,7 +52,7 @@ export function SnapViewfinder({
       >
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Previous mock photo"
+          accessibilityLabel={t('snapFinder.previousA11y')}
           onPress={() =>
             setIndex(value =>
               value === 0 ? SNAP_PRESETS.length - 1 : value - 1,
@@ -60,7 +64,7 @@ export function SnapViewfinder({
         </Pressable>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Capture snap"
+          accessibilityLabel={t('snapFinder.captureA11y')}
           onPress={() => onCapture(current)}
           style={{
             width: 68,
@@ -73,7 +77,7 @@ export function SnapViewfinder({
         />
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Next mock photo"
+          accessibilityLabel={t('snapFinder.nextA11y')}
           onPress={() => setIndex(value => (value + 1) % SNAP_PRESETS.length)}
           style={roundButton(theme.colors.surface)}
         >

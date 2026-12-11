@@ -1,5 +1,11 @@
 import { useEffect } from 'react';
 import { Pressable, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import {
+  formatNumber,
+  formatPaddedNumber,
+} from '../../../../localization/formatting';
 
 import { AppButton, AppText } from '../../../../design-system/components';
 import { useTheme } from '../../../../design-system/themes/ThemeContext';
@@ -12,6 +18,7 @@ const FOILS: ScratchOff['foilTheme'][] = ['gold', 'silver', 'rose'];
 
 export function SplitSnapScratchCard() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const snap = useCoupleStore(state => state.splitSnap);
   const scratch = useCoupleStore(state => state.scratchOff);
   const startSplitSnap = useCoupleStore(state => state.startSplitSnap);
@@ -22,7 +29,7 @@ export function SplitSnapScratchCard() {
   const setFoilTheme = useCoupleStore(state => state.setFoilTheme);
   const resetScratch = useCoupleStore(state => state.resetScratch);
   const minutes = Math.floor(snap.secondsLeft / 60);
-  const seconds = String(snap.secondsLeft % 60).padStart(2, '0');
+  const seconds = formatPaddedNumber(snap.secondsLeft % 60);
 
   useEffect(() => {
     if (!snap.windowActive) {
@@ -33,17 +40,19 @@ export function SplitSnapScratchCard() {
   }, [snap.windowActive, tickSplitSnap]);
 
   return (
-    <LabCard title="Split-snap & scratch-off">
+    <LabCard title={t('splitSnap.title')}>
       <AppText>
         {snap.windowActive
-          ? `Challenge window ${minutes}:${seconds}`
-          : 'Window closed. Start a 2-minute BeReal-style snap.'}
+          ? t('splitSnap.windowLine', {
+              time: `${formatNumber(minutes)}:${seconds}`,
+            })
+          : t('splitSnap.windowClosed')}
       </AppText>
-      <AppButton label="Start 2-minute window" onPress={startSplitSnap} />
+      <AppButton label={t('splitSnap.startButton')} onPress={startSplitSnap} />
       <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Capture front camera"
+          accessibilityLabel={t('splitSnap.frontA11y')}
           onPress={() => captureSplitSide('front')}
           style={{
             flex: 1,
@@ -58,7 +67,7 @@ export function SplitSnapScratchCard() {
         </Pressable>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Capture rear camera"
+          accessibilityLabel={t('splitSnap.rearA11y')}
           onPress={() => captureSplitSide('back')}
           style={{
             flex: 1,
@@ -73,7 +82,11 @@ export function SplitSnapScratchCard() {
         </Pressable>
       </View>
       <AppButton
-        label={snap.partnerSnapped ? 'Partner snapped' : 'Mark partner snapped'}
+        label={
+          snap.partnerSnapped
+            ? t('splitSnap.partnerSnapped')
+            : t('splitSnap.markPartnerSnapped')
+        }
         variant="outline"
         onPress={() => setPartnerSnapped(!snap.partnerSnapped)}
       />
@@ -87,7 +100,9 @@ export function SplitSnapScratchCard() {
         {FOILS.map(themeName => (
           <AppButton
             key={themeName}
-            label={themeName}
+            label={t(`splitSnap.foils.${themeName}`, {
+              defaultValue: themeName,
+            })}
             variant={scratch.foilTheme === themeName ? 'secondary' : 'outline'}
             fullWidth={false}
             onPress={() => setFoilTheme(themeName)}
@@ -96,7 +111,7 @@ export function SplitSnapScratchCard() {
       </View>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Scratch the foil"
+        accessibilityLabel={t('splitSnap.scratchA11y')}
         onPress={scratchMore}
         style={{
           minHeight: 120,
@@ -120,11 +135,19 @@ export function SplitSnapScratchCard() {
           }}
         />
         <AppText variant="title">
-          {scratch.isScratched ? scratch.secretCaption : 'Keep scratching'}
+          {scratch.isScratched
+            ? scratch.secretCaption
+            : t('splitSnap.keepScratching')}
         </AppText>
-        <AppText variant="label">{`${scratch.scratchPercent}%`}</AppText>
+        <AppText variant="label">{`${formatNumber(
+          scratch.scratchPercent,
+        )}%`}</AppText>
       </Pressable>
-      <AppButton label="Reset foil" variant="ghost" onPress={resetScratch} />
+      <AppButton
+        label={t('splitSnap.resetButton')}
+        variant="ghost"
+        onPress={resetScratch}
+      />
     </LabCard>
   );
 }

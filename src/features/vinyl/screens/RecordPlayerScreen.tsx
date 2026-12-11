@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 
 import type { CoupleStackParamList } from '../../../app/navigation/CoupleNavigator';
 import { AppButton, AppText } from '../../../design-system/components';
@@ -29,14 +30,15 @@ function PresenceBanner({
   connected: boolean;
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   if (!shared) {
     return null;
   }
   const text = together
-    ? 'Your partner is listening with you.'
+    ? t('vinyl.listeningTogether')
     : connected
-    ? 'Listen Together is on. Your partner joins the moment they open this record.'
-    : 'Playing on this phone. Listen Together picks up when you are back online.';
+    ? t('vinyl.listenTogetherOn')
+    : t('vinyl.playingLocal');
   return (
     <View
       accessibilityLiveRegion="polite"
@@ -65,6 +67,7 @@ function PresenceBanner({
 
 function Player({ record }: { record: VinylRecord }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const client = useQueryClient();
   const [cued, setCued] = useState<{ side: VinylSide; trackId: string | null }>(
     () => ({
@@ -131,12 +134,19 @@ function Player({ record }: { record: VinylRecord }) {
     (deck.ending === 'finished' || record.completedAt !== null);
 
   const caption = !track
-    ? `Side ${side} is empty.`
+    ? t('vinyl.sideEmpty', { side })
     : state?.status === 'playing'
-    ? `${track.title} · ${clock(position)} of ${clock(durationMs)}`
+    ? t('vinyl.playingCaption', {
+        title: track.title,
+        position: clock(position),
+        duration: clock(durationMs),
+      })
     : state?.status === 'paused'
-    ? `Paused · ${track.title} · ${clock(position)}`
-    : 'Drag the arm onto the record';
+    ? t('vinyl.pausedCaption', {
+        title: track.title,
+        position: clock(position),
+      })
+    : t('vinyl.dragHint');
 
   return (
     <>
@@ -174,7 +184,7 @@ function Player({ record }: { record: VinylRecord }) {
                   variant="label"
                   color={selected ? '#FFF8EC' : theme.colors.text}
                 >
-                  {`Side ${option}`}
+                  {t('vinyl.sideLabel', { side: option })}
                 </AppText>
               </Pressable>
             );
@@ -211,12 +221,14 @@ function Player({ record }: { record: VinylRecord }) {
       ) : null}
       {deck.ending === 'flip' && record.sides[otherSide].length > 0 ? (
         <SoftCard>
-          <AppText variant="bodyStrong">{`That's side ${side}.`}</AppText>
+          <AppText variant="bodyStrong">
+            {t('vinyl.endOfSideTitle', { side })}
+          </AppText>
           <AppText variant="caption" color={theme.colors.textSecondary}>
-            {`There's more on side ${otherSide}.`}
+            {t('vinyl.endOfSideBody', { side: otherSide })}
           </AppText>
           <AppButton
-            label={`Flip to side ${otherSide}`}
+            label={t('vinyl.flipToSide', { side: otherSide })}
             onPress={() => flipTo(otherSide)}
           />
         </SoftCard>
@@ -265,19 +277,20 @@ function Player({ record }: { record: VinylRecord }) {
 
 export function RecordPlayerScreen({ route }: Props) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const recordQuery = useRecord(route.params.recordId);
   const record = recordQuery.data;
 
   if (!record) {
     return (
-      <PlayFrame kicker="Voice record" title="Your record">
+      <PlayFrame kicker={t('vinyl.kicker')} title={t('vinyl.yourRecord')}>
         {recordQuery.isError ? (
           <View style={{ gap: theme.spacing.sm }}>
             <AppText variant="body" color={theme.colors.textSecondary}>
-              This record is out of reach right now.
+              {t('vinyl.unavailable')}
             </AppText>
             <AppButton
-              label="Try again"
+              label={t('common.retry')}
               variant="outline"
               onPress={() => {
                 recordQuery.refetch().catch(() => undefined);
@@ -293,10 +306,10 @@ export function RecordPlayerScreen({ route }: Props) {
 
   const kicker =
     record.status === 'draft'
-      ? 'Draft preview'
+      ? t('vinyl.draftPreview')
       : record.direction === 'received'
-      ? `From ${record.from.name}`
-      : 'Made by you';
+      ? t('vinyl.fromPartner', { name: record.from.name })
+      : t('vinyl.madeByYou');
 
   return (
     <PlayFrame kicker={kicker} title={record.title}>

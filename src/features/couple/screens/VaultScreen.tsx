@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Pressable, useWindowDimensions, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
@@ -24,21 +25,26 @@ import {
   countdownParts,
   formatMemoryDate,
   mergeDateKeepingTime,
-  padTime,
 } from '../model/time';
 import type { MemoryItem, VaultFilter } from '../model/types';
 import { useCoupleStore } from '../store/useCoupleStore';
+import {
+  formatDateTime,
+  formatNumber,
+  formatPaddedNumber,
+} from '../../../localization/formatting';
 
-const FILTERS: { id: VaultFilter; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'doodle', label: 'Doodles' },
-  { id: 'snap', label: 'Snaps' },
-  { id: 'qa', label: 'Q&A' },
-  { id: 'moment', label: 'Moments' },
+const FILTERS: { id: VaultFilter; labelKey: string }[] = [
+  { id: 'all', labelKey: 'vault.filters.all' },
+  { id: 'doodle', labelKey: 'vault.filters.doodle' },
+  { id: 'snap', labelKey: 'vault.filters.snap' },
+  { id: 'qa', labelKey: 'vault.filters.qa' },
+  { id: 'moment', labelKey: 'vault.filters.moment' },
 ];
 
 export function VaultScreen() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const responsive = useResponsive();
   const { width } = useWindowDimensions();
   const navigation =
@@ -81,9 +87,9 @@ export function VaultScreen() {
       >
         <View style={{ flex: 1, gap: theme.spacing.xs }}>
           <AppText variant="caption" color={theme.colors.textSecondary}>
-            Kept for both of you
+            {t('vault.kicker')}
           </AppText>
-          <AppText variant="headline">Vault</AppText>
+          <AppText variant="headline">{t('tabs.vault')}</AppText>
         </View>
         <View
           style={{
@@ -94,18 +100,18 @@ export function VaultScreen() {
           }}
         >
           <AppText variant="label" color={theme.colors.onPrimary}>
-            {`❤️ ${togetherDays} days`}
+            {t('vault.togetherDays', { days: formatNumber(togetherDays) })}
           </AppText>
         </View>
       </View>
       <SoftCard style={{ backgroundColor: countdownWash }}>
         <AppText variant="caption" color={theme.colors.primary}>
-          Next time together
+          {t('vault.nextTogether')}
         </AppText>
         <AppText variant="title">{meetupTitle}</AppText>
         <MeetupCountdown meetupAt={meetupAt} />
         <AppButton
-          label="Edit date"
+          label={t('vault.editDate')}
           variant="secondary"
           onPress={() => {
             setDraftTitle(meetupTitle);
@@ -140,14 +146,14 @@ export function VaultScreen() {
             </View>
           ))}
         <AppButton
-          label="+ Add Milestone"
+          label={t('vault.addMilestone')}
           variant="outline"
           fullWidth={false}
           onPress={() => setAdding(true)}
         />
       </View>
       <AppButton
-        label="Save a special moment"
+        label={t('vault.saveMomentButton')}
         onPress={() => {
           const parent =
             navigation.getParent<
@@ -157,7 +163,7 @@ export function VaultScreen() {
         }}
       />
       <View style={{ gap: theme.spacing.sm }}>
-        <AppText variant="title">Memories</AppText>
+        <AppText variant="title">{t('vault.memoriesTitle')}</AppText>
         <View
           style={{
             flexDirection: 'row',
@@ -188,7 +194,7 @@ export function VaultScreen() {
                 }}
               >
                 <AppText color={selected ? '#2C2420' : theme.colors.text}>
-                  {option.label}
+                  {t(option.labelKey)}
                 </AppText>
               </Pressable>
             );
@@ -197,11 +203,11 @@ export function VaultScreen() {
       </View>
       {visible.length === 0 ? (
         <SoftCard>
-          <AppText variant="title">Nothing in this filter</AppText>
+          <AppText variant="title">{t('vault.nothingHere')}</AppText>
           <AppText color={theme.colors.textSecondary}>
             {filter === 'moment'
-              ? 'Save a special moment and it will live here.'
-              : 'Send a doodle, snap, or answer from Today.'}
+              ? t('vault.emptyMoment')
+              : t('vault.emptyDefault')}
           </AppText>
         </SoftCard>
       ) : (
@@ -213,17 +219,21 @@ export function VaultScreen() {
       )}
       <AppModal
         visible={editing}
-        title="Edit meetup"
+        title={t('vault.editMeetupTitle')}
         onClose={() => setEditing(false)}
       >
         <AppInput
-          label="Title"
+          label={t('common.title')}
           value={draftTitle}
           onChangeText={setDraftTitle}
         />
-        <AppDatePicker label="Date" value={draftDate} onChange={setDraftDate} />
+        <AppDatePicker
+          label={t('vault.dateField')}
+          value={draftDate}
+          onChange={setDraftDate}
+        />
         <AppButton
-          label="Save"
+          label={t('common.save')}
           onPress={() => {
             const title = draftTitle.trim();
             if (title.length === 0) {
@@ -236,17 +246,17 @@ export function VaultScreen() {
       </AppModal>
       <AppModal
         visible={adding}
-        title="Add milestone"
+        title={t('vault.addMilestoneTitle')}
         onClose={() => setAdding(false)}
       >
         <AppInput
-          label="Name"
+          label={t('vault.nameField')}
           value={milestoneName}
           onChangeText={setMilestoneName}
-          placeholder="First visit"
+          placeholder={t('vault.milestonePlaceholder')}
         />
         <AppButton
-          label="Add"
+          label={t('vault.addButton')}
           onPress={() => {
             const name = milestoneName.trim();
             if (name.length === 0) {
@@ -264,6 +274,7 @@ export function VaultScreen() {
 
 function MeetupCountdown({ meetupAt }: { meetupAt: number }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -272,23 +283,24 @@ function MeetupCountdown({ meetupAt }: { meetupAt: number }) {
   }, []);
 
   const countdown = countdownParts(meetupAt, now);
-  const when = new Date(meetupAt).toLocaleString(undefined, {
-    month: 'long',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-  });
+  const when = formatDateTime(meetupAt);
   if (countdown.ended) {
     return (
       <AppText variant="title" color={theme.colors.text}>
-        {`Today · ${when}`}
+        {t('vault.todayLine', { when })}
       </AppText>
     );
   }
   const parts = [
-    { value: String(countdown.days), label: 'Days' },
-    { value: padTime(countdown.hours), label: 'Hours' },
-    { value: padTime(countdown.minutes), label: 'Minutes' },
+    { value: formatNumber(countdown.days), label: t('vault.countDays') },
+    {
+      value: formatPaddedNumber(countdown.hours),
+      label: t('vault.countHours'),
+    },
+    {
+      value: formatPaddedNumber(countdown.minutes),
+      label: t('vault.countMinutes'),
+    },
   ];
   return (
     <View style={{ gap: theme.spacing.sm }}>
@@ -320,6 +332,7 @@ function MeetupCountdown({ meetupAt }: { meetupAt: number }) {
 
 function MemoryCard({ item, width }: { item: MemoryItem; width: number }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const voice = useCoupleStore(state =>
     state.voiceNotes.find(note => note.id === item.voiceNoteId),
   );
@@ -367,9 +380,9 @@ function MemoryCard({ item, width }: { item: MemoryItem; width: number }) {
               {item.kind === 'moment'
                 ? item.emoji ?? '✨'
                 : item.kind === 'qa'
-                ? 'Q&A'
+                ? t('play.tiles.qa.title')
                 : item.kind === 'mood'
-                ? 'Mood'
+                ? t('vault.moodKind')
                 : item.title}
             </AppText>
           </View>
@@ -388,7 +401,11 @@ function MemoryCard({ item, width }: { item: MemoryItem; width: number }) {
         </AppText>
         {voice ? <VoiceStickerPill note={voice} /> : null}
         {item.reaction ? (
-          <AppText accessibilityLabel={`Reaction ${item.reaction}`}>
+          <AppText
+            accessibilityLabel={t('vault.reactionA11y', {
+              emoji: item.reaction,
+            })}
+          >
             {item.reaction}
           </AppText>
         ) : null}

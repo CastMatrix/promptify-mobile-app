@@ -1,3 +1,4 @@
+import { formatDayLabel } from '../../../localization/formatting';
 import type { ChatMessage } from './types';
 
 export const CHAT_EDIT_WINDOW_MS = 15 * 60_000;
@@ -80,48 +81,6 @@ export function latestPartnerMessageId(
   return null;
 }
 
-export function messageCreatedAtOrNow(iso: string): Date {
-  const date = new Date(iso);
-  return Number.isNaN(date.getTime()) ? new Date() : date;
-}
-
-function sameDay(a: Date, b: Date): boolean {
-  return (
-    a.getFullYear() === b.getFullYear() &&
-    a.getMonth() === b.getMonth() &&
-    a.getDate() === b.getDate()
-  );
-}
-
-function dayBefore(date: Date): Date {
-  const previous = new Date(date);
-  previous.setDate(previous.getDate() - 1);
-  return previous;
-}
-
-export function dayLabel(iso: string, now: Date = new Date()): string {
-  const date = messageCreatedAtOrNow(iso);
-  if (sameDay(date, now)) {
-    return 'Today';
-  }
-  if (sameDay(date, dayBefore(now))) {
-    return 'Yesterday';
-  }
-  return date.toLocaleDateString(undefined, {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
-}
-
-export function clockTimeLabel(iso: string): string {
-  return messageCreatedAtOrNow(iso).toLocaleTimeString(undefined, {
-    hour: 'numeric',
-    minute: '2-digit',
-  });
-}
-
 export type ChatRow =
   | { kind: 'day'; key: string; label: string }
   | { kind: 'message'; key: string; message: ChatMessage };
@@ -134,7 +93,7 @@ export function withDateSeparators(
   const rows: ChatRow[] = [];
   let currentLabel: string | null = null;
   for (const message of messages) {
-    const label = dayLabel(message.createdAt, now);
+    const label = formatDayLabel(message.createdAt, now);
     if (label !== currentLabel) {
       currentLabel = label;
       rows.push({
@@ -146,6 +105,11 @@ export function withDateSeparators(
     rows.push({ kind: 'message', key: message.id, message });
   }
   return rows;
+}
+
+export function messageCreatedAtOrNow(iso: string): Date {
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime()) ? new Date() : date;
 }
 
 export function canEditMessage(

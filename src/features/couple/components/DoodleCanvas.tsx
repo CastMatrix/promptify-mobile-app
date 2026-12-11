@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { PanResponder, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { AppText } from '../../../design-system/components';
@@ -23,6 +24,7 @@ export function DoodleCanvas({
   onStrokeEnd,
 }: DoodleCanvasProps) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const [livePoints, setLivePoints] = useState<Point[]>([]);
   const pointsRef = useRef<Point[]>([]);
   const colorRef = useRef(color);
@@ -76,8 +78,8 @@ export function DoodleCanvas({
 
   return (
     <View
-      accessibilityLabel="Drawing canvas"
-      accessibilityHint="Drag to sketch"
+      accessibilityLabel={t('widgets.drawingCanvasA11y')}
+      accessibilityHint={t('widgets.drawingCanvasHint')}
       style={{
         height,
         borderRadius: theme.radius.xl,

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import {
   AppButton,
@@ -19,6 +20,7 @@ const NAME_INK = '#FFF8F2';
 
 export function DecisionRouletteScreen() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const you = useCoupleStore(state => state.you);
   const partner = useCoupleStore(state => state.partner);
   const ideas = useCoupleStore(state => state.rouletteIdeas);
@@ -86,8 +88,8 @@ export function DecisionRouletteScreen() {
     setTarget(null);
   };
 
-  const waitingLabel = `Waiting for ${partner}`;
-  const acceptLabel = `${partner} accepts`;
+  const waitingLabel = t('roulette.waitingFor', { partner });
+  const acceptLabel = t('roulette.accepts', { partner });
   let actions: {
     label: string;
     disabled: boolean;
@@ -111,9 +113,14 @@ export function DecisionRouletteScreen() {
     ];
   } else if (askKind === 'reset' && accepted) {
     actions = [
-      { label: 'Reset', disabled: false, onPress: reset, variant: 'primary' },
       {
-        label: 'Ask to spin',
+        label: t('roulette.reset'),
+        disabled: false,
+        onPress: reset,
+        variant: 'primary',
+      },
+      {
+        label: t('roulette.askToSpin'),
         disabled: true,
         onPress: () => undefined,
         variant: 'outline',
@@ -122,13 +129,13 @@ export function DecisionRouletteScreen() {
   } else if (busy) {
     actions = [
       {
-        label: 'Spinning…',
+        label: t('roulette.spinning'),
         disabled: true,
         onPress: () => undefined,
         variant: 'primary',
       },
       {
-        label: 'Ask to reset',
+        label: t('roulette.askToReset'),
         disabled: false,
         onPress: askRouletteReset,
         variant: 'outline',
@@ -137,7 +144,7 @@ export function DecisionRouletteScreen() {
   } else if (askKind === 'spin' && !accepted) {
     actions = [
       {
-        label: 'Ask to reset',
+        label: t('roulette.askToReset'),
         disabled: false,
         onPress: askRouletteReset,
         variant: 'outline',
@@ -152,13 +159,13 @@ export function DecisionRouletteScreen() {
   } else if (askKind === 'spin' && accepted) {
     actions = [
       {
-        label: 'Spin',
+        label: t('roulette.spin'),
         disabled: !ready,
         onPress: spin,
         variant: 'primary',
       },
       {
-        label: 'Ask to reset',
+        label: t('roulette.askToReset'),
         disabled: false,
         onPress: askRouletteReset,
         variant: 'outline',
@@ -167,13 +174,13 @@ export function DecisionRouletteScreen() {
   } else if (winner) {
     actions = [
       {
-        label: 'Ask to reset',
+        label: t('roulette.askToReset'),
         disabled: false,
         onPress: askRouletteReset,
         variant: 'primary',
       },
       {
-        label: 'Reset',
+        label: t('roulette.reset'),
         disabled: true,
         onPress: () => undefined,
         variant: 'outline',
@@ -182,13 +189,13 @@ export function DecisionRouletteScreen() {
   } else {
     actions = [
       {
-        label: 'Ask to spin',
+        label: t('roulette.askToSpin'),
         disabled: !ready,
         onPress: askRouletteSpin,
         variant: 'primary',
       },
       {
-        label: 'Spin',
+        label: t('roulette.spin'),
         disabled: true,
         onPress: () => undefined,
         variant: 'outline',
@@ -197,10 +204,9 @@ export function DecisionRouletteScreen() {
   }
 
   return (
-    <PlayFrame kicker="Fun" title="Decision roulette">
+    <PlayFrame kicker={t('play.segments.fun')} title={t('roulette.frameTitle')}>
       <AppText variant="body" color={theme.colors.textSecondary}>
-        You can read your own ideas. Your partner's stay hidden until a spin
-        lands on one. Spin and reset each wait for the other person to accept.
+        {t('roulette.intro')}
       </AppText>
       {ready ? (
         <DecisionWheel
@@ -222,21 +228,30 @@ export function DecisionRouletteScreen() {
         />
       ) : (
         <SoftCard>
-          <AppText variant="label">Add one more idea</AppText>
+          <AppText variant="label">{t('roulette.addOneMore')}</AppText>
           <AppText color={theme.colors.textSecondary}>
-            The wheel needs two ideas before anyone can ask to spin.
+            {t('roulette.needsTwo')}
           </AppText>
         </SoftCard>
       )}
       {askedBy !== null ? (
         <AppText variant="caption" color={theme.colors.textSecondary}>
           {accepted
-            ? `${partner} accepted. ${
-                askKind === 'reset' ? 'Reset' : 'Spin'
-              } is on.`
-            : `${askedBy} asked to ${
-                askKind === 'reset' ? 'reset' : 'spin'
-              }. ${partner} has to accept.`}
+            ? t('roulette.acceptedOn', {
+                partner,
+                action:
+                  askKind === 'reset'
+                    ? t('roulette.reset')
+                    : t('roulette.spin'),
+              })
+            : t('roulette.askedLine', {
+                askedBy,
+                partner,
+                action:
+                  askKind === 'reset'
+                    ? t('roulette.actionReset')
+                    : t('roulette.actionSpin'),
+              })}
         </AppText>
       ) : null}
       <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
@@ -254,7 +269,7 @@ export function DecisionRouletteScreen() {
       {winner ? (
         <SoftCard style={{ backgroundColor: winner.fill }}>
           <AppText variant="caption" color={winner.ink}>
-            {`${winner.label} wrote this. You can both read it.`}
+            {t('roulette.winnerCaption', { label: winner.label })}
           </AppText>
           <AppText
             variant="headline"
@@ -270,10 +285,10 @@ export function DecisionRouletteScreen() {
         const revealed = revealedIds.includes(idea.id);
         const showTitle = mine || revealed;
         const caption = !showTitle
-          ? 'Hidden from you'
+          ? t('roulette.hiddenFromYou')
           : mine && !revealed
-          ? `${idea.addedBy} · only you can see this`
-          : `${idea.addedBy} · you can both see this`;
+          ? t('roulette.onlyYouCaption', { name: idea.addedBy })
+          : t('roulette.bothSeeCaption', { name: idea.addedBy });
         return (
           <View
             key={idea.id}
@@ -295,23 +310,23 @@ export function DecisionRouletteScreen() {
         );
       })}
       <AppButton
-        label="Add an idea"
+        label={t('roulette.addIdea')}
         variant="outline"
         disabled={busy}
         onPress={() => setAdding(true)}
       />
       <AppModal
         visible={adding}
-        title="New idea"
+        title={t('roulette.newIdeaModal')}
         onClose={() => setAdding(false)}
       >
         <AppInput
-          label="Idea"
+          label={t('roulette.ideaField')}
           value={draft}
           onChangeText={setDraft}
-          helperText="You can read this. Your partner cannot, until a spin lands on it."
+          helperText={t('roulette.ideaHelper')}
         />
-        <AppButton label="Save" onPress={save} />
+        <AppButton label={t('common.save')} onPress={save} />
       </AppModal>
     </PlayFrame>
   );

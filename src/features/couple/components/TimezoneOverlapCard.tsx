@@ -1,4 +1,7 @@
 import { Pressable, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import { formatNumber } from '../../../localization/formatting';
 
 import { AppText } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
@@ -6,6 +9,7 @@ import { useCoupleStore } from '../store/useCoupleStore';
 
 export function TimezoneOverlapCard() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const overlap = useCoupleStore(state => state.timezoneOverlap);
   const toggleYourFreeHour = useCoupleStore(state => state.toggleYourFreeHour);
   const free = overlap.slots.filter(slot => slot.isOverlap);
@@ -13,8 +17,11 @@ export function TimezoneOverlapCard() {
   const last = free[free.length - 1];
   const summary =
     first && last
-      ? `Best call overlap: ${first.hourLabel} – ${last.hourLabel} your time`
-      : 'No overlapping free hours yet';
+      ? t('timezoneCard.bestOverlap', {
+          start: first.hourLabel,
+          end: last.hourLabel,
+        })
+      : t('timezoneCard.noOverlap');
 
   return (
     <View
@@ -26,7 +33,7 @@ export function TimezoneOverlapCard() {
         ...theme.shadows.sm,
       }}
     >
-      <AppText variant="label">Free time overlap</AppText>
+      <AppText variant="label">{t('timezoneCard.heading')}</AppText>
       <View
         style={{
           flexDirection: 'row',
@@ -37,7 +44,10 @@ export function TimezoneOverlapCard() {
       >
         <AppText>{overlap.yourTzLabel}</AppText>
         <AppText color={theme.colors.textSecondary}>
-          {`${overlap.partnerTzLabel} · ${overlap.offsetHoursDiff}h apart`}
+          {t('timezoneCard.apartLine', {
+            tz: overlap.partnerTzLabel,
+            hours: formatNumber(overlap.offsetHoursDiff),
+          })}
         </AppText>
       </View>
       <View
@@ -87,8 +97,7 @@ export function TimezoneOverlapCard() {
         ))}
       </View>
       <AppText variant="caption" color={theme.colors.textSecondary}>
-        Tap an hour to change whether you are free. Coral means both of you are
-        free.
+        {t('timezoneCard.hint')}
       </AppText>
     </View>
   );

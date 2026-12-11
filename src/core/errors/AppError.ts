@@ -1,3 +1,5 @@
+import i18n from '../../localization/i18n';
+
 export class AppError extends Error {
   readonly code: string;
   readonly userMessage: string;
@@ -38,9 +40,16 @@ export class StorageError extends AppError {
   }
 }
 
+/**
+ * Localized message for display. Known error codes resolve through
+ * translation files (`errors.<code>`); anything else falls back to
+ * the message carried by the error (server/throw-site copy).
+ */
 export function toUserMessage(error: unknown): string {
   if (error instanceof AppError) {
-    return error.userMessage;
+    return i18n.t(`errors.${error.code}`, {
+      defaultValue: error.userMessage,
+    });
   }
-  return 'Something went wrong. Try again.';
+  return i18n.t('errors.generic');
 }

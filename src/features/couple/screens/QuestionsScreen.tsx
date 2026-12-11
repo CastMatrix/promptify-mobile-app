@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 
 import {
   AppButton,
@@ -15,6 +16,7 @@ import { useCoupleStore } from '../store/useCoupleStore';
 
 export function QuestionsScreen() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const navigation = useNavigation();
   const canClose = navigation.canGoBack();
   const questionNumber = useCoupleStore(state => state.questionNumber);
@@ -50,7 +52,7 @@ export function QuestionsScreen() {
     addMemory({
       id: `mem-qa-${Date.now()}`,
       kind: 'qa',
-      title: `Daily Question #${questionNumber}`,
+      title: t('questions.memoryTitle', { number: questionNumber }),
       createdAt: new Date().toISOString(),
       note: answer,
     });
@@ -72,9 +74,11 @@ export function QuestionsScreen() {
       >
         <View style={{ flex: 1, gap: theme.spacing.xs }}>
           <AppText variant="caption" color={theme.colors.textSecondary}>
-            Q&A
+            {t('play.tiles.qa.title')}
           </AppText>
-          <AppText variant="headline">{`Question ${questionNumber}`}</AppText>
+          <AppText variant="headline">
+            {t('questions.headline', { number: questionNumber })}
+          </AppText>
         </View>
         <View
           style={{
@@ -84,7 +88,7 @@ export function QuestionsScreen() {
         >
           {canClose ? (
             <AppButton
-              label="Close"
+              label={t('common.close')}
               variant="ghost"
               fullWidth={false}
               onPress={() => navigation.goBack()}
@@ -99,32 +103,36 @@ export function QuestionsScreen() {
             }}
           >
             <AppText variant="label" color={theme.colors.onSecondary}>
-              {`🔥 ${streak} days`}
+              {t('questions.streakPill', { days: streak })}
             </AppText>
           </View>
         </View>
       </View>
       <SoftCard style={{ backgroundColor: promptWash }}>
         <AppText variant="caption" color={theme.colors.lavender}>
-          For both of you
+          {t('questions.forBoth')}
         </AppText>
         <AppText variant="title">{prompt}</AppText>
       </SoftCard>
       <View style={{ gap: theme.spacing.xs }}>
-        <AppText variant="title">Your answer</AppText>
+        <AppText variant="title">{t('questions.yourAnswerTitle')}</AppText>
         <AppText variant="caption" color={theme.colors.textSecondary}>
-          {`Sending it unlocks what ${partner} wrote.`}
+          {t('questions.unlockCaption', { partner })}
         </AppText>
       </View>
       <AppTextArea
-        label={`What ${you} wants to say`}
+        label={t('questions.answerFieldLabel', { name: you })}
         value={draft}
         onChangeText={setDraft}
         editable={!answerSubmitted}
-        placeholder="Write the small thing you noticed"
+        placeholder={t('questions.answerPlaceholder')}
       />
       <AppButton
-        label={answerSubmitted ? 'Answer unlocked' : 'Submit & unlock'}
+        label={
+          answerSubmitted
+            ? t('questions.unlockedButton')
+            : t('questions.submitButton')
+        }
         disabled={answerSubmitted || draft.trim().length === 0}
         onPress={submit}
       />
@@ -164,10 +172,10 @@ export function QuestionsScreen() {
             <AppText variant="title">🔒</AppText>
           </View>
           <AppText variant="title" align="center">
-            {`${partner} already answered`}
+            {t('questions.lockedTitle', { partner })}
           </AppText>
           <AppText align="center" color={theme.colors.textSecondary}>
-            Submit yours to read their reply.
+            {t('questions.lockedBody')}
           </AppText>
         </SoftCard>
       )}

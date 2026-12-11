@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
-import { AppError } from '../../../core/errors/AppError';
+import { AppError, toUserMessage } from '../../../core/errors/AppError';
+import i18n from '../../../localization/i18n';
 import {
   AppButton,
   AppInput,
@@ -24,8 +26,8 @@ export interface RecordedTrack {
 
 function errorText(error: unknown): string {
   return error instanceof AppError
-    ? error.userMessage
-    : 'The microphone is busy. Try again.';
+    ? toUserMessage(error)
+    : i18n.t('vinyl.micBusy');
 }
 
 export function VoiceTrackRecorder({
@@ -40,6 +42,7 @@ export function VoiceTrackRecorder({
   onSave: (track: RecordedTrack) => Promise<void>;
 }) {
   const theme = useTheme();
+  const { t } = useTranslation();
   const [recording, setRecording] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [clip, setClip] = useState<VoiceClip | null>(null);
@@ -80,7 +83,7 @@ export function VoiceTrackRecorder({
       const next = await voiceRecorder.stop();
       setRecording(false);
       if (next.durationMs < MIN_CLIP_MS) {
-        setError('Hold on a little longer. Messages need at least a second.');
+        setError(t('vinyl.tooShort'));
         return;
       }
       setClip(next);
@@ -130,7 +133,11 @@ export function VoiceTrackRecorder({
     await vinylAudio.stop();
     setPreviewing(false);
     try {
-      await onSave({ side, title: title.trim() || 'Voice message', clip });
+      await onSave({
+        side,
+        title: title.trim() || t('vinyl.defaultTrackTitle'),
+        clip,
+      });
       setClip(null);
       setTitle('');
       setElapsed(0);
@@ -143,10 +150,10 @@ export function VoiceTrackRecorder({
 
   return (
     <SoftCard>
-      <AppText variant="bodyStrong">Record a voice message</AppText>
+      <AppText variant="bodyStrong">{t('vinyl.recorderHeading')}</AppText>
       {noRoom ? (
         <AppText variant="caption" color={theme.colors.textSecondary}>
-          Both sides are full. Remove a track to record another.
+          {t('vinyl.bothSidesFull')}
         </AppText>
       ) : (
         <>
@@ -154,7 +161,7 @@ export function VoiceTrackRecorder({
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={
-                recording ? 'Stop recording' : 'Start recording'
+                recording ? t('vinyl.stopRecording') : t('vinyl.startRecording')
               }
               disabled={saving}
               onPress={() => {
@@ -182,24 +189,29 @@ export function VoiceTrackRecorder({
             </Pressable>
             <AppText variant="label" accessibilityLiveRegion="polite">
               {recording
-                ? `Recording ${clock(elapsed)} of ${clock(maxDurationMs)}`
+                ? t('vinyl.recordingOf', {
+                    elapsed: clock(elapsed),
+                    max: clock(maxDurationMs),
+                  })
                 : clip
-                ? `Recorded ${clock(clip.durationMs)}`
-                : 'Tap to start recording'}
+                ? t('vinyl.recorded', { duration: clock(clip.durationMs) })
+                : t('vinyl.tapToRecord')}
             </AppText>
           </View>
           {clip ? (
             <View style={{ gap: theme.spacing.md }}>
               <AppButton
-                label={previewing ? 'Stop preview' : 'Listen back'}
+                label={
+                  previewing ? t('vinyl.stopPreview') : t('vinyl.listenBack')
+                }
                 variant="outline"
                 onPress={() => {
                   togglePreview().catch(() => undefined);
                 }}
               />
               <AppInput
-                label="Track name"
-                placeholder="Voice message"
+                label={t('vinyl.trackName')}
+                placeholder={t('vinyl.trackNamePlaceholder')}
                 maxLength={60}
                 value={title}
                 onChangeText={setTitle}
@@ -236,14 +248,16 @@ export function VoiceTrackRecorder({
                           selected ? theme.colors.onPrimary : theme.colors.text
                         }
                       >
-                        {open ? `Side ${option}` : `Side ${option} is full`}
+                        {open
+                          ? t('vinyl.sideLabel', { side: option })
+                          : t('vinyl.sideFull', { side: option })}
                       </AppText>
                     </Pressable>
                   );
                 })}
               </View>
               <AppButton
-                label={`Press onto side ${side}`}
+                label={t('vinyl.pressOntoSide', { side })}
                 loading={saving}
                 onPress={() => {
                   save().catch(() => undefined);

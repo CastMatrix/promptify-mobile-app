@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import {
   AppButton,
@@ -16,8 +17,15 @@ const PRESETS: { id: FlightStatus; label: string }[] = [
   { id: 'landed', label: 'Landed' },
 ];
 
+const PRESET_KEYS: Record<FlightStatus, string> = {
+  scheduled: 'flight.presets.scheduled',
+  in_air: 'flight.presets.inAir',
+  landed: 'flight.presets.landed',
+};
+
 export function FlightTrackerCard() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const flight = useCoupleStore(state => state.flightTracker);
   const trackFlight = useCoupleStore(state => state.trackFlight);
   const setFlightStatus = useCoupleStore(state => state.setFlightStatus);
@@ -33,16 +41,16 @@ export function FlightTrackerCard() {
         ...theme.shadows.sm,
       }}
     >
-      <AppText variant="label">Flight tracker</AppText>
+      <AppText variant="label">{t('flight.heading')}</AppText>
       <AppInput
-        label="Flight number"
+        label={t('flight.numberField')}
         value={draft}
         autoCapitalize="characters"
         onChangeText={setDraft}
         placeholder="6E-5312"
       />
       <AppButton
-        label="Track Flight"
+        label={t('flight.trackButton')}
         onPress={() => {
           if (draft.trim().length > 0) {
             trackFlight(draft);
@@ -59,7 +67,7 @@ export function FlightTrackerCard() {
         {PRESETS.map(option => (
           <AppButton
             key={option.id}
-            label={option.label}
+            label={t(PRESET_KEYS[option.id], { defaultValue: option.label })}
             variant={flight.status === option.id ? 'primary' : 'outline'}
             fullWidth={false}
             onPress={() => setFlightStatus(option.id)}

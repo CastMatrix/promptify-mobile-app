@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import {
   AppButton,
@@ -15,8 +16,15 @@ import { useCoupleStore } from '../store/useCoupleStore';
 
 const OCCASIONS: GiftOccasion[] = ['Birthday', 'Anniversary', 'Just Because'];
 
+const OCCASION_KEYS: Record<GiftOccasion, string> = {
+  Birthday: 'wishlist.occasions.birthday',
+  Anniversary: 'wishlist.occasions.anniversary',
+  'Just Because': 'wishlist.occasions.justBecause',
+};
+
 export function WishlistScreen() {
   const theme = useTheme();
+  const { t } = useTranslation();
   const partner = useCoupleStore(state => state.partner);
   const items = useCoupleStore(state => state.wishlistItems);
   const addWishlistItem = useCoupleStore(state => state.addWishlistItem);
@@ -38,14 +46,17 @@ export function WishlistScreen() {
   const giftWash = theme.mode === 'dark' ? '#3A2A24' : '#FFF4EA';
 
   return (
-    <PlayFrame kicker="Gifts" title="Wishlists">
+    <PlayFrame
+      kicker={t('play.segments.gifts')}
+      title={t('play.tiles.wishlists.title')}
+    >
       <AppSwitch
-        label="Spoiler Shield"
+        label={t('wishlist.shieldLabel')}
         value={shieldOn}
         onValueChange={setSpoilerShield}
       />
       <AppText variant="caption" color={theme.colors.textSecondary}>
-        {`Shield hides hints ${partner} left for you, so a birthday gift stays a surprise.`}
+        {t('wishlist.shieldCaption', { partner })}
       </AppText>
       <View
         style={{
@@ -55,13 +66,13 @@ export function WishlistScreen() {
         }}
       >
         <AppButton
-          label="Ideas to Gift"
+          label={t('wishlist.ideasToGift')}
           variant={mine ? 'outline' : 'primary'}
           fullWidth={false}
           onPress={() => setMine(false)}
         />
         <AppButton
-          label="My Hints"
+          label={t('wishlist.myHints')}
           variant={mine ? 'primary' : 'outline'}
           fullWidth={false}
           onPress={() => setMine(true)}
@@ -90,7 +101,7 @@ export function WishlistScreen() {
             }}
           >
             <AppText variant="title">
-              {hidden ? 'Hidden surprise' : item.title}
+              {hidden ? t('wishlist.hiddenSurprise') : item.title}
             </AppText>
             {hidden ? null : (
               <AppText color={theme.colors.textSecondary}>
@@ -100,32 +111,41 @@ export function WishlistScreen() {
             {item.sizeOrVariant && !hidden ? (
               <AppText variant="caption">{item.sizeOrVariant}</AppText>
             ) : null}
-            <AppText variant="label">{item.occasion}</AppText>
+            <AppText variant="label">
+              {t(OCCASION_KEYS[item.occasion], { defaultValue: item.occasion })}
+            </AppText>
             {item.isClaimed ? (
               <AppText variant="label" color={theme.colors.lavender}>
-                Claimed (Secret)
+                {t('wishlist.claimedSecret')}
               </AppText>
             ) : null}
           </Pressable>
         );
       })}
-      <AppButton label="Add a hint" onPress={() => setAdding(true)} />
+      <AppButton
+        label={t('wishlist.addHint')}
+        onPress={() => setAdding(true)}
+      />
       <AppModal
         visible={adding}
-        title="Add a hint"
+        title={t('wishlist.addHint')}
         onClose={() => setAdding(false)}
       >
-        <AppInput label="Title" value={title} onChangeText={setTitle} />
         <AppInput
-          label="Link or store hint"
+          label={t('common.title')}
+          value={title}
+          onChangeText={setTitle}
+        />
+        <AppInput
+          label={t('wishlist.linkHintField')}
           value={note}
           onChangeText={setNote}
         />
         <AppInput
-          label="Size or variant"
+          label={t('wishlist.sizeField')}
           value={size}
           onChangeText={setSize}
-          placeholder="Size M"
+          placeholder={t('wishlist.sizePlaceholder')}
         />
         <View
           style={{
@@ -137,7 +157,7 @@ export function WishlistScreen() {
           {OCCASIONS.map(option => (
             <AppButton
               key={option}
-              label={option}
+              label={t(OCCASION_KEYS[option], { defaultValue: option })}
               variant={occasion === option ? 'primary' : 'outline'}
               fullWidth={false}
               onPress={() => setOccasion(option)}
@@ -145,14 +165,14 @@ export function WishlistScreen() {
           ))}
         </View>
         <AppButton
-          label="Save"
+          label={t('common.save')}
           onPress={() => {
             if (title.trim().length === 0) {
               return;
             }
             addWishlistItem({
               title: title.trim(),
-              urlOrNote: note.trim() || 'No note',
+              urlOrNote: note.trim() || t('wishlist.noNote'),
               sizeOrVariant: size.trim() || undefined,
               occasion,
             });

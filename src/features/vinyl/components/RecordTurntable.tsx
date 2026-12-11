@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { Image, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, {
   cancelAnimation,
@@ -182,6 +183,7 @@ export function RecordTurntable({
   const reduced = useReducedMotion();
   const spin = useSharedValue(0);
   const arm = useSharedValue(0);
+  const { t } = useTranslation();
   const turn = useSharedValue(1);
   const dragStart = useSharedValue(0);
   const reachedRecord = useSharedValue(false);
@@ -382,12 +384,10 @@ export function RecordTurntable({
             collapsable={false}
             accessible
             accessibilityRole="button"
-            accessibilityLabel="Tonearm"
+            accessibilityLabel={t('vinyl.tonearm')}
             accessibilityState={{ disabled: !canPlay }}
             accessibilityHint={
-              playing
-                ? 'Double tap to lift the needle'
-                : 'Double tap to drop the needle'
+              playing ? t('vinyl.tonearmLiftHint') : t('vinyl.tonearmDropHint')
             }
             accessibilityActions={[{ name: 'activate' }]}
             onAccessibilityAction={() => {
