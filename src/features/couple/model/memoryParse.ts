@@ -2,12 +2,21 @@ import { isRecord } from '../../../core/api/envelope';
 import { ApiContractError } from '../../../core/errors/AppError';
 import type { Stroke } from './types';
 
+export interface ApiMemoryVoice {
+  /** Signed URL of the attached voice note; null when storage did not sign one. */
+  url: string | null;
+  durationMs: number;
+  waveform: number[];
+}
+
 export interface ApiMemorySnap {
   id: string;
   label: string;
   color: string;
   /** Signed URL of the real snap photo; null for legacy preset snaps. */
   photoUrl: string | null;
+  /** Voice note attached to the snap, WhatsApp-style; null when none. */
+  voice: ApiMemoryVoice | null;
 }
 
 /** A memory as served by the couples API (`GET /couples/current/memories`). */
@@ -64,6 +73,22 @@ function readStroke(value: unknown): Stroke {
   };
 }
 
+function readVoice(value: unknown): ApiMemoryVoice | null {
+  if (!isRecord(value)) {
+    return null;
+  }
+  return {
+    url: optionalText(value.url),
+    durationMs: typeof value.durationMs === 'number' ? value.durationMs : 0,
+    waveform: Array.isArray(value.waveform)
+      ? value.waveform.filter(
+          (bar): bar is number =>
+            typeof bar === 'number' && Number.isFinite(bar),
+        )
+      : [],
+  };
+}
+
 export function readMemory(value: unknown): ApiMemory {
   if (!isRecord(value)) {
     return fail('memory');
@@ -94,6 +119,7 @@ export function readMemory(value: unknown): ApiMemory {
           label: text(snap.label, 'snap'),
           color: text(snap.color, 'snap'),
           photoUrl: optionalText(snap.photoUrl),
+          voice: readVoice(snap.voice),
         }
       : null,
   };

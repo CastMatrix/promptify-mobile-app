@@ -118,7 +118,7 @@ export function QuestionsScreen() {
         </View>
       </View>
       <SoftCard style={{ backgroundColor: promptWash }}>
-        <AppText variant="caption" color={theme.colors.lavender}>
+        <AppText variant="caption" color={theme.colors.primary}>
           {t('questions.forBoth')}
         </AppText>
         <AppText variant="title">{prompt}</AppText>
@@ -152,7 +152,7 @@ export function QuestionsScreen() {
       {submitted ? (
         <Animated.View style={{ opacity: reveal, gap: theme.spacing.md }}>
           <SoftCard style={{ backgroundColor: partnerWash }}>
-            <AppText variant="label" color={theme.colors.lavender}>
+            <AppText variant="label" color={theme.colors.primary}>
               {partner}
             </AppText>
             <AppText>

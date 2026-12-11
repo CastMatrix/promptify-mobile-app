@@ -21,6 +21,7 @@
     "doodleSendFailed": "无法发送你的涂鸦，请重试。",
     "snapSendFailed": "照片发送失败，请重试。",
     "snapPhotoFailed": "无法添加该照片，请重试。",
+    "voiceRecordFailed": "无法录制该语音消息。请重试。",
     "reactionFailed": "反应保存失败，请重试。",
     "network": "没有连接。请检查网络后重试。",
     "server": "服务器响应太慢。请重试。",
@@ -944,6 +945,9 @@
     "choosePhoto": "从相册选择",
     "retake": "重拍",
     "removePhoto": "移除",
+    "captionPlaceholder": "添加说明…",
+    "addVoice": "添加语音消息",
+    "addPhoto": "添加照片",
     "hint": "为你的伴侣拍照或选择照片。"
   },
   "snapFinder": {

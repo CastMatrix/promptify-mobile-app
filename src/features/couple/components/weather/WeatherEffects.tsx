@@ -58,7 +58,13 @@ export function WeatherEffects({ condition }: WeatherEffectsProps) {
   return (
     <View
       pointerEvents="none"
-      style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }}
+      style={{
+        position: 'absolute',
+        top: 0,
+        right: 0,
+        left: 0,
+        height,
+      }}
     >
       {fx.stars > 0 ? <StarField clock={clock} count={fx.stars} /> : null}
       {fx.spiral ? <SpiralBands glide={glide} /> : null}

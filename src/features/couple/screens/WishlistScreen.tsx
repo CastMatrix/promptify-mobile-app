@@ -115,7 +115,7 @@ export function WishlistScreen() {
               {t(OCCASION_KEYS[item.occasion], { defaultValue: item.occasion })}
             </AppText>
             {item.isClaimed ? (
-              <AppText variant="label" color={theme.colors.lavender}>
+              <AppText variant="label" color={theme.colors.primary}>
                 {t('wishlist.claimedSecret')}
               </AppText>
             ) : null}

@@ -16,7 +16,7 @@ export const lightTheme: Theme = {
     onSecondary: BrandColors.onSecondary,
     accent: BrandColors.accent,
     lavender: BrandColors.lavender,
-    background: '#FAF7F2',
+    background: '#DBC1F8',
     surface: NeutralColors.white,
     surfaceElevated: NeutralColors.white,
     text: '#2C2420',

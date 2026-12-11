@@ -21,6 +21,7 @@
     "doodleSendFailed": "落書きを送信できませんでした。もう一度お試しください。",
     "snapSendFailed": "写真を送信できませんでした。もう一度お試しください。",
     "snapPhotoFailed": "その写真を追加できませんでした。もう一度お試しください。",
+    "voiceRecordFailed": "その音声メモを録音できませんでした。もう一度お試しください。",
     "reactionFailed": "リアクションを保存できませんでした。もう一度お試しください。",
     "network": "接続がありません。インターネットを確認して再試行してください。",
     "server": "サーバーからの応答が遅いです。再試行してください。",
@@ -944,6 +945,9 @@
     "choosePhoto": "ギャラリーから選ぶ",
     "retake": "撮り直す",
     "removePhoto": "削除",
+    "captionPlaceholder": "キャプションを追加…",
+    "addVoice": "音声メモを追加",
+    "addPhoto": "写真を追加",
     "hint": "パートナーに写真を撮るか、選んでください。"
   },
   "snapFinder": {

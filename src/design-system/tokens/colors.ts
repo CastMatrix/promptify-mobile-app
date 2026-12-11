@@ -3,13 +3,13 @@
  * Semantic colors in the light and dark themes are derived from this palette.
  */
 export const BrandColors = {
-  primary: '#FF6B6B',
-  primaryPressed: '#E85A5A',
+  primary: '#8E54F8',
+  primaryPressed: '#7947D3',
   onPrimary: '#FFFFFF',
-  secondary: '#FFD166',
+  secondary: '#DBC1F8',
   onSecondary: '#2C2420',
-  accent: '#FF6B6B',
-  lavender: '#A78BFA',
+  accent: '#8E54F8',
+  lavender: '#DBC1F8',
 } as const;
 
 export const StatusColors = {

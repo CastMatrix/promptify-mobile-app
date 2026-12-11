@@ -18,7 +18,7 @@ export function useVinylLimits(): VinylLimits {
 export const LABEL_COLORS = [
   '#C2410C',
   '#BE185D',
-  '#7C3AED',
+  '#8E54F8',
   '#1D4ED8',
   '#0F766E',
   '#A16207',

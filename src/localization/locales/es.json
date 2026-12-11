@@ -21,6 +21,7 @@
     "doodleSendFailed": "No se pudo enviar tu garabato. Inténtalo de nuevo.",
     "snapSendFailed": "No se pudo enviar tu foto. Inténtalo de nuevo.",
     "snapPhotoFailed": "No se pudo agregar esa foto. Inténtalo de nuevo.",
+    "voiceRecordFailed": "No se pudo grabar esa nota de voz. Inténtalo de nuevo.",
     "reactionFailed": "No se pudo guardar tu reacción. Inténtalo de nuevo.",
     "network": "Sin conexión. Revisa tu internet e inténtalo de nuevo.",
     "server": "El servidor tardó demasiado en responder. Inténtalo de nuevo.",
@@ -944,6 +945,9 @@
     "choosePhoto": "Elegir de la galería",
     "retake": "Repetir",
     "removePhoto": "Quitar",
+    "captionPlaceholder": "Añade un pie de foto…",
+    "addVoice": "Añadir nota de voz",
+    "addPhoto": "Añadir foto",
     "hint": "Toma o elige una foto para tu pareja."
   },
   "snapFinder": {

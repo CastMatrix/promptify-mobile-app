@@ -11,7 +11,7 @@ export const WEATHER_LOOK: Record<
   { label: string; wash: string; accent: string }
 > = {
   sunny_glow: { label: 'Sunny Glow', wash: '#FFD166', accent: '#FF6B6B' },
-  cozy_rain: { label: 'Cozy Rain', wash: '#7EC8E3', accent: '#A78BFA' },
+  cozy_rain: { label: 'Cozy Rain', wash: '#7EC8E3', accent: '#B087FA' },
   late_neon: { label: 'Late-Night Neon', wash: '#2A2040', accent: '#FF6B6B' },
   date_sparks: { label: 'Date Sparks', wash: '#FF6B6B', accent: '#FFD166' },
 };

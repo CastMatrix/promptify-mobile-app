@@ -15,7 +15,7 @@ import { SoftCard } from '../components/SoftCard';
 import { useCoupleStore } from '../store/useCoupleStore';
 
 const YOU_FILL = '#FF6B6B';
-const PARTNER_FILL = '#A78BFA';
+const PARTNER_FILL = '#8E54F8';
 const NAME_INK = '#FFF8F2';
 
 export function DecisionRouletteScreen() {

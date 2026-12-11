@@ -11,7 +11,7 @@ export function QaBackdrop() {
   const dark = theme.mode === 'dark';
   const coral = dark ? 'rgba(255,107,107,0.2)' : 'rgba(255,107,107,0.16)';
   const butter = dark ? 'rgba(255,209,102,0.14)' : 'rgba(255,209,102,0.28)';
-  const lavender = dark ? 'rgba(167,139,250,0.28)' : 'rgba(167,139,250,0.32)';
+  const lavender = dark ? 'rgba(176,135,250,0.28)' : 'rgba(176,135,250,0.32)';
 
   return (
     <View

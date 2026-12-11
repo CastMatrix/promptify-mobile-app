@@ -651,6 +651,40 @@ export function isNightCondition(id: SkyConditionId): boolean {
   return NIGHT_CONDITIONS.has(id);
 }
 
+export interface ResolvedSky {
+  previewCondition: SkyConditionId | null;
+  activeCondition: SkyConditionId;
+  activeInfo: SkyConditionInfo;
+  moonPhase: number | null;
+}
+
+/**
+ * Picks the sky Today shows: a tapped-through preview wins, then the
+ * partner's live weather, then the demo sky. Shared by TodayScreen
+ * (ink colors) and the navigator-level backdrop (full-screen sky).
+ */
+export function resolveActiveSky(input: {
+  previewIndex: number | null;
+  liveAvailable: boolean;
+  liveCondition: SkyConditionId | null;
+  liveMoonPhase: number | null;
+  mockCondition: SkyConditionId;
+}): ResolvedSky {
+  const previewCondition =
+    input.previewIndex != null
+      ? PREVIEW_CONDITIONS[input.previewIndex] ?? null
+      : null;
+  const activeCondition =
+    previewCondition ?? input.liveCondition ?? input.mockCondition;
+  const activeInfo = skyConditionById(activeCondition);
+  const moonPhase = previewCondition
+    ? activeInfo.demo.moonPhase
+    : input.liveAvailable
+    ? input.liveMoonPhase
+    : activeInfo.demo.moonPhase;
+  return { previewCondition, activeCondition, activeInfo, moonPhase };
+}
+
 /** Skies where the sun itself is visible; everywhere else it stays hidden. */
 export const SUN_CONDITIONS: ReadonlySet<SkyConditionId> = new Set([
   'clear-day',

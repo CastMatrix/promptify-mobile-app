@@ -21,6 +21,7 @@
     "doodleSendFailed": "Your doodle could not be sent. Please try again.",
     "snapSendFailed": "Your snap could not be sent. Please try again.",
     "snapPhotoFailed": "That photo could not be added. Please try again.",
+    "voiceRecordFailed": "That voice note could not be recorded. Try again.",
     "reactionFailed": "Your reaction could not be saved. Please try again.",
     "network": "No connection. Check your internet and try again.",
     "server": "The server took too long to respond. Try again.",
@@ -944,6 +945,9 @@
     "choosePhoto": "Choose from gallery",
     "retake": "Retake",
     "removePhoto": "Remove",
+    "captionPlaceholder": "Add a caption…",
+    "addVoice": "Add voice note",
+    "addPhoto": "Add photo",
     "hint": "Take or choose a photo for your partner."
   },
   "snapFinder": {

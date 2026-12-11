@@ -50,8 +50,13 @@ export function useCreateDoodle() {
 export function useCreateSnap() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: (input: { mediaKey: string; note?: string }) =>
-      createSnapMemory(input),
+    mutationFn: (input: {
+      mediaKey: string;
+      note?: string;
+      voiceMediaKey?: string;
+      voiceDurationMs?: number;
+      voiceWaveform?: number[];
+    }) => createSnapMemory(input),
     onSuccess: () => {
       client
         .invalidateQueries({ queryKey: coupleKeys.memories('snap') })

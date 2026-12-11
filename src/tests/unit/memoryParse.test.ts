@@ -68,6 +68,7 @@ describe('readMemory', () => {
       label: 'Window light',
       color: '#FFD7B5',
       photoUrl: null,
+      voice: null,
     });
     expect(memory.reactionEmoji).toBeNull();
   });
@@ -88,6 +89,31 @@ describe('readMemory', () => {
     expect(memory.snap?.photoUrl).toBe(
       'https://storage.test/vinyl/home/snap-photo/x.jpg',
     );
+  });
+
+  it('reads a snap voice note with URL, duration and waveform', () => {
+    const memory = readMemory({
+      ...doodlePayload,
+      kind: 'snap',
+      strokes: null,
+      reaction: null,
+      snap: {
+        id: 'photo',
+        label: 'Snap for Bala',
+        color: '#000000',
+        photoUrl: 'https://storage.test/vinyl/home/snap-photo/x.jpg',
+        voice: {
+          url: 'https://storage.test/vinyl/home/voice-note/y.m4a',
+          durationMs: 4200,
+          waveform: [0.2, 0.8, 'loud', 0.5],
+        },
+      },
+    });
+    expect(memory.snap?.voice).toEqual({
+      url: 'https://storage.test/vinyl/home/voice-note/y.m4a',
+      durationMs: 4200,
+      waveform: [0.2, 0.8, 0.5],
+    });
   });
 
   it('rejects malformed memories', () => {

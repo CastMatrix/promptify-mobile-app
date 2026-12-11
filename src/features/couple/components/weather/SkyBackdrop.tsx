@@ -26,6 +26,9 @@ interface SkyBackdropProps {
 const RAY_INDEXES = Array.from({ length: 8 }, (_, index) => index);
 
 export function SkyBackdrop({ condition, moonPhase }: SkyBackdropProps) {
+  // Full window height (not just the screen content area) so the sky
+  // bleeds behind the floating tab bar to the very bottom of the screen.
+  const { height: windowHeight } = useWindowDimensions();
   const info = skyConditionById(condition);
   const scene = info.scene;
   const reducedMotion = useReducedMotion();
@@ -66,7 +69,13 @@ export function SkyBackdrop({ condition, moonPhase }: SkyBackdropProps) {
   return (
     <View
       pointerEvents="none"
-      style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }}
+      style={{
+        position: 'absolute',
+        top: 0,
+        right: 0,
+        left: 0,
+        height: windowHeight,
+      }}
     >
       <Svg width="100%" height="100%">
         <Defs>

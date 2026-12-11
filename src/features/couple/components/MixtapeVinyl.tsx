@@ -95,7 +95,7 @@ type Side = {
 const SIDE_LOOK: Record<SideId, { title: string; color: string; ink: string }> =
   {
     A: { title: 'Us', color: '#FF6B6B', ink: '#FFF8F2' },
-    B: { title: 'Later', color: '#A78BFA', ink: '#FFF8F2' },
+    B: { title: 'Later', color: '#8E54F8', ink: '#FFF8F2' },
   };
 
 const DISC = 208;

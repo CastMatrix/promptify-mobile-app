@@ -28,7 +28,8 @@ export type PlayIconName =
   | 'book'
   | 'gift'
   | 'face'
-  | 'send';
+  | 'send'
+  | 'image';
 
 const GLYPHS: Record<PlayIconName, string[]> = {
   wheel: [
@@ -134,6 +135,11 @@ const GLYPHS: Record<PlayIconName, string[]> = {
     'M8.6 14.4a4.4 4.4 0 0 0 6.8 0',
   ],
   send: ['M3.2 12.4 21 5.2l-6.2 13.4-2.2-5.2-6.4-1'],
+  image: [
+    'M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5Z',
+    'M7.5 16.5 11 12l2.2 2.7 1.8-2.2 2.5 3',
+    'M15.4 8.4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 1 0 0-3Z',
+  ],
 };
 
 const COLORS: Record<PlayIconName, string> = {
@@ -141,22 +147,22 @@ const COLORS: Record<PlayIconName, string> = {
   badge: '#E8A317',
   walkie: '#5B8DEF',
   suitcase: '#C4845A',
-  camera: '#7C6BF2',
+  camera: '#8E54F8',
   telepathy: '#A78BFA',
   radar: '#FF6B6B',
   jar: '#C47B4A',
-  trivia: '#7C6BF2',
+  trivia: '#8E54F8',
   envelope: '#E07A7A',
   spark: '#E8A317',
   cat: '#E07A5F',
   plane: '#3D9AD1',
   clock: '#E09B2D',
-  film: '#7C6BF2',
+  film: '#8E54F8',
   pencil: '#E07A5F',
   battery: '#3DAA7A',
   pulse: '#FF6B6B',
   note: '#A78BFA',
-  chat: '#7C6BF2',
+  chat: '#8E54F8',
   calendar: '#E07A5F',
   weather: '#3D9AD1',
   pin: '#FF6B6B',
@@ -165,6 +171,7 @@ const COLORS: Record<PlayIconName, string> = {
   gift: '#FF6B6B',
   face: '#E8A317',
   send: '#FFFFFF',
+  image: '#8E54F8',
 };
 
 const DOTS: Partial<Record<PlayIconName, { cx: number; cy: number }[]>> = {

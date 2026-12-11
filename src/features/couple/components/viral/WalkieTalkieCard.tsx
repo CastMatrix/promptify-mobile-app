@@ -104,7 +104,7 @@ export function WalkieTalkieCard() {
         <AppText variant="label">{t('walkie.silentBanner')}</AppText>
       ) : null}
       {walkie.incomingActive ? (
-        <AppText variant="label" color={theme.colors.lavender}>
+        <AppText variant="label" color={theme.colors.primary}>
           {t('walkie.incomingWave')}
         </AppText>
       ) : null}

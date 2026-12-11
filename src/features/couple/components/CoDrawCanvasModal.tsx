@@ -81,17 +81,17 @@ export function CoDrawCanvasModal() {
       const turn = frame / 8;
       const x = 150 + Math.cos(turn) * 78;
       const y = 120 + Math.sin(turn * 1.6) * 48;
-      setPartnerCursor({ x, y, color: '#A78BFA' });
+      setPartnerCursor({ x, y, color: '#8E54F8' });
       pointsRef.current = [...pointsRef.current, { x, y }];
       if (pointsRef.current.length >= 16) {
-        addPartnerStroke(createStroke('#A78BFA', 6, pointsRef.current));
+        addPartnerStroke(createStroke('#8E54F8', 6, pointsRef.current));
         pointsRef.current = [];
       }
     }, 90);
     return () => {
       clearInterval(timer);
       if (pointsRef.current.length > 1) {
-        addPartnerStroke(createStroke('#A78BFA', 6, pointsRef.current));
+        addPartnerStroke(createStroke('#8E54F8', 6, pointsRef.current));
         pointsRef.current = [];
       }
     };

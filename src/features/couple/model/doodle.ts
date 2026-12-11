@@ -3,7 +3,7 @@ import type { Point, Stroke } from './types';
 export const DOODLE_COLORS = [
   '#FF6B6B',
   '#FFD166',
-  '#A78BFA',
+  '#8E54F8',
   '#2C2420',
   '#F7F1EA',
   '#60A5FA',

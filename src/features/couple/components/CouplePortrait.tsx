@@ -12,7 +12,7 @@ export const PORTRAIT_LOOKS: {
   ink: string;
 }[] = [
   { id: 'coral', color: '#FF6B6B', ink: '#FFF8F2' },
-  { id: 'lavender', color: '#A78BFA', ink: '#2C2420' },
+  { id: 'lavender', color: '#DBC1F8', ink: '#2C2420' },
   { id: 'butter', color: '#FFD166', ink: '#2C2420' },
   { id: 'peach', color: '#FFB4A2', ink: '#2C2420' },
   { id: 'ink', color: '#2C2420', ink: '#FFF8F2' },

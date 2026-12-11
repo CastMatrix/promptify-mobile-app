@@ -124,6 +124,8 @@ interface CoupleState {
   together: boolean;
   distanceKm: number;
   skies: Record<CoupleName, GoogleWeatherId>;
+  /** Tapped-through sky preview on Today (null = live/demo sky). */
+  skyPreviewIndex: number | null;
   portraits: Record<CoupleName, PortraitId>;
   weatherLabel: string;
   partnerMood: string;
@@ -189,6 +191,7 @@ interface CoupleState {
   cycleSky: () => void;
   publishMood: (partnerMood: string) => void;
   setMode: (mode: CanvasMode) => void;
+  setSkyPreviewIndex: (index: number | null) => void;
   setDraftMood: (mood: MoodChip) => void;
   setDraftNote: (note: string) => void;
   addStroke: (stroke: Stroke) => void;
@@ -300,6 +303,7 @@ export const useCoupleStore = create<CoupleState>(set => ({
   together: false,
   distanceKm: 340,
   skies: { Aarav: 'CLEAR', Diya: 'LIGHT_RAIN' },
+  skyPreviewIndex: null,
   portraits: { Aarav: 'coral', Diya: 'lavender' },
   weatherLabel: '22°C 🌦️',
   partnerMood: '☕ Missing you • Busy until 7 PM',
@@ -324,7 +328,7 @@ export const useCoupleStore = create<CoupleState>(set => ({
   inviteCode: INVITE_CODE,
   coDrawSession: {
     isPartnerActive: false,
-    partnerCursor: { x: 120, y: 90, color: '#A78BFA' },
+    partnerCursor: { x: 120, y: 90, color: '#8E54F8' },
     partnerStrokes: [],
     mode: 'solo',
   },
@@ -699,6 +703,7 @@ export const useCoupleStore = create<CoupleState>(set => ({
     }),
   publishMood: partnerMood => set({ partnerMood }),
   setMode: mode => set({ mode }),
+  setSkyPreviewIndex: skyPreviewIndex => set({ skyPreviewIndex }),
   setDraftMood: draftMood =>
     set(state => ({
       draftMood,
@@ -1087,7 +1092,7 @@ export const useCoupleStore = create<CoupleState>(set => ({
               topMood: 'Busy',
               topMoodCount: 9,
               topDoodleColor: 'Lavender',
-              topDoodleHex: '#A78BFA',
+              topDoodleHex: '#8E54F8',
               longestStreakDays: 6,
               totalDoodles: 14,
               highlightMemoryTitle: 'Sunday voice note',

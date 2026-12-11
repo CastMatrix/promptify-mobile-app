@@ -109,7 +109,7 @@ export function VinylPlayer({
           />
           <Path
             d={`M${CX - 18} ${CX + 6}h36`}
-            stroke="#A78BFA"
+            stroke="#B087FA"
             strokeWidth={3}
           />
           <SvgText

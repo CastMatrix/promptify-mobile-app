@@ -34,20 +34,22 @@ export async function createDoodleMemory(input: {
  * Uploads a snap photo straight to storage through a signed URL and returns its key.
  * The API only ever sees the key, same as vinyl media.
  */
-export async function uploadSnapPhoto(input: {
+export async function uploadSnapMedia(input: {
   fileUri: string;
   contentType: string;
+  purpose: 'snap-photo' | 'voice-note';
 }): Promise<string> {
   const file = await fetch(input.fileUri);
   const blob = await file.blob();
   if (blob.size <= 0) {
-    throw new AppError('upload_empty', 'That photo is empty. Try another one.');
+    throw new AppError('upload_empty', 'That file is empty. Try another one.');
   }
   const ticketResponse = await apiClient.post(
     apiContract.couples.snapUpload.path,
     {
       contentType: input.contentType,
       sizeBytes: blob.size,
+      purpose: input.purpose,
     },
   );
   const ticket = readUploadTicket(readSuccessData(ticketResponse.data));
@@ -65,14 +67,31 @@ export async function uploadSnapPhoto(input: {
   return ticket.key;
 }
 
-/** Local-storage photo URLs are relative to the API; make them absolute like vinyl media. */
+export function uploadSnapPhoto(input: {
+  fileUri: string;
+  contentType: string;
+}): Promise<string> {
+  return uploadSnapMedia({ ...input, purpose: 'snap-photo' });
+}
+
+/** Local-storage URLs are relative to the API; make them absolute like vinyl media. */
 function withAbsoluteSnap(memory: ApiMemory): ApiMemory {
-  if (!memory.snap?.photoUrl) {
+  if (!memory.snap) {
     return memory;
   }
+  const { snap } = memory;
   return {
     ...memory,
-    snap: { ...memory.snap, photoUrl: absoluteUrl(memory.snap.photoUrl) },
+    snap: {
+      ...snap,
+      photoUrl: snap.photoUrl ? absoluteUrl(snap.photoUrl) : snap.photoUrl,
+      voice: snap.voice
+        ? {
+            ...snap.voice,
+            url: snap.voice.url ? absoluteUrl(snap.voice.url) : snap.voice.url,
+          }
+        : snap.voice,
+    },
   };
 }
 
@@ -80,6 +99,9 @@ function withAbsoluteSnap(memory: ApiMemory): ApiMemory {
 export async function createSnapMemory(input: {
   mediaKey: string;
   note?: string;
+  voiceMediaKey?: string;
+  voiceDurationMs?: number;
+  voiceWaveform?: number[];
 }): Promise<ApiMemory> {
   const response = await apiClient.post(
     apiContract.couples.memoriesCreate.path,
@@ -87,6 +109,9 @@ export async function createSnapMemory(input: {
       kind: 'snap',
       mediaKey: input.mediaKey,
       note: input.note,
+      voiceMediaKey: input.voiceMediaKey,
+      voiceDurationMs: input.voiceDurationMs,
+      voiceWaveform: input.voiceWaveform,
     },
   );
   return withAbsoluteSnap(readMemory(readSuccessData(response.data)));

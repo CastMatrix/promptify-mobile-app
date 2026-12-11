@@ -331,6 +331,17 @@ export function SettingsScreen() {
       : t('settings.locationIdle');
 
   const profileWash = ui.mode === 'dark' ? '#2A2440' : '#F6F1FF';
+  // Frosted-glass cards like Today's glass surfaces: translucent fill, soft
+  // border, no shadow.
+  const glassCardStyle = {
+    backgroundColor:
+      ui.mode === 'dark' ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.55)',
+    borderWidth: 1,
+    borderColor:
+      ui.mode === 'dark' ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.7)',
+    shadowOpacity: 0,
+    elevation: 0,
+  };
 
   return (
     <Screen edges={['top', 'left', 'right']} backdrop={<QaBackdrop />}>
@@ -340,7 +351,7 @@ export function SettingsScreen() {
         </AppText>
         <AppText variant="headline">{t('settings.title')}</AppText>
       </View>
-      <SoftCard style={{ backgroundColor: profileWash }}>
+      <SoftCard style={glassCardStyle}>
         <CouplePortrait
           you={displayYou}
           partner={displayPartner}
@@ -367,7 +378,7 @@ export function SettingsScreen() {
             onPress={removeOwnPhoto}
           />
         ) : null}
-        <AppText variant="caption" color={ui.colors.lavender}>
+        <AppText variant="caption" color={ui.colors.primary}>
           {t('settings.signedInAs')}
         </AppText>
         <AppText variant="title">{account?.name ?? you}</AppText>
@@ -380,7 +391,7 @@ export function SettingsScreen() {
         </AppText>
       </SoftCard>
       {locationEnabled ? (
-        <SoftCard>
+        <SoftCard style={glassCardStyle}>
           <AppText variant="title">{t('settings.locationTitle')}</AppText>
           <AppSwitch
             label={t('settings.shareMyLocation')}
@@ -395,7 +406,7 @@ export function SettingsScreen() {
           </AppText>
         </SoftCard>
       ) : null}
-      <SoftCard>
+      <SoftCard style={glassCardStyle}>
         <AppRadioGroup<'system' | SupportedLanguage>
           label={t('settings.language')}
           value={languageChoice}
@@ -414,7 +425,7 @@ export function SettingsScreen() {
           ]}
         />
       </SoftCard>
-      <SoftCard>
+      <SoftCard style={glassCardStyle}>
         <AppRadioGroup<ThemePreference>
           label={t('settings.appearance')}
           value={theme}
@@ -426,7 +437,7 @@ export function SettingsScreen() {
           ]}
         />
       </SoftCard>
-      <SoftCard>
+      <SoftCard style={glassCardStyle}>
         <AppText variant="title">{t('settings.widgetTitle')}</AppText>
         <AppButton
           label={t('settings.widgetThemes')}
@@ -439,7 +450,7 @@ export function SettingsScreen() {
           onPress={() => open('WidgetStack')}
         />
       </SoftCard>
-      <SoftCard>
+      <SoftCard style={glassCardStyle}>
         <AppText variant="title">{t('settings.accountTitle')}</AppText>
         {home.data?.status === 'linked' ? (
           <AppButton
