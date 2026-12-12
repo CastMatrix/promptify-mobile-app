@@ -28,26 +28,20 @@ type HubScreen = Exclude<
 
 type TileSlug =
   | 'decide'
-  | 'badges'
   | 'walkie'
-  | 'suitcase'
   | 'splitSnap'
   | 'telepathy'
   | 'radar'
-  | 'dateJar'
   | 'trivia'
   | 'timeCapsules'
   | 'specialMoment'
-  | 'companion'
   | 'flight'
-  | 'freeTime'
   | 'watchParty'
   | 'qa'
   | 'coDraw'
   | 'ambient'
   | 'haptics'
   | 'onThisDay'
-  | 'moodWeather'
   | 'memoryMap'
   | 'wrapped'
   | 'keepsakeBook'
@@ -198,12 +192,6 @@ const TILES: Record<Segment, Tile[]> = {
   ],
   sync: [
     {
-      icon: 'chat',
-      slug: 'qa',
-      kind: 'screen',
-      screen: 'Questions',
-    },
-    {
       icon: 'pencil',
       slug: 'coDraw',
       kind: 'screen',
@@ -248,12 +236,6 @@ const TILES: Record<Segment, Tile[]> = {
       screen: 'WrappedRecap',
     },
     {
-      icon: 'book',
-      slug: 'keepsakeBook',
-      kind: 'screen',
-      screen: 'KeepsakeBook',
-    },
-    {
       icon: 'gift',
       slug: 'wishlists',
       kind: 'screen',
@@ -276,13 +258,6 @@ export function PlayScreen() {
     responsive.horizontalPadding * 2;
   const tileWidth = (contentWidth - gap) / 2;
   const tiles = TILES[segment];
-  const look = SEGMENTS.find(option => option.id === segment) ?? SEGMENTS[0];
-  const tileWash =
-    look === undefined
-      ? theme.colors.surface
-      : theme.mode === 'dark'
-      ? look.washDark
-      : look.wash;
 
   const open = (tile: Tile) => {
     const parent =
@@ -296,7 +271,11 @@ export function PlayScreen() {
   };
 
   return (
-    <Screen edges={['top', 'left', 'right']} backdrop={<QaBackdrop />}>
+    <Screen
+      edges={['top', 'left', 'right']}
+      backdrop={<QaBackdrop />}
+      tabBarInset
+    >
       <View style={{ gap: theme.spacing.xs }}>
         <AppText variant="caption" color={theme.colors.textSecondary}>
           {t('play.kicker')}
@@ -347,25 +326,34 @@ export function PlayScreen() {
           <Pressable
             key={tile.slug}
             accessibilityRole="button"
+            accessibilityLabel={t(`play.tiles.${tile.slug}.title`)}
             onPress={() => open(tile)}
             style={{
               width: tileWidth,
+              height: responsive.isLandscape ? 120 : 168,
+              alignItems: 'center',
+              justifyContent: 'center',
               gap: theme.spacing.sm,
-              padding: theme.spacing.md,
               borderRadius: theme.radius.xl,
-              backgroundColor: tileWash,
-              ...theme.shadows.sm,
+              borderWidth: 1,
+              borderColor:
+                theme.mode === 'dark'
+                  ? 'rgba(255,255,255,0.18)'
+                  : 'rgba(255,255,255,0.7)',
+              backgroundColor:
+                theme.mode === 'dark'
+                  ? 'rgba(12,16,28,0.38)'
+                  : 'rgba(255,255,255,0.55)',
             }}
           >
-            <PlayTileIcon name={tile.icon} />
-            <View style={{ gap: 2 }}>
-              <AppText variant="label">
-                {t(`play.tiles.${tile.slug}.title`)}
-              </AppText>
-              <AppText variant="caption" color={theme.colors.textSecondary}>
-                {t(`play.tiles.${tile.slug}.caption`)}
-              </AppText>
-            </View>
+            <PlayTileIcon name={tile.icon} size={44} />
+            <AppText
+              variant="label"
+              color={theme.mode === 'dark' ? '#FAF7F2' : '#2C2420'}
+              numberOfLines={1}
+            >
+              {t(`play.tiles.${tile.slug}.title`)}
+            </AppText>
           </Pressable>
         ))}
       </View>

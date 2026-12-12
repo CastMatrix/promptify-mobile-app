@@ -13,6 +13,7 @@ export interface FeatureFlags {
   vinylRecords: boolean;
   listenTogether: boolean;
   locationSharing: boolean;
+  batteryTogether: boolean;
 }
 
 export type FeatureName = keyof FeatureFlags;
@@ -38,6 +39,7 @@ export const DISABLED_CONFIG: RemoteAppConfig = {
     vinylRecords: false,
     listenTogether: false,
     locationSharing: false,
+    batteryTogether: false,
   },
   realtimePath: '/socket.io',
   vinyl: null,
@@ -65,6 +67,7 @@ export function readAppConfig(value: unknown): RemoteAppConfig {
     listenTogether:
       flag(value.features.vinylRecords) && flag(value.features.listenTogether),
     locationSharing: flag(value.features.locationSharing),
+    batteryTogether: flag(value.features.batteryTogether),
   };
   const realtime = isRecord(value.realtime) ? value.realtime : {};
   const realtimePath =

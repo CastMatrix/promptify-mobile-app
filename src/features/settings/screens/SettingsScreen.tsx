@@ -344,7 +344,11 @@ export function SettingsScreen() {
   };
 
   return (
-    <Screen edges={['top', 'left', 'right']} backdrop={<QaBackdrop />}>
+    <Screen
+      edges={['top', 'left', 'right']}
+      backdrop={<QaBackdrop />}
+      tabBarInset
+    >
       <View style={{ gap: ui.spacing.xs }}>
         <AppText variant="caption" color={ui.colors.textSecondary}>
           {t('settings.thisPhone')}

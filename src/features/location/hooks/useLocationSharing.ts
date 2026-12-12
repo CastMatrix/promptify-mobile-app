@@ -11,6 +11,18 @@ interface GeolocationModule {
     success: () => void,
     error: (error: GeolocationErrorShape) => void,
   ) => void;
+  getCurrentPosition: (
+    success: (position: {
+      coords: { latitude: number; longitude: number; accuracy: number };
+      timestamp: number;
+    }) => void,
+    error?: (error: GeolocationErrorShape) => void,
+    options?: {
+      enableHighAccuracy?: boolean;
+      timeout?: number;
+      maximumAge?: number;
+    },
+  ) => void;
   watchPosition: (
     success: (position: {
       coords: { latitude: number; longitude: number; accuracy: number };
@@ -51,6 +63,7 @@ import { logger } from '../../../core/logging/logger';
 import { realtimeClient } from '../../../core/realtime/socketClient';
 import {
   fetchDistanceView,
+  fetchMyWeather,
   fetchPartnerWeather,
   reportLocation,
   stopLocationSharing,
@@ -134,6 +147,24 @@ export function usePartnerWeather() {
   });
 }
 
+/**
+ * The caller's own weather, fetched only while this phone shares its
+ * location — when sharing is off there is no fix to read on the server.
+ */
+export function useMyWeather() {
+  const enabled = useFeature('locationSharing');
+  const sharingEnabled = useLocationSharingStore(state => state.sharingEnabled);
+  return useQuery({
+    queryKey: ['location', 'my-weather'] as const,
+    queryFn: fetchMyWeather,
+    enabled: enabled && sharingEnabled,
+    staleTime: 10 * 60_000,
+    retry: false,
+    refetchInterval: query =>
+      query.state.data?.available ? 15 * 60_000 : false,
+  });
+}
+
 export function useDistanceView() {
   const enabled = useFeature('locationSharing');
   return useQuery({
@@ -199,6 +230,13 @@ export function useLocationSharing(): void {
               timestamp: new Date().toISOString(),
             })
           : await reportLocation(fix);
+        const stored = (view as { stored?: unknown }).stored;
+        if (stored === false) {
+          logger.warn('Location fix was not stored by the server', {
+            reason: String((view as { reason?: unknown }).reason ?? 'unknown'),
+            accuracyMeters: fix.accuracyMeters,
+          });
+        }
         client.setQueryData<DistanceView>(
           locationKeys.distance,
           readDistanceView(view),
@@ -219,10 +257,25 @@ export function useLocationSharing(): void {
   useEffect(() => {
     const offDistance = realtimeClient.on(DISTANCE_UPDATE_EVENT, payload => {
       try {
-        client.setQueryData<DistanceView>(
+        const previous = client.getQueryData<DistanceView>(
           locationKeys.distance,
-          readDistanceView(payload),
         );
+        const next = readDistanceView(payload);
+        client.setQueryData<DistanceView>(locationKeys.distance, next);
+        // A sharing flip changes which sky Today can show; refetch both
+        // weathers so the card follows without waiting out the stale time.
+        if (
+          previous &&
+          (previous.sharing !== next.sharing ||
+            previous.partnerSharing !== next.partnerSharing)
+        ) {
+          void client.invalidateQueries({
+            queryKey: ['location', 'partner-weather'],
+          });
+          void client.invalidateQueries({
+            queryKey: ['location', 'my-weather'],
+          });
+        }
       } catch {
         // Keep the last good view until the next push or fetch.
       }
@@ -293,26 +346,43 @@ export function useLocationSharing(): void {
       setPermissionAsked(true);
     };
 
+    const handlePosition = (position: {
+      coords: { latitude: number; longitude: number; accuracy: number };
+    }) => {
+      if (!useLocationSharingStore.getState().permissionGranted) {
+        setPermissionGranted(true);
+      }
+      const fix: CoordinateFix = {
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+        accuracyMeters: Number.isFinite(position.coords.accuracy)
+          ? position.coords.accuracy
+          : null,
+      };
+      lastFixRef.current = fix;
+      void sendFix(fix);
+    };
+
     geo.requestAuthorization(
       () => {
         if (cancelled) {
           return;
         }
-        watchId = geo.watchPosition(
-          position => {
-            if (!useLocationSharingStore.getState().permissionGranted) {
-              setPermissionGranted(true);
+        // Seed with a fast network fix first: indoors the high-accuracy GPS
+        // watch below can take minutes to lock, and the distance would sit
+        // on "Locating…" until it does. The watch refines it from there.
+        geo.getCurrentPosition(
+          handlePosition,
+          error => {
+            if (error.code === error.PERMISSION_DENIED) {
+              stopForPermission('Location permission was revoked');
             }
-            const fix: CoordinateFix = {
-              latitude: position.coords.latitude,
-              longitude: position.coords.longitude,
-              accuracyMeters: Number.isFinite(position.coords.accuracy)
-                ? position.coords.accuracy
-                : null,
-            };
-            lastFixRef.current = fix;
-            void sendFix(fix);
+            // Other seed failures are fine: the GPS watch is still coming.
           },
+          { enableHighAccuracy: false, timeout: 20_000, maximumAge: 120_000 },
+        );
+        watchId = geo.watchPosition(
+          handlePosition,
           error => {
             if (error.code === error.PERMISSION_DENIED) {
               stopForPermission('Location permission was revoked');

@@ -18,20 +18,26 @@ const INDEXES = Array.from({ length: 44 }, (_, index) => index);
 
 interface WeatherEffectsProps {
   condition: SkyConditionId;
+  /** Card-sized scene: fill the parent box, shorten particle travel. */
+  compact?: boolean;
 }
 
-export function WeatherEffects({ condition }: WeatherEffectsProps) {
+export function WeatherEffects({
+  condition,
+  compact = false,
+}: WeatherEffectsProps) {
   const reducedMotion = useReducedMotion();
   const { height } = useWindowDimensions();
   const fx = SKY_EFFECTS[condition];
   const night = isNightCondition(condition);
   const clock = useSharedValue(0);
   const glide = useSharedValue(0);
-  const travel = useSharedValue(height + 80);
+  const travelBase = compact ? 210 : height + 80;
+  const travel = useSharedValue(travelBase);
 
   useEffect(() => {
-    travel.value = height + 80;
-  }, [height, travel]);
+    travel.value = travelBase;
+  }, [travel, travelBase]);
 
   useEffect(() => {
     if (reducedMotion) {
@@ -58,18 +64,21 @@ export function WeatherEffects({ condition }: WeatherEffectsProps) {
   return (
     <View
       pointerEvents="none"
-      style={{
-        position: 'absolute',
-        top: 0,
-        right: 0,
-        left: 0,
-        height,
-      }}
+      style={
+        compact
+          ? { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }
+          : { position: 'absolute', top: 0, right: 0, left: 0, height }
+      }
     >
       {fx.stars > 0 ? <StarField clock={clock} count={fx.stars} /> : null}
-      {fx.spiral ? <SpiralBands glide={glide} /> : null}
+      {fx.spiral ? <SpiralBands glide={glide} compact={compact} /> : null}
       {fx.clouds > 0 ? (
-        <CloudBank glide={glide} night={night} density={fx.clouds} />
+        <CloudBank
+          glide={glide}
+          night={night}
+          density={fx.clouds}
+          compact={compact}
+        />
       ) : null}
       {fx.funnel ? <Funnel clock={clock} /> : null}
       {fx.smoke ? <SmokePlumes clock={clock} /> : null}
@@ -216,10 +225,12 @@ function CloudBank({
   glide,
   night,
   density,
+  compact = false,
 }: {
   glide: SharedValue<number>;
   night: boolean;
   density: number;
+  compact?: boolean;
 }) {
   const far = useAnimatedStyle(() => ({
     transform: [{ translateX: -30 + glide.value * 80 }],
@@ -241,10 +252,22 @@ function CloudBank({
 
   return (
     <>
-      <Animated.View style={[puff(24, 170, 0.5 * density), far]} />
-      <Animated.View style={[puff(78, 220, 0.38 * density), near]} />
+      <Animated.View
+        style={[puff(compact ? 4 : 24, compact ? 88 : 170, 0.5 * density), far]}
+      />
+      <Animated.View
+        style={[
+          puff(compact ? 26 : 78, compact ? 108 : 220, 0.38 * density),
+          near,
+        ]}
+      />
       {density > 0.7 ? (
-        <Animated.View style={[puff(140, 170, 0.34 * density), far]} />
+        <Animated.View
+          style={[
+            puff(compact ? 48 : 140, compact ? 82 : 170, 0.34 * density),
+            far,
+          ]}
+        />
       ) : null}
     </>
   );
@@ -623,9 +646,18 @@ function Funnel({ clock }: { clock: SharedValue<number> }) {
 }
 
 /** Slowly turning spiral bands for tropical systems, swaying with the glide. */
-function SpiralBands({ glide }: { glide: SharedValue<number> }) {
+function SpiralBands({
+  glide,
+  compact = false,
+}: {
+  glide: SharedValue<number>;
+  compact?: boolean;
+}) {
   const spin = useAnimatedStyle(() => ({
-    transform: [{ rotate: `${glide.value * 130}deg` }],
+    transform: [
+      { rotate: `${glide.value * 130}deg` },
+      { scale: compact ? 0.45 : 1 },
+    ],
   }));
   const arcs = [
     { r: 52, from: 200, to: 340 },
@@ -636,7 +668,13 @@ function SpiralBands({ glide }: { glide: SharedValue<number> }) {
   return (
     <Animated.View
       style={[
-        { position: 'absolute', top: 56, left: '30%', width: 280, height: 280 },
+        {
+          position: 'absolute',
+          top: compact ? -20 : 56,
+          left: compact ? '10%' : '30%',
+          width: 280,
+          height: 280,
+        },
         spin,
       ]}
     >

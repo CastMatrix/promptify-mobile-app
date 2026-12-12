@@ -94,7 +94,11 @@ export function VaultScreen() {
   const countdownWash = theme.mode === 'dark' ? '#3A2428' : '#FFF1F0';
 
   return (
-    <Screen edges={['top', 'left', 'right']} backdrop={<QaBackdrop />}>
+    <Screen
+      edges={['top', 'left', 'right']}
+      backdrop={<QaBackdrop />}
+      tabBarInset
+    >
       <View
         style={{
           flexDirection: 'row',

@@ -29,7 +29,8 @@ export type PlayIconName =
   | 'gift'
   | 'face'
   | 'send'
-  | 'image';
+  | 'image'
+  | 'vinyl';
 
 const GLYPHS: Record<PlayIconName, string[]> = {
   wheel: [
@@ -140,6 +141,11 @@ const GLYPHS: Record<PlayIconName, string[]> = {
     'M7.5 16.5 11 12l2.2 2.7 1.8-2.2 2.5 3',
     'M15.4 8.4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 1 0 0-3Z',
   ],
+  vinyl: [
+    'M12 20.2a8.2 8.2 0 1 0 0-16.4 8.2 8.2 0 0 0 0 16.4Z',
+    'M12 17.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11Z',
+    'M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
+  ],
 };
 
 const COLORS: Record<PlayIconName, string> = {
@@ -172,6 +178,7 @@ const COLORS: Record<PlayIconName, string> = {
   face: '#E8A317',
   send: '#FFFFFF',
   image: '#8E54F8',
+  vinyl: '#E14E6B',
 };
 
 const DOTS: Partial<Record<PlayIconName, { cx: number; cy: number }[]>> = {

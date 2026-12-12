@@ -15,7 +15,10 @@ import {
   View,
   type ViewProps,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 
 import { useResponsive } from '../../shared/hooks/useResponsive';
 import { useTheme } from '../themes/ThemeContext';
@@ -34,18 +37,25 @@ interface ScreenProps extends ViewProps {
   scroll?: boolean;
   edges?: readonly ScreenEdge[];
   backdrop?: ReactNode;
+  /** Tab screens: pad the scroll bottom clear of the floating tab bar overlay. */
+  tabBarInset?: boolean;
 }
+
+/** Height of the floating tab bar pill (see FloatingTabBar). */
+const TAB_BAR_HEIGHT = 74;
 
 export function Screen({
   children,
   scroll = true,
   edges = ['top', 'bottom', 'left', 'right'],
   backdrop,
+  tabBarInset = false,
   style,
   ...props
 }: ScreenProps) {
   const theme = useTheme();
   const responsive = useResponsive();
+  const insets = useSafeAreaInsets();
   const scrollRef = useRef<ScrollView>(null);
   const scrollY = useRef(0);
   const [keyboardHeight, setKeyboardHeight] = useState(0);
@@ -88,6 +98,15 @@ export function Screen({
           alignSelf: 'center',
           paddingHorizontal: responsive.horizontalPadding,
           paddingVertical: theme.spacing.xl,
+          ...(tabBarInset
+            ? {
+                paddingBottom:
+                  insets.bottom +
+                  theme.spacing.sm +
+                  TAB_BAR_HEIGHT +
+                  theme.spacing.lg,
+              }
+            : null),
           gap: theme.spacing.lg,
           flexGrow: 1,
         },

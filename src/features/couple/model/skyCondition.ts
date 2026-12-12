@@ -660,14 +660,17 @@ export interface ResolvedSky {
 
 /**
  * Picks the sky Today shows: a tapped-through preview wins, then the
- * partner's live weather, then the demo sky. Shared by TodayScreen
- * (ink colors) and the navigator-level backdrop (full-screen sky).
+ * partner's live weather, then the caller's own live weather (when the
+ * partner is not sharing), then the demo sky.
  */
 export function resolveActiveSky(input: {
   previewIndex: number | null;
   liveAvailable: boolean;
   liveCondition: SkyConditionId | null;
   liveMoonPhase: number | null;
+  ownAvailable?: boolean;
+  ownCondition?: SkyConditionId | null;
+  ownMoonPhase?: number | null;
   mockCondition: SkyConditionId;
 }): ResolvedSky {
   const previewCondition =
@@ -675,12 +678,17 @@ export function resolveActiveSky(input: {
       ? PREVIEW_CONDITIONS[input.previewIndex] ?? null
       : null;
   const activeCondition =
-    previewCondition ?? input.liveCondition ?? input.mockCondition;
+    previewCondition ??
+    input.liveCondition ??
+    input.ownCondition ??
+    input.mockCondition;
   const activeInfo = skyConditionById(activeCondition);
   const moonPhase = previewCondition
     ? activeInfo.demo.moonPhase
     : input.liveAvailable
     ? input.liveMoonPhase
+    : input.ownAvailable
+    ? input.ownMoonPhase ?? null
     : activeInfo.demo.moonPhase;
   return { previewCondition, activeCondition, activeInfo, moonPhase };
 }

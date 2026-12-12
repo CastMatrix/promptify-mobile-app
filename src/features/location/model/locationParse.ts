@@ -1,6 +1,12 @@
 import { isRecord } from '../../../core/api/envelope';
 import { ApiContractError } from '../../../core/errors/AppError';
-import type { DistanceView, PartnerWeather, SkyConditionId } from './types';
+import type {
+  BatteryShare,
+  BatteryView,
+  DistanceView,
+  PartnerWeather,
+  SkyConditionId,
+} from './types';
 
 const SKY_CONDITIONS: ReadonlySet<string> = new Set([
   'clear-day',
@@ -109,8 +115,34 @@ export function readDistanceView(value: unknown): DistanceView {
     partnerSharing: value.partnerSharing === true,
     distanceKm: finiteOrNull(value.distanceKm),
     partnerCity: textOrNull(value.partnerCity),
+    ownCity: textOrNull(value.ownCity),
     lastUpdatedAt: textOrNull(value.lastUpdatedAt),
     isPartnerOnline: value.isPartnerOnline === true,
     serverTime: finiteOrNull(value.serverTime) ?? 0,
+  };
+}
+
+export function readBatteryShare(value: unknown): BatteryShare | null {
+  if (!isRecord(value)) {
+    return null;
+  }
+  const level = finiteOrNull(value.level);
+  if (level === null) {
+    return null;
+  }
+  return {
+    level: Math.min(100, Math.max(0, Math.round(level))),
+    isCharging: value.isCharging === true,
+    updatedAt: textOrNull(value.updatedAt),
+  };
+}
+
+export function readBatteryView(value: unknown): BatteryView {
+  if (!isRecord(value)) {
+    fail('battery view');
+  }
+  return {
+    yours: readBatteryShare(value.yours),
+    partner: readBatteryShare(value.partner),
   };
 }

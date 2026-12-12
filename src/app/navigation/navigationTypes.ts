@@ -5,7 +5,7 @@ export type AuthStackParamList = {
 
 export type MainTabParamList = {
   Today: undefined;
-  Mixtape: undefined;
+  Chat: undefined;
   Vault: undefined;
   Play: undefined;
   Settings: undefined;

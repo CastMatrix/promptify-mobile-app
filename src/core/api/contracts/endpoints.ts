@@ -139,6 +139,21 @@ export const apiContract = {
       path: '/api/v1/couples/current/partner-weather',
       confirmed: true,
     },
+    myWeather: {
+      method: 'GET',
+      path: '/api/v1/couples/current/my-weather',
+      confirmed: true,
+    },
+    batteryView: {
+      method: 'GET',
+      path: '/api/v1/couples/current/battery',
+      confirmed: true,
+    },
+    batteryUpdate: {
+      method: 'PUT',
+      path: '/api/v1/couples/current/battery',
+      confirmed: true,
+    },
     mood: {
       method: 'PUT',
       path: '/api/v1/couples/current/mood',

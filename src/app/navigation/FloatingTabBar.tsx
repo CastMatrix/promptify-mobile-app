@@ -7,10 +7,11 @@ import { useTheme } from '../../design-system/themes/ThemeContext';
 import { FontWeight } from '../../design-system/tokens/typography';
 
 /**
- * Floating bottom tab bar: a frosted pill that hovers above the content
- * with a soft shadow. Each tab stacks its icon above its label; the
- * active icon sits in a primary-tinted capsule. Honors the per-screen
- * `tabBarStyle: { display: 'none' }` option (used by the Snap chat).
+ * Floating bottom tab bar: a solid pill overlaid on the screen so
+ * content scrolls behind it (tab screens pad their scroll bottoms;
+ * touches pass through around the pill). Each tab stacks its icon
+ * above its label; the active icon sits in a primary-tinted capsule.
+ * Honors the per-screen `tabBarStyle: { display: 'none' }` option.
  */
 export function FloatingTabBar({
   state,
@@ -32,9 +33,12 @@ export function FloatingTabBar({
 
   return (
     <View
+      pointerEvents="box-none"
       style={{
-        marginHorizontal: theme.spacing.md,
-        marginBottom: insets.bottom + theme.spacing.sm,
+        position: 'absolute',
+        left: theme.spacing.md,
+        right: theme.spacing.md,
+        bottom: insets.bottom + theme.spacing.sm,
       }}
     >
       <View
@@ -43,14 +47,14 @@ export function FloatingTabBar({
           height: 74,
           borderRadius: 37,
           paddingHorizontal: theme.spacing.xs,
-          backgroundColor: `${theme.colors.surface}B3`,
+          backgroundColor: theme.colors.surface,
           borderWidth: 1,
-          borderColor: `${theme.colors.border}99`,
+          borderColor: theme.colors.border,
           shadowColor: '#000000',
           shadowOpacity: 0.14,
           shadowRadius: 18,
           shadowOffset: { width: 0, height: 8 },
-          elevation: 10,
+          overflow: 'hidden',
         }}
       >
         {state.routes.map((route, index) => {
@@ -60,6 +64,7 @@ export function FloatingTabBar({
             typeof options?.tabBarLabel === 'string'
               ? options.tabBarLabel
               : route.name;
+          const badge = options?.tabBarBadge;
           const color = isFocused
             ? theme.colors.primary
             : theme.colors.textSecondary;
@@ -91,14 +96,18 @@ export function FloatingTabBar({
               <View
                 style={{
                   alignItems: 'center',
+                  maxWidth: '100%',
                   gap: theme.spacing.xs - 2,
                 }}
               >
                 <View
                   style={{
+                    height: 36,
                     paddingHorizontal: theme.spacing.md,
-                    paddingVertical: theme.spacing.xs,
-                    borderRadius: theme.radius.pill,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    borderRadius: 18,
+                    overflow: 'hidden',
                     backgroundColor: isFocused
                       ? `${theme.colors.primary}26`
                       : 'transparent',
@@ -109,11 +118,40 @@ export function FloatingTabBar({
                     focused: isFocused,
                     size: 24,
                   })}
+                  {badge != null && !isFocused ? (
+                    <View
+                      style={{
+                        position: 'absolute',
+                        top: -5,
+                        right: -8,
+                        minWidth: 18,
+                        height: 18,
+                        borderRadius: 9,
+                        paddingHorizontal: 5,
+                        backgroundColor: theme.colors.error,
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <AppText
+                        variant="caption"
+                        color="#FFFFFF"
+                        style={{ fontSize: 10, lineHeight: 12 }}
+                      >
+                        {typeof badge === 'number' && badge > 99
+                          ? '99+'
+                          : badge}
+                      </AppText>
+                    </View>
+                  ) : null}
                 </View>
                 <AppText
                   variant="caption"
                   color={color}
-                  style={{ fontWeight: FontWeight.semibold }}
+                  align="center"
+                  numberOfLines={1}
+                  ellipsizeMode="tail"
+                  style={{ fontWeight: FontWeight.bold }}
                 >
                   {label}
                 </AppText>

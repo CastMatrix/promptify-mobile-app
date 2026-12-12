@@ -10,6 +10,8 @@ import {
   View,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
+import type { MainTabParamList } from '../../../app/navigation/navigationTypes';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
@@ -47,7 +49,8 @@ export function ChatScreen() {
   const theme = useTheme();
   const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
-  const navigation = useNavigation();
+  const navigation =
+    useNavigation<BottomTabNavigationProp<MainTabParamList, 'Chat'>>();
   const toast = useToast();
   const { confirm } = useConfirm();
   const { home } = usePartnerHome();
@@ -416,7 +419,7 @@ export function ChatScreen() {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t('chat.backLabel')}
-          onPress={() => navigation.goBack()}
+          onPress={() => navigation.navigate('Today')}
           hitSlop={12}
         >
           <AppText variant="title">←</AppText>
@@ -513,9 +516,6 @@ export function ChatScreen() {
               alignItems: 'center',
               paddingHorizontal: theme.spacing.md,
               paddingVertical: theme.spacing.xs,
-              backgroundColor: theme.colors.surface,
-              borderTopWidth: 1,
-              borderTopColor: theme.colors.border,
               gap: theme.spacing.sm,
             }}
           >
@@ -548,9 +548,6 @@ export function ChatScreen() {
             paddingHorizontal: theme.spacing.md,
             paddingTop: theme.spacing.sm,
             paddingBottom: insets.bottom + theme.spacing.sm,
-            backgroundColor: theme.colors.surface,
-            borderTopWidth: 1,
-            borderTopColor: theme.colors.border,
           }}
         >
           <TextInput

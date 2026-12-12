@@ -44,12 +44,13 @@ export function RootNavigator() {
         );
       };
       if (route === 'Chat') {
-        navigate('Chat');
+        navigate('MainTabs', { screen: 'Chat' });
       } else if (route === 'Questions') {
         navigate('Questions');
+      } else if (route === 'Mixtape') {
+        navigate('Mixtape');
       } else if (
         route === 'Today' ||
-        route === 'Mixtape' ||
         route === 'Vault' ||
         route === 'Play' ||
         route === 'Settings'

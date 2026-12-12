@@ -5,6 +5,7 @@ import {
   moonIlluminationForPhase,
   moonLabelForPhase,
   PREVIEW_CONDITIONS,
+  resolveActiveSky,
   SKY_CONDITIONS,
   SKY_EFFECTS,
   SUN_CONDITIONS,
@@ -146,6 +147,65 @@ describe('sky condition catalog', () => {
     expect(SKY_CONDITIONS.sunrise.demo.sunProgress ?? 1).toBeLessThan(0.15);
     expect(SKY_CONDITIONS.sunset.demo.sunProgress ?? 0).toBeGreaterThan(0.85);
     expect(SKY_CONDITIONS['clear-night'].demo.moonPhase).not.toBeNull();
+  });
+});
+
+describe('resolveActiveSky cascade', () => {
+  const base = {
+    previewIndex: null,
+    liveAvailable: false,
+    liveCondition: null,
+    liveMoonPhase: null,
+    mockCondition: 'light-rain' as const,
+  };
+
+  it('puts a tapped preview above live and own skies', () => {
+    const resolved = resolveActiveSky({
+      ...base,
+      previewIndex: 0,
+      liveAvailable: true,
+      liveCondition: 'rain',
+      liveMoonPhase: 0.1,
+      ownAvailable: true,
+      ownCondition: 'snow',
+      ownMoonPhase: 0.2,
+    });
+    expect(resolved.previewCondition).toBe(PREVIEW_CONDITIONS[0]);
+    expect(resolved.activeCondition).toBe(PREVIEW_CONDITIONS[0]);
+  });
+
+  it("prefers the partner's live sky over the caller's own", () => {
+    const resolved = resolveActiveSky({
+      ...base,
+      liveAvailable: true,
+      liveCondition: 'rain',
+      liveMoonPhase: 0.1,
+      ownAvailable: true,
+      ownCondition: 'snow',
+      ownMoonPhase: 0.2,
+    });
+    expect(resolved.activeCondition).toBe('rain');
+    expect(resolved.moonPhase).toBe(0.1);
+  });
+
+  it("falls back to the caller's own sky when the partner is not sharing", () => {
+    const resolved = resolveActiveSky({
+      ...base,
+      ownAvailable: true,
+      ownCondition: 'snow',
+      ownMoonPhase: 0.25,
+    });
+    expect(resolved.activeCondition).toBe('snow');
+    expect(resolved.moonPhase).toBe(0.25);
+  });
+
+  it('falls back to the mock sky when neither member shares', () => {
+    const resolved = resolveActiveSky(base);
+    expect(resolved.previewCondition).toBeNull();
+    expect(resolved.activeCondition).toBe('light-rain');
+    expect(resolved.moonPhase).toBe(
+      skyConditionById('light-rain').demo.moonPhase,
+    );
   });
 });
 

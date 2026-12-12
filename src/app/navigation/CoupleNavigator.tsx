@@ -19,6 +19,10 @@ import { WishlistScreen } from '../../features/couple/screens/WishlistScreen';
 import { TriviaQuizScreen } from '../../features/couple/screens/TriviaQuizScreen';
 import { FeatureScreen } from '../../features/couple/screens/FeatureScreen';
 import { QuestionsScreen } from '../../features/couple/screens/QuestionsScreen';
+import { DrawScreen } from '../../features/couple/screens/DrawScreen';
+import { SnapScreen } from '../../features/couple/screens/SnapScreen';
+import { SetMoodScreen } from '../../features/couple/screens/SetMoodScreen';
+import { MixtapeScreen } from '../../features/couple/screens/MixtapeScreen';
 import { useCoupleStore } from '../../features/couple/store/useCoupleStore';
 import { useFeature } from '../../core/features/featureFlags';
 import { useRealtimeConnection } from '../../core/realtime/useRealtimeConnection';
@@ -29,15 +33,14 @@ import {
 import { RecordComposerScreen } from '../../features/vinyl/screens/RecordComposerScreen';
 import { RecordPlayerScreen } from '../../features/vinyl/screens/RecordPlayerScreen';
 import { useLocationSharing } from '../../features/location/hooks/useLocationSharing';
+import { useBatteryReporting } from '../../features/location/hooks/useBatterySharing';
 import { useHapticPulse } from '../../features/couple/hooks/useHapticPulse';
 import { useHomeUnlinkWatch } from '../../features/couple/hooks/useHomeUnlinkWatch';
 import {
   useMemoryUpdates,
   useMoodUpdates,
 } from '../../features/couple/hooks/useCoupleRealtime';
-import { ChatFab } from '../../features/chat/components/ChatFab';
 import { useChatSummarySync } from '../../features/chat/hooks/useChat';
-import { ChatScreen } from '../../features/chat/screens/ChatScreen';
 import { MainNavigator } from './MainNavigator';
 
 export type CoupleStackParamList = {
@@ -58,6 +61,10 @@ export type CoupleStackParamList = {
   WidgetStack: undefined;
   ThemeStudio: undefined;
   Questions: undefined;
+  Draw: undefined;
+  Snap: undefined;
+  SetMood: undefined;
+  Mixtape: undefined;
   Chat: undefined;
   Feature: { feature: FeatureId };
   RecordComposer: { recordId?: string };
@@ -92,6 +99,7 @@ export function CoupleNavigator() {
   useMoodUpdates();
   useMemoryUpdates();
   useLocationSharing();
+  useBatteryReporting();
   useHapticPulse();
   useHomeUnlinkWatch();
   useChatSummarySync();
@@ -140,7 +148,10 @@ export function CoupleNavigator() {
             />
             <Stack.Screen name="ThemeStudio" component={ThemeCustomizerSheet} />
             <Stack.Screen name="Questions" component={QuestionsScreen} />
-            <Stack.Screen name="Chat" component={ChatScreen} />
+            <Stack.Screen name="Draw" component={DrawScreen} />
+            <Stack.Screen name="Snap" component={SnapScreen} />
+            <Stack.Screen name="SetMood" component={SetMoodScreen} />
+            <Stack.Screen name="Mixtape" component={MixtapeScreen} />
             <Stack.Screen name="Feature" component={FeatureScreen} />
             {vinylRecords ? (
               <>
@@ -177,7 +188,6 @@ export function CoupleNavigator() {
           />
         )}
       </Stack.Navigator>
-      <ChatFab />
     </>
   );
 }

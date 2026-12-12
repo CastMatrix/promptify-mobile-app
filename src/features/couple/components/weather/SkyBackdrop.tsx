@@ -21,11 +21,21 @@ interface SkyBackdropProps {
   condition: SkyConditionId;
   /** 0 at new moon, 0.5 at full moon; null by day. */
   moonPhase?: number | null;
+  /**
+   * Card-sized scene (inside the weather card): fills the parent box and
+   * shrinks/repositions the sun, moon and glows for a small canvas.
+   * Default is the full-screen scene.
+   */
+  compact?: boolean;
 }
 
 const RAY_INDEXES = Array.from({ length: 8 }, (_, index) => index);
 
-export function SkyBackdrop({ condition, moonPhase }: SkyBackdropProps) {
+export function SkyBackdrop({
+  condition,
+  moonPhase,
+  compact = false,
+}: SkyBackdropProps) {
   // Full window height (not just the screen content area) so the sky
   // bleeds behind the floating tab bar to the very bottom of the screen.
   const { height: windowHeight } = useWindowDimensions();
@@ -69,13 +79,17 @@ export function SkyBackdrop({ condition, moonPhase }: SkyBackdropProps) {
   return (
     <View
       pointerEvents="none"
-      style={{
-        position: 'absolute',
-        top: 0,
-        right: 0,
-        left: 0,
-        height: windowHeight,
-      }}
+      style={
+        compact
+          ? { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }
+          : {
+              position: 'absolute',
+              top: 0,
+              right: 0,
+              left: 0,
+              height: windowHeight,
+            }
+      }
     >
       <Svg width="100%" height="100%">
         <Defs>
@@ -91,11 +105,11 @@ export function SkyBackdrop({ condition, moonPhase }: SkyBackdropProps) {
         style={[
           {
             position: 'absolute',
-            top: -90,
-            left: -30,
-            width: 280,
-            height: 280,
-            borderRadius: 140,
+            top: compact ? -52 : -90,
+            left: compact ? -38 : -30,
+            width: compact ? 128 : 280,
+            height: compact ? 128 : 280,
+            borderRadius: compact ? 64 : 140,
             backgroundColor: scene.glow,
           },
           glow,
@@ -105,20 +119,26 @@ export function SkyBackdrop({ condition, moonPhase }: SkyBackdropProps) {
         style={[
           {
             position: 'absolute',
-            right: -70,
-            bottom: 80,
-            width: 340,
-            height: 340,
-            borderRadius: 170,
+            right: compact ? -44 : -70,
+            bottom: compact ? -58 : 80,
+            width: compact ? 150 : 340,
+            height: compact ? 150 : 340,
+            borderRadius: compact ? 75 : 170,
             backgroundColor: scene.mist,
           },
           mist,
         ]}
       />
       {showSun ? (
-        <SunDisc condition={condition} glowColor={scene.glow} />
+        <SunDisc
+          condition={condition}
+          glowColor={scene.glow}
+          compact={compact}
+        />
       ) : null}
-      {showMoon ? <MoonDisc phase={moonPhase ?? 0.5} /> : null}
+      {showMoon ? (
+        <MoonDisc phase={moonPhase ?? 0.5} compact={compact} />
+      ) : null}
     </View>
   );
 }
@@ -130,9 +150,11 @@ export function SkyBackdrop({ condition, moonPhase }: SkyBackdropProps) {
 function SunDisc({
   condition,
   glowColor,
+  compact = false,
 }: {
   condition: SkyConditionId;
   glowColor: string;
+  compact?: boolean;
 }) {
   const { width } = useWindowDimensions();
   const low = condition === 'sunrise' || condition === 'sunset';
@@ -148,13 +170,27 @@ function SunDisc({
 
   return (
     <View
-      style={{
-        position: 'absolute',
-        left: centerX - 70,
-        top: centerY - 70,
-        width: 140,
-        height: 140,
-      }}
+      style={
+        compact
+          ? {
+              position: 'absolute',
+              width: 140,
+              height: 140,
+              transform: [{ scale: 0.55 }],
+              ...(condition === 'sunrise'
+                ? { left: -12, bottom: -38 }
+                : condition === 'sunset'
+                ? { right: -12, bottom: -38 }
+                : { right: -9, top: -24 }),
+            }
+          : {
+              position: 'absolute',
+              left: centerX - 70,
+              top: centerY - 70,
+              width: 140,
+              height: 140,
+            }
+      }
     >
       <View
         style={{
@@ -209,19 +245,36 @@ function SunDisc({
 }
 
 /** A pale disc with the night side sliding across it as the phase advances. */
-function MoonDisc({ phase }: { phase: number }) {
+function MoonDisc({
+  phase,
+  compact = false,
+}: {
+  phase: number;
+  compact?: boolean;
+}) {
   const size = 76;
   const shadowOffset = -(size / 2) * (1 - Math.cos(2 * Math.PI * phase));
 
   return (
     <View
-      style={{
-        position: 'absolute',
-        top: 52,
-        right: 40,
-        width: size + 48,
-        height: size + 48,
-      }}
+      style={
+        compact
+          ? {
+              position: 'absolute',
+              top: -12,
+              right: -6,
+              width: size + 48,
+              height: size + 48,
+              transform: [{ scale: 0.62 }],
+            }
+          : {
+              position: 'absolute',
+              top: 52,
+              right: 40,
+              width: size + 48,
+              height: size + 48,
+            }
+      }
     >
       <View
         style={{

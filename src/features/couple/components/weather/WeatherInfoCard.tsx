@@ -1,4 +1,4 @@
-import { Pressable, View } from 'react-native';
+import { Image, Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { AppText } from '../../../../design-system/components';
@@ -21,15 +21,32 @@ import {
   skyConditionById,
 } from '../../model/skyCondition';
 import { formatNumber } from '../../../../localization/formatting';
+import { SkyBackdrop } from './SkyBackdrop';
+import { WeatherEffects } from './WeatherEffects';
+import { PlayTileIcon } from '../PlayTileIcon';
+
+const PARTNER_SKY_FALLBACK = require('../../../../assets/images/partner-sky-fallback.jpg');
 
 interface WeatherInfoCardProps {
   condition: GoogleWeatherId;
   partner: string;
   onCycle: () => void;
+  /** Sky painted inside the card (preview-aware, from TodayScreen). */
+  skyCondition: SkyConditionId;
+  skyMoonPhase: number | null;
   /** Real city from the partner's shared location; falls back to the demo sky city. */
   city?: string | null;
   /** Live partner weather; takes over the card when available. */
   weather?: PartnerWeather | null;
+  /** Caller's own live weather; shown when the partner is not sharing. */
+  ownWeather?: PartnerWeather | null;
+  /** Real city of the caller's shared location. */
+  ownCity?: string | null;
+  /** True when neither member is sharing location: the card shows the
+      fallback sky image with the connect prompt instead. */
+  fallbackSky?: boolean;
+  /** Opens Settings, where location sharing can be turned on. */
+  onConnectPress?: () => void;
   /** When set, the card previews this condition with demo facts. */
   previewCondition?: SkyConditionId | null;
 }
@@ -38,8 +55,14 @@ export function WeatherInfoCard({
   condition,
   partner,
   onCycle,
+  skyCondition,
+  skyMoonPhase,
   city,
   weather,
+  ownWeather,
+  ownCity,
+  fallbackSky,
+  onConnectPress,
   previewCondition,
 }: WeatherInfoCardProps) {
   const theme = useTheme();
@@ -55,7 +78,14 @@ export function WeatherInfoCard({
     !previewInfo && weather?.available && weather.condition
       ? skyConditionById(weather.condition)
       : null;
-  const info = previewInfo ?? liveInfo;
+  const ownInfo =
+    !previewInfo && !liveInfo && ownWeather?.available && ownWeather.condition
+      ? skyConditionById(ownWeather.condition)
+      : null;
+  const info = previewInfo ?? liveInfo ?? ownInfo;
+  /** Neither member is sharing: the photo fallback takes over the card. */
+  const showFallback = fallbackSky === true && !previewInfo;
+  const liveReading = liveInfo ? weather : ownInfo ? ownWeather : null;
 
   const scene = info ? info.scene : legacyScene;
   const light = scene.ink === 'light';
@@ -67,6 +97,8 @@ export function WeatherInfoCard({
     ? previewInfo.demo.celsius
     : liveInfo && weather?.temperatureC != null
     ? Math.round(weather.temperatureC)
+    : ownInfo && ownWeather?.temperatureC != null
+    ? Math.round(ownWeather.temperatureC)
     : reading.celsius;
   const emoji = info ? info.emoji : legacySky.emoji;
   const label = info
@@ -74,12 +106,20 @@ export function WeatherInfoCard({
     : t(`weather.legacy.${legacySky.id}`, {
         defaultValue: legacySky.label,
       });
+  const whereLine = ownInfo
+    ? t('weather.whereYou')
+    : t('weather.wherePartner', { partner });
   const subline =
-    liveInfo && weather?.feelsLikeC != null
+    liveReading && liveReading.feelsLikeC != null
       ? `${t('weather.feelsLike', {
-          value: formatNumber(Math.round(weather.feelsLikeC)),
-        })} · ${t('weather.wherePartner', { partner })}`
-      : t('weather.wherePartner', { partner });
+          value: formatNumber(Math.round(liveReading.feelsLikeC)),
+        })} · ${whereLine}`
+      : whereLine;
+  const titleText = ownInfo
+    ? ownCity
+      ? t('weather.yourWeatherTitle', { city: ownCity })
+      : t('weather.yourWeather')
+    : t('weather.partnerWeatherTitle', { partner, city: locationLabel });
 
   const moonLine = (() => {
     if (!info || !isNightCondition(info.id)) {
@@ -99,13 +139,15 @@ export function WeatherInfoCard({
         ),
       });
     }
-    if (weather?.moonLabel) {
-      return weather.moonIllumination != null
+    if (liveReading?.moonLabel) {
+      return liveReading.moonIllumination != null
         ? t('weather.moonLine', {
-            phase: weather.moonLabel,
-            percent: formatNumber(Math.round(weather.moonIllumination * 100)),
+            phase: liveReading.moonLabel,
+            percent: formatNumber(
+              Math.round(liveReading.moonIllumination * 100),
+            ),
           })
-        : t('weather.moonNamed', { phase: weather.moonLabel });
+        : t('weather.moonNamed', { phase: liveReading.moonLabel });
     }
     return null;
   })();
@@ -123,11 +165,55 @@ export function WeatherInfoCard({
         condition: label,
         temperature: formatNumber(temperature),
       })
+    : ownInfo
+    ? t('weather.ownLiveA11y', {
+        condition: label,
+        temperature: formatNumber(temperature),
+      })
     : t('weather.legacyA11y', {
         partner,
         city: locationLabel,
         condition: label,
       });
+
+  if (showFallback) {
+    return (
+      <View
+        style={{
+          borderRadius: theme.radius.xl,
+          overflow: 'hidden',
+          backgroundColor: '#0D1330',
+          borderWidth: 1,
+          borderColor: 'rgba(255,255,255,0.18)',
+        }}
+      >
+        <Image
+          source={PARTNER_SKY_FALLBACK}
+          style={{ width: '100%', height: 152 }}
+          resizeMode="cover"
+          accessibilityLabel={t('weather.connectPartnerSky')}
+        />
+        <Pressable
+          accessibilityRole={onConnectPress ? 'button' : undefined}
+          accessibilityLabel={t('weather.connectPartnerSkyA11y')}
+          onPress={onConnectPress}
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: theme.spacing.sm,
+            paddingHorizontal: theme.spacing.lg,
+            paddingVertical: theme.spacing.md,
+          }}
+        >
+          <PlayTileIcon name="pin" size={22} color="#C4B5FD" />
+          <AppText variant="label" color="#FAF7F2" style={{ flexShrink: 1 }}>
+            {t('weather.connectPartnerSky')}
+          </AppText>
+        </Pressable>
+      </View>
+    );
+  }
 
   return (
     <View
@@ -135,6 +221,7 @@ export function WeatherInfoCard({
         borderRadius: theme.radius.xl,
         padding: theme.spacing.lg,
         gap: theme.spacing.md,
+        overflow: 'hidden',
         backgroundColor: light
           ? 'rgba(12,16,28,0.38)'
           : 'rgba(255,255,255,0.62)',
@@ -142,6 +229,8 @@ export function WeatherInfoCard({
         borderColor: light ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.7)',
       }}
     >
+      <SkyBackdrop compact condition={skyCondition} moonPhase={skyMoonPhase} />
+      <WeatherEffects compact condition={skyCondition} />
       <View
         style={{
           flexDirection: 'row',
@@ -154,7 +243,7 @@ export function WeatherInfoCard({
           color={muted}
           style={{ flex: 1, flexShrink: 1 }}
         >
-          {t('weather.partnerWeatherTitle', { partner, city: locationLabel })}
+          {titleText}
         </AppText>
         {previewInfo ? (
           <View

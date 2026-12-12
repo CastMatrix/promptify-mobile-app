@@ -1,4 +1,7 @@
-import { usePartnerWeather } from '../../location/hooks/useLocationSharing';
+import {
+  useMyWeather,
+  usePartnerWeather,
+} from '../../location/hooks/useLocationSharing';
 import { coupleName } from '../model/googleWeather';
 import {
   conditionFromGoogle,
@@ -15,18 +18,23 @@ import { useCoupleStore } from '../store/useCoupleStore';
  */
 export function useActiveSky(): ResolvedSky {
   const { data: weather } = usePartnerWeather();
+  const { data: ownWeather } = useMyWeather();
   const partner = useCoupleStore(state => state.partner);
   const skies = useCoupleStore(state => state.skies);
   const previewIndex = useCoupleStore(state => state.skyPreviewIndex);
 
   const sky = skies[coupleName(partner)] ?? 'LIGHT_RAIN';
   const live = weather?.available ? weather : null;
+  const own = ownWeather?.available ? ownWeather : null;
 
   return resolveActiveSky({
     previewIndex,
     liveAvailable: live != null,
     liveCondition: live?.condition ?? null,
     liveMoonPhase: live?.moonPhase ?? null,
+    ownAvailable: own != null,
+    ownCondition: own?.condition ?? null,
+    ownMoonPhase: own?.moonPhase ?? null,
     mockCondition: conditionFromGoogle(sky),
   });
 }

@@ -87,11 +87,25 @@ export interface PartnerWeather {
   source: 'demo' | 'open-meteo' | null;
 }
 
+/** One member's latest battery check-in. */
+export interface BatteryShare {
+  level: number;
+  isCharging: boolean;
+  updatedAt: string | null;
+}
+
+/** Viewer-relative battery view: `yours` always describes the caller. */
+export interface BatteryView {
+  yours: BatteryShare | null;
+  partner: BatteryShare | null;
+}
+
 export interface DistanceView {
   sharing: boolean;
   partnerSharing: boolean;
   distanceKm: number | null;
   partnerCity: string | null;
+  ownCity: string | null;
   lastUpdatedAt: string | null;
   isPartnerOnline: boolean;
   serverTime: number;

@@ -197,6 +197,7 @@ describe('app config flags', () => {
       vinylRecords: false,
       listenTogether: false,
       locationSharing: false,
+      batteryTogether: false,
     });
     expect(config.vinyl).toBeNull();
   });
