@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Image, Pressable, ScrollView, View } from 'react-native';
 import {
   useNavigation,
   type CompositeNavigationProp,
@@ -23,6 +23,10 @@ import { WidgetBloomPopup } from '../components/WidgetBloomPopup';
 import { WidgetPreviewCard } from '../components/WidgetPreviewCard';
 import { moodDisplayLabel } from '../components/MoodSelector';
 import { PlayTileIcon } from '../components/PlayTileIcon';
+import drawIllustration from '../../../assets/images/today-draw.png';
+import snapIllustration from '../../../assets/images/today-snap.png';
+import moodIllustration from '../../../assets/images/today-mood.png';
+import mixtapeIllustration from '../../../assets/images/today-mixtape.png';
 import { coupleName } from '../model/googleWeather';
 import { PREVIEW_CONDITIONS } from '../model/skyCondition';
 import { useCoupleStore } from '../store/useCoupleStore';
@@ -148,6 +152,26 @@ export function TodayScreen() {
   };
   const glassInk = pageDark ? '#FAF7F2' : '#2C2420';
   const glassMuted = pageDark ? 'rgba(250,247,242,0.76)' : '#5C534C';
+  const tileGap = theme.spacing.sm;
+  const tileWidth =
+    (Math.min(responsive.width, responsive.contentMaxWidth) -
+      responsive.horizontalPadding * 2 -
+      tileGap * 3) /
+    4;
+  const illustrationSize = (aspect: number) => {
+    const maxWidth = tileWidth * 0.82;
+    const maxHeight = cardHeight * 0.48;
+    let width = maxWidth;
+    let height = width / aspect;
+    if (height > maxHeight) {
+      height = maxHeight;
+      width = height * aspect;
+    }
+    return { width, height };
+  };
+  const tileTints = pageDark
+    ? { draw: '#4B2C20', snap: '#31254F', mood: '#4A3A18', mixtape: '#4A2338' }
+    : { draw: '#FBD7BE', snap: '#DCC8F8', mood: '#FBE7A6', mixtape: '#F8C3DC' };
   const todayCardStyle = {
     flex: 1,
     height: cardHeight,
@@ -434,44 +458,95 @@ export function TodayScreen() {
                   )}`}
                   accessibilityState={{ expanded: drawMenuOpen }}
                   onPress={() => setDrawMenuOpen(open => !open)}
-                  style={todayCardStyle}
+                  style={{ ...todayCardStyle, backgroundColor: tileTints.draw }}
                 >
-                  <PlayTileIcon name="pencil" size={44} />
+                  <Image
+                    source={drawIllustration}
+                    resizeMode="contain"
+                    style={illustrationSize(1.059)}
+                  />
                   <AppText variant="label" color={glassInk} numberOfLines={1}>
                     {t('today.cardDraw')}
+                  </AppText>
+                  <AppText
+                    variant="caption"
+                    color={glassMuted}
+                    align="center"
+                    numberOfLines={2}
+                  >
+                    {t('today.cardDrawCaption')}
                   </AppText>
                 </Pressable>
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={t('today.cardSnap')}
                   onPress={() => navigation.navigate('Snap')}
-                  style={todayCardStyle}
+                  style={{ ...todayCardStyle, backgroundColor: tileTints.snap }}
                 >
-                  <PlayTileIcon name="camera" size={44} />
+                  <Image
+                    source={snapIllustration}
+                    resizeMode="contain"
+                    style={illustrationSize(1.081)}
+                  />
                   <AppText variant="label" color={glassInk} numberOfLines={1}>
                     {t('today.cardSnap')}
+                  </AppText>
+                  <AppText
+                    variant="caption"
+                    color={glassMuted}
+                    align="center"
+                    numberOfLines={2}
+                  >
+                    {t('today.cardSnapCaption')}
                   </AppText>
                 </Pressable>
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={t('today.cardSetMood')}
                   onPress={() => navigation.navigate('SetMood')}
-                  style={todayCardStyle}
+                  style={{ ...todayCardStyle, backgroundColor: tileTints.mood }}
                 >
-                  <PlayTileIcon name="face" size={44} />
+                  <Image
+                    source={moodIllustration}
+                    resizeMode="contain"
+                    style={illustrationSize(1.096)}
+                  />
                   <AppText variant="label" color={glassInk} numberOfLines={1}>
                     {t('today.cardSetMood')}
+                  </AppText>
+                  <AppText
+                    variant="caption"
+                    color={glassMuted}
+                    align="center"
+                    numberOfLines={2}
+                  >
+                    {t('today.cardSetMoodCaption')}
                   </AppText>
                 </Pressable>
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={t('tabs.mixtape')}
                   onPress={() => navigation.navigate('Mixtape')}
-                  style={todayCardStyle}
+                  style={{
+                    ...todayCardStyle,
+                    backgroundColor: tileTints.mixtape,
+                  }}
                 >
-                  <PlayTileIcon name="vinyl" size={44} />
+                  <Image
+                    source={mixtapeIllustration}
+                    resizeMode="contain"
+                    style={illustrationSize(1.249)}
+                  />
                   <AppText variant="label" color={glassInk} numberOfLines={1}>
                     {t('tabs.mixtape')}
+                  </AppText>
+                  <AppText
+                    variant="caption"
+                    color={glassMuted}
+                    align="center"
+                    numberOfLines={2}
+                  >
+                    {t('today.cardMixtapeCaption')}
                   </AppText>
                 </Pressable>
               </View>
