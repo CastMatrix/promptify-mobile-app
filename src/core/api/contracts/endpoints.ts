@@ -154,6 +154,41 @@ export const apiContract = {
       path: '/api/v1/couples/current/battery',
       confirmed: true,
     },
+    decideView: {
+      method: 'GET',
+      path: '/api/v1/couples/current/decide',
+      confirmed: true,
+    },
+    decideAddIdea: {
+      method: 'POST',
+      path: '/api/v1/couples/current/decide/ideas',
+      confirmed: true,
+    },
+    decideDeleteIdea: {
+      method: 'DELETE',
+      path: '/api/v1/couples/current/decide/ideas/{ideaId}',
+      confirmed: true,
+    },
+    decideAsk: {
+      method: 'POST',
+      path: '/api/v1/couples/current/decide/ask',
+      confirmed: true,
+    },
+    decideAccept: {
+      method: 'POST',
+      path: '/api/v1/couples/current/decide/accept',
+      confirmed: true,
+    },
+    decideSpin: {
+      method: 'POST',
+      path: '/api/v1/couples/current/decide/spin',
+      confirmed: true,
+    },
+    decideReset: {
+      method: 'POST',
+      path: '/api/v1/couples/current/decide/reset',
+      confirmed: true,
+    },
     mood: {
       method: 'PUT',
       path: '/api/v1/couples/current/mood',

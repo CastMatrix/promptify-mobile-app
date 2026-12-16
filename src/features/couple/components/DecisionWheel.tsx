@@ -4,6 +4,7 @@ import Animated, {
   cancelAnimation,
   Easing,
   runOnJS,
+  useAnimatedReaction,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
@@ -13,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AppText } from '../../../design-system/components';
 import { useReducedMotion } from '../../../shared/hooks/useReducedMotion';
+import { hapticWheelLand, hapticWheelTick } from '../model/haptics';
 
 export type WheelChoice = {
   label: string;
@@ -63,6 +65,8 @@ export function DecisionWheel({
   const radius = size / 2 - 10;
   const rotation = useSharedValue(0);
   const slice = useSharedValue(360 / Math.max(choices.length, 1));
+  const spinning = useSharedValue(false);
+  const lastTickSlice = useSharedValue(-1);
   const onLandRef = useRef(onLand);
   const targetRef = useRef(targetIndex);
   const countRef = useRef(choices.length);
@@ -84,8 +88,9 @@ export function DecisionWheel({
     }
     generation.current += 1;
     cancelAnimation(rotation);
+    spinning.value = false;
     rotation.value = 0;
-  }, [resetId, rotation]);
+  }, [resetId, rotation, spinning]);
 
   useEffect(() => {
     if (spinId === 0) {
@@ -107,10 +112,14 @@ export function DecisionWheel({
       delta += 360;
     }
     const next = current + delta + 360 * 6;
+    spinning.value = !reduced;
+    lastTickSlice.value = -1;
     const landIfCurrent = (landedIndex: number) => {
       if (generation.current !== token) {
         return;
       }
+      spinning.value = false;
+      hapticWheelLand();
       land(landedIndex);
     };
     rotation.value = withTiming(
@@ -125,7 +134,7 @@ export function DecisionWheel({
         }
       },
     );
-  }, [reduced, rotation, spinId]);
+  }, [lastTickSlice, reduced, rotation, spinId, spinning]);
 
   const wheelStyle = useAnimatedStyle(() => ({
     transform: [{ rotate: `${rotation.value}deg` }],
@@ -141,6 +150,27 @@ export function DecisionWheel({
       transform: [{ rotate: `${kick * sign}deg` }],
     };
   });
+
+  // Ratchet ticks as slices pass the pointer; silent while the wheel rests.
+  useAnimatedReaction(
+    () => ({
+      rotation: rotation.value,
+      spinning: spinning.value,
+      span: slice.value,
+    }),
+    current => {
+      if (!current.spinning || current.span <= 0) {
+        return;
+      }
+      const index = Math.floor(
+        (((current.rotation % 360) + 360) % 360) / current.span,
+      );
+      if (index !== lastTickSlice.value) {
+        lastTickSlice.value = index;
+        runOnJS(hapticWheelTick)();
+      }
+    },
+  );
 
   const span = 360 / Math.max(choices.length, 1);
 

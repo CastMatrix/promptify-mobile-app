@@ -145,6 +145,16 @@ export function hapticFlipSide(): void {
   playSequence([0, 32]);
 }
 
+/** One ratchet click as a wheel slice passes the pointer while spinning. */
+export function hapticWheelTick(): void {
+  playSequence([0, 9]);
+}
+
+/** A soft double-thump when the wheel settles on its slice. */
+export function hapticWheelLand(): void {
+  playSequence([0, 22, 70, 14, 60, 30]);
+}
+
 function playSequence(sequence: number[]): void {
   try {
     if (Platform.OS === 'android') {
