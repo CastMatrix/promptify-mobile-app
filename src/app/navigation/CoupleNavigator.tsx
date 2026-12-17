@@ -4,7 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTheme } from '../../design-system/themes/ThemeContext';
 import { CoDrawCanvasModal } from '../../features/couple/components/CoDrawCanvasModal';
 import { ThemeCustomizerSheet } from '../../features/couple/components/ThemeCustomizerSheet';
-import { WatchPartyTimerModal } from '../../features/couple/components/WatchPartyTimerModal';
+import { WatchPartyScreen } from '../../features/couple/screens/WatchPartyScreen';
 import { WrappedRecapModal } from '../../features/couple/components/WrappedRecapModal';
 import { DecisionRouletteScreen } from '../../features/couple/screens/DecisionRouletteScreen';
 import { KeepsakeBookScreen } from '../../features/couple/screens/KeepsakeBookScreen';
@@ -160,7 +160,7 @@ export function CoupleNavigator() {
             />
             <Stack.Screen
               name="WatchParty"
-              component={WatchPartyTimerModal}
+              component={WatchPartyScreen}
               options={{ presentation: 'modal' }}
             />
             <Stack.Screen

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { PanResponder, Pressable, View } from 'react-native';
+import { Image, PanResponder, Pressable, View } from 'react-native';
 import Animated, {
   runOnJS,
   useAnimatedStyle,
@@ -7,6 +7,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
+import Video from 'react-native-video';
 import { useTranslation } from 'react-i18next';
 
 import {
@@ -17,22 +18,33 @@ import {
 import { AppText } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { useReducedMotion } from '../../../shared/hooks/useReducedMotion';
-import type { TimeCapsule } from '../model/types';
+import type { CapsuleViewItem } from '../model/capsule';
 
 const PAPER = '#F6E7C1';
 const FLAP = '#E7D3A1';
 const INK = '#3A2E28';
 const WAX = '#C45C5C';
 
+/**
+ * Wax-sealed envelope for one server capsule. Dragging the seal up opens it:
+ * the author may preview anytime, the partner only after the unlock moment
+ * (the pan only engages when canRead, and the screen stamps the open).
+ */
 export function CapsuleMail({
   capsule,
   partner,
+  unlockDateLabel,
+  daysRemaining,
+  onOpened,
 }: {
-  capsule: TimeCapsule;
+  capsule: CapsuleViewItem;
   partner: string;
+  unlockDateLabel: string;
+  daysRemaining: number;
+  onOpened?: () => void;
 }) {
   const [broken, setBroken] = useState(false);
-  const canRead = capsule.isUnlocked || capsule.authoredByYou;
+  const canRead = capsule.unlocked || capsule.mine;
 
   useEffect(() => {
     setBroken(false);
@@ -43,18 +55,25 @@ export function CapsuleMail({
       <Envelope
         capsule={capsule}
         partner={partner}
+        unlockDateLabel={unlockDateLabel}
+        daysRemaining={daysRemaining}
         canRead={canRead}
-        onOpen={() => setBroken(true)}
+        onOpen={() => {
+          onOpened?.();
+          setBroken(true);
+        }}
       />
     );
   }
   if (capsule.mediaType === 'photo') {
-    return <PhotoAlbum capsule={capsule} />;
+    return <PhotoAlbum capsule={capsule} unlockDateLabel={unlockDateLabel} />;
   }
   if (capsule.mediaType === 'video') {
-    return <Camcorder capsule={capsule} />;
+    return <VideoCapsule capsule={capsule} unlockDateLabel={unlockDateLabel} />;
   }
-  return <HandwrittenLetter capsule={capsule} />;
+  return (
+    <HandwrittenLetter capsule={capsule} unlockDateLabel={unlockDateLabel} />
+  );
 }
 
 const LIFT = 130;
@@ -72,11 +91,15 @@ function flapPath(width: number, radius: number) {
 function Envelope({
   capsule,
   partner,
+  unlockDateLabel,
+  daysRemaining,
   canRead,
   onOpen,
 }: {
-  capsule: TimeCapsule;
+  capsule: CapsuleViewItem;
   partner: string;
+  unlockDateLabel: string;
+  daysRemaining: number;
   canRead: boolean;
   onOpen: () => void;
 }) {
@@ -86,14 +109,14 @@ function Envelope({
   const [width, setWidth] = useState(0);
   const progress = useSharedValue(0);
   const reducedMotion = useSharedValue(reduced);
-  const waiting = capsule.authoredByYou
+  const waiting = capsule.mine
     ? t('capsuleMail.closedFor', {
         partner,
-        date: capsule.unlockDateLabel,
+        date: unlockDateLabel,
       })
     : t('capsuleMail.unlocksIn', {
-        days: formatNumber(capsule.daysRemaining),
-        date: capsule.unlockDateLabel,
+        days: formatNumber(daysRemaining),
+        date: unlockDateLabel,
       });
 
   useEffect(() => {
@@ -147,7 +170,7 @@ function Envelope({
   ).current;
 
   const hint = canRead
-    ? capsule.authoredByYou && !capsule.isUnlocked
+    ? capsule.mine && !capsule.unlocked
       ? t('capsuleMail.dragSealClosed', { partner })
       : t('capsuleMail.dragSealUp')
     : waiting;
@@ -259,7 +282,13 @@ function Envelope({
   );
 }
 
-function HandwrittenLetter({ capsule }: { capsule: TimeCapsule }) {
+function HandwrittenLetter({
+  capsule,
+  unlockDateLabel,
+}: {
+  capsule: CapsuleViewItem;
+  unlockDateLabel: string;
+}) {
   const theme = useTheme();
   const { t } = useTranslation();
   return (
@@ -276,7 +305,7 @@ function HandwrittenLetter({ capsule }: { capsule: TimeCapsule }) {
       }}
     >
       <AppText variant="caption" color="#8A7568">
-        {capsule.unlockDateLabel}
+        {unlockDateLabel}
       </AppText>
       <AppText
         variant="title"
@@ -300,7 +329,7 @@ function HandwrittenLetter({ capsule }: { capsule: TimeCapsule }) {
             lineHeight: 32,
           }}
         >
-          {capsule.previewText}
+          {capsule.body ?? t('capsule.defaultPreview')}
         </AppText>
       </View>
       <AppText
@@ -315,7 +344,13 @@ function HandwrittenLetter({ capsule }: { capsule: TimeCapsule }) {
   );
 }
 
-function PhotoAlbum({ capsule }: { capsule: TimeCapsule }) {
+function PhotoAlbum({
+  capsule,
+  unlockDateLabel,
+}: {
+  capsule: CapsuleViewItem;
+  unlockDateLabel: string;
+}) {
   const theme = useTheme();
   const { t } = useTranslation();
   return (
@@ -329,7 +364,7 @@ function PhotoAlbum({ capsule }: { capsule: TimeCapsule }) {
       }}
     >
       <AppText variant="caption" color="#8A7568">
-        {t('capsuleMail.albumLine', { date: capsule.unlockDateLabel })}
+        {t('capsuleMail.albumLine', { date: unlockDateLabel })}
       </AppText>
       <View
         style={{
@@ -339,32 +374,29 @@ function PhotoAlbum({ capsule }: { capsule: TimeCapsule }) {
           ...theme.shadows.sm,
         }}
       >
-        <View style={{ height: 150, backgroundColor: '#F3D7B5' }}>
-          <View style={{ flex: 1, backgroundColor: '#F7E2B8' }} />
-          <View style={{ height: 54, backgroundColor: '#C4A484' }} />
-          <View
-            style={{
-              position: 'absolute',
-              left: 24,
-              bottom: 28,
-              width: 36,
-              height: 48,
-              borderRadius: 18,
-              backgroundColor: '#8D6E63',
-            }}
+        {capsule.mediaUrl ? (
+          <Image
+            source={{ uri: capsule.mediaUrl }}
+            accessibilityLabel={capsule.title}
+            resizeMode="cover"
+            style={{ width: '100%', height: 220 }}
           />
-        </View>
-        <AppText
-          variant="caption"
-          color={INK}
-          style={{
-            marginTop: theme.spacing.sm,
-            fontFamily: 'serif',
-            fontStyle: 'italic',
-          }}
-        >
-          {capsule.previewText}
-        </AppText>
+        ) : (
+          <View style={{ height: 150, backgroundColor: '#F3D7B5' }} />
+        )}
+        {capsule.body ? (
+          <AppText
+            variant="caption"
+            color={INK}
+            style={{
+              marginTop: theme.spacing.sm,
+              fontFamily: 'serif',
+              fontStyle: 'italic',
+            }}
+          >
+            {capsule.body}
+          </AppText>
+        ) : null}
       </View>
       <AppText variant="label" color={INK} align="center">
         {capsule.title}
@@ -373,21 +405,17 @@ function PhotoAlbum({ capsule }: { capsule: TimeCapsule }) {
   );
 }
 
-function Camcorder({ capsule }: { capsule: TimeCapsule }) {
+function VideoCapsule({
+  capsule,
+  unlockDateLabel,
+}: {
+  capsule: CapsuleViewItem;
+  unlockDateLabel: string;
+}) {
   const theme = useTheme();
   const { t } = useTranslation();
   const [playing, setPlaying] = useState(false);
   const [second, setSecond] = useState(0);
-
-  useEffect(() => {
-    if (!playing) {
-      return undefined;
-    }
-    const timer = setInterval(() => {
-      setSecond(current => current + 1);
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [playing]);
 
   const clock = `${formatPaddedNumber(
     Math.floor(second / 60),
@@ -410,7 +438,9 @@ function Camcorder({ capsule }: { capsule: TimeCapsule }) {
         }}
       >
         <AppText variant="caption" color="#F6E7C1">
-          {playing ? t('capsuleMail.playWord') : t('capsuleMail.tapeWord')}
+          {playing
+            ? t('capsuleMail.playWord')
+            : `${t('capsuleMail.tapeWord')} · ${unlockDateLabel}`}
         </AppText>
         <AppText variant="caption" color={playing ? '#FF6B6B' : '#8A7568'}>
           {playing
@@ -420,28 +450,34 @@ function Camcorder({ capsule }: { capsule: TimeCapsule }) {
       </View>
       <View
         style={{
-          minHeight: 180,
+          height: 210,
           borderRadius: theme.radius.md,
-          borderWidth: 8,
-          borderColor: '#3A342C',
-          backgroundColor: '#102017',
-          padding: theme.spacing.lg,
-          justifyContent: 'center',
+          overflow: 'hidden',
+          backgroundColor: '#000000',
         }}
       >
-        <AppText variant="caption" color="#9FBEA4">
-          {capsule.title}
-        </AppText>
-        {playing ? (
-          <AppText color="#E7F6D8" style={{ lineHeight: 26 }}>
-            {capsule.previewText}
-          </AppText>
-        ) : (
-          <AppText variant="label" color="#9FBEA4">
-            {t('capsuleMail.pressPlay')}
-          </AppText>
-        )}
+        {capsule.mediaUrl ? (
+          <Video
+            source={{ uri: capsule.mediaUrl }}
+            resizeMode="contain"
+            paused={!playing}
+            repeat={false}
+            playInBackground={false}
+            style={{ width: '100%', height: '100%' }}
+            onProgress={event => setSecond(Math.floor(event.currentTime))}
+            onEnd={() => {
+              setPlaying(false);
+              setSecond(0);
+            }}
+            onError={() => setPlaying(false)}
+          />
+        ) : null}
       </View>
+      {capsule.body ? (
+        <AppText color="#E7F6D8" style={{ lineHeight: 26 }}>
+          {capsule.body}
+        </AppText>
+      ) : null}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={

@@ -189,6 +189,76 @@ export const apiContract = {
       path: '/api/v1/couples/current/decide/reset',
       confirmed: true,
     },
+    capsuleList: {
+      method: 'GET',
+      path: '/api/v1/couples/current/capsules',
+      confirmed: true,
+    },
+    capsuleCreate: {
+      method: 'POST',
+      path: '/api/v1/couples/current/capsules',
+      confirmed: true,
+    },
+    capsuleOpen: {
+      method: 'POST',
+      path: '/api/v1/couples/current/capsules/{capsuleId}/open',
+      confirmed: true,
+    },
+    capsuleDelete: {
+      method: 'DELETE',
+      path: '/api/v1/couples/current/capsules/{capsuleId}',
+      confirmed: true,
+    },
+    momentsList: {
+      method: 'GET',
+      path: '/api/v1/couples/current/moments',
+      confirmed: true,
+    },
+    momentCreate: {
+      method: 'POST',
+      path: '/api/v1/couples/current/moments',
+      confirmed: true,
+    },
+    momentDelete: {
+      method: 'DELETE',
+      path: '/api/v1/couples/current/moments/{momentId}',
+      confirmed: true,
+    },
+    occasionCreate: {
+      method: 'POST',
+      path: '/api/v1/couples/current/moments/occasions',
+      confirmed: true,
+    },
+    occasionDelete: {
+      method: 'DELETE',
+      path: '/api/v1/couples/current/moments/occasions/{occasionId}',
+      confirmed: true,
+    },
+    watchPartyView: {
+      method: 'GET',
+      path: '/api/v1/couples/current/watch-party',
+      confirmed: true,
+    },
+    watchShowSet: {
+      method: 'PUT',
+      path: '/api/v1/couples/current/watch-party/show',
+      confirmed: true,
+    },
+    watchReadySet: {
+      method: 'POST',
+      path: '/api/v1/couples/current/watch-party/ready',
+      confirmed: true,
+    },
+    watchStart: {
+      method: 'POST',
+      path: '/api/v1/couples/current/watch-party/start',
+      confirmed: true,
+    },
+    watchReset: {
+      method: 'POST',
+      path: '/api/v1/couples/current/watch-party/reset',
+      confirmed: true,
+    },
     mood: {
       method: 'PUT',
       path: '/api/v1/couples/current/mood',

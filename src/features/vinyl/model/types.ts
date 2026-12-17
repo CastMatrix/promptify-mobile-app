@@ -6,7 +6,8 @@ export type MediaPurpose =
   | 'track-audio'
   | 'cover-photo'
   | 'reveal-photo'
-  | 'avatar-photo';
+  | 'avatar-photo'
+  | 'capsule-video';
 export type RecordBox = 'received' | 'sent' | 'all';
 
 export interface VinylTrack {
