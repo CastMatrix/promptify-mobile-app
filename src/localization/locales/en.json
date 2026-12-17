@@ -148,6 +148,8 @@
     "languageTitle": "Choose language",
     "thisPhone": "This phone",
     "title": "Settings",
+    "sectionPreferences": "Preferences",
+    "sectionPrivacy": "Privacy",
     "tapPhotoCaption": "Tap your photo to change it. {{partner}}'s photo stays theirs.",
     "onlyPartnerPhoto": "Only {{partner}} can change that photo.",
     "removePhoto": "Remove photo",
@@ -519,6 +521,13 @@
   },
   "play": {
     "kicker": "Things to do together",
+    "groups": {
+      "fun": "Fun & Games",
+      "dates": "Dates & Moments",
+      "trip": "Travel & Hangouts",
+      "live": "Live Sync & Surprises"
+    },
+    "badgePopular": "Popular",
     "segments": {
       "fun": "Fun",
       "dates": "Dates",

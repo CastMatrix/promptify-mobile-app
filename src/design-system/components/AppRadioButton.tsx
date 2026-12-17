@@ -10,7 +10,7 @@ export interface RadioOption<T extends string> {
 }
 
 interface AppRadioGroupProps<T extends string> {
-  label: string;
+  label?: string;
   options: ReadonlyArray<RadioOption<T>>;
   value: T;
   onChange: (value: T) => void;
@@ -26,7 +26,7 @@ export function AppRadioGroup<T extends string>({
 
   return (
     <View accessibilityRole="radiogroup" style={{ gap: theme.spacing.sm }}>
-      <AppText variant="label">{label}</AppText>
+      {label ? <AppText variant="label">{label}</AppText> : null}
       {options.map(option => {
         const selected = option.value === value;
         return (

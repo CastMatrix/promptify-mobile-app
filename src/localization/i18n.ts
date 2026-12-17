@@ -42,6 +42,19 @@ export const SUPPORTED_LANGUAGES = [
 ] as const;
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 
+/** Each language's name in its own script, for language pickers. */
+export const LANGUAGE_NATIVE_LABELS: Record<SupportedLanguage, string> = {
+  en: 'English',
+  ta: 'தமிழ்',
+  hi: 'हिन्दी',
+  es: 'Español',
+  ml: 'മലയാളം',
+  te: 'తెలుగు',
+  kn: 'ಕನ್ನಡ',
+  zh: '中文',
+  ja: '日本語',
+};
+
 const LANGUAGE_STORAGE_KEY = 'app.language';
 const FALLBACK_LANGUAGE: SupportedLanguage = 'en';
 

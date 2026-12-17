@@ -148,6 +148,8 @@
     "languageTitle": "भाषा चुनें",
     "thisPhone": "यह फ़ोन",
     "title": "सेटिंग्स",
+    "sectionPreferences": "प्राथमिकताएँ",
+    "sectionPrivacy": "गोपनीयता",
     "tapPhotoCaption": "अपनी तस्वीर बदलने के लिए टैप करें। {{partner}} की तस्वीर उनकी ही रहती है।",
     "onlyPartnerPhoto": "उस तस्वीर को केवल {{partner}} बदल सकते हैं।",
     "removePhoto": "तस्वीर हटाएँ",
@@ -519,6 +521,13 @@
   },
   "play": {
     "kicker": "साथ मिलकर करने वाली चीज़ें",
+    "groups": {
+      "fun": "मज़ा और खेल",
+      "dates": "डेट्स और पल",
+      "trip": "यात्रा और अड्डा",
+      "live": "लाइव सिंक और सरप्राइज़"
+    },
+    "badgePopular": "लोकप्रिय",
     "segments": {
       "fun": "मज़ा",
       "dates": "डेट आइडियाज़",

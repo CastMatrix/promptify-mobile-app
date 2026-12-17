@@ -148,6 +148,8 @@
     "languageTitle": "言語を選択",
     "thisPhone": "このスマホ",
     "title": "設定",
+    "sectionPreferences": "設定",
+    "sectionPrivacy": "プライバシー",
     "tapPhotoCaption": "タップして写真を変更。{{partner}} の写真はパートナーご本人のみ変更できます。",
     "onlyPartnerPhoto": "{{partner}} だけがその写真を変更できます。",
     "removePhoto": "写真を削除",
@@ -519,6 +521,13 @@
   },
   "play": {
     "kicker": "一緒にできること",
+    "groups": {
+      "fun": "楽しみとゲーム",
+      "dates": "デートと瞬間",
+      "trip": "旅行とお出かけ",
+      "live": "ライブ同期とサプライズ"
+    },
+    "badgePopular": "人気",
     "segments": {
       "fun": "楽しむ",
       "dates": "デート",

@@ -11,6 +11,12 @@ export type MainTabParamList = {
   Settings: undefined;
 };
 
+export type SettingsStackParamList = {
+  SettingsHome: undefined;
+  SettingsLanguage: undefined;
+  SettingsAppearance: undefined;
+};
+
 export type RootStackParamList = {
   Auth: undefined;
   Main: undefined;

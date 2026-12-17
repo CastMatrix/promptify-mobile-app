@@ -148,6 +148,8 @@
     "languageTitle": "选择语言",
     "thisPhone": "这台手机",
     "title": "设置",
+    "sectionPreferences": "偏好",
+    "sectionPrivacy": "隐私",
     "tapPhotoCaption": "点按照片即可更换。{{partner}} 的照片由 TA 自己更换。",
     "onlyPartnerPhoto": "只有 {{partner}} 能更换那张照片。",
     "removePhoto": "移除照片",
@@ -519,6 +521,13 @@
   },
   "play": {
     "kicker": "可以一起做的事",
+    "groups": {
+      "fun": "趣味与游戏",
+      "dates": "约会与时刻",
+      "trip": "旅行与聚会",
+      "live": "实时同步与惊喜"
+    },
+    "badgePopular": "热门",
     "segments": {
       "fun": "好玩的",
       "dates": "约会",

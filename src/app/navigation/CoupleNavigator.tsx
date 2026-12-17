@@ -6,8 +6,6 @@ import { CoDrawCanvasModal } from '../../features/couple/components/CoDrawCanvas
 import { ThemeCustomizerSheet } from '../../features/couple/components/ThemeCustomizerSheet';
 import { WatchPartyTimerModal } from '../../features/couple/components/WatchPartyTimerModal';
 import { WrappedRecapModal } from '../../features/couple/components/WrappedRecapModal';
-import { AmbientSyncScreen } from '../../features/couple/screens/AmbientSyncScreen';
-import { DateJarScreen } from '../../features/couple/screens/DateJarScreen';
 import { DecisionRouletteScreen } from '../../features/couple/screens/DecisionRouletteScreen';
 import { KeepsakeBookScreen } from '../../features/couple/screens/KeepsakeBookScreen';
 import { MemoryMapScreen } from '../../features/couple/screens/MemoryMapScreen';
@@ -46,9 +44,7 @@ import { MainNavigator } from './MainNavigator';
 export type CoupleStackParamList = {
   OnboardingInvite: undefined;
   MainTabs: undefined;
-  AmbientSync: undefined;
   CoDraw: undefined;
-  DateJar: undefined;
   DecisionRoulette: undefined;
   TriviaQuiz: undefined;
   TimeCapsule: undefined;
@@ -72,19 +68,13 @@ export type CoupleStackParamList = {
 };
 
 export type FeatureId =
-  | 'pet'
   | 'flight'
-  | 'timezone'
   | 'throwback'
   | 'now-playing'
   | 'haptics'
-  | 'weather'
-  | 'badges'
   | 'walkie'
-  | 'suitcase'
   | 'split-snap'
-  | 'telepathy'
-  | 'radar';
+  | 'telepathy';
 
 const Stack = createNativeStackNavigator<CoupleStackParamList>();
 
@@ -127,8 +117,6 @@ export function CoupleNavigator() {
         {linked ? (
           <>
             <Stack.Screen name="MainTabs" component={MainNavigator} />
-            <Stack.Screen name="AmbientSync" component={AmbientSyncScreen} />
-            <Stack.Screen name="DateJar" component={DateJarScreen} />
             <Stack.Screen
               name="DecisionRoulette"
               component={DecisionRouletteScreen}

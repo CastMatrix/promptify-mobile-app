@@ -2,8 +2,6 @@ import { View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 
-import { formatNumber } from '../../../localization/formatting';
-
 import { AppButton, AppText, Screen } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import type { DashboardStack } from '../model/types';
@@ -21,7 +19,6 @@ const PRIMARY: DashboardStack['homePrimaryWidget'][] = [
   'Countdown',
 ];
 const SECONDARY: DashboardStack['homeSecondaryWidget'][] = [
-  'Pet & Streak',
   'Now Playing',
   'Flight Tracker',
 ];
@@ -33,7 +30,6 @@ export function MultiWidgetStackScreen() {
   const stack = useCoupleStore(state => state.dashboardStack);
   const widgetTheme = useCoupleStore(state => state.widgetTheme);
   const meetupTitle = useCoupleStore(state => state.meetupTitle);
-  const pet = useCoupleStore(state => state.companionPet);
   const track = useCoupleStore(state => state.nowPlaying);
   const flight = useCoupleStore(state => state.flightTracker);
   const setLockWidget = useCoupleStore(state => state.setLockWidget);
@@ -49,10 +45,6 @@ export function MultiWidgetStackScreen() {
     Mood: t('widgetStack.copyMood'),
     Doodle: t('widgetStack.copyDoodle'),
     'Photo Frame': t('widgetStack.copyPhotoFrame'),
-    'Pet & Streak': t('widgetStack.petStreakDetail', {
-      name: pet.name,
-      days: formatNumber(pet.streakDays),
-    }),
     'Now Playing': track.trackTitle,
     'Flight Tracker': `${flight.originCode} → ${flight.destinationCode}`,
   };

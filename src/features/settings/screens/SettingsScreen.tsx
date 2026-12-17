@@ -1,22 +1,17 @@
-import { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { useEffect, useState, type ReactNode, Children } from 'react';
+import { ActivityIndicator, Pressable, Switch, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useQueryClient } from '@tanstack/react-query';
 
 import type { CoupleStackParamList } from '../../../app/navigation/CoupleNavigator';
+import type { SettingsStackParamList } from '../../../app/navigation/navigationTypes';
 import { AppError, toUserMessage } from '../../../core/errors/AppError';
+import { fetchCurrentUser, updateUserAvatar } from '../../../core/api/usersApi';
 import {
-  fetchCurrentUser,
-  updateUserAvatar,
-  updateUserLocale,
-} from '../../../core/api/usersApi';
-import {
-  deviceLanguage,
   getExplicitLanguage,
-  setLanguage,
-  type SupportedLanguage,
+  LANGUAGE_NATIVE_LABELS,
 } from '../../../localization/i18n';
 import {
   formatDistanceKm as formatKm,
@@ -27,13 +22,16 @@ import { appConfig } from '../../../core/config/appConfig';
 import { logAnalyticsEvent } from '../../../core/firebase/analytics';
 import {
   AppButton,
-  AppRadioGroup,
-  AppSwitch,
   AppText,
   Screen,
   useConfirm,
   useToast,
 } from '../../../design-system/components';
+import {
+  AppIcon,
+  type IconName,
+} from '../../../design-system/components/AppIcon';
+import { Dimensions } from '../../../design-system/tokens/dimensions';
 import { useFeature } from '../../../core/features/featureFlags';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { useAuthStore } from '../../auth/store/authStore';
@@ -53,16 +51,180 @@ import { QaBackdrop } from '../../couple/components/QaBackdrop';
 import { SoftCard } from '../../couple/components/SoftCard';
 import { coupleName } from '../../couple/model/googleWeather';
 import { useCoupleStore } from '../../couple/store/useCoupleStore';
-import {
-  usePreferencesStore,
-  type ThemePreference,
-} from '../store/preferencesStore';
+import { usePreferencesStore } from '../store/preferencesStore';
+
+type SettingRowProps = {
+  icon: IconName;
+  iconColor: string;
+  iconBg: string;
+  title: string;
+  subtitle?: string;
+  value?: string;
+  danger?: boolean;
+  busy?: boolean;
+  disabled?: boolean;
+  switchValue?: boolean;
+  switchDisabled?: boolean;
+  onSwitchChange?: (next: boolean) => void;
+  onPress?: () => void;
+};
+
+function SettingRow({
+  icon,
+  iconColor,
+  iconBg,
+  title,
+  subtitle,
+  value,
+  danger = false,
+  busy = false,
+  disabled = false,
+  switchValue,
+  switchDisabled = false,
+  onSwitchChange,
+  onPress,
+}: SettingRowProps) {
+  const ui = useTheme();
+  const content = (
+    <>
+      <View
+        style={{
+          width: 36,
+          height: 36,
+          borderRadius: 10,
+          backgroundColor: iconBg,
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <AppIcon name={icon} size="md" color={iconColor} />
+      </View>
+      <View style={{ flex: 1, gap: 1 }}>
+        <AppText
+          variant="label"
+          color={danger ? '#DC2626' : ui.colors.text}
+          numberOfLines={1}
+        >
+          {title}
+        </AppText>
+        {subtitle ? (
+          <AppText
+            variant="caption"
+            color={ui.colors.textSecondary}
+            numberOfLines={2}
+          >
+            {subtitle}
+          </AppText>
+        ) : null}
+      </View>
+      {busy ? (
+        <ActivityIndicator size="small" color={ui.colors.primary} />
+      ) : switchValue !== undefined ? (
+        <Switch
+          accessibilityLabel={title}
+          value={switchValue}
+          disabled={switchDisabled}
+          onValueChange={next => onSwitchChange?.(next)}
+          trackColor={{ false: ui.colors.border, true: ui.colors.accent }}
+          thumbColor={ui.colors.surfaceElevated}
+        />
+      ) : (
+        <>
+          {value ? (
+            <AppText variant="caption" color={ui.colors.textSecondary}>
+              {value}
+            </AppText>
+          ) : null}
+          {onPress ? (
+            <AppIcon
+              name="chevronRight"
+              size="sm"
+              color={ui.colors.textSecondary}
+            />
+          ) : null}
+        </>
+      )}
+    </>
+  );
+  const style = {
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    gap: ui.spacing.md,
+    minHeight: Dimensions.touchTarget + 12,
+    paddingHorizontal: ui.spacing.lg,
+    paddingVertical: ui.spacing.md,
+  };
+
+  if (!onPress) {
+    return <View style={style}>{content}</View>;
+  }
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={title}
+      disabled={disabled}
+      onPress={onPress}
+      style={[style, disabled ? { opacity: 0.55 } : null]}
+    >
+      {content}
+    </Pressable>
+  );
+}
+
+function SettingsSection({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  const ui = useTheme();
+  const glassCardStyle = {
+    backgroundColor:
+      ui.mode === 'dark' ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.55)',
+    borderWidth: 1,
+    borderColor:
+      ui.mode === 'dark' ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.7)',
+    shadowOpacity: 0,
+    elevation: 0,
+    padding: 0,
+    gap: 0,
+  };
+  const rows = Children.toArray(children);
+  return (
+    <View style={{ gap: ui.spacing.sm }}>
+      <AppText
+        variant="label"
+        color={ui.colors.textSecondary}
+        style={{ letterSpacing: 0.6, textTransform: 'uppercase' }}
+      >
+        {title}
+      </AppText>
+      <SoftCard style={glassCardStyle}>
+        {rows.map((row, index) => (
+          <View key={index}>
+            {index > 0 ? (
+              <View
+                style={{
+                  height: 1,
+                  marginLeft: ui.spacing.lg + 36 + ui.spacing.md,
+                  backgroundColor: ui.colors.border,
+                  opacity: 0.55,
+                }}
+              />
+            ) : null}
+            {row}
+          </View>
+        ))}
+      </SoftCard>
+    </View>
+  );
+}
 
 export function SettingsScreen() {
   const ui = useTheme();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const theme = usePreferencesStore(state => state.theme);
-  const setTheme = usePreferencesStore(state => state.setTheme);
   const you = useCoupleStore(state => state.you);
   const partner = useCoupleStore(state => state.partner);
   const portraits = useCoupleStore(state => state.portraits);
@@ -72,12 +234,9 @@ export function SettingsScreen() {
   const logout = useAuthStore(state => state.logout);
   const logoutEverywhere = useAuthStore(state => state.logoutEverywhere);
   const navigation =
-    useNavigation<NativeStackNavigationProp<CoupleStackParamList>>();
+    useNavigation<NativeStackNavigationProp<SettingsStackParamList>>();
   const [busy, setBusy] = useState(false);
   const [unlinkBusy, setUnlinkBusy] = useState(false);
-  const [languageChoice, setLanguageChoice] = useState<
-    'system' | SupportedLanguage
-  >(() => getExplicitLanguage() ?? 'system');
   const [account, setAccount] = useState<UserAccount | null>(null);
   const [photoBusy, setPhotoBusy] = useState(false);
   const yourPortrait = portraits[coupleName(you)];
@@ -107,25 +266,12 @@ export function SettingsScreen() {
     };
   }, []);
 
-  const changeLanguage = (next: 'system' | SupportedLanguage) => {
-    setLanguageChoice(next);
-    setLanguage(next);
-    const userId = account?.id ?? home.data?.youId;
-    if (userId) {
-      void updateUserLocale(
-        userId,
-        next === 'system' ? deviceLanguage() : next,
-      ).catch(() => undefined);
-    }
-    setTimeout(() => {
-      toast.show(i18n.t('settings.languageUpdated'));
-    }, 60);
-  };
-
   const open = (screen: 'ThemeStudio' | 'WidgetStack') => {
     const parent =
       navigation.getParent<NativeStackNavigationProp<CoupleStackParamList>>();
-    (parent ?? navigation).navigate(screen);
+    const grandparent =
+      parent?.getParent<NativeStackNavigationProp<CoupleStackParamList>>();
+    (grandparent ?? parent ?? navigation).navigate(screen);
   };
 
   const confirmUnlink = async () => {
@@ -343,6 +489,17 @@ export function SettingsScreen() {
     elevation: 0,
   };
 
+  const explicitLanguage = getExplicitLanguage();
+  const languageValue = explicitLanguage
+    ? LANGUAGE_NATIVE_LABELS[explicitLanguage]
+    : t('settings.languageSystem');
+  const appearanceValue =
+    theme === 'dark'
+      ? t('settings.appearanceDark')
+      : theme === 'light'
+      ? t('settings.appearanceLight')
+      : t('settings.appearanceSystem');
+
   return (
     <Screen
       edges={['top', 'left', 'right']}
@@ -394,92 +551,90 @@ export function SettingsScreen() {
             : t('settings.accountNotLoaded')}
         </AppText>
       </SoftCard>
+      <SettingsSection title={t('settings.sectionPreferences')}>
+        <SettingRow
+          icon="globe"
+          iconColor="#8E54F8"
+          iconBg="#EFE9FF"
+          title={t('settings.language')}
+          value={languageValue}
+          onPress={() => navigation.navigate('SettingsLanguage')}
+        />
+        <SettingRow
+          icon={theme === 'dark' ? 'moon' : 'sun'}
+          iconColor={theme === 'dark' ? '#818CF8' : '#D97706'}
+          iconBg={theme === 'dark' ? '#23265C' : '#FEF3C7'}
+          title={t('settings.appearance')}
+          value={appearanceValue}
+          onPress={() => navigation.navigate('SettingsAppearance')}
+        />
+      </SettingsSection>
       {locationEnabled ? (
-        <SoftCard style={glassCardStyle}>
-          <AppText variant="title">{t('settings.locationTitle')}</AppText>
-          <AppSwitch
-            label={t('settings.shareMyLocation')}
-            value={sharingEnabled}
-            disabled={locationBusy}
-            onValueChange={next => {
+        <SettingsSection title={t('settings.sectionPrivacy')}>
+          <SettingRow
+            icon="pin"
+            iconColor="#16A34A"
+            iconBg="#E3F5EC"
+            title={t('settings.shareMyLocation')}
+            subtitle={sharingStatus}
+            switchValue={sharingEnabled}
+            switchDisabled={locationBusy}
+            onSwitchChange={next => {
               void toggleSharing(next);
             }}
           />
-          <AppText variant="caption" color={ui.colors.textSecondary}>
-            {sharingStatus}
-          </AppText>
-        </SoftCard>
+        </SettingsSection>
       ) : null}
-      <SoftCard style={glassCardStyle}>
-        <AppRadioGroup<'system' | SupportedLanguage>
-          label={t('settings.language')}
-          value={languageChoice}
-          onChange={changeLanguage}
-          options={[
-            { label: t('settings.languageSystem'), value: 'system' },
-            { label: 'English', value: 'en' },
-            { label: 'தமிழ்', value: 'ta' },
-            { label: 'हिन्दी', value: 'hi' },
-            { label: 'Español', value: 'es' },
-            { label: 'മലയാളം', value: 'ml' },
-            { label: 'తెలుగు', value: 'te' },
-            { label: 'ಕನ್ನಡ', value: 'kn' },
-            { label: '中文', value: 'zh' },
-            { label: '日本語', value: 'ja' },
-          ]}
-        />
-      </SoftCard>
-      <SoftCard style={glassCardStyle}>
-        <AppRadioGroup<ThemePreference>
-          label={t('settings.appearance')}
-          value={theme}
-          onChange={setTheme}
-          options={[
-            { label: t('settings.appearanceSystem'), value: 'system' },
-            { label: t('settings.appearanceLight'), value: 'light' },
-            { label: t('settings.appearanceDark'), value: 'dark' },
-          ]}
-        />
-      </SoftCard>
-      <SoftCard style={glassCardStyle}>
-        <AppText variant="title">{t('settings.widgetTitle')}</AppText>
-        <AppButton
-          label={t('settings.widgetThemes')}
-          variant="secondary"
+      <SettingsSection title={t('settings.widgetTitle')}>
+        <SettingRow
+          icon="palette"
+          iconColor="#DB2777"
+          iconBg="#FCE7F3"
+          title={t('settings.widgetThemes')}
           onPress={() => open('ThemeStudio')}
         />
-        <AppButton
-          label={t('settings.widgetStack')}
-          variant="outline"
+        <SettingRow
+          icon="layers"
+          iconColor="#4F46E5"
+          iconBg="#EEF0FF"
+          title={t('settings.widgetStack')}
           onPress={() => open('WidgetStack')}
         />
-      </SoftCard>
-      <SoftCard style={glassCardStyle}>
-        <AppText variant="title">{t('settings.accountTitle')}</AppText>
+      </SettingsSection>
+      <SettingsSection title={t('settings.accountTitle')}>
         {home.data?.status === 'linked' ? (
-          <AppButton
-            label={t('settings.unlinkFrom', { partner: displayPartner })}
-            variant="danger"
-            loading={unlinkBusy}
+          <SettingRow
+            icon="unlink"
+            iconColor="#DC2626"
+            iconBg="#FDECEC"
+            title={t('settings.unlinkFrom', { partner: displayPartner })}
+            danger
+            busy={unlinkBusy}
             disabled={busy}
             onPress={() => {
               void confirmUnlink();
             }}
           />
         ) : null}
-        <AppButton
-          label={t('settings.signOut')}
-          variant="danger"
-          loading={busy}
+        <SettingRow
+          icon="logout"
+          iconColor="#DC2626"
+          iconBg="#FDECEC"
+          title={t('settings.signOut')}
+          danger
+          busy={busy}
+          disabled={unlinkBusy}
           onPress={() => signOut(false)}
         />
-        <AppButton
-          label={t('settings.signOutEverywhere')}
-          variant="ghost"
-          disabled={busy}
+        <SettingRow
+          icon="logout"
+          iconColor="#64748B"
+          iconBg="#EEF2F7"
+          title={t('settings.signOutEverywhere')}
+          disabled={busy || unlinkBusy}
           onPress={() => signOut(true)}
         />
-      </SoftCard>
+      </SettingsSection>
       <AppText variant="caption" align="center" color={ui.colors.textSecondary}>
         {`${appConfig.name} ${appConfig.version}`}
       </AppText>

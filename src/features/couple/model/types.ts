@@ -115,16 +115,6 @@ export interface CompanionPet {
   userCheckedInToday: boolean;
 }
 
-export type DateJarCategory = 'movie' | 'restaurant' | 'trip';
-
-export interface DateJarItem {
-  id: string;
-  title: string;
-  category: DateJarCategory;
-  addedBy: 'You' | 'Diya';
-  completed: boolean;
-}
-
 export interface RouletteIdea {
   id: string;
   title: string;
@@ -283,7 +273,7 @@ export interface KeepsakeBook {
 export interface DashboardStack {
   lockScreenWidget: 'Countdown' | 'Mood' | 'Doodle';
   homePrimaryWidget: 'Doodle' | 'Photo Frame' | 'Countdown';
-  homeSecondaryWidget: 'Pet & Streak' | 'Now Playing' | 'Flight Tracker';
+  homeSecondaryWidget: 'Now Playing' | 'Flight Tracker';
 }
 
 export interface RedHandedBadge {

@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Pressable, useWindowDimensions, View } from 'react-native';
+import { Image, Pressable, useWindowDimensions, View } from 'react-native';
+import type { ImageSourcePropType } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -9,13 +9,27 @@ import type {
   FeatureId,
 } from '../../../app/navigation/CoupleNavigator';
 import { AppText, Screen } from '../../../design-system/components';
-import { Dimensions } from '../../../design-system/tokens/dimensions';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { useResponsive } from '../../../shared/hooks/useResponsive';
 import { PlayTileIcon, type PlayIconName } from '../components/PlayTileIcon';
 import { QaBackdrop } from '../components/QaBackdrop';
 
-type Segment = 'fun' | 'dates' | 'trip' | 'sync' | 'gifts';
+import decideArt from '../../../assets/images/play-decide.png';
+import telepathyArt from '../../../assets/images/play-telepathy.png';
+import triviaArt from '../../../assets/images/play-trivia.png';
+import splitSnapArt from '../../../assets/images/play-split-snap.png';
+import timeCapsulesArt from '../../../assets/images/play-time-capsules.png';
+import specialMomentArt from '../../../assets/images/play-special-moment.png';
+import flightArt from '../../../assets/images/play-flight.png';
+import watchPartyArt from '../../../assets/images/play-watch-party.png';
+import walkieArt from '../../../assets/images/play-walkie.png';
+import coDrawArt from '../../../assets/images/play-co-draw.png';
+import onThisDayArt from '../../../assets/images/play-on-this-day.png';
+import memoryMapArt from '../../../assets/images/play-memory-map.png';
+import wrappedArt from '../../../assets/images/play-wrapped.png';
+import wishlistsArt from '../../../assets/images/play-wishlists.png';
+
+type GroupId = 'fun' | 'dates' | 'trip' | 'live';
 
 type HubScreen = Exclude<
   keyof CoupleStackParamList,
@@ -28,28 +42,29 @@ type HubScreen = Exclude<
 
 type TileSlug =
   | 'decide'
-  | 'walkie'
-  | 'splitSnap'
   | 'telepathy'
-  | 'radar'
   | 'trivia'
+  | 'splitSnap'
   | 'timeCapsules'
   | 'specialMoment'
   | 'flight'
   | 'watchParty'
-  | 'qa'
+  | 'walkie'
   | 'coDraw'
-  | 'ambient'
   | 'haptics'
   | 'onThisDay'
   | 'memoryMap'
   | 'wrapped'
-  | 'keepsakeBook'
   | 'wishlists';
 
 type Tile = {
   slug: TileSlug;
   icon: PlayIconName;
+  image?: ImageSourcePropType;
+  tint: string;
+  tintDark: string;
+  badge?: boolean;
+  spotlight?: boolean;
 } & (
   | {
       kind: 'feature';
@@ -61,188 +76,171 @@ type Tile = {
     }
 );
 
-const SEGMENTS: {
-  id: Segment;
-  wash: string;
-  washDark: string;
-}[] = [
+type Group = {
+  id: GroupId;
+  tiles: Tile[];
+};
+
+const GROUPS: Group[] = [
   {
     id: 'fun',
-    wash: '#FFF1F0',
-    washDark: '#3A2428',
+    tiles: [
+      {
+        icon: 'wheel',
+        slug: 'decide',
+        kind: 'screen',
+        screen: 'DecisionRoulette',
+        image: decideArt,
+        tint: '#FCE0D8',
+        tintDark: '#4A2C28',
+      },
+      {
+        icon: 'telepathy',
+        slug: 'telepathy',
+        kind: 'feature',
+        feature: 'telepathy',
+        image: telepathyArt,
+        tint: '#E6DFFA',
+        tintDark: '#2E2A4E',
+      },
+      {
+        icon: 'trivia',
+        slug: 'trivia',
+        kind: 'screen',
+        screen: 'TriviaQuiz',
+        image: triviaArt,
+        tint: '#DEE4FB',
+        tintDark: '#252C4E',
+      },
+      {
+        icon: 'camera',
+        slug: 'splitSnap',
+        kind: 'feature',
+        feature: 'split-snap',
+        image: splitSnapArt,
+        tint: '#EFE3F8',
+        tintDark: '#35254E',
+      },
+    ],
   },
   {
     id: 'dates',
-    wash: '#F6F1FF',
-    washDark: '#2A2440',
+    tiles: [
+      {
+        icon: 'envelope',
+        slug: 'timeCapsules',
+        kind: 'screen',
+        screen: 'TimeCapsule',
+        image: timeCapsulesArt,
+        tint: '#FADCE4',
+        tintDark: '#462636',
+      },
+      {
+        icon: 'spark',
+        slug: 'specialMoment',
+        kind: 'screen',
+        screen: 'SpecialMoment',
+        image: specialMomentArt,
+        tint: '#FBEED3',
+        tintDark: '#4A3A18',
+      },
+    ],
   },
   {
     id: 'trip',
-    wash: '#FFF6DE',
-    washDark: '#3A3020',
+    tiles: [
+      {
+        icon: 'plane',
+        slug: 'flight',
+        kind: 'feature',
+        feature: 'flight',
+        image: flightArt,
+        tint: '#DCEFFB',
+        tintDark: '#1E3448',
+        spotlight: true,
+      },
+      {
+        icon: 'film',
+        slug: 'watchParty',
+        kind: 'screen',
+        screen: 'WatchParty',
+        image: watchPartyArt,
+        tint: '#FBDDE3',
+        tintDark: '#47242F',
+      },
+    ],
   },
   {
-    id: 'sync',
-    wash: '#F3F7FF',
-    washDark: '#1E2A3A',
-  },
-  {
-    id: 'gifts',
-    wash: '#FFF4EA',
-    washDark: '#3A2A24',
+    id: 'live',
+    tiles: [
+      {
+        icon: 'walkie',
+        slug: 'walkie',
+        kind: 'feature',
+        feature: 'walkie',
+        image: walkieArt,
+        tint: '#E1E4FB',
+        tintDark: '#2A2C4E',
+        spotlight: true,
+      },
+      {
+        icon: 'pencil',
+        slug: 'coDraw',
+        kind: 'screen',
+        screen: 'CoDraw',
+        image: coDrawArt,
+        tint: '#FAF3E3',
+        tintDark: '#3C3626',
+      },
+      {
+        icon: 'pulse',
+        slug: 'haptics',
+        kind: 'feature',
+        feature: 'haptics',
+        tint: '#FBE3E8',
+        tintDark: '#452732',
+      },
+      {
+        icon: 'calendar',
+        slug: 'onThisDay',
+        kind: 'feature',
+        feature: 'throwback',
+        image: onThisDayArt,
+        tint: '#FDEBD8',
+        tintDark: '#4A3220',
+        spotlight: true,
+      },
+      {
+        icon: 'pin',
+        slug: 'memoryMap',
+        kind: 'screen',
+        screen: 'MemoryMap',
+        image: memoryMapArt,
+        tint: '#DFF2E2',
+        tintDark: '#224434',
+      },
+      {
+        icon: 'burst',
+        slug: 'wrapped',
+        kind: 'screen',
+        screen: 'WrappedRecap',
+        image: wrappedArt,
+        tint: '#FDEBD2',
+        tintDark: '#4A3620',
+        spotlight: true,
+      },
+      {
+        icon: 'gift',
+        slug: 'wishlists',
+        kind: 'screen',
+        screen: 'Wishlist',
+        image: wishlistsArt,
+        tint: '#FAE0E4',
+        tintDark: '#46262E',
+      },
+    ],
   },
 ];
-
-const TILES: Record<Segment, Tile[]> = {
-  fun: [
-    {
-      icon: 'wheel',
-      slug: 'decide',
-      kind: 'screen',
-      screen: 'DecisionRoulette',
-    },
-    {
-      icon: 'badge',
-      slug: 'badges',
-      kind: 'feature',
-      feature: 'badges',
-    },
-    {
-      icon: 'walkie',
-      slug: 'walkie',
-      kind: 'feature',
-      feature: 'walkie',
-    },
-    {
-      icon: 'suitcase',
-      slug: 'suitcase',
-      kind: 'feature',
-      feature: 'suitcase',
-    },
-    {
-      icon: 'camera',
-      slug: 'splitSnap',
-      kind: 'feature',
-      feature: 'split-snap',
-    },
-    {
-      icon: 'telepathy',
-      slug: 'telepathy',
-      kind: 'feature',
-      feature: 'telepathy',
-    },
-    {
-      icon: 'radar',
-      slug: 'radar',
-      kind: 'feature',
-      feature: 'radar',
-    },
-  ],
-  dates: [
-    {
-      icon: 'jar',
-      slug: 'dateJar',
-      kind: 'screen',
-      screen: 'DateJar',
-    },
-    {
-      icon: 'trivia',
-      slug: 'trivia',
-      kind: 'screen',
-      screen: 'TriviaQuiz',
-    },
-    {
-      icon: 'envelope',
-      slug: 'timeCapsules',
-      kind: 'screen',
-      screen: 'TimeCapsule',
-    },
-    {
-      icon: 'spark',
-      slug: 'specialMoment',
-      kind: 'screen',
-      screen: 'SpecialMoment',
-    },
-    {
-      icon: 'cat',
-      slug: 'companion',
-      kind: 'feature',
-      feature: 'pet',
-    },
-  ],
-  trip: [
-    {
-      icon: 'plane',
-      slug: 'flight',
-      kind: 'feature',
-      feature: 'flight',
-    },
-    {
-      icon: 'clock',
-      slug: 'freeTime',
-      kind: 'feature',
-      feature: 'timezone',
-    },
-    {
-      icon: 'film',
-      slug: 'watchParty',
-      kind: 'screen',
-      screen: 'WatchParty',
-    },
-  ],
-  sync: [
-    {
-      icon: 'pencil',
-      slug: 'coDraw',
-      kind: 'screen',
-      screen: 'CoDraw',
-    },
-    {
-      icon: 'battery',
-      slug: 'ambient',
-      kind: 'screen',
-      screen: 'AmbientSync',
-    },
-    {
-      icon: 'pulse',
-      slug: 'haptics',
-      kind: 'feature',
-      feature: 'haptics',
-    },
-    {
-      icon: 'calendar',
-      slug: 'onThisDay',
-      kind: 'feature',
-      feature: 'throwback',
-    },
-    {
-      icon: 'weather',
-      slug: 'moodWeather',
-      kind: 'feature',
-      feature: 'weather',
-    },
-  ],
-  gifts: [
-    {
-      icon: 'pin',
-      slug: 'memoryMap',
-      kind: 'screen',
-      screen: 'MemoryMap',
-    },
-    {
-      icon: 'burst',
-      slug: 'wrapped',
-      kind: 'screen',
-      screen: 'WrappedRecap',
-    },
-    {
-      icon: 'gift',
-      slug: 'wishlists',
-      kind: 'screen',
-      screen: 'Wishlist',
-    },
-  ],
-};
 
 export function PlayScreen() {
   const theme = useTheme();
@@ -251,13 +249,17 @@ export function PlayScreen() {
   const { width } = useWindowDimensions();
   const navigation =
     useNavigation<NativeStackNavigationProp<CoupleStackParamList>>();
-  const [segment, setSegment] = useState<Segment>('fun');
   const gap = theme.spacing.sm;
   const contentWidth =
     Math.min(width, responsive.contentMaxWidth) -
     responsive.horizontalPadding * 2;
   const tileWidth = (contentWidth - gap) / 2;
-  const tiles = TILES[segment];
+  const cardHeight = responsive.isLandscape ? 124 : 168;
+  const spotlightHeight = responsive.isLandscape ? 96 : 108;
+  const dark = theme.mode === 'dark';
+  const ink = dark ? '#FAF7F2' : '#2C2420';
+  const inkSoft = dark ? 'rgba(250,247,242,0.68)' : 'rgba(44,36,32,0.62)';
+  const cardBorder = dark ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.7)';
 
   const open = (tile: Tile) => {
     const parent =
@@ -268,6 +270,133 @@ export function PlayScreen() {
       return;
     }
     target.navigate(tile.screen);
+  };
+
+  const renderBadge = () => (
+    <View
+      style={{
+        position: 'absolute',
+        top: theme.spacing.sm,
+        right: theme.spacing.sm,
+        borderRadius: theme.radius.pill,
+        paddingHorizontal: theme.spacing.sm,
+        paddingVertical: 2,
+        backgroundColor: dark
+          ? 'rgba(255,255,255,0.18)'
+          : 'rgba(255,255,255,0.78)',
+      }}
+    >
+      <AppText
+        variant="caption"
+        color={dark ? '#F5E7CE' : '#8A5A2B'}
+        numberOfLines={1}
+      >
+        {t('play.badgePopular')}
+      </AppText>
+    </View>
+  );
+
+  const renderArt = (tile: Tile, spotlight: boolean) => {
+    if (tile.image) {
+      return (
+        <Image
+          source={tile.image}
+          resizeMode="contain"
+          style={
+            spotlight
+              ? { width: 108, height: '82%' }
+              : { width: '88%', height: '58%' }
+          }
+          accessibilityIgnoresInvertColors
+        />
+      );
+    }
+    return <PlayTileIcon name={tile.icon} size={spotlight ? 48 : 54} />;
+  };
+
+  const renderTile = (tile: Tile) => {
+    const backgroundColor = dark ? tile.tintDark : tile.tint;
+    const label = t(`play.tiles.${tile.slug}.title`);
+    const caption = t(`play.tiles.${tile.slug}.caption`);
+
+    if (tile.spotlight) {
+      return (
+        <Pressable
+          key={tile.slug}
+          accessibilityRole="button"
+          accessibilityLabel={label}
+          onPress={() => open(tile)}
+          style={{
+            width: contentWidth,
+            height: spotlightHeight,
+            flexDirection: 'row',
+            alignItems: 'center',
+            paddingHorizontal: theme.spacing.md,
+            gap: theme.spacing.md,
+            borderRadius: theme.radius.xl,
+            borderWidth: 1,
+            borderColor: cardBorder,
+            backgroundColor,
+          }}
+        >
+          {renderArt(tile, true)}
+          <View style={{ flex: 1, gap: 2 }}>
+            <AppText variant="label" color={ink} numberOfLines={1}>
+              {label}
+            </AppText>
+            <AppText
+              variant="caption"
+              color={inkSoft}
+              numberOfLines={2}
+              style={{ textAlign: 'left' }}
+            >
+              {caption}
+            </AppText>
+          </View>
+          {tile.badge ? renderBadge() : null}
+        </Pressable>
+      );
+    }
+
+    return (
+      <Pressable
+        key={tile.slug}
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        onPress={() => open(tile)}
+        style={{
+          width: tileWidth,
+          height: cardHeight,
+          alignItems: 'center',
+          paddingHorizontal: theme.spacing.sm,
+          paddingTop: theme.spacing.sm,
+          paddingBottom: theme.spacing.sm,
+          borderRadius: theme.radius.xl,
+          borderWidth: 1,
+          borderColor: cardBorder,
+          backgroundColor,
+        }}
+      >
+        {renderArt(tile, false)}
+        <AppText
+          variant="label"
+          color={ink}
+          numberOfLines={1}
+          style={{ marginTop: theme.spacing.xs, textAlign: 'center' }}
+        >
+          {label}
+        </AppText>
+        <AppText
+          variant="caption"
+          color={inkSoft}
+          numberOfLines={2}
+          style={{ textAlign: 'center' }}
+        >
+          {caption}
+        </AppText>
+        {tile.badge ? renderBadge() : null}
+      </Pressable>
+    );
   };
 
   return (
@@ -282,81 +411,22 @@ export function PlayScreen() {
         </AppText>
         <AppText variant="headline">{t('tabs.play')}</AppText>
       </View>
-      <View
-        style={{
-          flexDirection: 'row',
-          flexWrap: 'wrap',
-          gap: theme.spacing.sm,
-        }}
-      >
-        {SEGMENTS.map(option => {
-          const selected = option.id === segment;
-          return (
-            <Pressable
-              key={option.id}
-              accessibilityRole="button"
-              accessibilityState={{ selected }}
-              onPress={() => setSegment(option.id)}
-              style={{
-                minHeight: Dimensions.touchTarget,
-                justifyContent: 'center',
-                paddingHorizontal: theme.spacing.lg,
-                borderRadius: theme.radius.pill,
-                borderWidth: 1,
-                borderColor: selected
-                  ? theme.colors.primary
-                  : 'rgba(255,255,255,0.7)',
-                backgroundColor: selected
-                  ? theme.colors.primary
-                  : 'rgba(255,255,255,0.55)',
-              }}
-            >
-              <AppText
-                variant="label"
-                color={selected ? theme.colors.onPrimary : theme.colors.text}
-              >
-                {t(`play.segments.${option.id}`)}
-              </AppText>
-            </Pressable>
-          );
-        })}
-      </View>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
-        {tiles.map(tile => (
-          <Pressable
-            key={tile.slug}
-            accessibilityRole="button"
-            accessibilityLabel={t(`play.tiles.${tile.slug}.title`)}
-            onPress={() => open(tile)}
-            style={{
-              width: tileWidth,
-              height: responsive.isLandscape ? 120 : 168,
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: theme.spacing.sm,
-              borderRadius: theme.radius.xl,
-              borderWidth: 1,
-              borderColor:
-                theme.mode === 'dark'
-                  ? 'rgba(255,255,255,0.18)'
-                  : 'rgba(255,255,255,0.7)',
-              backgroundColor:
-                theme.mode === 'dark'
-                  ? 'rgba(12,16,28,0.38)'
-                  : 'rgba(255,255,255,0.55)',
-            }}
-          >
-            <PlayTileIcon name={tile.icon} size={44} />
-            <AppText
-              variant="label"
-              color={theme.mode === 'dark' ? '#FAF7F2' : '#2C2420'}
-              numberOfLines={1}
-            >
-              {t(`play.tiles.${tile.slug}.title`)}
-            </AppText>
-          </Pressable>
-        ))}
-      </View>
+      {GROUPS.map((group, groupIndex) => (
+        <View
+          key={group.id}
+          style={{
+            marginTop: groupIndex === 0 ? theme.spacing.md : theme.spacing.lg,
+            gap: theme.spacing.sm,
+          }}
+        >
+          <AppText variant="label" color={theme.colors.text}>
+            {t(`play.groups.${group.id}`)}
+          </AppText>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
+            {group.tiles.map(renderTile)}
+          </View>
+        </View>
+      ))}
     </Screen>
   );
 }

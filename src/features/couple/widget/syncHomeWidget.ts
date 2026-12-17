@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { Appearance, NativeModules, Platform } from 'react-native';
 
 import { usePreferencesStore } from '../../settings/store/preferencesStore';
-import { petTitle } from '../components/CompanionPetCard';
 import { useCoupleStore } from '../store/useCoupleStore';
 
 type HomeWidgetNative = {
@@ -29,15 +28,12 @@ export function publishHomeWidget(): void {
   }
   const state = useCoupleStore.getState();
   const flight = state.flightTracker;
-  const pet = state.companionPet;
   bridge.setSnapshot(
     JSON.stringify({
       title: `${state.you} & ${state.partner}`,
       mood: state.partnerMood,
       flight: `${flight.flightNumber}  ${flight.originCode} → ${flight.destinationCode}  ·  ${flight.progressPercent}%`,
-      detail: `${petTitle(pet)}  ·  ${pet.streakDays}d streak  ·  ${
-        state.nowPlaying.trackTitle
-      }`,
+      detail: `${state.nowPlaying.trackTitle}  ·  ${state.nowPlaying.artist}`,
       dark: isDark(usePreferencesStore.getState().theme),
     }),
   );

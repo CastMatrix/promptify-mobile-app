@@ -16,8 +16,6 @@ import type {
   CompanionPet,
   CustomSticker,
   DashboardStack,
-  DateJarCategory,
-  DateJarItem,
   DinnerTable,
   FlightStatus,
   FlightTracker,
@@ -153,7 +151,6 @@ interface CoupleState {
   partnerTelemetry: PartnerTelemetry;
   sleepState: SleepState;
   companionPet: CompanionPet;
-  dateJarItems: DateJarItem[];
   rouletteIdeas: RouletteIdea[];
   rouletteAskedBy: string | null;
   rouletteAskKind: 'spin' | 'reset' | null;
@@ -216,14 +213,12 @@ interface CoupleState {
   setAutoDetectSleep: (enabled: boolean) => void;
   checkInCompanion: (who: 'you' | 'partner') => void;
   setPetHealth: (health: PetHealth) => void;
-  addDateIdea: (title: string, category: DateJarCategory) => void;
   addRouletteIdea: (title: string) => void;
   askRouletteSpin: () => void;
   askRouletteReset: () => void;
   acceptRouletteSpin: () => void;
   clearRouletteAsk: () => void;
   revealRouletteIdea: (id: string) => void;
-  toggleDateIdea: (id: string) => void;
   answerTrivia: (questionId: string, optionIndex: number) => void;
   resetTrivia: () => void;
   addTimeCapsule: (
@@ -381,29 +376,6 @@ export const useCoupleStore = create<CoupleState>(set => ({
   rouletteAskKind: null,
   rouletteAccepted: false,
   revealedRouletteIds: [],
-  dateJarItems: [
-    {
-      id: 'date-1',
-      title: 'Rainy-day film at home',
-      category: 'movie',
-      addedBy: 'You',
-      completed: false,
-    },
-    {
-      id: 'date-2',
-      title: 'Filter coffee and a shared dosa',
-      category: 'restaurant',
-      addedBy: 'Diya',
-      completed: false,
-    },
-    {
-      id: 'date-3',
-      title: 'Bengaluru weekend walk',
-      category: 'trip',
-      addedBy: 'Diya',
-      completed: false,
-    },
-  ],
   triviaSession: SEED_TRIVIA,
   timeCapsules: [
     {
@@ -602,7 +574,7 @@ export const useCoupleStore = create<CoupleState>(set => ({
   dashboardStack: {
     lockScreenWidget: 'Countdown',
     homePrimaryWidget: 'Doodle',
-    homeSecondaryWidget: 'Pet & Streak',
+    homeSecondaryWidget: 'Now Playing',
   },
   redHandedBadge: {
     optIn: true,
@@ -896,25 +868,6 @@ export const useCoupleStore = create<CoupleState>(set => ({
       revealedRouletteIds: state.revealedRouletteIds.includes(id)
         ? state.revealedRouletteIds
         : [...state.revealedRouletteIds, id],
-    })),
-  addDateIdea: (title, category) =>
-    set(state => ({
-      dateJarItems: [
-        {
-          id: `date-${Date.now()}`,
-          title: title.trim(),
-          category,
-          addedBy: 'You',
-          completed: false,
-        },
-        ...state.dateJarItems,
-      ],
-    })),
-  toggleDateIdea: id =>
-    set(state => ({
-      dateJarItems: state.dateJarItems.map(item =>
-        item.id === id ? { ...item, completed: !item.completed } : item,
-      ),
     })),
   answerTrivia: (questionId, optionIndex) =>
     set(state => {

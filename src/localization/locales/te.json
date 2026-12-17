@@ -148,6 +148,8 @@
     "languageTitle": "భాషను ఎంచుకోండి",
     "thisPhone": "ఈ ఫోన్",
     "title": "సెట్టింగ్‌లు",
+    "sectionPreferences": "ప్రాధాన్యతలు",
+    "sectionPrivacy": "గోప్యత",
     "tapPhotoCaption": "మార్చడానికి మీ ఫోటోను తాకండి. {{partner}} ఫోటో వారిదే.",
     "onlyPartnerPhoto": "{{partner}} మాత్రమే ఆ ఫోటోను మార్చగలరు.",
     "removePhoto": "ఫోటోను తీసివేయండి",
@@ -519,6 +521,13 @@
   },
   "play": {
     "kicker": "కలిసి చేయవలసిన విషయాలు",
+    "groups": {
+      "fun": "సరదా & ఆటలు",
+      "dates": "డేట్స్ & క్షణాలు",
+      "trip": "ప్రయాణం & హ్యాంగౌట్స్",
+      "live": "లైవ్ సింక్ & సర్ప్రైజ్‌లు"
+    },
+    "badgePopular": "ప్రసిద్ధమైనది",
     "segments": {
       "fun": "సరదా",
       "dates": "డేట్‌లు",

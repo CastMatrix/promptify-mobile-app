@@ -4,7 +4,6 @@ import { useEffect, useRef } from 'react';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { AppText } from '../../../design-system/components';
 import { useReducedMotion } from '../../../shared/hooks/useReducedMotion';
-import { petStageLabel, petTitle } from './CompanionPetCard';
 import { strokeViewBox } from '../model/doodle';
 import { fontPreset, FRAME_CHOICES, frameChrome } from '../model/widgetStyle';
 import { WEATHER_LOOK } from '../model/viralCopy';
@@ -38,7 +37,6 @@ export function WidgetPreviewCard({
   const telemetry = useCoupleStore(state => state.partnerTelemetry);
   const sleep = useCoupleStore(state => state.sleepState);
   const voiceNotes = useCoupleStore(state => state.voiceNotes);
-  const pet = useCoupleStore(state => state.companionPet);
   const track = useCoupleStore(state => state.nowPlaying);
   const flight = useCoupleStore(state => state.flightTracker);
   const widgetTheme = useCoupleStore(state => state.widgetTheme);
@@ -113,11 +111,6 @@ export function WidgetPreviewCard({
 
   const details = (
     <>
-      <AppText variant="caption">
-        {`${petTitle(pet)} · ${petStageLabel(pet.level)} · 🔥 ${
-          pet.streakDays
-        }d`}
-      </AppText>
       <AppText variant="caption">
         {`🎵 ${track.trackTitle} · ${track.artist}`}
       </AppText>
