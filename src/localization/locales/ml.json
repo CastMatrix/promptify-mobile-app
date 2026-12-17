@@ -692,13 +692,35 @@
   },
   "trivia": {
     "scoreTitle": "{{score}}% സിങ്ക്",
-    "progress": "ആഴ്ച {{week}} · {{current}} / {{total}}",
+    "progress": "{{current}} / {{total}}",
     "matchText": "പൊരുത്തം. നിങ്ങൾക്ക് {{partner}}-നെ അറിയാം.",
     "partnerAnswerText": "{{partner}}-ന്റെ ഉത്തരം {{answer}} ആയിരുന്നു.",
     "hiddenAnswer": "മറഞ്ഞിരിക്കുന്നു",
     "thisWeek": "ഈ ആഴ്ച",
     "finishedText": "{{partner}}-ന്റെ ശീലങ്ങളിലും ഓർമ്മകളിലും നിങ്ങൾ {{score}}% പൊരുത്തപ്പെട്ടു.",
-    "playAgain": "വീണ്ടും കളിക്കുക"
+    "playAgain": "വീണ്ടും കളിക്കുക",
+    "startRound": "ഒരു റൗണ്ട് തുടങ്ങുക",
+    "startHint": "അഞ്ച് ചോദ്യങ്ങൾ. രഹസ്യമായി തിരഞ്ഞെടുക്കുക — രണ്ടുപേരും തിരഞ്ഞെടുത്താൽ ഉത്തരങ്ങൾ വെളിപ്പെടും.",
+    "noPartner": "ട്രിവിയ ഒന്നിച്ച് കളിക്കാൻ നിങ്ങളുടെ പങ്കാളിയുമായി ലിങ്ക് ചെയ്യുക.",
+    "allTime": "ആകെ സ്കോർ",
+    "thisRound": "ഈ റൗണ്ട്",
+    "roundsPlayed": "കളിച്ച റൗണ്ടുകൾ: {{count}}",
+    "yourTurn": "നിങ്ങളുടെ ഉത്തരം തിരഞ്ഞെടുക്കുക",
+    "answeredWaiting": "ലോക്ക് ചെയ്തു — {{partner}} നെ കാത്തിരിക്കുന്നു…",
+    "partnerAnswered": "{{partner}} ഉത്തരം നൽകി",
+    "revealBoth": "രണ്ടുപേരും ശരിയായി പറഞ്ഞു — കൊള്ളാം!",
+    "revealYou": "നിങ്ങൾ ശരിയായി പറഞ്ഞു. ഈ തവണ {{partner}} ന് തെറ്റി.",
+    "revealPartner": "{{partner}} ശരിയായി പറഞ്ഞു. ഈ പോയിന്റ് അവർക്ക്.",
+    "revealNone": "രണ്ടുപേർക്കും ഇത് കിട്ടിയില്ല.",
+    "partnerPicked": "{{partner}} തിരഞ്ഞെടുത്തത്: {{answer}}",
+    "nextQuestion": "അടുത്ത ചോദ്യം",
+    "nextWaiting": "തയ്യാർ — {{partner}} നെ കാത്തിരിക്കുന്നു…",
+    "finishedWin": "ഈ റൗണ്ടിൽ നിങ്ങൾ ജയിച്ചു!",
+    "finishedLose": "{{partner}} ഈ റൗണ്ടിൽ ജയിച്ചു",
+    "finishedTie": "സമനില!",
+    "finalRound": "നിങ്ങൾ {{youScore}} — {{partner}} {{partnerScore}}",
+    "resetRound": "റൗണ്ട് റീസെറ്റ് ചെയ്യുക",
+    "errorFallback": "ട്രിവിയ റൗണ്ട് പുതുക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക."
   },
   "capsule": {
     "media": {
@@ -1120,7 +1142,14 @@
     "stopIncoming": "വരുന്നത് നിർത്തുക",
     "previewIncoming": "വരുന്നത് പ്രിവ്യൂ ചെയ്യുക",
     "ringerOn": "റിംഗർ ഓണാണ്",
-    "silentBannerButton": "സൈലന്റ് ബാനർ"
+    "silentBannerButton": "സൈലന്റ് ബാനർ",
+    "connecting": "Connect cheyyunnu…",
+    "live": "Live",
+    "partnerSpeaking": "{{partner}} samsarikkunnu",
+    "soundOn": "Sound on",
+    "soundOff": "Sound off",
+    "micDenied": "Walkie-talkie upayogikka microphone anumathi venam.",
+    "genericError": "Walkie-talkie thudangaan kazhinjilla. Veendum shramikkuka."
   },
   "suitcase": {
     "title": "സൂട്ട്‌കേസ് ലോക്ക്-ഔട്ടും പരിചരണ പാക്കേജും",

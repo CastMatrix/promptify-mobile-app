@@ -112,9 +112,21 @@ class RealtimeClient {
   }
 
   private enabled(): boolean {
-    const { vinylRecords, locationSharing } =
-      useFeatureFlagStore.getState().features;
-    return (vinylRecords || locationSharing) && hasServerSession();
+    const {
+      vinylRecords,
+      locationSharing,
+      batteryTogether,
+      walkieTalkie,
+      coupleTrivia,
+    } = useFeatureFlagStore.getState().features;
+    return (
+      (vinylRecords ||
+        locationSharing ||
+        batteryTogether ||
+        walkieTalkie ||
+        coupleTrivia) &&
+      hasServerSession()
+    );
   }
 
   private ensureLifecycle(): void {

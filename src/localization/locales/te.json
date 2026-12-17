@@ -692,13 +692,35 @@
   },
   "trivia": {
     "scoreTitle": "{{score}}% సింక్",
-    "progress": "వారం {{week}} · {{current}} / {{total}}",
+    "progress": "{{current}} / {{total}}",
     "matchText": "మ్యాచ్. మీకు {{partner}} తెలుసు.",
     "partnerAnswerText": "{{partner}} సమాధానం {{answer}}గా ఉంది.",
     "hiddenAnswer": "దాచబడింది",
     "thisWeek": "ఈ వారం",
     "finishedText": "మీరు {{partner}} అలవాట్లు మరియు జ్ఞాపకాలలో {{score}}% మ్యాచ్ అయ్యారు.",
-    "playAgain": "మళ్లీ ఆడండి"
+    "playAgain": "మళ్లీ ఆడండి",
+    "startRound": "ఒక రౌండ్ ప్రారంభించండి",
+    "startHint": "ఐదు ప్రశ్నలు. రహస్యంగా ఎంచుకోండి — ఇద్దరూ ఎంచుకున్న తర్వాత సమాధానాలు కనిపిస్తాయి.",
+    "noPartner": "ట్రివియాను కలిసి ఆడటానికి మీ భాగస్వామితో లింక్ చేయండి.",
+    "allTime": "మొత్తం స్కోరు",
+    "thisRound": "ఈ రౌండ్",
+    "roundsPlayed": "ఆడిన రౌండ్లు: {{count}}",
+    "yourTurn": "మీ సమాధానాన్ని ఎంచుకోండి",
+    "answeredWaiting": "లాక్ అయింది — {{partner}} కోసం వేచి ఉంది…",
+    "partnerAnswered": "{{partner}} సమాధానం ఇచ్చారు",
+    "revealBoth": "ఇద్దరూ సరిగ్గా చెప్పారు — అద్భుతం!",
+    "revealYou": "మీరు సరిగ్గా చెప్పారు. ఈసారి {{partner}} తప్పిపోయారు.",
+    "revealPartner": "{{partner}} సరిగ్గా చెప్పారు. ఈ పాయింట్ వారిదే.",
+    "revealNone": "మీ ఇద్దరికీ ఇది రాలేదు.",
+    "partnerPicked": "{{partner}} ఎంచుకుంది: {{answer}}",
+    "nextQuestion": "తదుపరి ప్రశ్న",
+    "nextWaiting": "సిద్ధంగా ఉంది — {{partner}} కోసం వేచి ఉంది…",
+    "finishedWin": "ఈ రౌండ్‌లో మీరు గెలిచారు!",
+    "finishedLose": "{{partner}} ఈ రౌండ్‌లో గెలిచారు",
+    "finishedTie": "సమానం!",
+    "finalRound": "మీరు {{youScore}} — {{partner}} {{partnerScore}}",
+    "resetRound": "రౌండ్‌ను రీసెట్ చేయండి",
+    "errorFallback": "ట్రివియా రౌండ్‌ను నవీకరించలేకపోయాము. మళ్లీ ప్రయత్నించండి."
   },
   "capsule": {
     "media": {
@@ -1120,7 +1142,14 @@
     "stopIncoming": "వచ్చేదాన్ని ఆపండి",
     "previewIncoming": "వచ్చేదాన్ని ప్రివ్యూ చేయండి",
     "ringerOn": "రింగర్ ఆన్‌లో ఉంది",
-    "silentBannerButton": "సైలెంట్ బ్యానర్"
+    "silentBannerButton": "సైలెంట్ బ్యానర్",
+    "connecting": "Connect avuthondi…",
+    "live": "Live",
+    "partnerSpeaking": "{{partner}} maatladthunnaaru",
+    "soundOn": "Sound on",
+    "soundOff": "Sound off",
+    "micDenied": "Walkie-talkie vaadataniki microphone permission kavali.",
+    "genericError": "Walkie-talkie start cheyaleekapoyam. Malli prayathninchandi."
   },
   "suitcase": {
     "title": "సూట్‌కేస్ లాక్-అవుట్ & కేర్ ప్యాకేజీ",

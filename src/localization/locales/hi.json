@@ -692,13 +692,35 @@
   },
   "trivia": {
     "scoreTitle": "{{score}}% तालमेल",
-    "progress": "सप्ताह {{week}} · {{current}} / {{total}}",
+    "progress": "{{current}} / {{total}}",
     "matchText": "मेल! आप {{partner}} को जानते हैं।",
     "partnerAnswerText": "{{partner}} का जवाब था {{answer}}।",
     "hiddenAnswer": "छिपा हुआ",
     "thisWeek": "यह सप्ताह",
     "finishedText": "आपने {{partner}} की आदतों और यादों का {{score}}% मिलान किया।",
-    "playAgain": "फिर से खेलें"
+    "playAgain": "फिर से खेलें",
+    "startRound": "राउंड शुरू करें",
+    "startHint": "पाँच सवाल। गुप्त रूप से चुनें — दोनों के चुनने पर जवाब दिखेगा।",
+    "noPartner": "ट्रिविया साथ खेलने के लिए अपने पार्टनर से लिंक करें।",
+    "allTime": "कुल स्कोर",
+    "thisRound": "यह राउंड",
+    "roundsPlayed": "खेले गए राउंड: {{count}}",
+    "yourTurn": "अपना जवाब चुनें",
+    "answeredWaiting": "लॉक हो गया — {{partner}} का इंतज़ार है…",
+    "partnerAnswered": "{{partner}} ने जवाब दे दिया",
+    "revealBoth": "दोनों ने सही बताया — बढ़िया!",
+    "revealYou": "आपने सही बताया। इस बार {{partner}} से चूक हो गई।",
+    "revealPartner": "{{partner}} ने सही बताया। यह पॉइंट उनका है।",
+    "revealNone": "आप दोनों में से किसी को यह नहीं आया।",
+    "partnerPicked": "{{partner}} ने चुना: {{answer}}",
+    "nextQuestion": "अगला सवाल",
+    "nextWaiting": "तैयार — {{partner}} का इंतज़ार है…",
+    "finishedWin": "आपने यह राउंड जीता!",
+    "finishedLose": "{{partner}} ने यह राउंड जीता",
+    "finishedTie": "बराबरी!",
+    "finalRound": "आप {{youScore}} — {{partner}} {{partnerScore}}",
+    "resetRound": "राउंड रीसेट करें",
+    "errorFallback": "ट्रिविया राउंड अपडेट नहीं हो सका। फिर कोशिश करें।"
   },
   "capsule": {
     "media": {
@@ -1120,7 +1142,14 @@
     "stopIncoming": "आने वाली रोकें",
     "previewIncoming": "आने वाली का पूर्वावलोकन",
     "ringerOn": "रिंगर चालू",
-    "silentBannerButton": "साइलेंट बैनर"
+    "silentBannerButton": "साइलेंट बैनर",
+    "connecting": "Connect ho raha hai…",
+    "live": "Live",
+    "partnerSpeaking": "{{partner}} bol rahe hain",
+    "soundOn": "Sound on",
+    "soundOff": "Sound off",
+    "micDenied": "Walkie-talkie ke liye microphone ki anumati chahiye.",
+    "genericError": "Walkie-talkie shuru nahi ho paya. Dobara koshish karein."
   },
   "suitcase": {
     "title": "सूटकेस लॉक-आउट और देखभाल पैकेज",

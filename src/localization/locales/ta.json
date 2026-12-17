@@ -692,13 +692,35 @@
   },
   "trivia": {
     "scoreTitle": "{{score}}% இணக்கம்",
-    "progress": "வாரம் {{week}} · {{current}} / {{total}}",
+    "progress": "{{current}} / {{total}}",
     "matchText": "பொருத்தம். நீங்கள் {{partner}} ஐ அறிவீர்கள்.",
     "partnerAnswerText": "{{partner}} இன் பதில் {{answer}}.",
     "hiddenAnswer": "மறைக்கப்பட்டது",
     "thisWeek": "இந்த வாரம்",
     "finishedText": "நீங்கள் {{partner}} இன் பழக்கங்கள் மற்றும் நினைவுகளில் {{score}}% பொருத்தினீர்கள்.",
-    "playAgain": "மீண்டும் விளையாடுங்கள்"
+    "playAgain": "மீண்டும் விளையாடுங்கள்",
+    "startRound": "ஒரு சுற்றைத் தொடங்கு",
+    "startHint": "ஐந்து கேள்விகள். ரகசியமாகத் தேர்வு செய்யுங்கள் — இருவரும் தேர்ந்ததும் பதில்கள் வெளிவரும்.",
+    "noPartner": "டிரிவியாவை ஒன்றாக விளையாட உங்கள் துணையுடன் இணையுங்கள்.",
+    "allTime": "மொத்த மதிப்பெண்",
+    "thisRound": "இந்தச் சுற்று",
+    "roundsPlayed": "விளையாடிய சுற்றுகள்: {{count}}",
+    "yourTurn": "உங்கள் பதிலைத் தேர்ந்தெடுக்கவும்",
+    "answeredWaiting": "பூட்டப்பட்டது — {{partner}} க்காகக் காத்திருக்கிறோம்…",
+    "partnerAnswered": "{{partner}} பதிலளித்துவிட்டார்",
+    "revealBoth": "இருவரும் சரியாகச் சொன்னீர்கள் — அருமை!",
+    "revealYou": "நீங்கள் சரியாகச் சொன்னீர்கள். {{partner}} இந்த முறை தவறிவிட்டார்.",
+    "revealPartner": "{{partner}} சரியாகச் சொன்னார். இந்தப் புள்ளி அவருக்கே.",
+    "revealNone": "இருவருக்கும் இது கிடைக்கவில்லை.",
+    "partnerPicked": "{{partner}} தேர்ந்தது: {{answer}}",
+    "nextQuestion": "அடுத்த கேள்வி",
+    "nextWaiting": "தயார் — {{partner}} க்காகக் காத்திருக்கிறோம்…",
+    "finishedWin": "இந்தச் சுற்றில் நீங்கள் வென்றீர்கள்!",
+    "finishedLose": "{{partner}} இந்தச் சுற்றில் வென்றார்",
+    "finishedTie": "சமநிலை!",
+    "finalRound": "நீங்கள் {{youScore}} — {{partner}} {{partnerScore}}",
+    "resetRound": "சுற்றை மீட்டமை",
+    "errorFallback": "டிரிவியா சுற்றைப் புதுப்பிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
   },
   "capsule": {
     "media": {
@@ -1120,7 +1142,14 @@
     "stopIncoming": "வருவதை நிறுத்து",
     "previewIncoming": "வருவதை முன்னோட்டமிடு",
     "ringerOn": "ஒலி ஆன்",
-    "silentBannerButton": "அமைதி பேனர்"
+    "silentBannerButton": "அமைதி பேனர்",
+    "connecting": "Inaikkapadugiradhu…",
+    "live": "Live",
+    "partnerSpeaking": "{{partner}} pesugirar",
+    "soundOn": "Oli on",
+    "soundOff": "Oli off",
+    "micDenied": "Walkie-talkie kullan microphon anumathi thevai.",
+    "genericError": "Walkie-talkie thodanga mudiyala. Meendum muyarchi sei."
   },
   "suitcase": {
     "title": "சூட்கேஸ் பூட்டுதலும் பராமரிப்புத் தொகுப்பும்",

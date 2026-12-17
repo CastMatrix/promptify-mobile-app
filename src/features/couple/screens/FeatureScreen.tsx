@@ -12,7 +12,6 @@ import { MixtapeVinyl } from '../components/MixtapeVinyl';
 import { ThrowbackCard } from '../components/ThrowbackCard';
 import { SplitSnapScratchCard } from '../components/viral/SplitSnapScratchCard';
 import { TelepathyStickerCard } from '../components/viral/TelepathyStickerCard';
-import { WalkieTalkieCard } from '../components/viral/WalkieTalkieCard';
 
 const FEATURE_COPY: Record<FeatureId, { kickerKey: string; titleKey: string }> =
   {
@@ -31,10 +30,6 @@ const FEATURE_COPY: Record<FeatureId, { kickerKey: string; titleKey: string }> =
     haptics: {
       kickerKey: 'play.groups.live',
       titleKey: 'play.tiles.haptics.title',
-    },
-    walkie: {
-      kickerKey: 'play.groups.live',
-      titleKey: 'play.tiles.walkie.title',
     },
     'split-snap': {
       kickerKey: 'play.groups.fun',
@@ -71,9 +66,6 @@ function FeatureBody({ feature }: { feature: FeatureId }) {
   }
   if (feature === 'haptics') {
     return <HapticPulseCard />;
-  }
-  if (feature === 'walkie') {
-    return <WalkieTalkieCard />;
   }
   if (feature === 'split-snap') {
     return <SplitSnapScratchCard />;

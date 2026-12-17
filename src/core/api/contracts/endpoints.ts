@@ -259,6 +259,31 @@ export const apiContract = {
       path: '/api/v1/couples/current/watch-party/reset',
       confirmed: true,
     },
+    triviaView: {
+      method: 'GET',
+      path: '/api/v1/couples/current/trivia',
+      confirmed: true,
+    },
+    triviaStart: {
+      method: 'POST',
+      path: '/api/v1/couples/current/trivia/start',
+      confirmed: true,
+    },
+    triviaAnswer: {
+      method: 'POST',
+      path: '/api/v1/couples/current/trivia/answer',
+      confirmed: true,
+    },
+    triviaNext: {
+      method: 'POST',
+      path: '/api/v1/couples/current/trivia/next',
+      confirmed: true,
+    },
+    triviaReset: {
+      method: 'POST',
+      path: '/api/v1/couples/current/trivia/reset',
+      confirmed: true,
+    },
     mood: {
       method: 'PUT',
       path: '/api/v1/couples/current/mood',

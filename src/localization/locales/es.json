@@ -692,13 +692,35 @@
   },
   "trivia": {
     "scoreTitle": "{{score}}% de Sincronía",
-    "progress": "Semana {{week}} · {{current}} / {{total}}",
+    "progress": "{{current}} / {{total}}",
     "matchText": "Coincidencia. Conoces a {{partner}}.",
     "partnerAnswerText": "La respuesta de {{partner}} fue {{answer}}.",
     "hiddenAnswer": "oculta",
     "thisWeek": "Esta semana",
     "finishedText": "Coincidieron en el {{score}}% de los hábitos y recuerdos de {{partner}}.",
-    "playAgain": "Jugar de nuevo"
+    "playAgain": "Jugar de nuevo",
+    "startRound": "Empezar una ronda",
+    "startHint": "Cinco preguntas. Elige en secreto: las respuestas se revelan cuando ambos hayan elegido.",
+    "noPartner": "Vincula a tu pareja para jugar al trivia juntos.",
+    "allTime": "Puntos totales",
+    "thisRound": "Esta ronda",
+    "roundsPlayed": "Rondas jugadas: {{count}}",
+    "yourTurn": "Elige tu respuesta",
+    "answeredWaiting": "Guardado — esperando a {{partner}}…",
+    "partnerAnswered": "{{partner}} ya respondió",
+    "revealBoth": "¡Ambos acertaron! ¡Bien!",
+    "revealYou": "Lo tienes. A {{partner}} se le escapó esta.",
+    "revealPartner": "{{partner}} lo tuvo. Este punto es suyo.",
+    "revealNone": "Ninguno de los dos lo supo.",
+    "partnerPicked": "{{partner}} eligió: {{answer}}",
+    "nextQuestion": "Siguiente pregunta",
+    "nextWaiting": "Listo — esperando a {{partner}}…",
+    "finishedWin": "¡Ganas la ronda!",
+    "finishedLose": "{{partner}} gana la ronda",
+    "finishedTie": "¡Empate!",
+    "finalRound": "Tú {{youScore}} — {{partner}} {{partnerScore}}",
+    "resetRound": "Reiniciar ronda",
+    "errorFallback": "No se pudo actualizar la ronda. Inténtalo de nuevo."
   },
   "capsule": {
     "media": {
@@ -1120,7 +1142,14 @@
     "stopIncoming": "Detener entrante",
     "previewIncoming": "Vista previa entrante",
     "ringerOn": "Timbre activado",
-    "silentBannerButton": "Banner silencioso"
+    "silentBannerButton": "Banner silencioso",
+    "connecting": "Conectando…",
+    "live": "En directo",
+    "partnerSpeaking": "{{partner}} está hablando",
+    "soundOn": "Sonido activado",
+    "soundOff": "Sonido desactivado",
+    "micDenied": "Se necesita permiso del micrófono para usar el walkie-talkie.",
+    "genericError": "No se pudo iniciar el walkie-talkie. Inténtalo de nuevo."
   },
   "suitcase": {
     "title": "Bloqueo de maleta y paquete de cuidado",

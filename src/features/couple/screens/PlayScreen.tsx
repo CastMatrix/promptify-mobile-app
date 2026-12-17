@@ -176,8 +176,8 @@ const GROUPS: Group[] = [
       {
         icon: 'walkie',
         slug: 'walkie',
-        kind: 'feature',
-        feature: 'walkie',
+        kind: 'screen',
+        screen: 'WalkieTalkie',
         image: walkieArt,
         tint: '#E1E4FB',
         tintDark: '#2A2C4E',

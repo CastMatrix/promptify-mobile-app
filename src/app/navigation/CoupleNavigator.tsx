@@ -5,6 +5,7 @@ import { useTheme } from '../../design-system/themes/ThemeContext';
 import { CoDrawCanvasModal } from '../../features/couple/components/CoDrawCanvasModal';
 import { ThemeCustomizerSheet } from '../../features/couple/components/ThemeCustomizerSheet';
 import { WatchPartyScreen } from '../../features/couple/screens/WatchPartyScreen';
+import { WalkieTalkieScreen } from '../../features/couple/screens/WalkieTalkieScreen';
 import { WrappedRecapModal } from '../../features/couple/components/WrappedRecapModal';
 import { DecisionRouletteScreen } from '../../features/couple/screens/DecisionRouletteScreen';
 import { KeepsakeBookScreen } from '../../features/couple/screens/KeepsakeBookScreen';
@@ -49,6 +50,7 @@ export type CoupleStackParamList = {
   TriviaQuiz: undefined;
   TimeCapsule: undefined;
   WatchParty: undefined;
+  WalkieTalkie: undefined;
   Wishlist: undefined;
   MemoryMap: undefined;
   WrappedRecap: undefined;
@@ -72,7 +74,6 @@ export type FeatureId =
   | 'throwback'
   | 'now-playing'
   | 'haptics'
-  | 'walkie'
   | 'split-snap'
   | 'telepathy';
 
@@ -161,6 +162,11 @@ export function CoupleNavigator() {
             <Stack.Screen
               name="WatchParty"
               component={WatchPartyScreen}
+              options={{ presentation: 'modal' }}
+            />
+            <Stack.Screen
+              name="WalkieTalkie"
+              component={WalkieTalkieScreen}
               options={{ presentation: 'modal' }}
             />
             <Stack.Screen

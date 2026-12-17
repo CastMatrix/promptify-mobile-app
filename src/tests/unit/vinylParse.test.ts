@@ -198,6 +198,8 @@ describe('app config flags', () => {
       listenTogether: false,
       locationSharing: false,
       batteryTogether: false,
+      walkieTalkie: false,
+      coupleTrivia: false,
     });
     expect(config.vinyl).toBeNull();
   });

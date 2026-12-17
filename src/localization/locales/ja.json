@@ -692,13 +692,35 @@
   },
   "trivia": {
     "scoreTitle": "{{score}}% シンク",
-    "progress": "週 {{week}} · {{current}} / {{total}}",
+    "progress": "{{current}} / {{total}}",
     "matchText": "正解。{{partner}} のことをよく知っていますね。",
     "partnerAnswerText": "{{partner}} の答えは {{answer}} でした。",
     "hiddenAnswer": "隠れています",
     "thisWeek": "今週",
     "finishedText": "{{partner}} の習慣と思い出と {{score}}% 一致しました。",
-    "playAgain": "もう一度プレイ"
+    "playAgain": "もう一度プレイ",
+    "startRound": "ラウンドを開始",
+    "startHint": "全5問。内緒で選んでください。2人とも選ぶと答えが公開されます。",
+    "noPartner": "一緒にトリビアをプレイするにはパートナーと連携してください。",
+    "allTime": "通算スコア",
+    "thisRound": "このラウンド",
+    "roundsPlayed": "プレイしたラウンド数：{{count}}",
+    "yourTurn": "答えを選んでください",
+    "answeredWaiting": "確定しました。{{partner}} を待っています…",
+    "partnerAnswered": "{{partner}} は回答済みです",
+    "revealBoth": "2人とも正解！素晴らしい！",
+    "revealYou": "あなたが正解。{{partner}} はこの問題を逃しました。",
+    "revealPartner": "{{partner}} が正解。このポイントは {{partner}} のもの。",
+    "revealNone": "2人とも分かりませんでした。",
+    "partnerPicked": "{{partner}} の選択：{{answer}}",
+    "nextQuestion": "次の問題",
+    "nextWaiting": "準備完了。{{partner}} を待っています…",
+    "finishedWin": "このラウンドはあなたの勝利！",
+    "finishedLose": "{{partner}} がこのラウンドに勝利",
+    "finishedTie": "引き分け！",
+    "finalRound": "あなた {{youScore}} — {{partner}} {{partnerScore}}",
+    "resetRound": "ラウンドをリセット",
+    "errorFallback": "トリビアのラウンドを更新できませんでした。もう一度お試しください。"
   },
   "capsule": {
     "media": {
@@ -1120,7 +1142,14 @@
     "stopIncoming": "受信を停止",
     "previewIncoming": "受信をプレビュー",
     "ringerOn": "着信音オン",
-    "silentBannerButton": "サイレントバナー"
+    "silentBannerButton": "サイレントバナー",
+    "connecting": "接続中…",
+    "live": "ライブ",
+    "partnerSpeaking": "{{partner}} が話しています",
+    "soundOn": "サウンドON",
+    "soundOff": "サウンドOFF",
+    "micDenied": "ウォーキートーキーにはマイクの許可が必要です。",
+    "genericError": "ウォーキートーキーを起動できませんでした。もう一度お試しください。"
   },
   "suitcase": {
     "title": "スーツケースのロックアウト＆ケアパッケージ",

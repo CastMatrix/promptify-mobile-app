@@ -692,13 +692,35 @@
   },
   "trivia": {
     "scoreTitle": "{{score}}% 同步率",
-    "progress": "第 {{week}} 周 · {{current}} / {{total}}",
+    "progress": "{{current}} / {{total}}",
     "matchText": "猜对了。你懂 {{partner}}。",
     "partnerAnswerText": "{{partner}} 的答案是 {{answer}}。",
     "hiddenAnswer": "已隐藏",
     "thisWeek": "本周",
     "finishedText": "你和 {{partner}} 在习惯与回忆上默契 {{score}}%。",
-    "playAgain": "再玩一次"
+    "playAgain": "再玩一次",
+    "startRound": "开始一轮",
+    "startHint": "五个问题。秘密作答——双方都选好后才会揭晓答案。",
+    "noPartner": "与你的伴侣关联，一起玩知识问答。",
+    "allTime": "总比分",
+    "thisRound": "本轮",
+    "roundsPlayed": "已玩轮次：{{count}}",
+    "yourTurn": "选择你的答案",
+    "answeredWaiting": "已锁定——等待 {{partner}}…",
+    "partnerAnswered": "{{partner}} 已作答",
+    "revealBoth": "你们都答对了——太棒了！",
+    "revealYou": "你答对了。这一题 {{partner}} 没答上。",
+    "revealPartner": "{{partner}} 答对了。这一分是 {{partner}} 的。",
+    "revealNone": "这一题你们都没答对。",
+    "partnerPicked": "{{partner}} 选择了：{{answer}}",
+    "nextQuestion": "下一题",
+    "nextWaiting": "已准备好——等待 {{partner}}…",
+    "finishedWin": "你赢下了这一轮！",
+    "finishedLose": "{{partner}} 赢下了这一轮",
+    "finishedTie": "平局！",
+    "finalRound": "你 {{youScore}} — {{partner}} {{partnerScore}}",
+    "resetRound": "重置本轮",
+    "errorFallback": "无法更新问答轮次，请重试。"
   },
   "capsule": {
     "media": {
@@ -1120,7 +1142,14 @@
     "stopIncoming": "停止接收",
     "previewIncoming": "预览收到的内容",
     "ringerOn": "铃声已开",
-    "silentBannerButton": "静音横幅"
+    "silentBannerButton": "静音横幅",
+    "connecting": "正在连接…",
+    "live": "直播中",
+    "partnerSpeaking": "{{partner}} 正在说话",
+    "soundOn": "声音开",
+    "soundOff": "声音关",
+    "micDenied": "使用对讲机需要麦克风权限。",
+    "genericError": "对讲机无法启动，请重试。"
   },
   "suitcase": {
     "title": "行李箱锁行与关怀包",

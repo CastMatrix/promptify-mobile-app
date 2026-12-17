@@ -692,13 +692,35 @@
   },
   "trivia": {
     "scoreTitle": "{{score}}% ಹೊಂದಾಣಿಕೆ",
-    "progress": "ವಾರ {{week}} · {{current}} / {{total}}",
+    "progress": "{{current}} / {{total}}",
     "matchText": "ಹೊಂದಾಣಿಕೆ. ನಿಮಗೆ {{partner}} ಗೊತ್ತಿದೆ.",
     "partnerAnswerText": "{{partner}} ಅವರ ಉತ್ತರ {{answer}} ಆಗಿತ್ತು.",
     "hiddenAnswer": "ಮರೆಮಾಡಲಾಗಿದೆ",
     "thisWeek": "ಈ ವಾರ",
     "finishedText": "ನೀವು {{partner}} ಅವರ ಅಭ್ಯಾಸಗಳು ಮತ್ತು ನೆನಪುಗಳಲ್ಲಿ {{score}}% ಹೊಂದಾಣಿಕೆಯಾಗಿದ್ದೀರಿ.",
-    "playAgain": "ಮತ್ತೆ ಆಡಿ"
+    "playAgain": "ಮತ್ತೆ ಆಡಿ",
+    "startRound": "ಒಂದು ಸುತ್ತನ್ನು ಪ್ರಾರಂಭಿಸಿ",
+    "startHint": "ಐದು ಪ್ರಶ್ನೆಗಳು. ರಹಸ್ಯವಾಗಿ ಆಯ್ಕೆಮಾಡಿ — ಇಬ್ಬರೂ ಆಯ್ಕೆಮಾಡಿದ ನಂತರ ಉತ್ತರಗಳು ತೋರುತ್ತವೆ.",
+    "noPartner": "ಟ್ರಿವಿಯಾವನ್ನು ಒಟ್ಟಿಗೆ ಆಡಲು ನಿಮ್ಮ ಸಂಗಾತಿಯೊಂದಿಗೆ ಲಿಂಕ್ ಮಾಡಿ.",
+    "allTime": "ಒಟ್ಟು ಸ್ಕೋರ್",
+    "thisRound": "ಈ ಸುತ್ತು",
+    "roundsPlayed": "ಆಡಿದ ಸುತ್ತುಗಳು: {{count}}",
+    "yourTurn": "ನಿಮ್ಮ ಉತ್ತರವನ್ನು ಆರಿಸಿ",
+    "answeredWaiting": "ಲಾಕ್ ಆಗಿದೆ — {{partner}} ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ…",
+    "partnerAnswered": "{{partner}} ಉತ್ತರಿಸಿದ್ದಾರೆ",
+    "revealBoth": "ಇಬ್ಬರೂ ಸರಿಯಾಗಿ ಹೇಳಿದಿರಿ — ಚೆನ್ನಾಗಿದೆ!",
+    "revealYou": "ನೀವು ಸರಿಯಾಗಿ ಹೇಳಿದಿರಿ. ಈ ಬಾರಿ {{partner}} ತಪ್ಪಿದರು.",
+    "revealPartner": "{{partner}} ಸರಿಯಾಗಿ ಹೇಳಿದರು. ಈ ಪಾಯಿಂಟ್ ಅವರದೇ.",
+    "revealNone": "ನಿಮ್ಮಿಬ್ಬರಿಗೂ ಇದು ಬರಲಿಲ್ಲ.",
+    "partnerPicked": "{{partner}} ಆರಿಸಿದ್ದು: {{answer}}",
+    "nextQuestion": "ಮುಂದಿನ ಪ್ರಶ್ನೆ",
+    "nextWaiting": "ಸಿದ್ಧ — {{partner}} ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ…",
+    "finishedWin": "ಈ ಸುತ್ತಿನಲ್ಲಿ ನೀವು ಗೆದ್ದಿದ್ದೀರಿ!",
+    "finishedLose": "{{partner}} ಈ ಸುತ್ತಿನಲ್ಲಿ ಗೆದ್ದಿದ್ದಾರೆ",
+    "finishedTie": "ಸಮಬಲ!",
+    "finalRound": "ನೀವು {{youScore}} — {{partner}} {{partnerScore}}",
+    "resetRound": "ಸುತ್ತನ್ನು ಮರುಹೊಂದಿಸಿ",
+    "errorFallback": "ಟ್ರಿವಿಯಾ ಸುತ್ತನ್ನು ನವೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
   },
   "capsule": {
     "media": {
@@ -1120,7 +1142,14 @@
     "stopIncoming": "ಒಳಬರುವದನ್ನು ನಿಲ್ಲಿಸಿ",
     "previewIncoming": "ಒಳಬರುವದನ್ನು ಪೂರ್ವವೀಕ್ಷಿಸಿ",
     "ringerOn": "ರಿಂಗರ್ ಆನ್‌ನಲ್ಲಿದೆ",
-    "silentBannerButton": "ಸೈಲೆಂಟ್ ಬ್ಯಾನರ್"
+    "silentBannerButton": "ಸೈಲೆಂಟ್ ಬ್ಯಾನರ್",
+    "connecting": "Connect aaguttide…",
+    "live": "Live",
+    "partnerSpeaking": "{{partner}} mataduttiddare",
+    "soundOn": "Sound on",
+    "soundOff": "Sound off",
+    "micDenied": "Walkie-talkie upayogisalu microphone anumati beku.",
+    "genericError": "Walkie-talkie start aagalilla. Punaha prayatnisiri."
   },
   "suitcase": {
     "title": "ಸೂಟ್‌ಕೇಸ್ ಲಾಕ್-ಔಟ್ & ಆರೈಕೆ ಪ್ಯಾಕೇಜ್",
