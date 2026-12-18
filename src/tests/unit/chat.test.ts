@@ -22,6 +22,9 @@ function message(overrides: Partial<ChatMessage>): ChatMessage {
     senderId: ME,
     clientId: null,
     body: 'hello',
+    mediaUrl: null,
+    mediaType: null,
+    voiceDurationMs: null,
     delivered: false,
     read: false,
     edited: false,
@@ -172,5 +175,90 @@ describe('parsers', () => {
       partnerOnline: true,
     });
     expect(readChatSummary({ unreadCount: 1 })).toBeNull();
+  });
+
+  it('reads photo and voice attachments tolerantly', () => {
+    const base = {
+      id: 'm-9',
+      conversationId: 'c',
+      senderId: PARTNER,
+      clientId: null,
+      delivered: true,
+      read: true,
+      edited: false,
+      deleted: false,
+      createdAt: '2026-12-11T10:00:00.000Z',
+    };
+    expect(
+      readChatMessage({
+        ...base,
+        body: '',
+        mediaUrl: 'https://media.test/photo.jpg',
+        mediaType: 'photo',
+        voiceDurationMs: null,
+      }),
+    ).toMatchObject({
+      body: '',
+      mediaUrl: 'https://media.test/photo.jpg',
+      mediaType: 'photo',
+      voiceDurationMs: null,
+    });
+    expect(
+      readChatMessage({
+        ...base,
+        body: 'caption',
+        mediaUrl: 'https://media.test/voice.m4a',
+        mediaType: 'voice',
+        voiceDurationMs: 4200,
+      }),
+    ).toMatchObject({ mediaType: 'voice', voiceDurationMs: 4200 });
+    // Unknown media kinds degrade to a plain (empty) message, never a crash.
+    expect(
+      readChatMessage({
+        ...base,
+        body: 'hi',
+        mediaUrl: 'https://media.test/x.bin',
+        mediaType: 'video',
+        voiceDurationMs: 'soon',
+      }),
+    ).toMatchObject({ mediaType: null, voiceDurationMs: null });
+  });
+});
+
+describe('media message rules', () => {
+  it('never allows editing photo or voice messages', () => {
+    const photo = message({
+      senderId: ME,
+      body: '',
+      mediaUrl: 'file:///photo.jpg',
+      mediaType: 'photo',
+    });
+    expect(canEditMessage(photo, ME, Date.parse(photo.createdAt))).toBe(false);
+    const voice = message({
+      senderId: ME,
+      body: '',
+      mediaUrl: 'file:///voice.m4a',
+      mediaType: 'voice',
+      voiceDurationMs: 3000,
+    });
+    expect(canEditMessage(voice, ME, Date.parse(voice.createdAt))).toBe(false);
+  });
+
+  it('clears attachments when a message is deleted locally', () => {
+    const voice = message({
+      id: 'm-voice',
+      senderId: ME,
+      mediaUrl: 'https://media.test/voice.m4a',
+      mediaType: 'voice',
+      voiceDurationMs: 3000,
+    });
+    const [tombstone] = applyDeleted([voice], 'm-voice');
+    expect(tombstone).toMatchObject({
+      deleted: true,
+      body: '',
+      mediaUrl: null,
+      mediaType: null,
+      voiceDurationMs: null,
+    });
   });
 });

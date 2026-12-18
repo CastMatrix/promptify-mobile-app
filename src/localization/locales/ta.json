@@ -139,7 +139,13 @@
     "unreadLabel_one": "{{count}} படிக்காத செய்தி",
     "unreadLabel_other": "{{count}} படிக்காத செய்திகள்",
     "fabHint": "அரட்டையைத் திறக்கத் தட்டவும். பொத்தானைத் திரையில் எங்கும் நகர்த்த இழுக்கவும்.",
-    "backLabel": "பின்செல்"
+    "backLabel": "பின்செல்",
+    "attachLabel": "இணைக்கவும்",
+    "voiceLabel": "குரல் செய்தியை பதிவு செய்ய அழுத்திப் பிடிக்கவும்",
+    "recordingHint": "அனுப்ப விடுங்கள் · ரத்து செய்ய இடதுபுறம் நகர்த்தவும்",
+    "recordingCancel": "ரத்து செய்ய விடுங்கள்",
+    "photoMessage": "📷 புகைப்படம்",
+    "voiceMessage": "🎙️ குரல் செய்தி"
   },
   "settings": {
     "language": "மொழி",
@@ -1027,6 +1033,23 @@
     "recordButton": "பதிவு செய்",
     "reRecordButton": "மீண்டும் பதிவு செய்",
     "attachButton": "இணை"
+  },
+  "snapCamera": {
+    "yourSnaps": "உங்கள் ஸ்னாப்புகள்",
+    "noCaptures": "இன்னும் ஸ்னாப்புகள் இல்லை — பிடிக்க வட்டத்தைத் தட்டவும்.",
+    "sendTo": "{{partner}} க்கு அனுப்பு",
+    "snapSent": "ஸ்னாப் {{partner}} க்கு அனுப்பப்பட்டது",
+    "swipeUpHint": "உங்கள் ஸ்னாப்புகளுக்கு மேல் ஸ்வைப் செய்யவும்",
+    "openSnaps": "உங்கள் ஸ்னாப்புகளைத் திறக்கவும்",
+    "openSnap": "ஸ்னாப்பைத் திறக்கவும்",
+    "openThread": "ஸ்னாப் உரையாடலைத் திறக்கவும்",
+    "flipCamera": "கேமராவை மாற்றவும்",
+    "toggleFlash": "ஃப்ளாஷை மாற்றவும்",
+    "cameraPermissionTitle": "கேமரா அனுமதி தேவை",
+    "cameraPermissionBody": "உங்கள் துணைக்கு ஸ்னாப்புகளைப் பிடிக்க Promptify கேமராவைப் பயன்படுத்துகிறது.",
+    "enableCamera": "கேமராவை அனுமதி",
+    "openSettings": "அமைப்புகளைத் திறக்கவும்",
+    "cameraUnavailable": "இந்தச் சாதனத்தில் கேமரா இல்லை."
   },
   "snapCapture": {
     "takePhoto": "புகைப்படம் எடு",

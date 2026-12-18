@@ -139,7 +139,13 @@
     "unreadLabel_one": "{{count}} ಓದಲಾಗದ ಸಂದೇಶ",
     "unreadLabel_other": "{{count}} ಓದಲಾಗದ ಸಂದೇಶಗಳು",
     "fabHint": "ಚಾಟ್ ತೆರೆಯಲು ಟ್ಯಾಪ್ ಮಾಡಿ. ಬಟನ್ ಅನ್ನು ಪರದೆಯಲ್ಲಿ ಎಲ್ಲಿಯಾದರೂ ಸರಿಸಲು ಎಳೆಯಿರಿ.",
-    "backLabel": "ಹಿಂದೆ"
+    "backLabel": "ಹಿಂದೆ",
+    "attachLabel": "ಲಗತ್ತಿಸಿ",
+    "voiceLabel": "ಧ್ವನಿ ಸಂದೇಶ ರೆಕಾರ್ಡ್ ಮಾಡಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ",
+    "recordingHint": "ಕಳುಹಿಸಲು ಬಿಡಿ · ರದ್ದುಗೊಳಿಸಲು ಎಡಕ್ಕೆ ಸರಿಸಿ",
+    "recordingCancel": "ರದ್ದುಗೊಳಿಸಲು ಬಿಡಿ",
+    "photoMessage": "📷 ಫೋಟೋ",
+    "voiceMessage": "🎙️ ಧ್ವನಿ ಸಂದೇಶ"
   },
   "settings": {
     "language": "ಭಾಷೆ",
@@ -1027,6 +1033,23 @@
     "recordButton": "ರೆಕಾರ್ಡ್ ಮಾಡಿ",
     "reRecordButton": "ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ",
     "attachButton": "ಲಗತ್ತಿಸಿ"
+  },
+  "snapCamera": {
+    "yourSnaps": "ನಿಮ್ಮ ಸ್ನ್ಯಾಪ್‌ಗಳು",
+    "noCaptures": "ಇನ್ನೂ ಸ್ನ್ಯಾಪ್‌ಗಳಿಲ್ಲ — ಒಂದನ್ನು ಸೆರೆಹಿಡಿಯಲು ವೃತ್ತವನ್ನು ಒತ್ತಿ.",
+    "sendTo": "{{partner}} ಗೆ ಕಳುಹಿಸಿ",
+    "snapSent": "ಸ್ನ್ಯಾಪ್ {{partner}} ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ",
+    "swipeUpHint": "ನಿಮ್ಮ ಸ್ನ್ಯಾಪ್‌ಗಳಿಗಾಗಿ ಮೇಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ",
+    "openSnaps": "ನಿಮ್ಮ ಸ್ನ್ಯಾಪ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ",
+    "openSnap": "ಸ್ನ್ಯಾಪ್ ತೆರೆಯಿರಿ",
+    "openThread": "ಸ್ನ್ಯಾಪ್ ಸಂಭಾಷಣೆ ತೆರೆಯಿರಿ",
+    "flipCamera": "ಕ್ಯಾಮೆರಾ ಬದಲಿಸಿ",
+    "toggleFlash": "ಫ್ಲ್ಯಾಷ್ ಬದಲಿಸಿ",
+    "cameraPermissionTitle": "ಕ್ಯಾಮೆರಾ ಅನುಮತಿ ಬೇಕು",
+    "cameraPermissionBody": "ನಿಮ್ಮ ಸಂಗಾತಿಗಾಗಿ ಸ್ನ್ಯಾಪ್‌ಗಳನ್ನು ಸೆರೆಹಿಡಿಯಲು Promptify ಕ್ಯಾಮೆರಾವನ್ನು ಬಳಸುತ್ತದೆ.",
+    "enableCamera": "ಕ್ಯಾಮೆರಾವನ್ನು ಅನುಮತಿಸಿ",
+    "openSettings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ",
+    "cameraUnavailable": "ಈ ಸಾಧನದಲ್ಲಿ ಕ್ಯಾಮೆರಾ ಲಭ್ಯವಿಲ್ಲ."
   },
   "snapCapture": {
     "takePhoto": "ಫೋಟೋ ತೆಗೆದುಕೊಳ್ಳಿ",

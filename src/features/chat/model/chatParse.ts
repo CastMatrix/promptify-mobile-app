@@ -27,6 +27,16 @@ export function readChatMessage(value: unknown): ChatMessage | null {
     senderId,
     clientId: stringOrNull(value.clientId),
     body: typeof value.body === 'string' ? value.body : '',
+    mediaUrl: stringOrNull(value.mediaUrl),
+    mediaType:
+      value.mediaType === 'photo' || value.mediaType === 'voice'
+        ? value.mediaType
+        : null,
+    voiceDurationMs:
+      typeof value.voiceDurationMs === 'number' &&
+      Number.isFinite(value.voiceDurationMs)
+        ? value.voiceDurationMs
+        : null,
     delivered: value.delivered === true,
     read: value.read === true,
     edited: value.edited === true,

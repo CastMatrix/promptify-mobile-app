@@ -139,7 +139,13 @@
     "unreadLabel_one": "{{count}} 条未读消息",
     "unreadLabel_other": "{{count}} 条未读消息",
     "fabHint": "点按打开聊天。拖动按钮可把它移到屏幕任意位置。",
-    "backLabel": "返回"
+    "backLabel": "返回",
+    "attachLabel": "添加附件",
+    "voiceLabel": "按住录制语音消息",
+    "recordingHint": "松手发送 · 左滑取消",
+    "recordingCancel": "松手取消",
+    "photoMessage": "📷 照片",
+    "voiceMessage": "🎙️ 语音消息"
   },
   "settings": {
     "language": "语言",
@@ -1027,6 +1033,23 @@
     "recordButton": "录音",
     "reRecordButton": "重录",
     "attachButton": "贴上"
+  },
+  "snapCamera": {
+    "yourSnaps": "你的快照",
+    "noCaptures": "还没有快照——点击圆圈拍摄一张。",
+    "sendTo": "发送给 {{partner}}",
+    "snapSent": "快照已发送给 {{partner}}",
+    "swipeUpHint": "向上滑动查看你的快照",
+    "openSnaps": "打开你的快照",
+    "openSnap": "打开快照",
+    "openThread": "打开快照对话",
+    "flipCamera": "切换相机",
+    "toggleFlash": "切换闪光灯",
+    "cameraPermissionTitle": "需要相机权限",
+    "cameraPermissionBody": "Promptify 使用你的相机为伴侣拍摄快照。",
+    "enableCamera": "允许相机",
+    "openSettings": "打开设置",
+    "cameraUnavailable": "此设备没有可用的相机。"
   },
   "snapCapture": {
     "takePhoto": "拍照",

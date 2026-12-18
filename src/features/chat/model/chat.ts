@@ -62,7 +62,16 @@ export function applyDeleted(
 ): ChatMessage[] {
   return messages.map(m =>
     m.id === messageId
-      ? { ...m, deleted: true, body: '', pending: false, failed: false }
+      ? {
+          ...m,
+          deleted: true,
+          body: '',
+          mediaUrl: null,
+          mediaType: null,
+          voiceDurationMs: null,
+          pending: false,
+          failed: false,
+        }
       : m,
   );
 }
@@ -119,6 +128,7 @@ export function canEditMessage(
 ): boolean {
   if (
     message.deleted ||
+    message.mediaType ||
     message.senderId !== viewerId ||
     message.pending ||
     message.failed

@@ -139,7 +139,13 @@
     "unreadLabel_one": "未読メッセージ {{count}} 件",
     "unreadLabel_other": "未読メッセージ {{count}} 件",
     "fabHint": "タップしてチャットを開く。ボタンをドラッグして画面の好きな場所へ移動できます。",
-    "backLabel": "戻る"
+    "backLabel": "戻る",
+    "attachLabel": "添付",
+    "voiceLabel": "長押しでボイスメッセージを録音",
+    "recordingHint": "離して送信 · 左にスライドでキャンセル",
+    "recordingCancel": "離してキャンセル",
+    "photoMessage": "📷 写真",
+    "voiceMessage": "🎙️ ボイスメッセージ"
   },
   "settings": {
     "language": "言語",
@@ -1027,6 +1033,23 @@
     "recordButton": "録音",
     "reRecordButton": "再録音",
     "attachButton": "貼る"
+  },
+  "snapCamera": {
+    "yourSnaps": "あなたのスナップ",
+    "noCaptures": "まだスナップはありません。シャッターをタップして撮影してください。",
+    "sendTo": "{{partner}} に送信",
+    "snapSent": "スナップを {{partner}} に送信しました",
+    "swipeUpHint": "上にスワイプしてスナップを表示",
+    "openSnaps": "スナップを開く",
+    "openSnap": "スナップを開く",
+    "openThread": "スナップの会話を開く",
+    "flipCamera": "カメラを切り替える",
+    "toggleFlash": "フラッシュを切り替える",
+    "cameraPermissionTitle": "カメラの許可が必要です",
+    "cameraPermissionBody": "Promptify はパートナー向けのスナップを撮影するためにカメラを使用します。",
+    "enableCamera": "カメラを許可する",
+    "openSettings": "設定を開く",
+    "cameraUnavailable": "このデバイスにはカメラがありません。"
   },
   "snapCapture": {
     "takePhoto": "写真を撮る",

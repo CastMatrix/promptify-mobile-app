@@ -139,7 +139,13 @@
     "unreadLabel_one": "{{count}} mensaje sin leer",
     "unreadLabel_other": "{{count}} mensajes sin leer",
     "fabHint": "Toca para abrir el chat. Arrastra para mover el botón a cualquier lugar de la pantalla.",
-    "backLabel": "Volver"
+    "backLabel": "Volver",
+    "attachLabel": "Adjuntar",
+    "voiceLabel": "Mantén pulsado para grabar un mensaje de voz",
+    "recordingHint": "Suelta para enviar · desliza a la izquierda para cancelar",
+    "recordingCancel": "Suelta para cancelar",
+    "photoMessage": "📷 Foto",
+    "voiceMessage": "🎙️ Mensaje de voz"
   },
   "settings": {
     "language": "Idioma",
@@ -1027,6 +1033,23 @@
     "recordButton": "Grabar",
     "reRecordButton": "Volver a grabar",
     "attachButton": "Adjuntar"
+  },
+  "snapCamera": {
+    "yourSnaps": "Tus snaps",
+    "noCaptures": "Aún no hay snaps — toca el círculo para capturar uno.",
+    "sendTo": "Enviar a {{partner}}",
+    "snapSent": "Snap enviado a {{partner}}",
+    "swipeUpHint": "Desliza hacia arriba para ver tus snaps",
+    "openSnaps": "Abrir tus snaps",
+    "openSnap": "Abrir snap",
+    "openThread": "Abrir la conversación de snaps",
+    "flipCamera": "Cambiar cámara",
+    "toggleFlash": "Activar flash",
+    "cameraPermissionTitle": "Se necesita acceso a la cámara",
+    "cameraPermissionBody": "Promptify usa tu cámara para capturar snaps para tu pareja.",
+    "enableCamera": "Permitir cámara",
+    "openSettings": "Abrir ajustes",
+    "cameraUnavailable": "No hay cámara disponible en este dispositivo."
   },
   "snapCapture": {
     "takePhoto": "Tomar foto",

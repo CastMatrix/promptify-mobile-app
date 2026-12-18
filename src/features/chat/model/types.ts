@@ -4,6 +4,12 @@ export interface ChatMessage {
   senderId: string;
   clientId: string | null;
   body: string;
+  /** Signed download url for photo/voice attachments; null for plain text. */
+  mediaUrl: string | null;
+  mediaType: 'photo' | 'voice' | null;
+  voiceDurationMs: number | null;
+  /** Local-only: upload key kept on optimistic temps so a retry can resend. */
+  mediaKey?: string | null;
   delivered: boolean;
   read: boolean;
   edited: boolean;

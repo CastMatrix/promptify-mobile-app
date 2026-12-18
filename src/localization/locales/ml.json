@@ -139,7 +139,13 @@
     "unreadLabel_one": "{{count}} വായിക്കാത്ത സന്ദേശം",
     "unreadLabel_other": "{{count}} വായിക്കാത്ത സന്ദേശങ്ങൾ",
     "fabHint": "ചാറ്റ് തുറക്കാൻ തൊടുക. ബട്ടൺ സ്ക്രീനിൽ എവിടേക്കും നീക്കാൻ വലിച്ചിടുക.",
-    "backLabel": "തിരികെ"
+    "backLabel": "തിരികെ",
+    "attachLabel": "അറ്റാച്ച് ചെയ്യുക",
+    "voiceLabel": "ശബ്ദ സന്ദേശം റെക്കോർഡ് ചെയ്യാൻ അമർത്തിപ്പിടിക്കുക",
+    "recordingHint": "അയയ്ക്കാൻ വിടുക · റദ്ദാക്കാൻ ഇടത്തേക്ക് നീക്കുക",
+    "recordingCancel": "റദ്ദാക്കാൻ വിടുക",
+    "photoMessage": "📷 ഫോട്ടോ",
+    "voiceMessage": "🎙️ ശബ്ദ സന്ദേശം"
   },
   "settings": {
     "language": "ഭാഷ",
@@ -1027,6 +1033,23 @@
     "recordButton": "റെക്കോർഡ്",
     "reRecordButton": "വീണ്ടും റെക്കോർഡ് ചെയ്യുക",
     "attachButton": "ഘടിപ്പിക്കുക"
+  },
+  "snapCamera": {
+    "yourSnaps": "നിങ്ങളുടെ സ്നാപ്പുകൾ",
+    "noCaptures": "ഇതുവരെ സ്നാപ്പുകളില്ല — ഒന്ന് പകർത്താൻ വൃത്തം തൊടുക.",
+    "sendTo": "{{partner}} ന് അയയ്ക്കുക",
+    "snapSent": "സ്നാപ്പ് {{partner}} ന് അയച്ചു",
+    "swipeUpHint": "നിങ്ങളുടെ സ്നാപ്പുകൾക്കായി മുകളിലേക്ക് സ്വൈപ്പ് ചെയ്യുക",
+    "openSnaps": "നിങ്ങളുടെ സ്നാപ്പുകൾ തുറക്കുക",
+    "openSnap": "സ്നാപ്പ് തുറക്കുക",
+    "openThread": "സ്നാപ്പ് സംഭാഷണം തുറക്കുക",
+    "flipCamera": "ക്യാമറ മറിക്കുക",
+    "toggleFlash": "ഫ്ലാഷ് മാറ്റുക",
+    "cameraPermissionTitle": "ക്യാമറ അനുമതി വേണം",
+    "cameraPermissionBody": "നിങ്ങളുടെ പങ്കാളിക്കായി സ്നാപ്പുകൾ പകർത്താൻ Promptify ക്യാമറ ഉപയോഗിക്കുന്നു.",
+    "enableCamera": "ക്യാമറ അനുവദിക്കുക",
+    "openSettings": "ക്രമീകരണങ്ങൾ തുറക്കുക",
+    "cameraUnavailable": "ഈ ഉപകരണത്തിൽ ക്യാമറ ലഭ്യമല്ല."
   },
   "snapCapture": {
     "takePhoto": "ഫോട്ടോ എടുക്കുക",

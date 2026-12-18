@@ -18,6 +18,7 @@ import {
   fetchChatSummary,
   markChatReadRest,
   sendChatMessageRest,
+  type ChatSendInput,
 } from '../api/chatApi';
 import {
   applyDeleted,
@@ -283,12 +284,17 @@ export function useChatMessages() {
   }, [client, linked, youId]);
 
   const deliver = useCallback(
-    async (body: string, clientId: string): Promise<SendChatResult> => {
+    async (input: ChatSendInput): Promise<SendChatResult> => {
       if (realtimeClient.isConnected()) {
         try {
           const raw = await realtimeClient.request<unknown>('chat:send', {
-            body,
-            clientId,
+            ...(input.body !== undefined ? { body: input.body } : {}),
+            clientId: input.clientId,
+            ...(input.mediaType ? { mediaType: input.mediaType } : {}),
+            ...(input.mediaKey ? { mediaKey: input.mediaKey } : {}),
+            ...(input.voiceDurationMs !== undefined
+              ? { voiceDurationMs: input.voiceDurationMs }
+              : {}),
           });
           return parseSendResult(raw);
         } catch (error) {
@@ -299,7 +305,7 @@ export function useChatMessages() {
           }
         }
       }
-      return sendChatMessageRest(body, clientId);
+      return sendChatMessageRest(input);
     },
     [],
   );
@@ -320,6 +326,9 @@ export function useChatMessages() {
         senderId: youId,
         clientId,
         body,
+        mediaUrl: null,
+        mediaType: null,
+        voiceDurationMs: null,
         delivered: false,
         read: false,
         edited: false,
@@ -329,7 +338,74 @@ export function useChatMessages() {
       };
       insertMessage(client, temp);
       try {
-        const result = await deliver(body, clientId);
+        const result = await deliver({ body, clientId });
+        mapPages(client, page => ({
+          ...page,
+          messages: page.messages.filter(m => m.id !== temp.id),
+        }));
+        replaceMessageEverywhere(client, result.message);
+        client
+          .invalidateQueries({ queryKey: chatKeys.summary })
+          .catch(() => undefined);
+      } catch (error) {
+        mapPages(client, page => ({
+          ...page,
+          messages: page.messages.map(m =>
+            m.id === temp.id ? { ...m, pending: false, failed: true } : m,
+          ),
+        }));
+        throw error;
+      }
+    },
+    [client, deliver, youId],
+  );
+
+  /**
+   * Sends an already-uploaded photo/voice attachment. Shows instantly from
+   * the local file while the server message (with its signed url) is in
+   * flight; the upload key rides on the temp so a retry can resend it.
+   */
+  const sendMedia = useCallback(
+    async (input: {
+      mediaType: 'photo' | 'voice';
+      mediaKey: string;
+      voiceDurationMs?: number;
+      localUri: string;
+      caption?: string;
+    }): Promise<void> => {
+      if (!youId) {
+        throw new AppError('chat_not_linked', 'Link with your partner first.');
+      }
+      const clientId = makeClientId();
+      const caption = input.caption?.trim() ?? '';
+      const temp: ChatMessage = {
+        id: `temp-${clientId}`,
+        conversationId: '',
+        senderId: youId,
+        clientId,
+        body: caption,
+        mediaUrl: input.localUri,
+        mediaType: input.mediaType,
+        voiceDurationMs: input.voiceDurationMs ?? null,
+        mediaKey: input.mediaKey,
+        delivered: false,
+        read: false,
+        edited: false,
+        deleted: false,
+        createdAt: new Date().toISOString(),
+        pending: true,
+      };
+      insertMessage(client, temp);
+      try {
+        const result = await deliver({
+          ...(caption ? { body: caption } : {}),
+          clientId,
+          mediaType: input.mediaType,
+          mediaKey: input.mediaKey,
+          ...(input.voiceDurationMs !== undefined
+            ? { voiceDurationMs: input.voiceDurationMs }
+            : {}),
+        });
         mapPages(client, page => ({
           ...page,
           messages: page.messages.filter(m => m.id !== temp.id),
@@ -363,7 +439,20 @@ export function useChatMessages() {
         ),
       }));
       try {
-        const result = await deliver(message.body, message.clientId);
+        const result = await deliver(
+          message.mediaType && message.mediaKey
+            ? {
+                ...(message.body ? { body: message.body } : {}),
+                clientId: message.clientId,
+                mediaType: message.mediaType,
+                mediaKey: message.mediaKey,
+                ...(message.voiceDurationMs !== null &&
+                message.voiceDurationMs !== undefined
+                  ? { voiceDurationMs: message.voiceDurationMs }
+                  : {}),
+              }
+            : { body: message.body, clientId: message.clientId },
+        );
         mapPages(client, page => ({
           ...page,
           messages: page.messages.filter(m => m.id !== message.id),
@@ -494,6 +583,7 @@ export function useChatMessages() {
     hasOlder: query.hasNextPage ?? false,
     fetchOlder,
     send,
+    sendMedia,
     resend,
     edit,
     remove,

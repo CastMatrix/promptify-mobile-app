@@ -139,7 +139,13 @@
     "unreadLabel_one": "{{count}} unread message",
     "unreadLabel_other": "{{count}} unread messages",
     "fabHint": "Tap to open chat. Drag to move the button anywhere on the screen.",
-    "backLabel": "Back"
+    "backLabel": "Back",
+    "attachLabel": "Attach",
+    "voiceLabel": "Hold to record a voice message",
+    "recordingHint": "Release to send · slide left to cancel",
+    "recordingCancel": "Release to cancel",
+    "photoMessage": "📷 Photo",
+    "voiceMessage": "🎙️ Voice message"
   },
   "settings": {
     "language": "Language",
@@ -1027,6 +1033,23 @@
     "recordButton": "Record",
     "reRecordButton": "Re-record",
     "attachButton": "Attach"
+  },
+  "snapCamera": {
+    "yourSnaps": "Your snaps",
+    "noCaptures": "No snaps yet — tap the shutter to capture one.",
+    "sendTo": "Send to {{partner}}",
+    "snapSent": "Snap sent to {{partner}}",
+    "swipeUpHint": "Swipe up for your snaps",
+    "openSnaps": "Open your snaps",
+    "openSnap": "Open snap",
+    "openThread": "Open snap conversation",
+    "flipCamera": "Flip camera",
+    "toggleFlash": "Toggle flash",
+    "cameraPermissionTitle": "Camera access needed",
+    "cameraPermissionBody": "Promptify uses your camera to capture snaps for your partner.",
+    "enableCamera": "Allow camera",
+    "openSettings": "Open Settings",
+    "cameraUnavailable": "No camera is available on this device."
   },
   "snapCapture": {
     "takePhoto": "Take photo",

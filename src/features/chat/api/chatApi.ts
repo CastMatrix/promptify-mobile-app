@@ -50,13 +50,25 @@ export async function fetchChatHistory(input: {
   return page;
 }
 
+export interface ChatSendInput {
+  body?: string;
+  clientId: string;
+  mediaType?: 'photo' | 'voice';
+  mediaKey?: string;
+  voiceDurationMs?: number;
+}
+
 export async function sendChatMessageRest(
-  body: string,
-  clientId: string,
+  input: ChatSendInput,
 ): Promise<SendChatResult> {
   const response = await apiClient.post(apiContract.couples.chatSend.path, {
-    body,
-    clientId,
+    ...(input.body !== undefined ? { body: input.body } : {}),
+    clientId: input.clientId,
+    ...(input.mediaType ? { mediaType: input.mediaType } : {}),
+    ...(input.mediaKey ? { mediaKey: input.mediaKey } : {}),
+    ...(input.voiceDurationMs !== undefined
+      ? { voiceDurationMs: input.voiceDurationMs }
+      : {}),
   });
   const result = readSendChatResult(readSuccessData(response.data));
   if (!result) {

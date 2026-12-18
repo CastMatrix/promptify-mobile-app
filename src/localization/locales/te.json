@@ -139,7 +139,13 @@
     "unreadLabel_one": "{{count}} చదవని సందేశం",
     "unreadLabel_other": "{{count}} చదవని సందేశాలు",
     "fabHint": "చాట్ తెరవడానికి తాకండి. బటన్‌ను స్క్రీన్‌లో ఎక్కడికైనా తరలించడానికి లాగండి.",
-    "backLabel": "వెనక్కి"
+    "backLabel": "వెనక్కి",
+    "attachLabel": "అటాచ్ చేయండి",
+    "voiceLabel": "వాయిస్ సందేశం రికార్డ్ చేయడానికి నొక్కి పట్టుకోండి",
+    "recordingHint": "పంపడానికి వదలండి · రద్దు చేయడానికి ఎడమవైపు జరపండి",
+    "recordingCancel": "రద్దు చేయడానికి వదలండి",
+    "photoMessage": "📷 ఫోటో",
+    "voiceMessage": "🎙️ వాయిస్ సందేశం"
   },
   "settings": {
     "language": "భాష",
@@ -1027,6 +1033,23 @@
     "recordButton": "రికార్డ్ చేయండి",
     "reRecordButton": "మళ్లీ రికార్డ్ చేయండి",
     "attachButton": "జోడించండి"
+  },
+  "snapCamera": {
+    "yourSnaps": "మీ స్నాప్‌లు",
+    "noCaptures": "ఇంకా స్నాప్‌లు లేవు — ఒకటి తీయడానికి వృత్తాన్ని నొక్కండి.",
+    "sendTo": "{{partner}}కి పంపండి",
+    "snapSent": "స్నాప్ {{partner}}కి పంపబడింది",
+    "swipeUpHint": "మీ స్నాప్‌ల కోసం పైకి స్వైప్ చేయండి",
+    "openSnaps": "మీ స్నాప్‌లను తెరవండి",
+    "openSnap": "స్నాప్‌ను తెరవండి",
+    "openThread": "స్నాప్ సంభాషణను తెరవండి",
+    "flipCamera": "కెమెరాను మార్చండి",
+    "toggleFlash": "ఫ్లాష్‌ను మార్చండి",
+    "cameraPermissionTitle": "కెమెరా అనుమతి అవసరం",
+    "cameraPermissionBody": "మీ భాగస్వామి కోసం స్నాప్‌లను తీయడానికి Promptify కెమెరాను ఉపయోగిస్తుంది.",
+    "enableCamera": "కెమెరాను అనుమతించండి",
+    "openSettings": "సెట్టింగ్‌లను తెరవండి",
+    "cameraUnavailable": "ఈ పరికరంలో కెమెరా అందుబాటులో లేదు."
   },
   "snapCapture": {
     "takePhoto": "ఫోటో తీయండి",

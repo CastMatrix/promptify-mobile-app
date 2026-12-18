@@ -480,7 +480,7 @@ export function TodayScreen() {
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={t('today.cardSnap')}
-                  onPress={() => navigation.navigate('Snap')}
+                  onPress={() => navigation.navigate('SnapCamera')}
                   style={{ ...todayCardStyle, backgroundColor: tileTints.snap }}
                 >
                   <Image

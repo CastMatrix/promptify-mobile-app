@@ -2,8 +2,10 @@ import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import {
   ActivityIndicator,
   FlatList,
+  Image,
   Keyboard,
   KeyboardAvoidingView,
+  PanResponder,
   Platform,
   Pressable,
   TextInput,
@@ -33,6 +35,14 @@ import {
   useChatMessages,
   useChatSummary,
 } from '../hooks/useChat';
+import { captureSnapPhoto } from '../../couple/media/pickSnap';
+import { uploadSnapMedia } from '../../couple/api/coupleApi';
+import { SnapVoicePill } from '../../couple/components/SnapVoicePill';
+import { pickPhoto } from '../../vinyl/media/pickPhoto';
+import {
+  voiceRecorder,
+  VOICE_CONTENT_TYPE,
+} from '../../vinyl/audio/voiceRecorder';
 import {
   canEditMessage,
   tickState,
@@ -44,6 +54,13 @@ import type { ChatMessage } from '../model/types';
 type DisplayRow = ChatRow | { kind: 'typing'; key: string };
 
 const READ_TICK_COLOR = '#53BDEB';
+
+function formatRecordClock(ms: number): string {
+  const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${minutes}:${String(seconds).padStart(2, '0')}`;
+}
 
 export function ChatScreen() {
   const theme = useTheme();
@@ -64,6 +81,7 @@ export function ChatScreen() {
     hasOlder,
     fetchOlder,
     send,
+    sendMedia,
     resend,
     edit,
     remove,
@@ -73,6 +91,13 @@ export function ChatScreen() {
   const [draft, setDraft] = useState('');
   const [editing, setEditing] = useState<ChatMessage | null>(null);
   const [menuFor, setMenuFor] = useState<ChatMessage | null>(null);
+  const [attachOpen, setAttachOpen] = useState(false);
+  const [sendingMedia, setSendingMedia] = useState(false);
+  const [recording, setRecording] = useState(false);
+  const [recordingCancel, setRecordingCancel] = useState(false);
+  const [elapsedMs, setElapsedMs] = useState(0);
+  const recordingRef = useRef(false);
+  const slideCancelRef = useRef(false);
   const inputRef = useRef<ComponentRef<typeof TextInput> | null>(null);
   const listRef = useRef<FlatList<DisplayRow>>(null);
   const isAtBottomRef = useRef(true);
@@ -175,6 +200,159 @@ export function ChatScreen() {
       typingActiveRef.current = false;
       emitChatTyping(false);
     }
+  };
+
+  const finishRecording = async (forceCancel: boolean) => {
+    if (!recordingRef.current) {
+      return;
+    }
+    recordingRef.current = false;
+    setRecording(false);
+    const cancelled = forceCancel || slideCancelRef.current;
+    slideCancelRef.current = false;
+    setRecordingCancel(false);
+    let clip;
+    try {
+      clip = await voiceRecorder.stop();
+    } catch {
+      return;
+    }
+    if (cancelled || clip.durationMs < 800) {
+      return;
+    }
+    setSendingMedia(true);
+    try {
+      const key = await uploadSnapMedia({
+        fileUri: clip.uri,
+        contentType: VOICE_CONTENT_TYPE,
+        purpose: 'voice-note',
+      });
+      await sendMedia({
+        mediaType: 'voice',
+        mediaKey: key,
+        voiceDurationMs: clip.durationMs,
+        localUri: clip.uri,
+      });
+    } catch (error) {
+      toast.show(
+        error instanceof AppError ? toUserMessage(error) : t('chat.sendFailed'),
+      );
+    } finally {
+      setSendingMedia(false);
+    }
+  };
+
+  const startRecording = async () => {
+    if (recordingRef.current || sendingMedia) {
+      return;
+    }
+    recordingRef.current = true;
+    slideCancelRef.current = false;
+    setRecordingCancel(false);
+    setElapsedMs(0);
+    setRecording(true);
+    try {
+      await voiceRecorder.start(ms => {
+        setElapsedMs(ms);
+        if (ms >= 600_000) {
+          void finishRecording(false);
+        }
+      });
+    } catch (error) {
+      recordingRef.current = false;
+      setRecording(false);
+      toast.show(
+        error instanceof AppError ? toUserMessage(error) : t('chat.sendFailed'),
+      );
+    }
+  };
+
+  // Latest handlers for the once-created PanResponder below.
+  const recordHandlersRef = useRef({
+    start: startRecording,
+    finish: finishRecording,
+  });
+  recordHandlersRef.current = {
+    start: startRecording,
+    finish: finishRecording,
+  };
+
+  const micPanResponder = useMemo(
+    () =>
+      PanResponder.create({
+        onStartShouldSetPanResponder: () => true,
+        onMoveShouldSetPanResponder: () => true,
+        onPanResponderGrant: () => {
+          void recordHandlersRef.current.start();
+        },
+        onPanResponderMove: (_, gesture) => {
+          const cancel = gesture.dx < -60;
+          slideCancelRef.current = cancel;
+          setRecordingCancel(cancel);
+        },
+        onPanResponderRelease: () => {
+          void recordHandlersRef.current.finish(false);
+        },
+        onPanResponderTerminate: () => {
+          void recordHandlersRef.current.finish(true);
+        },
+      }),
+    [],
+  );
+
+  const sendPickedPhoto = async (uri: string, contentType: string) => {
+    setAttachOpen(false);
+    setSendingMedia(true);
+    try {
+      const key = await uploadSnapMedia({
+        fileUri: uri,
+        contentType,
+        purpose: 'chat-photo',
+      });
+      await sendMedia({ mediaType: 'photo', mediaKey: key, localUri: uri });
+    } catch (error) {
+      toast.show(
+        error instanceof AppError ? toUserMessage(error) : t('chat.sendFailed'),
+      );
+    } finally {
+      setSendingMedia(false);
+    }
+  };
+
+  const onTakePhoto = () => {
+    void (async () => {
+      try {
+        const shot = await captureSnapPhoto();
+        if (shot) {
+          await sendPickedPhoto(shot.uri, shot.contentType);
+        }
+      } catch (error) {
+        setAttachOpen(false);
+        toast.show(
+          error instanceof AppError
+            ? toUserMessage(error)
+            : t('chat.sendFailed'),
+        );
+      }
+    })();
+  };
+
+  const onPickGalleryPhoto = () => {
+    void (async () => {
+      try {
+        const picked = await pickPhoto();
+        if (picked) {
+          await sendPickedPhoto(picked.uri, picked.contentType);
+        }
+      } catch (error) {
+        setAttachOpen(false);
+        toast.show(
+          error instanceof AppError
+            ? toUserMessage(error)
+            : t('chat.sendFailed'),
+        );
+      }
+    })();
   };
 
   const submit = () => {
@@ -297,6 +475,12 @@ export function ChatScreen() {
     const message = item.message;
     const mine = message.senderId === youId;
     const ticks = tickState(message, youId);
+    const spokenBody =
+      message.mediaType === 'photo'
+        ? t('chat.photoMessage')
+        : message.mediaType === 'voice'
+        ? t('chat.voiceMessage')
+        : message.body;
     return (
       <View
         style={{
@@ -311,8 +495,8 @@ export function ChatScreen() {
             message.deleted
               ? t('chat.deletedLabel')
               : mine
-              ? t('chat.youSaid', { body: message.body })
-              : t('chat.partnerSaid', { name: partnerName, body: message.body })
+              ? t('chat.youSaid', { body: spokenBody })
+              : t('chat.partnerSaid', { name: partnerName, body: spokenBody })
           }
           disabled={!mine || message.deleted}
           onLongPress={() => openMenu(message)}
@@ -343,12 +527,43 @@ export function ChatScreen() {
               {t('chat.deletedMessage')}
             </AppText>
           ) : (
-            <AppText
-              variant="body"
-              color={mine ? theme.colors.onPrimary : theme.colors.text}
-            >
-              {message.body}
-            </AppText>
+            <>
+              {message.mediaType === 'photo' && message.mediaUrl ? (
+                <Image
+                  source={{ uri: message.mediaUrl }}
+                  style={{
+                    width: 200,
+                    height: 200,
+                    borderRadius: theme.radius.md,
+                    marginBottom: message.body ? theme.spacing.sm : 0,
+                  }}
+                  resizeMode="cover"
+                />
+              ) : null}
+              {message.mediaType === 'voice' && message.mediaUrl ? (
+                <View
+                  style={{
+                    width: 210,
+                    marginBottom: message.body ? theme.spacing.sm : 0,
+                  }}
+                >
+                  <SnapVoicePill
+                    uri={message.mediaUrl}
+                    durationMs={message.voiceDurationMs ?? 0}
+                    waveform={[]}
+                    inkColor={mine ? theme.colors.onPrimary : theme.colors.text}
+                  />
+                </View>
+              ) : null}
+              {message.body ? (
+                <AppText
+                  variant="body"
+                  color={mine ? theme.colors.onPrimary : theme.colors.text}
+                >
+                  {message.body}
+                </AppText>
+              ) : null}
+            </>
           )}
           <View
             style={{
@@ -540,6 +755,64 @@ export function ChatScreen() {
           </View>
         ) : null}
 
+        {recording ? (
+          <View
+            style={{
+              paddingHorizontal: theme.spacing.md,
+              paddingBottom: theme.spacing.sm,
+            }}
+          >
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: theme.spacing.sm,
+                backgroundColor: recordingCancel
+                  ? theme.colors.error
+                  : theme.colors.surface,
+                borderWidth: 1,
+                borderColor: theme.colors.border,
+                borderRadius: theme.radius.xl,
+                paddingHorizontal: theme.spacing.lg,
+                paddingVertical: theme.spacing.sm,
+              }}
+            >
+              <View
+                style={{
+                  width: 10,
+                  height: 10,
+                  borderRadius: 5,
+                  backgroundColor: recordingCancel
+                    ? theme.colors.onPrimary
+                    : theme.colors.error,
+                }}
+              />
+              <AppText
+                variant="body"
+                color={
+                  recordingCancel ? theme.colors.onPrimary : theme.colors.text
+                }
+                style={{ fontVariant: ['tabular-nums'] }}
+              >
+                {formatRecordClock(elapsedMs)}
+              </AppText>
+              <AppText
+                variant="caption"
+                color={
+                  recordingCancel
+                    ? theme.colors.onPrimary
+                    : theme.colors.textSecondary
+                }
+                style={{ flex: 1 }}
+              >
+                {recordingCancel
+                  ? t('chat.recordingCancel')
+                  : t('chat.recordingHint')}
+              </AppText>
+            </View>
+          </View>
+        ) : null}
+
         <View
           style={{
             flexDirection: 'row',
@@ -550,30 +823,84 @@ export function ChatScreen() {
             paddingBottom: insets.bottom + theme.spacing.sm,
           }}
         >
-          <TextInput
-            ref={inputRef}
-            accessibilityLabel={t('chat.inputLabel')}
-            value={draft}
-            onChangeText={signalTyping}
-            placeholder={t('chat.placeholder')}
-            placeholderTextColor={theme.colors.textSecondary}
-            multiline
-            maxLength={4000}
-            style={[
-              theme.typography.body,
-              {
-                flex: 1,
-                maxHeight: 120,
-                color: theme.colors.text,
-                backgroundColor: theme.colors.inputBackground,
-                borderWidth: 1,
-                borderColor: theme.colors.border,
-                borderRadius: theme.radius.xl,
-                paddingHorizontal: theme.spacing.lg,
-                paddingVertical: theme.spacing.sm,
-              },
-            ]}
-          />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('chat.attachLabel')}
+            disabled={sendingMedia || recording}
+            onPress={() => setAttachOpen(true)}
+            style={{
+              width: 46,
+              height: 46,
+              borderRadius: 23,
+              backgroundColor: theme.colors.surface,
+              borderWidth: 1,
+              borderColor: theme.colors.border,
+              alignItems: 'center',
+              justifyContent: 'center',
+              opacity: sendingMedia || recording ? 0.45 : 1,
+            }}
+          >
+            <AppIcon name="plus" color={theme.colors.text} size="md" />
+          </Pressable>
+          <View style={{ flex: 1, position: 'relative' }}>
+            <TextInput
+              ref={inputRef}
+              accessibilityLabel={t('chat.inputLabel')}
+              value={draft}
+              onChangeText={signalTyping}
+              placeholder={t('chat.placeholder')}
+              placeholderTextColor={theme.colors.textSecondary}
+              multiline
+              maxLength={4000}
+              style={[
+                theme.typography.body,
+                {
+                  maxHeight: 120,
+                  color: theme.colors.text,
+                  backgroundColor: theme.colors.inputBackground,
+                  borderWidth: 1,
+                  borderColor: theme.colors.border,
+                  borderRadius: theme.radius.xl,
+                  paddingHorizontal: theme.spacing.lg,
+                  paddingRight: 54,
+                  paddingVertical: theme.spacing.sm,
+                },
+              ]}
+            />
+            <View
+              {...micPanResponder.panHandlers}
+              accessibilityRole="button"
+              accessibilityLabel={t('chat.voiceLabel')}
+              style={{
+                position: 'absolute',
+                right: 6,
+                bottom: 6,
+                width: 38,
+                height: 38,
+                borderRadius: 19,
+                alignItems: 'center',
+                justifyContent: 'center',
+                backgroundColor: recording ? theme.colors.error : 'transparent',
+              }}
+            >
+              <AppIcon
+                name="mic"
+                color={
+                  recording
+                    ? theme.colors.onPrimary
+                    : theme.colors.textSecondary
+                }
+                size="md"
+              />
+              {sendingMedia ? (
+                <ActivityIndicator
+                  size="small"
+                  color={theme.colors.primary}
+                  style={{ position: 'absolute' }}
+                />
+              ) : null}
+            </View>
+          </View>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={
@@ -613,7 +940,11 @@ export function ChatScreen() {
               color={theme.colors.textSecondary}
               numberOfLines={3}
             >
-              {menuFor.body}
+              {menuFor.mediaType === 'photo'
+                ? t('chat.photoMessage')
+                : menuFor.mediaType === 'voice'
+                ? t('chat.voiceMessage')
+                : menuFor.body}
             </AppText>
           ) : null}
           {menuFor && canEditMessage(menuFor, youId) ? (
@@ -634,6 +965,32 @@ export function ChatScreen() {
             label={t('common.cancel')}
             variant="outline"
             onPress={() => setMenuFor(null)}
+          />
+        </View>
+      </AppModal>
+
+      <AppModal
+        visible={attachOpen}
+        title={t('chat.attachLabel')}
+        onClose={() => setAttachOpen(false)}
+      >
+        <View style={{ gap: theme.spacing.md }}>
+          <AppButton
+            label={t('snapCapture.takePhoto')}
+            variant="secondary"
+            disabled={sendingMedia}
+            onPress={onTakePhoto}
+          />
+          <AppButton
+            label={t('snapCapture.choosePhoto')}
+            variant="secondary"
+            disabled={sendingMedia}
+            onPress={onPickGalleryPhoto}
+          />
+          <AppButton
+            label={t('common.cancel')}
+            variant="outline"
+            onPress={() => setAttachOpen(false)}
           />
         </View>
       </AppModal>

@@ -20,6 +20,7 @@ import { FeatureScreen } from '../../features/couple/screens/FeatureScreen';
 import { QuestionsScreen } from '../../features/couple/screens/QuestionsScreen';
 import { DrawScreen } from '../../features/couple/screens/DrawScreen';
 import { SnapScreen } from '../../features/couple/screens/SnapScreen';
+import { SnapCameraScreen } from '../../features/couple/screens/SnapCameraScreen';
 import { SetMoodScreen } from '../../features/couple/screens/SetMoodScreen';
 import { MixtapeScreen } from '../../features/couple/screens/MixtapeScreen';
 import { useCoupleStore } from '../../features/couple/store/useCoupleStore';
@@ -61,6 +62,7 @@ export type CoupleStackParamList = {
   Questions: undefined;
   Draw: undefined;
   Snap: undefined;
+  SnapCamera: undefined;
   SetMood: undefined;
   Mixtape: undefined;
   Chat: undefined;
@@ -139,6 +141,11 @@ export function CoupleNavigator() {
             <Stack.Screen name="Questions" component={QuestionsScreen} />
             <Stack.Screen name="Draw" component={DrawScreen} />
             <Stack.Screen name="Snap" component={SnapScreen} />
+            <Stack.Screen
+              name="SnapCamera"
+              component={SnapCameraScreen}
+              options={{ presentation: 'modal' }}
+            />
             <Stack.Screen name="SetMood" component={SetMoodScreen} />
             <Stack.Screen name="Mixtape" component={MixtapeScreen} />
             <Stack.Screen name="Feature" component={FeatureScreen} />

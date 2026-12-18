@@ -16,8 +16,14 @@ export type IconName =
   | 'mixtape'
   | 'chat'
   | 'send'
+  | 'plus'
+  | 'mic'
   | 'chevronRight'
   | 'chevronLeft'
+  | 'chevronUp'
+  | 'chevronDown'
+  | 'flash'
+  | 'flip'
   | 'globe'
   | 'sun'
   | 'moon'
@@ -98,6 +104,12 @@ const GLYPHS: Record<IconName, IconPart[]> = {
     },
     { kind: 'line', d: 'M11.6 13.2 20 4.2' },
   ],
+  plus: [{ kind: 'line', d: 'M12 5v14M5 12h14' }],
+  mic: [
+    { kind: 'line', d: 'M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z' },
+    { kind: 'line', d: 'M19 10v2a7 7 0 0 1-14 0v-2' },
+    { kind: 'line', d: 'M12 19v4M8 23h8' },
+  ],
   settings: [
     { kind: 'line', d: 'M4 7h2.2M9.8 7H20' },
     { kind: 'line', d: 'M4 12h9.2M16.8 12H20' },
@@ -108,6 +120,13 @@ const GLYPHS: Record<IconName, IconPart[]> = {
   ],
   chevronRight: [{ kind: 'line', d: 'M9.5 5.5 15.5 12l-6 6.5' }],
   chevronLeft: [{ kind: 'line', d: 'M14.5 5.5 8.5 12l6 6.5' }],
+  chevronUp: [{ kind: 'line', d: 'M5.5 14.5 12 8l6.5 6.5' }],
+  chevronDown: [{ kind: 'line', d: 'M5.5 9.5 12 16l6.5-6.5' }],
+  flash: [{ kind: 'shape', d: 'M13 2.5 4.8 13.8h5.4L9 21.5l8.2-11.3h-5.4Z' }],
+  flip: [
+    { kind: 'line', d: 'M20.5 15a9 9 0 1 1-2.1-9.4L23 10' },
+    { kind: 'line', d: 'M23 4v6h-6' },
+  ],
   globe: [
     { kind: 'line', d: 'M12 3.2a8.8 8.8 0 1 0 0 17.6 8.8 8.8 0 1 0 0-17.6Z' },
     {
