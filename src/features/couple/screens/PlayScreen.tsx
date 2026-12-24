@@ -39,6 +39,9 @@ type HubScreen = Exclude<
   | 'RecordComposer'
   | 'RecordPlayer'
   | 'WishDetail'
+  | 'MemoryMapAdd'
+  | 'MemoryMapDetail'
+  | 'MemoryMapJourney'
 >;
 
 type TileSlug =

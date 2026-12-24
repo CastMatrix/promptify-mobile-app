@@ -10,6 +10,9 @@ import { WrappedRecapModal } from '../../features/couple/components/WrappedRecap
 import { DecisionRouletteScreen } from '../../features/couple/screens/DecisionRouletteScreen';
 import { KeepsakeBookScreen } from '../../features/couple/screens/KeepsakeBookScreen';
 import { MemoryMapScreen } from '../../features/couple/screens/MemoryMapScreen';
+import { MemoryMapAddScreen } from '../../features/couple/screens/MemoryMapAddScreen';
+import { MemoryMapDetailScreen } from '../../features/couple/screens/MemoryMapDetailScreen';
+import { MemoryMapJourneyScreen } from '../../features/couple/screens/MemoryMapJourneyScreen';
 import { SpecialMomentScreen } from '../../features/couple/screens/SpecialMomentScreen';
 import { MultiWidgetStackScreen } from '../../features/couple/screens/MultiWidgetStackScreen';
 import { OnboardingInviteScreen } from '../../features/couple/screens/OnboardingInviteScreen';
@@ -64,6 +67,9 @@ export type CoupleStackParamList = {
   Wishlist: undefined;
   WishDetail: { wishId: string };
   MemoryMap: undefined;
+  MemoryMapAdd: undefined;
+  MemoryMapDetail: { memoryId: string };
+  MemoryMapJourney: undefined;
   WrappedRecap: undefined;
   KeepsakeBook: undefined;
   SpecialMoment: undefined;
@@ -141,6 +147,15 @@ export function CoupleNavigator() {
             <Stack.Screen name="Wishlist" component={WishlistScreen} />
             <Stack.Screen name="WishDetail" component={WishDetailScreen} />
             <Stack.Screen name="MemoryMap" component={MemoryMapScreen} />
+            <Stack.Screen name="MemoryMapAdd" component={MemoryMapAddScreen} />
+            <Stack.Screen
+              name="MemoryMapDetail"
+              component={MemoryMapDetailScreen}
+            />
+            <Stack.Screen
+              name="MemoryMapJourney"
+              component={MemoryMapJourneyScreen}
+            />
             <Stack.Screen name="KeepsakeBook" component={KeepsakeBookScreen} />
             <Stack.Screen
               name="SpecialMoment"

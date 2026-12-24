@@ -631,8 +631,8 @@
         "caption": "Wallpaper for the widget"
       },
       "memoryMap": {
-        "title": "Memory map",
-        "caption": "Pins from your trips"
+        "title": "Our Memories",
+        "caption": "Our Story, Written on the Map."
       },
       "wrapped": {
         "title": "Wrapped",
@@ -945,15 +945,73 @@
     "reactionA11y": "Reaction {{emoji}}"
   },
   "memoryMap": {
+    "title": "Our Memories",
+    "subtitle": "Every place has a story.",
+    "kicker": "Memory Map",
+    "count": "{{count}} memories",
+    "loading": "Opening your map…",
+    "errorTitle": "The map could not load",
+    "emptyTitle": "Your story starts here.",
+    "emptyBody": "Add your first memory and watch your map come alive.",
+    "add": "Add memory",
+    "addPhoto": "Add another photo",
+    "pickMedia": "Choose photos or videos",
+    "timeline": "Timeline",
+    "map": "Map",
+    "journey": "Journey",
+    "journeyTitle": "Journey title",
+    "journeyDescription": "Journey description",
+    "saveJourney": "Save journey",
+    "updateJourney": "Update journey",
+    "editJourney": "Edit journey",
+    "moveUp": "Up",
+    "moveDown": "Down",
+    "needJourney": "Name the journey and pick at least two memories.",
+    "needTitle": "Give this memory a title.",
+    "noGps": "We couldn't find the location in this photo.",
+    "locationDetected": "Location detected",
+    "locationChosen": "Location chosen",
+    "locationConflict": "These photos were taken in different places. The pin uses the first photo with GPS. You can change it.",
+    "unknownPlace": "Pinned place",
+    "confirmLocation": "Confirm location",
+    "removeLocation": "Remove location",
+    "searchPlace": "Search a place",
+    "search": "Search",
+    "tapMap": "Tap the map to drop a pin.",
+    "note": "Note",
+    "date": "Memory date",
+    "related": "Nearby memories",
+    "delete": "Delete memory",
+    "deleteConfirm": "This memory will leave the map.",
+    "reliveTitle": "Relive this day",
+    "reliveYears": "{{count}} year ago today",
+    "reliveToday": "Memories from this day",
+    "settings": "Map settings",
+    "nearbyTitle": "Nearby memories",
+    "nearbyBody": "When Memory Map is open, Promptify can remind you of a memory at this place. Location is used only while the app is open. Private memories stay private.",
+    "nearbyOn": "Nearby reminders on",
+    "nearbyOff": "Turn on nearby reminders",
+    "nearbyHere": "You made a memory here.",
+    "nearbyPermission": "Allow location while the app is open to use nearby reminders.",
+    "recordVoice": "Add a voice note",
+    "stopVoice": "Stop recording",
+    "removeVoice": "Remove voice note",
     "filters": {
       "all": "All",
-      "meetup": "Meetups",
-      "snap": "Snaps"
+      "mine": "My memories",
+      "partner": "Partner",
+      "ours": "Our memories"
     },
-    "allCities": "All cities",
-    "kindMeetup": "Meetup",
-    "kindSnap": "Snap",
-    "noPins": "No pins in this filter."
+    "ownership": {
+      "mine": "Mine",
+      "partner": "Partner",
+      "ours": "Ours"
+    },
+    "visibility": {
+      "private": "Only me",
+      "partner": "Share with partner",
+      "shared": "Our shared memory"
+    }
   },
   "keepsake": {
     "formats": {

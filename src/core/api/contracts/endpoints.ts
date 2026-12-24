@@ -459,6 +459,71 @@ export const apiContract = {
       path: '/api/v1/couples/current/wishlist/wishes/{wishId}/plan',
       confirmed: true,
     },
+    memoryMapView: {
+      method: 'GET',
+      path: '/api/v1/couples/current/memory-map',
+      confirmed: true,
+    },
+    memoryMapRelive: {
+      method: 'GET',
+      path: '/api/v1/couples/current/memory-map/relive',
+      confirmed: true,
+    },
+    memoryMapSearch: {
+      method: 'GET',
+      path: '/api/v1/couples/current/memory-map/places/search',
+      confirmed: true,
+    },
+    memoryMapReverse: {
+      method: 'GET',
+      path: '/api/v1/couples/current/memory-map/places/reverse',
+      confirmed: true,
+    },
+    memoryMapPrefs: {
+      method: 'PATCH',
+      path: '/api/v1/couples/current/memory-map/prefs',
+      confirmed: true,
+    },
+    memoryMapCreate: {
+      method: 'POST',
+      path: '/api/v1/couples/current/memory-map/memories',
+      confirmed: true,
+    },
+    memoryMapDetail: {
+      method: 'GET',
+      path: '/api/v1/couples/current/memory-map/memories/{memoryId}',
+      confirmed: true,
+    },
+    memoryMapUpdate: {
+      method: 'PATCH',
+      path: '/api/v1/couples/current/memory-map/memories/{memoryId}',
+      confirmed: true,
+    },
+    memoryMapDelete: {
+      method: 'DELETE',
+      path: '/api/v1/couples/current/memory-map/memories/{memoryId}',
+      confirmed: true,
+    },
+    memoryMapMedia: {
+      method: 'POST',
+      path: '/api/v1/couples/current/memory-map/memories/{memoryId}/media',
+      confirmed: true,
+    },
+    memoryMapJourneyCreate: {
+      method: 'POST',
+      path: '/api/v1/couples/current/memory-map/journeys',
+      confirmed: true,
+    },
+    memoryMapJourneyUpdate: {
+      method: 'PATCH',
+      path: '/api/v1/couples/current/memory-map/journeys/{journeyId}',
+      confirmed: true,
+    },
+    memoryMapJourneyDelete: {
+      method: 'DELETE',
+      path: '/api/v1/couples/current/memory-map/journeys/{journeyId}',
+      confirmed: true,
+    },
     mood: {
       method: 'PUT',
       path: '/api/v1/couples/current/mood',

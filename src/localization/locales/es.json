@@ -631,8 +631,8 @@
         "caption": "Fondo para el widget"
       },
       "memoryMap": {
-        "title": "Mapa de recuerdos",
-        "caption": "Marcadores de tus viajes"
+        "title": "Nuestros recuerdos",
+        "caption": "Nuestra historia, escrita en el mapa."
       },
       "wrapped": {
         "title": "Resumen",
@@ -945,15 +945,73 @@
     "reactionA11y": "Reacción {{emoji}}"
   },
   "memoryMap": {
+    "title": "Nuestros recuerdos",
+    "subtitle": "Cada lugar tiene una historia.",
+    "kicker": "Mapa de recuerdos",
+    "count": "{{count}} recuerdos",
+    "loading": "Abriendo vuestro mapa…",
+    "errorTitle": "No se pudo abrir el mapa",
+    "emptyTitle": "Vuestra historia empieza aquí.",
+    "emptyBody": "Añadid el primer recuerdo y ved cobrar vida el mapa.",
+    "add": "Añadir recuerdo",
+    "addPhoto": "Añadir otra foto",
+    "pickMedia": "Elegir fotos o vídeos",
+    "timeline": "Línea de tiempo",
+    "map": "Mapa",
+    "journey": "Viaje",
+    "journeyTitle": "Título del viaje",
+    "journeyDescription": "Descripción del viaje",
+    "saveJourney": "Guardar viaje",
+    "updateJourney": "Actualizar viaje",
+    "editJourney": "Editar viaje",
+    "moveUp": "Subir",
+    "moveDown": "Bajar",
+    "needJourney": "Pon nombre al viaje y elige al menos dos recuerdos.",
+    "needTitle": "Dale un título a este recuerdo.",
+    "noGps": "No encontramos la ubicación en esta foto.",
+    "locationDetected": "Ubicación detectada",
+    "locationChosen": "Ubicación elegida",
+    "locationConflict": "Estas fotos se tomaron en lugares distintos. El pin usa la primera foto con GPS. Puedes cambiarlo.",
+    "unknownPlace": "Lugar marcado",
+    "confirmLocation": "Confirmar ubicación",
+    "removeLocation": "Quitar ubicación",
+    "searchPlace": "Buscar un lugar",
+    "search": "Buscar",
+    "tapMap": "Toca el mapa para poner un pin.",
+    "note": "Nota",
+    "date": "Fecha del recuerdo",
+    "related": "Recuerdos cercanos",
+    "delete": "Eliminar recuerdo",
+    "deleteConfirm": "Este recuerdo saldrá del mapa.",
+    "reliveTitle": "Revive este día",
+    "reliveYears": "Hace {{count}} año, hoy",
+    "reliveToday": "Recuerdos de este día",
+    "settings": "Ajustes del mapa",
+    "nearbyTitle": "Recuerdos cercanos",
+    "nearbyBody": "Con el mapa abierto, Promptify puede recordarte un recuerdo de este lugar. La ubicación solo se usa con la app abierta. Los recuerdos privados siguen siendo privados.",
+    "nearbyOn": "Avisos cercanos activados",
+    "nearbyOff": "Activar avisos cercanos",
+    "nearbyHere": "Creasteis un recuerdo aquí.",
+    "nearbyPermission": "Permite la ubicación con la app abierta para los avisos cercanos.",
+    "recordVoice": "Añadir nota de voz",
+    "stopVoice": "Detener grabación",
+    "removeVoice": "Quitar nota de voz",
     "filters": {
-      "all": "Todo",
-      "meetup": "Encuentros",
-      "snap": "Fotos"
+      "all": "Todos",
+      "mine": "Mis recuerdos",
+      "partner": "Pareja",
+      "ours": "Nuestros recuerdos"
     },
-    "allCities": "Todas las ciudades",
-    "kindMeetup": "Encuentro",
-    "kindSnap": "Foto",
-    "noPins": "Sin marcadores en este filtro."
+    "ownership": {
+      "mine": "Mío",
+      "partner": "Pareja",
+      "ours": "Nuestro"
+    },
+    "visibility": {
+      "private": "Solo yo",
+      "partner": "Compartir con mi pareja",
+      "shared": "Nuestro recuerdo compartido"
+    }
   },
   "keepsake": {
     "formats": {

@@ -205,6 +205,7 @@ describe('app config flags', () => {
       splitSnap: false,
       coDraw: false,
       wishlist: false,
+      memoryMap: false,
     });
     expect(config.vinyl).toBeNull();
   });

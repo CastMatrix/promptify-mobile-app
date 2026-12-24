@@ -136,6 +136,7 @@ class RealtimeClient {
       splitSnap,
       coDraw,
       wishlist,
+      memoryMap,
     } = useFeatureFlagStore.getState().features;
     return (
       (vinylRecords ||
@@ -147,7 +148,8 @@ class RealtimeClient {
         scratchOff ||
         splitSnap ||
         coDraw ||
-        wishlist) &&
+        wishlist ||
+        memoryMap) &&
       hasServerSession()
     );
   }

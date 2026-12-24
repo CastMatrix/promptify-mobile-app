@@ -37,7 +37,7 @@ export async function createDoodleMemory(input: {
 export async function uploadSnapMedia(input: {
   fileUri: string;
   contentType: string;
-  purpose: 'snap-photo' | 'chat-photo' | 'voice-note';
+  purpose: 'snap-photo' | 'chat-photo' | 'voice-note' | 'capsule-video';
 }): Promise<string> {
   const file = await fetch(input.fileUri);
   const blob = await file.blob();

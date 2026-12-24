@@ -631,8 +631,8 @@
         "caption": "小组件壁纸"
       },
       "memoryMap": {
-        "title": "回忆地图",
-        "caption": "来自你们旅行的标记"
+        "title": "我们的回忆",
+        "caption": "写在地图上的我们的故事。"
       },
       "wrapped": {
         "title": "年度回顾",
@@ -945,15 +945,73 @@
     "reactionA11y": "反应 {{emoji}}"
   },
   "memoryMap": {
+    "title": "我们的回忆",
+    "subtitle": "每个地方都有故事。",
+    "kicker": "回忆地图",
+    "count": "{{count}} 条回忆",
+    "loading": "正在打开你们的地图…",
+    "errorTitle": "地图未能加载",
+    "emptyTitle": "你们的故事从这里开始。",
+    "emptyBody": "添加第一条回忆，让地图活起来。",
+    "add": "添加回忆",
+    "addPhoto": "再添加一张照片",
+    "pickMedia": "选择照片或视频",
+    "timeline": "时间线",
+    "map": "地图",
+    "journey": "旅程",
+    "journeyTitle": "旅程标题",
+    "journeyDescription": "旅程描述",
+    "saveJourney": "保存旅程",
+    "updateJourney": "更新旅程",
+    "editJourney": "编辑旅程",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "needJourney": "请命名旅程并至少选择两条回忆。",
+    "needTitle": "请给这条回忆起个标题。",
+    "noGps": "这张照片里没有找到位置。",
+    "locationDetected": "已检测到位置",
+    "locationChosen": "已选择位置",
+    "locationConflict": "这些照片拍摄于不同地点。图钉使用第一张带 GPS 的照片，你可以更改。",
+    "unknownPlace": "已标记的地点",
+    "confirmLocation": "确认位置",
+    "removeLocation": "移除位置",
+    "searchPlace": "搜索地点",
+    "search": "搜索",
+    "tapMap": "点按地图放置图钉。",
+    "note": "备注",
+    "date": "回忆日期",
+    "related": "附近的回忆",
+    "delete": "删除回忆",
+    "deleteConfirm": "这条回忆将从地图上移除。",
+    "reliveTitle": "重温这一天",
+    "reliveYears": "{{count}} 年前的今天",
+    "reliveToday": "这一天的回忆",
+    "settings": "地图设置",
+    "nearbyTitle": "附近的回忆",
+    "nearbyBody": "打开回忆地图时，Promptify 可以提醒你这里的回忆。仅在应用打开时使用位置。私密回忆保持私密。",
+    "nearbyOn": "附近提醒已开启",
+    "nearbyOff": "开启附近提醒",
+    "nearbyHere": "你们曾在这里留下回忆。",
+    "nearbyPermission": "请允许在应用打开时使用位置，以便开启附近提醒。",
+    "recordVoice": "添加语音备注",
+    "stopVoice": "停止录音",
+    "removeVoice": "移除语音备注",
     "filters": {
       "all": "全部",
-      "meetup": "见面",
-      "snap": "照片"
+      "mine": "我的回忆",
+      "partner": "伴侣",
+      "ours": "我们的回忆"
     },
-    "allCities": "所有城市",
-    "kindMeetup": "见面",
-    "kindSnap": "照片",
-    "noPins": "这个筛选下没有标记。"
+    "ownership": {
+      "mine": "我的",
+      "partner": "伴侣",
+      "ours": "我们的"
+    },
+    "visibility": {
+      "private": "仅自己",
+      "partner": "与伴侣分享",
+      "shared": "我们的共同回忆"
+    }
   },
   "keepsake": {
     "formats": {

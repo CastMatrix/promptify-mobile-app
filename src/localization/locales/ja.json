@@ -631,8 +631,8 @@
         "caption": "ウィジェット用壁紙"
       },
       "memoryMap": {
-        "title": "思い出マップ",
-        "caption": "旅行のピン"
+        "title": "ふたりの思い出",
+        "caption": "地図に書いた、ふたりの物語。"
       },
       "wrapped": {
         "title": "ラップ",
@@ -945,15 +945,73 @@
     "reactionA11y": "リアクション {{emoji}}"
   },
   "memoryMap": {
+    "title": "ふたりの思い出",
+    "subtitle": "どの場所にも物語があります。",
+    "kicker": "思い出マップ",
+    "count": "{{count}} 件の思い出",
+    "loading": "マップを開いています…",
+    "errorTitle": "マップを読み込めませんでした",
+    "emptyTitle": "物語はここから始まります。",
+    "emptyBody": "最初の思い出を追加して、マップを彩りましょう。",
+    "add": "思い出を追加",
+    "addPhoto": "写真を追加",
+    "pickMedia": "写真または動画を選ぶ",
+    "timeline": "タイムライン",
+    "map": "マップ",
+    "journey": "旅",
+    "journeyTitle": "旅のタイトル",
+    "journeyDescription": "旅の説明",
+    "saveJourney": "旅を保存",
+    "updateJourney": "旅を更新",
+    "editJourney": "旅を編集",
+    "moveUp": "上へ",
+    "moveDown": "下へ",
+    "needJourney": "旅に名前を付け、思い出を2つ以上選んでください。",
+    "needTitle": "この思い出にタイトルを付けてください。",
+    "noGps": "この写真から場所を見つけられませんでした。",
+    "locationDetected": "場所を検出しました",
+    "locationChosen": "場所を選びました",
+    "locationConflict": "これらの写真は別の場所で撮られています。ピンはGPS付きの最初の写真を使います。変更できます。",
+    "unknownPlace": "ピンした場所",
+    "confirmLocation": "場所を確認",
+    "removeLocation": "場所を削除",
+    "searchPlace": "場所を検索",
+    "search": "検索",
+    "tapMap": "マップをタップしてピンを置きます。",
+    "note": "メモ",
+    "date": "思い出の日付",
+    "related": "近くの思い出",
+    "delete": "思い出を削除",
+    "deleteConfirm": "この思い出はマップから外れます。",
+    "reliveTitle": "この日をもう一度",
+    "reliveYears": "{{count}}年前の今日",
+    "reliveToday": "この日の思い出",
+    "settings": "マップ設定",
+    "nearbyTitle": "近くの思い出",
+    "nearbyBody": "思い出マップを開いているとき、この場所の思い出をお知らせできます。位置情報はアプリ起動中のみ使います。非公開の思い出は非公開のままです。",
+    "nearbyOn": "近くの通知はオンです",
+    "nearbyOff": "近くの通知をオンにする",
+    "nearbyHere": "ここで思い出をつくりました。",
+    "nearbyPermission": "近くの通知には、アプリ起動中の位置情報を許可してください。",
+    "recordVoice": "ボイスメモを追加",
+    "stopVoice": "録音を停止",
+    "removeVoice": "ボイスメモを削除",
     "filters": {
       "all": "すべて",
-      "meetup": "再会",
-      "snap": "写真"
+      "mine": "自分の思い出",
+      "partner": "パートナー",
+      "ours": "ふたりの思い出"
     },
-    "allCities": "すべての都市",
-    "kindMeetup": "再会",
-    "kindSnap": "写真",
-    "noPins": "このフィルターにピンはありません。"
+    "ownership": {
+      "mine": "自分",
+      "partner": "パートナー",
+      "ours": "ふたり"
+    },
+    "visibility": {
+      "private": "自分だけ",
+      "partner": "パートナーと共有",
+      "shared": "ふたりの共有の思い出"
+    }
   },
   "keepsake": {
     "formats": {

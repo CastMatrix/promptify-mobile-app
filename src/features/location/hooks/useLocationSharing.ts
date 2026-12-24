@@ -107,6 +107,28 @@ export function isLocationAvailable(): boolean {
   return geolocation !== null;
 }
 
+/** One foreground fix. Does not start watching or background updates. */
+export function readCurrentFix(): Promise<{
+  latitude: number;
+  longitude: number;
+} | null> {
+  if (!geolocation) {
+    return Promise.resolve(null);
+  }
+  configureGeolocation();
+  return new Promise(resolve => {
+    geolocation?.getCurrentPosition(
+      position =>
+        resolve({
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+        }),
+      () => resolve(null),
+      { enableHighAccuracy: false, timeout: 12_000, maximumAge: 60_000 },
+    );
+  });
+}
+
 /** Asks for foreground location access; resolves false when the user declines. */
 export function requestLocationPermission(): Promise<boolean> {
   if (!geolocation) {
