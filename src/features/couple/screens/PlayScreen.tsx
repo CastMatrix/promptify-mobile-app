@@ -38,6 +38,7 @@ type HubScreen = Exclude<
   | 'MainTabs'
   | 'RecordComposer'
   | 'RecordPlayer'
+  | 'WishDetail'
 >;
 
 type TileSlug =

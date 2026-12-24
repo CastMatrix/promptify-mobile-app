@@ -20,6 +20,7 @@ export interface FeatureFlags {
   scratchOff: boolean;
   splitSnap: boolean;
   coDraw: boolean;
+  wishlist: boolean;
 }
 
 export type FeatureName = keyof FeatureFlags;
@@ -52,6 +53,7 @@ export const DISABLED_CONFIG: RemoteAppConfig = {
     scratchOff: false,
     splitSnap: false,
     coDraw: false,
+    wishlist: false,
   },
   realtimePath: '/socket.io',
   vinyl: null,
@@ -86,6 +88,7 @@ export function readAppConfig(value: unknown): RemoteAppConfig {
     scratchOff: flag(value.features.scratchOff),
     splitSnap: flag(value.features.splitSnap),
     coDraw: flag(value.features.coDraw),
+    wishlist: flag(value.features.wishlist),
   };
   const realtime = isRecord(value.realtime) ? value.realtime : {};
   const realtimePath =

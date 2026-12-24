@@ -204,6 +204,7 @@ describe('app config flags', () => {
       scratchOff: false,
       splitSnap: false,
       coDraw: false,
+      wishlist: false,
     });
     expect(config.vinyl).toBeNull();
   });

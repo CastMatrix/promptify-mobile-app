@@ -643,8 +643,8 @@
         "caption": "ముద్రిత పుస్తకాన్ని రిజర్వ్ చేయండి"
       },
       "wishlists": {
-        "title": "కోరికల జాబితాలు",
-        "caption": "సూచనలు మరియు స్పాయిలర్ షీల్డ్"
+        "title": "మా చిన్న కలలు",
+        "caption": "చిన్న విషయాలు, పెద్ద కలలు, కలిసి."
       }
     }
   },
@@ -801,22 +801,115 @@
     "alreadyKept": "ఇప్పటికే భద్రపరచబడింది"
   },
   "wishlist": {
-    "shieldLabel": "స్పాయిలర్ షీల్డ్",
-    "shieldCaption": "పుట్టినరోజు బహుమతి సర్ప్రైజ్‌గా ఉండేలా {{partner}} మీ కోసం వదిలిన సూచనలను షీల్డ్ దాచుతుంది.",
-    "ideasToGift": "బహుమతి ఇవ్వడానికి ఆలోచనలు",
-    "myHints": "నా సూచనలు",
-    "hiddenSurprise": "దాచిన సర్ప్రైజ్",
-    "claimedSecret": "క్లైమ్ చేయబడింది (రహస్యం)",
-    "addHint": "ఒక సూచనను చేర్చండి",
-    "linkHintField": "లింక్ లేదా స్టోర్ సూచన",
-    "sizeField": "పరిమాణం లేదా వేరియంట్",
-    "sizePlaceholder": "పరిమాణం M",
-    "occasions": {
-      "birthday": "పుట్టినరోజు",
-      "anniversary": "వార్షికోత్సవం",
-      "justBecause": "ఊరికే అనిపించింది కాబట్టి"
+    "kicker": "మా చిన్న కలలు",
+    "title": "మా కలలు ✨",
+    "subtitle": "చిన్న విషయాలు, పెద్ద కలలు, కలిసి.",
+    "partnerFallback": "మీ భాగస్వామి",
+    "needPartner": "Link with your partner to keep dreams together.",
+    "loading": "Gathering your dreams…",
+    "errorTitle": "Could not load your dreams",
+    "journey": "Our shared journey",
+    "journeyCount": "{{done}} / {{total}} dreams completed",
+    "journeyMeta": "{{pending}} still waiting · {{percent}}%",
+    "categories": {
+      "places": "ప్రదేశాలు",
+      "experiences": "అనుభవాలు",
+      "things": "వస్తువులు",
+      "future": "భవిష్యత్తు"
     },
-    "noNote": "గమనిక లేదు"
+    "categoryCount": "{{done}} of {{total}}",
+    "mutualTitle": "You both wished for this!",
+    "mutualBody": "It's a mutual dream ❤️",
+    "confirmMatch": "Keep as a mutual dream",
+    "dismissMatch": "Not the same dream",
+    "addWish": "ఒక కోరికను జోడించండి",
+    "pickAdventure": "Pick our next adventure 🎲",
+    "pickEmpty": "Add a shared dream first.",
+    "reroll": "Pick another",
+    "openWish": "Open this dream",
+    "filters": {
+      "all": "All wishes",
+      "mine": "My wishes",
+      "partner": "Partner's wishes",
+      "shared": "Shared wishes",
+      "mutual": "Mutual wishes",
+      "completed": "Completed wishes"
+    },
+    "sorts": {
+      "recent": "Recently added",
+      "oldest": "Oldest first",
+      "priority": "Highest priority",
+      "target": "Upcoming target date"
+    },
+    "emptyTitle": "ఇంకా కలలు లేవు",
+    "emptyBody": "Add the first little dream you want to keep together.",
+    "addedMe": "Me",
+    "addedPartner": "{{partner}}",
+    "addedBoth": "Both",
+    "mutualBadge": "Mutual dream",
+    "countdown": "{{count}} days until {{title}}",
+    "countdownToday": "Today is the day for {{title}}",
+    "countdownPast": "{{title}} was planned for a day that has passed",
+    "description": "Description",
+    "location": "Location",
+    "budget": "Estimated budget",
+    "personalNote": "Personal note",
+    "targetDate": "Target date",
+    "addPhoto": "Add a photo",
+    "removePhoto": "Tap to remove this photo",
+    "saving": "Saving…",
+    "titleRequired": "Give this dream a title.",
+    "ownership": {
+      "me": "Just for me",
+      "partner": "For my partner",
+      "both": "For both of us"
+    },
+    "visibility": {
+      "private": "Private",
+      "shared": "Shared",
+      "secret": "Secret"
+    },
+    "priorities": {
+      "someday": "Someday",
+      "soon": "Soon",
+      "must": "Must do"
+    },
+    "statuses": {
+      "dreamed": "Dreamed",
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Completed"
+    },
+    "reactions": {
+      "love": "❤️ Love",
+      "emotional": "🥹 Emotional",
+      "excited": "🔥 Excited",
+      "want": "😍 Want this",
+      "dreamy": "✨ Dreamy"
+    },
+    "surpriseTitle": "Surprise mode",
+    "surpriseCaption": "Your partner will not see this progress.",
+    "surpriseStart": "Plan a surprise",
+    "surprisePurchased": "Mark as purchased",
+    "surpriseReady": "Ready to reveal",
+    "surpriseEnd": "End surprise mode",
+    "surprise": {
+      "planning": "Planning a surprise",
+      "purchased": "Purchased",
+      "ready": "Ready to reveal"
+    },
+    "makeDate": "Make this our next date",
+    "datePlanned": "Saved as your next meetup.",
+    "markComplete": "Mark as completed",
+    "completedToast": "You made this dream come true ❤️",
+    "cameTrue": "You made this dream come true ❤️",
+    "openMemory": "Open the memory",
+    "notes": "Notes",
+    "addNote": "Add a personal note",
+    "history": "Progress",
+    "deleteWish": "Delete wish",
+    "deleteConfirm": "This dream will leave your shared list.",
+    "createdAt": "Added {{date}}"
   },
   "vault": {
     "kicker": "మీ ఇద్దరి కోసం భద్రపరచబడింది",

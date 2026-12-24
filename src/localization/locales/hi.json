@@ -643,8 +643,8 @@
         "caption": "छपी किताब आरक्षित करें"
       },
       "wishlists": {
-        "title": "विश-लिस्ट",
-        "caption": "संकेत और स्पॉइलर ढाल"
+        "title": "हमारे छोटे सपने",
+        "caption": "छोटी बातें, बड़े सपने, साथ में।"
       }
     }
   },
@@ -801,22 +801,115 @@
     "alreadyKept": "पहले से सहेजा गया"
   },
   "wishlist": {
-    "shieldLabel": "स्पॉइलर शील्ड",
-    "shieldCaption": "शील्ड {{partner}} के आपके लिए छोड़े संकेत छिपाता है, ताकि जन्मदिन का तोहफ़ा सरप्राइज़ रहे।",
-    "ideasToGift": "तोहफ़े के आइडिया",
-    "myHints": "मेरे संकेत",
-    "hiddenSurprise": "छिपा सरप्राइज़",
-    "claimedSecret": "लिया गया (गुप्त)",
-    "addHint": "संकेत जोड़ें",
-    "linkHintField": "लिंक या स्टोर संकेत",
-    "sizeField": "आकार या वैरिएंट",
-    "sizePlaceholder": "आकार M",
-    "occasions": {
-      "birthday": "जन्मदिन",
-      "anniversary": "सालगिरह",
-      "justBecause": "बस ऐसे ही"
+    "kicker": "हमारे छोटे सपने",
+    "title": "हमारे सपने ✨",
+    "subtitle": "छोटी बातें, बड़े सपने, साथ में।",
+    "partnerFallback": "आपका साथी",
+    "needPartner": "सपनों को साथ रखने के लिए साथी से जुड़ें।",
+    "loading": "आपके सपने जुटाए जा रहे हैं…",
+    "errorTitle": "सपने लोड नहीं हो सके",
+    "journey": "हमारी साझा यात्रा",
+    "journeyCount": "{{done}} / {{total}} सपने पूरे हुए",
+    "journeyMeta": "{{pending}} still waiting · {{percent}}%",
+    "categories": {
+      "places": "जगहें",
+      "experiences": "अनुभव",
+      "things": "चीज़ें",
+      "future": "भविष्य"
     },
-    "noNote": "कोई नोट नहीं"
+    "categoryCount": "{{done}} of {{total}}",
+    "mutualTitle": "आप दोनों ने यही चाहा!",
+    "mutualBody": "यह एक साझा सपना है ❤️",
+    "confirmMatch": "Keep as a mutual dream",
+    "dismissMatch": "Not the same dream",
+    "addWish": "एक इच्छा जोड़ें",
+    "pickAdventure": "हमारा अगला रोमांच चुनें 🎲",
+    "pickEmpty": "Add a shared dream first.",
+    "reroll": "Pick another",
+    "openWish": "Open this dream",
+    "filters": {
+      "all": "All wishes",
+      "mine": "My wishes",
+      "partner": "Partner's wishes",
+      "shared": "Shared wishes",
+      "mutual": "Mutual wishes",
+      "completed": "Completed wishes"
+    },
+    "sorts": {
+      "recent": "Recently added",
+      "oldest": "Oldest first",
+      "priority": "Highest priority",
+      "target": "Upcoming target date"
+    },
+    "emptyTitle": "अभी कोई सपना नहीं",
+    "emptyBody": "साथ रखने के लिए पहला छोटा सपना जोड़ें।",
+    "addedMe": "Me",
+    "addedPartner": "{{partner}}",
+    "addedBoth": "Both",
+    "mutualBadge": "Mutual dream",
+    "countdown": "{{count}} days until {{title}}",
+    "countdownToday": "Today is the day for {{title}}",
+    "countdownPast": "{{title}} was planned for a day that has passed",
+    "description": "Description",
+    "location": "Location",
+    "budget": "Estimated budget",
+    "personalNote": "Personal note",
+    "targetDate": "Target date",
+    "addPhoto": "Add a photo",
+    "removePhoto": "Tap to remove this photo",
+    "saving": "Saving…",
+    "titleRequired": "Give this dream a title.",
+    "ownership": {
+      "me": "Just for me",
+      "partner": "For my partner",
+      "both": "For both of us"
+    },
+    "visibility": {
+      "private": "Private",
+      "shared": "Shared",
+      "secret": "Secret"
+    },
+    "priorities": {
+      "someday": "Someday",
+      "soon": "Soon",
+      "must": "Must do"
+    },
+    "statuses": {
+      "dreamed": "Dreamed",
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Completed"
+    },
+    "reactions": {
+      "love": "❤️ Love",
+      "emotional": "🥹 Emotional",
+      "excited": "🔥 Excited",
+      "want": "😍 Want this",
+      "dreamy": "✨ Dreamy"
+    },
+    "surpriseTitle": "Surprise mode",
+    "surpriseCaption": "Your partner will not see this progress.",
+    "surpriseStart": "Plan a surprise",
+    "surprisePurchased": "Mark as purchased",
+    "surpriseReady": "Ready to reveal",
+    "surpriseEnd": "End surprise mode",
+    "surprise": {
+      "planning": "Planning a surprise",
+      "purchased": "Purchased",
+      "ready": "Ready to reveal"
+    },
+    "makeDate": "Make this our next date",
+    "datePlanned": "Saved as your next meetup.",
+    "markComplete": "Mark as completed",
+    "completedToast": "You made this dream come true ❤️",
+    "cameTrue": "You made this dream come true ❤️",
+    "openMemory": "Open the memory",
+    "notes": "Notes",
+    "addNote": "Add a personal note",
+    "history": "Progress",
+    "deleteWish": "Delete wish",
+    "deleteConfirm": "This dream will leave your shared list.",
+    "createdAt": "Added {{date}}"
   },
   "vault": {
     "kicker": "आप दोनों के लिए सहेजा गया",

@@ -379,6 +379,86 @@ export const apiContract = {
       path: '/api/v1/couples/current/codraw/clear',
       confirmed: true,
     },
+    wishlistView: {
+      method: 'GET',
+      path: '/api/v1/couples/current/wishlist',
+      confirmed: true,
+    },
+    wishRandom: {
+      method: 'GET',
+      path: '/api/v1/couples/current/wishlist/random',
+      confirmed: true,
+    },
+    wishCreate: {
+      method: 'POST',
+      path: '/api/v1/couples/current/wishlist/wishes',
+      confirmed: true,
+    },
+    wishDetail: {
+      method: 'GET',
+      path: '/api/v1/couples/current/wishlist/wishes/{wishId}',
+      confirmed: true,
+    },
+    wishUpdate: {
+      method: 'PATCH',
+      path: '/api/v1/couples/current/wishlist/wishes/{wishId}',
+      confirmed: true,
+    },
+    wishDelete: {
+      method: 'DELETE',
+      path: '/api/v1/couples/current/wishlist/wishes/{wishId}',
+      confirmed: true,
+    },
+    wishStatus: {
+      method: 'PATCH',
+      path: '/api/v1/couples/current/wishlist/wishes/{wishId}/status',
+      confirmed: true,
+    },
+    wishReact: {
+      method: 'POST',
+      path: '/api/v1/couples/current/wishlist/wishes/{wishId}/reactions',
+      confirmed: true,
+    },
+    wishUnreact: {
+      method: 'DELETE',
+      path: '/api/v1/couples/current/wishlist/wishes/{wishId}/reactions',
+      confirmed: true,
+    },
+    wishComment: {
+      method: 'POST',
+      path: '/api/v1/couples/current/wishlist/wishes/{wishId}/comments',
+      confirmed: true,
+    },
+    wishCommentDelete: {
+      method: 'DELETE',
+      path: '/api/v1/couples/current/wishlist/wishes/{wishId}/comments/{commentId}',
+      confirmed: true,
+    },
+    wishMatchConfirm: {
+      method: 'POST',
+      path: '/api/v1/couples/current/wishlist/matches/{matchId}/confirm',
+      confirmed: true,
+    },
+    wishMatchDismiss: {
+      method: 'POST',
+      path: '/api/v1/couples/current/wishlist/matches/{matchId}/dismiss',
+      confirmed: true,
+    },
+    wishSurprise: {
+      method: 'POST',
+      path: '/api/v1/couples/current/wishlist/wishes/{wishId}/surprise',
+      confirmed: true,
+    },
+    wishComplete: {
+      method: 'POST',
+      path: '/api/v1/couples/current/wishlist/wishes/{wishId}/complete',
+      confirmed: true,
+    },
+    wishPlan: {
+      method: 'POST',
+      path: '/api/v1/couples/current/wishlist/wishes/{wishId}/plan',
+      confirmed: true,
+    },
     mood: {
       method: 'PUT',
       path: '/api/v1/couples/current/mood',

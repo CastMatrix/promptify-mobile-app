@@ -643,8 +643,8 @@
         "caption": "Reserva un libro impreso"
       },
       "wishlists": {
-        "title": "Listas de deseos",
-        "caption": "Pistas y escudo antiespoiler"
+        "title": "Nuestros pequeños sueños",
+        "caption": "Cosas pequeñas, grandes sueños, juntos."
       }
     }
   },
@@ -801,22 +801,115 @@
     "alreadyKept": "Ya guardado"
   },
   "wishlist": {
-    "shieldLabel": "Escudo Antiespoiler",
-    "shieldCaption": "El escudo oculta las pistas que {{partner}} dejó para ti, para que un regalo de cumpleaños siga siendo una sorpresa.",
-    "ideasToGift": "Ideas para Regalar",
-    "myHints": "Mis Pistas",
-    "hiddenSurprise": "Sorpresa oculta",
-    "claimedSecret": "Reclamado (Secreto)",
-    "addHint": "Agregar una pista",
-    "linkHintField": "Enlace o pista de la tienda",
-    "sizeField": "Talla o variante",
-    "sizePlaceholder": "Talla M",
-    "occasions": {
-      "birthday": "Cumpleaños",
-      "anniversary": "Aniversario",
-      "justBecause": "Solo porque sí"
+    "kicker": "Nuestros pequeños sueños",
+    "title": "Nuestros sueños ✨",
+    "subtitle": "Cosas pequeñas, grandes sueños, juntos.",
+    "partnerFallback": "tu pareja",
+    "needPartner": "Vincúlate con tu pareja para guardar sueños juntos.",
+    "loading": "Reuniendo vuestros sueños…",
+    "errorTitle": "No se pudieron cargar los sueños",
+    "journey": "Nuestro camino compartido",
+    "journeyCount": "{{done}} / {{total}} sueños cumplidos",
+    "journeyMeta": "{{pending}} still waiting · {{percent}}%",
+    "categories": {
+      "places": "Lugares",
+      "experiences": "Experiencias",
+      "things": "Cosas",
+      "future": "Futuro"
     },
-    "noNote": "Sin nota"
+    "categoryCount": "{{done}} of {{total}}",
+    "mutualTitle": "¡Los dos deseasteis esto!",
+    "mutualBody": "Es un sueño mutuo ❤️",
+    "confirmMatch": "Keep as a mutual dream",
+    "dismissMatch": "Not the same dream",
+    "addWish": "Añadir un deseo",
+    "pickAdventure": "Elegir nuestra próxima aventura 🎲",
+    "pickEmpty": "Add a shared dream first.",
+    "reroll": "Pick another",
+    "openWish": "Open this dream",
+    "filters": {
+      "all": "All wishes",
+      "mine": "My wishes",
+      "partner": "Partner's wishes",
+      "shared": "Shared wishes",
+      "mutual": "Mutual wishes",
+      "completed": "Completed wishes"
+    },
+    "sorts": {
+      "recent": "Recently added",
+      "oldest": "Oldest first",
+      "priority": "Highest priority",
+      "target": "Upcoming target date"
+    },
+    "emptyTitle": "Aún no hay sueños",
+    "emptyBody": "Añade el primer pequeño sueño que queréis guardar juntos.",
+    "addedMe": "Me",
+    "addedPartner": "{{partner}}",
+    "addedBoth": "Both",
+    "mutualBadge": "Mutual dream",
+    "countdown": "{{count}} days until {{title}}",
+    "countdownToday": "Today is the day for {{title}}",
+    "countdownPast": "{{title}} was planned for a day that has passed",
+    "description": "Description",
+    "location": "Location",
+    "budget": "Estimated budget",
+    "personalNote": "Personal note",
+    "targetDate": "Target date",
+    "addPhoto": "Add a photo",
+    "removePhoto": "Tap to remove this photo",
+    "saving": "Saving…",
+    "titleRequired": "Give this dream a title.",
+    "ownership": {
+      "me": "Just for me",
+      "partner": "For my partner",
+      "both": "For both of us"
+    },
+    "visibility": {
+      "private": "Private",
+      "shared": "Shared",
+      "secret": "Secret"
+    },
+    "priorities": {
+      "someday": "Someday",
+      "soon": "Soon",
+      "must": "Must do"
+    },
+    "statuses": {
+      "dreamed": "Dreamed",
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Completed"
+    },
+    "reactions": {
+      "love": "❤️ Love",
+      "emotional": "🥹 Emotional",
+      "excited": "🔥 Excited",
+      "want": "😍 Want this",
+      "dreamy": "✨ Dreamy"
+    },
+    "surpriseTitle": "Surprise mode",
+    "surpriseCaption": "Your partner will not see this progress.",
+    "surpriseStart": "Plan a surprise",
+    "surprisePurchased": "Mark as purchased",
+    "surpriseReady": "Ready to reveal",
+    "surpriseEnd": "End surprise mode",
+    "surprise": {
+      "planning": "Planning a surprise",
+      "purchased": "Purchased",
+      "ready": "Ready to reveal"
+    },
+    "makeDate": "Make this our next date",
+    "datePlanned": "Saved as your next meetup.",
+    "markComplete": "Mark as completed",
+    "completedToast": "You made this dream come true ❤️",
+    "cameTrue": "You made this dream come true ❤️",
+    "openMemory": "Open the memory",
+    "notes": "Notes",
+    "addNote": "Add a personal note",
+    "history": "Progress",
+    "deleteWish": "Delete wish",
+    "deleteConfirm": "This dream will leave your shared list.",
+    "createdAt": "Added {{date}}"
   },
   "vault": {
     "kicker": "Guardado para ambos",

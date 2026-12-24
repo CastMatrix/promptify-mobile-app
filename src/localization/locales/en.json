@@ -643,8 +643,8 @@
         "caption": "Reserve a printed book"
       },
       "wishlists": {
-        "title": "Wishlists",
-        "caption": "Hints and spoiler shield"
+        "title": "Our Little Dreams",
+        "caption": "Little things, big dreams, together."
       }
     }
   },
@@ -801,22 +801,115 @@
     "alreadyKept": "Already kept"
   },
   "wishlist": {
-    "shieldLabel": "Spoiler Shield",
-    "shieldCaption": "Shield hides hints {{partner}} left for you, so a birthday gift stays a surprise.",
-    "ideasToGift": "Ideas to Gift",
-    "myHints": "My Hints",
-    "hiddenSurprise": "Hidden surprise",
-    "claimedSecret": "Claimed (Secret)",
-    "addHint": "Add a hint",
-    "linkHintField": "Link or store hint",
-    "sizeField": "Size or variant",
-    "sizePlaceholder": "Size M",
-    "occasions": {
-      "birthday": "Birthday",
-      "anniversary": "Anniversary",
-      "justBecause": "Just Because"
+    "kicker": "Our Little Dreams",
+    "title": "Our dreams ✨",
+    "subtitle": "Little things, big dreams, together.",
+    "partnerFallback": "your partner",
+    "needPartner": "Link with your partner to keep dreams together.",
+    "loading": "Gathering your dreams…",
+    "errorTitle": "Could not load your dreams",
+    "journey": "Our shared journey",
+    "journeyCount": "{{done}} / {{total}} dreams completed",
+    "journeyMeta": "{{pending}} still waiting · {{percent}}%",
+    "categories": {
+      "places": "Places",
+      "experiences": "Experiences",
+      "things": "Things",
+      "future": "Future"
     },
-    "noNote": "No note"
+    "categoryCount": "{{done}} of {{total}}",
+    "mutualTitle": "You both wished for this!",
+    "mutualBody": "It's a mutual dream ❤️",
+    "confirmMatch": "Keep as a mutual dream",
+    "dismissMatch": "Not the same dream",
+    "addWish": "Add a wish",
+    "pickAdventure": "Pick our next adventure 🎲",
+    "pickEmpty": "Add a shared dream first.",
+    "reroll": "Pick another",
+    "openWish": "Open this dream",
+    "filters": {
+      "all": "All wishes",
+      "mine": "My wishes",
+      "partner": "Partner's wishes",
+      "shared": "Shared wishes",
+      "mutual": "Mutual wishes",
+      "completed": "Completed wishes"
+    },
+    "sorts": {
+      "recent": "Recently added",
+      "oldest": "Oldest first",
+      "priority": "Highest priority",
+      "target": "Upcoming target date"
+    },
+    "emptyTitle": "No dreams yet",
+    "emptyBody": "Add the first little dream you want to keep together.",
+    "addedMe": "Me",
+    "addedPartner": "{{partner}}",
+    "addedBoth": "Both",
+    "mutualBadge": "Mutual dream",
+    "countdown": "{{count}} days until {{title}}",
+    "countdownToday": "Today is the day for {{title}}",
+    "countdownPast": "{{title}} was planned for a day that has passed",
+    "description": "Description",
+    "location": "Location",
+    "budget": "Estimated budget",
+    "personalNote": "Personal note",
+    "targetDate": "Target date",
+    "addPhoto": "Add a photo",
+    "removePhoto": "Tap to remove this photo",
+    "saving": "Saving…",
+    "titleRequired": "Give this dream a title.",
+    "ownership": {
+      "me": "Just for me",
+      "partner": "For my partner",
+      "both": "For both of us"
+    },
+    "visibility": {
+      "private": "Private",
+      "shared": "Shared",
+      "secret": "Secret"
+    },
+    "priorities": {
+      "someday": "Someday",
+      "soon": "Soon",
+      "must": "Must do"
+    },
+    "statuses": {
+      "dreamed": "Dreamed",
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Completed"
+    },
+    "reactions": {
+      "love": "❤️ Love",
+      "emotional": "🥹 Emotional",
+      "excited": "🔥 Excited",
+      "want": "😍 Want this",
+      "dreamy": "✨ Dreamy"
+    },
+    "surpriseTitle": "Surprise mode",
+    "surpriseCaption": "Your partner will not see this progress.",
+    "surpriseStart": "Plan a surprise",
+    "surprisePurchased": "Mark as purchased",
+    "surpriseReady": "Ready to reveal",
+    "surpriseEnd": "End surprise mode",
+    "surprise": {
+      "planning": "Planning a surprise",
+      "purchased": "Purchased",
+      "ready": "Ready to reveal"
+    },
+    "makeDate": "Make this our next date",
+    "datePlanned": "Saved as your next meetup.",
+    "markComplete": "Mark as completed",
+    "completedToast": "You made this dream come true ❤️",
+    "cameTrue": "You made this dream come true ❤️",
+    "openMemory": "Open the memory",
+    "notes": "Notes",
+    "addNote": "Add a personal note",
+    "history": "Progress",
+    "deleteWish": "Delete wish",
+    "deleteConfirm": "This dream will leave your shared list.",
+    "createdAt": "Added {{date}}"
   },
   "vault": {
     "kicker": "Kept for both of you",

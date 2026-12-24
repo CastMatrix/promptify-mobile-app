@@ -643,8 +643,8 @@
         "caption": "அச்சிட்ட புத்தகத்தை முன்பதிவு செய்யுங்கள்"
       },
       "wishlists": {
-        "title": "விருப்பப் பட்டியல்கள்",
-        "caption": "குறிப்புகளும் மறைப்புக் கவசமும்"
+        "title": "எங்கள் சின்ன கனவுகள்",
+        "caption": "சின்ன விஷயங்கள், பெரிய கனவுகள், ஒன்றாக."
       }
     }
   },
@@ -801,22 +801,115 @@
     "alreadyKept": "ஏற்கனவே சேமிக்கப்பட்டது"
   },
   "wishlist": {
-    "shieldLabel": "ஸ்பாய்லர் கவசம்",
-    "shieldCaption": "கவசம் உங்களுக்காக {{partner}} விட்ட குறிப்புகளை மறைக்கிறது, அதனால் பிறந்தநாள் பரிசு ஆச்சரியமாக இருக்கும்.",
-    "ideasToGift": "பரிசளிக்கும் யோசனைகள்",
-    "myHints": "என் குறிப்புகள்",
-    "hiddenSurprise": "மறைக்கப்பட்ட ஆச்சரியம்",
-    "claimedSecret": "எடுக்கப்பட்டது (ரகசியம்)",
-    "addHint": "குறிப்பைச் சேர்",
-    "linkHintField": "இணைப்பு அல்லது கடை குறிப்பு",
-    "sizeField": "அளவு அல்லது மாறுபாடு",
-    "sizePlaceholder": "அளவு M",
-    "occasions": {
-      "birthday": "பிறந்தநாள்",
-      "anniversary": "ஆண்டுவிழா",
-      "justBecause": "சும்மாவே"
+    "kicker": "எங்கள் சின்ன கனவுகள்",
+    "title": "எங்கள் கனவுகள் ✨",
+    "subtitle": "சின்ன விஷயங்கள், பெரிய கனவுகள், ஒன்றாக.",
+    "partnerFallback": "உங்கள் துணைவர்",
+    "needPartner": "கனவுகளை ஒன்றாக வைக்க துணைவருடன் இணையுங்கள்.",
+    "loading": "உங்கள் கனவுகள் சேகரிக்கப்படுகின்றன…",
+    "errorTitle": "கனவுகளை ஏற்ற முடியவில்லை",
+    "journey": "நமது பயணம்",
+    "journeyCount": "{{done}} / {{total}} கனவுகள் நிறைவேறின",
+    "journeyMeta": "{{pending}} இன்னும் காத்திருக்கின்றன · {{percent}}%",
+    "categories": {
+      "places": "இடங்கள்",
+      "experiences": "அனுபவங்கள்",
+      "things": "பொருட்கள்",
+      "future": "எதிர்காலம்"
     },
-    "noNote": "குறிப்பு இல்லை"
+    "categoryCount": "{{done}} of {{total}}",
+    "mutualTitle": "இருவரும் இதை விரும்பினீர்கள்!",
+    "mutualBody": "இது ஒரு பரஸ்பர கனவு ❤️",
+    "confirmMatch": "பரஸ்பர கனவாக வை",
+    "dismissMatch": "அதே கனவு அல்ல",
+    "addWish": "ஒரு விருப்பத்தைச் சேர்",
+    "pickAdventure": "அடுத்த சாகசத்தைத் தேர்ந்தெடு 🎲",
+    "pickEmpty": "Add a shared dream first.",
+    "reroll": "Pick another",
+    "openWish": "Open this dream",
+    "filters": {
+      "all": "All wishes",
+      "mine": "My wishes",
+      "partner": "Partner's wishes",
+      "shared": "Shared wishes",
+      "mutual": "Mutual wishes",
+      "completed": "Completed wishes"
+    },
+    "sorts": {
+      "recent": "Recently added",
+      "oldest": "Oldest first",
+      "priority": "Highest priority",
+      "target": "Upcoming target date"
+    },
+    "emptyTitle": "இன்னும் கனவுகள் இல்லை",
+    "emptyBody": "ஒன்றாக வைத்திருக்க முதல் சின்ன கனவைச் சேருங்கள்.",
+    "addedMe": "Me",
+    "addedPartner": "{{partner}}",
+    "addedBoth": "Both",
+    "mutualBadge": "Mutual dream",
+    "countdown": "{{count}} days until {{title}}",
+    "countdownToday": "Today is the day for {{title}}",
+    "countdownPast": "{{title}} was planned for a day that has passed",
+    "description": "Description",
+    "location": "Location",
+    "budget": "Estimated budget",
+    "personalNote": "Personal note",
+    "targetDate": "Target date",
+    "addPhoto": "Add a photo",
+    "removePhoto": "Tap to remove this photo",
+    "saving": "Saving…",
+    "titleRequired": "Give this dream a title.",
+    "ownership": {
+      "me": "Just for me",
+      "partner": "For my partner",
+      "both": "For both of us"
+    },
+    "visibility": {
+      "private": "Private",
+      "shared": "Shared",
+      "secret": "Secret"
+    },
+    "priorities": {
+      "someday": "Someday",
+      "soon": "Soon",
+      "must": "Must do"
+    },
+    "statuses": {
+      "dreamed": "Dreamed",
+      "planning": "Planning",
+      "in_progress": "In progress",
+      "completed": "Completed"
+    },
+    "reactions": {
+      "love": "❤️ Love",
+      "emotional": "🥹 Emotional",
+      "excited": "🔥 Excited",
+      "want": "😍 Want this",
+      "dreamy": "✨ Dreamy"
+    },
+    "surpriseTitle": "Surprise mode",
+    "surpriseCaption": "Your partner will not see this progress.",
+    "surpriseStart": "Plan a surprise",
+    "surprisePurchased": "Mark as purchased",
+    "surpriseReady": "Ready to reveal",
+    "surpriseEnd": "End surprise mode",
+    "surprise": {
+      "planning": "Planning a surprise",
+      "purchased": "Purchased",
+      "ready": "Ready to reveal"
+    },
+    "makeDate": "Make this our next date",
+    "datePlanned": "Saved as your next meetup.",
+    "markComplete": "Mark as completed",
+    "completedToast": "You made this dream come true ❤️",
+    "cameTrue": "You made this dream come true ❤️",
+    "openMemory": "Open the memory",
+    "notes": "Notes",
+    "addNote": "Add a personal note",
+    "history": "Progress",
+    "deleteWish": "Delete wish",
+    "deleteConfirm": "This dream will leave your shared list.",
+    "createdAt": "Added {{date}}"
   },
   "vault": {
     "kicker": "இருவருக்காகவும் பாதுகாக்கப்பட்டது",

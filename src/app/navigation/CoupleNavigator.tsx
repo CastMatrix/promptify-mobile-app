@@ -15,6 +15,7 @@ import { MultiWidgetStackScreen } from '../../features/couple/screens/MultiWidge
 import { OnboardingInviteScreen } from '../../features/couple/screens/OnboardingInviteScreen';
 import { TimeCapsuleScreen } from '../../features/couple/screens/TimeCapsuleScreen';
 import { WishlistScreen } from '../../features/couple/screens/WishlistScreen';
+import { WishDetailScreen } from '../../features/couple/screens/WishDetailScreen';
 import { TriviaQuizScreen } from '../../features/couple/screens/TriviaQuizScreen';
 import { TelepathyScreen } from '../../features/couple/screens/TelepathyScreen';
 import { ScratchOffScreen } from '../../features/couple/screens/ScratchOffScreen';
@@ -61,6 +62,7 @@ export type CoupleStackParamList = {
   WatchParty: undefined;
   WalkieTalkie: undefined;
   Wishlist: undefined;
+  WishDetail: { wishId: string };
   MemoryMap: undefined;
   WrappedRecap: undefined;
   KeepsakeBook: undefined;
@@ -137,6 +139,7 @@ export function CoupleNavigator() {
             />
             <Stack.Screen name="TimeCapsule" component={TimeCapsuleScreen} />
             <Stack.Screen name="Wishlist" component={WishlistScreen} />
+            <Stack.Screen name="WishDetail" component={WishDetailScreen} />
             <Stack.Screen name="MemoryMap" component={MemoryMapScreen} />
             <Stack.Screen name="KeepsakeBook" component={KeepsakeBookScreen} />
             <Stack.Screen
