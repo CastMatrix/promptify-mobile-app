@@ -18,6 +18,8 @@ import { WishlistScreen } from '../../features/couple/screens/WishlistScreen';
 import { TriviaQuizScreen } from '../../features/couple/screens/TriviaQuizScreen';
 import { TelepathyScreen } from '../../features/couple/screens/TelepathyScreen';
 import { ScratchOffScreen } from '../../features/couple/screens/ScratchOffScreen';
+import { SplitSnapScreen } from '../../features/couple/screens/SplitSnapScreen';
+import { SplitSnapCameraScreen } from '../../features/couple/screens/SplitSnapCameraScreen';
 import { FeatureScreen } from '../../features/couple/screens/FeatureScreen';
 import { QuestionsScreen } from '../../features/couple/screens/QuestionsScreen';
 import { DrawScreen } from '../../features/couple/screens/DrawScreen';
@@ -53,6 +55,8 @@ export type CoupleStackParamList = {
   TriviaQuiz: undefined;
   Telepathy: undefined;
   ScratchOff: undefined;
+  SplitSnap: undefined;
+  SplitSnapCamera: undefined;
   TimeCapsule: undefined;
   WatchParty: undefined;
   WalkieTalkie: undefined;
@@ -75,12 +79,7 @@ export type CoupleStackParamList = {
   RecordPlayer: { recordId: string };
 };
 
-export type FeatureId =
-  | 'flight'
-  | 'throwback'
-  | 'now-playing'
-  | 'haptics'
-  | 'split-snap';
+export type FeatureId = 'flight' | 'throwback' | 'now-playing' | 'haptics';
 
 const Stack = createNativeStackNavigator<CoupleStackParamList>();
 
@@ -130,6 +129,12 @@ export function CoupleNavigator() {
             <Stack.Screen name="TriviaQuiz" component={TriviaQuizScreen} />
             <Stack.Screen name="Telepathy" component={TelepathyScreen} />
             <Stack.Screen name="ScratchOff" component={ScratchOffScreen} />
+            <Stack.Screen name="SplitSnap" component={SplitSnapScreen} />
+            <Stack.Screen
+              name="SplitSnapCamera"
+              component={SplitSnapCameraScreen}
+              options={{ presentation: 'modal' }}
+            />
             <Stack.Screen name="TimeCapsule" component={TimeCapsuleScreen} />
             <Stack.Screen name="Wishlist" component={WishlistScreen} />
             <Stack.Screen name="MemoryMap" component={MemoryMapScreen} />

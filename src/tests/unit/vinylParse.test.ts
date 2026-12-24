@@ -202,6 +202,7 @@ describe('app config flags', () => {
       coupleTrivia: false,
       telepathy: false,
       scratchOff: false,
+      splitSnap: false,
     });
     expect(config.vinyl).toBeNull();
   });

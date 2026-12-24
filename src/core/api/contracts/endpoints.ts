@@ -339,6 +339,26 @@ export const apiContract = {
       path: '/api/v1/couples/current/scratch/reset',
       confirmed: true,
     },
+    splitSnapView: {
+      method: 'GET',
+      path: '/api/v1/couples/current/split-snap',
+      confirmed: true,
+    },
+    splitSnapStart: {
+      method: 'POST',
+      path: '/api/v1/couples/current/split-snap/start',
+      confirmed: true,
+    },
+    splitSnapSubmit: {
+      method: 'POST',
+      path: '/api/v1/couples/current/split-snap/submit',
+      confirmed: true,
+    },
+    splitSnapReset: {
+      method: 'POST',
+      path: '/api/v1/couples/current/split-snap/reset',
+      confirmed: true,
+    },
     mood: {
       method: 'PUT',
       path: '/api/v1/couples/current/mood',

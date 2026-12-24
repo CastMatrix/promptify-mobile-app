@@ -120,6 +120,7 @@ class RealtimeClient {
       coupleTrivia,
       telepathy,
       scratchOff,
+      splitSnap,
     } = useFeatureFlagStore.getState().features;
     return (
       (vinylRecords ||
@@ -128,7 +129,8 @@ class RealtimeClient {
         walkieTalkie ||
         coupleTrivia ||
         telepathy ||
-        scratchOff) &&
+        scratchOff ||
+        splitSnap) &&
       hasServerSession()
     );
   }

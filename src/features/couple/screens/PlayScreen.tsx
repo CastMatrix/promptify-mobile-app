@@ -116,8 +116,8 @@ const GROUPS: Group[] = [
       {
         icon: 'camera',
         slug: 'splitSnap',
-        kind: 'feature',
-        feature: 'split-snap',
+        kind: 'screen',
+        screen: 'SplitSnap',
         image: splitSnapArt,
         tint: '#EFE3F8',
         tintDark: '#35254E',
