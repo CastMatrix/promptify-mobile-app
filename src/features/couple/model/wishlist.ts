@@ -127,9 +127,9 @@ export interface WishWriteInput {
   ownership?: WishOwnership;
   visibility?: WishVisibility;
   priority?: WishPriority;
-  targetDate?: string;
-  estimatedBudget?: number;
-  currency?: string;
+  targetDate?: string | null;
+  estimatedBudget?: number | null;
+  currency?: string | null;
   location?: string;
   personalNote?: string;
   coverKey?: string;

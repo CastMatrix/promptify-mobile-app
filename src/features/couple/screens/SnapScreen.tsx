@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Image, Modal, Pressable, ScrollView, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import type { RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import {
   SafeAreaView,
@@ -30,6 +31,8 @@ export function SnapScreen() {
   const responsive = useResponsive();
   const navigation =
     useNavigation<NativeStackNavigationProp<CoupleStackParamList>>();
+  const route = useRoute<RouteProp<CoupleStackParamList, 'Snap'>>();
+  const focusMemoryId = route.params?.memoryId;
   const insets = useSafeAreaInsets();
   const { home } = usePartnerHome();
   const snapThreadQuery = useMemories('snap');
@@ -41,6 +44,9 @@ export function SnapScreen() {
   const [fullPhotoUri, setFullPhotoUri] = useState<string | null>(null);
   // API returns newest first; chat reads oldest → newest.
   const snapThread = [...(snapThreadQuery.data ?? [])].reverse();
+  const focusedMemory = focusMemoryId
+    ? snapThread.find(memory => memory.id === focusMemoryId) ?? null
+    : null;
 
   const pageDark = theme.mode === 'dark';
   const glass = {
@@ -82,7 +88,9 @@ export function SnapScreen() {
           }}
           keyboardShouldPersistTaps="handled"
           onContentSizeChange={() => {
-            snapScrollRef.current?.scrollToEnd({ animated: false });
+            if (!focusMemoryId) {
+              snapScrollRef.current?.scrollToEnd({ animated: false });
+            }
           }}
           contentContainerStyle={{
             width: '100%',
@@ -94,6 +102,51 @@ export function SnapScreen() {
           }}
         >
           <View style={{ gap: theme.spacing.md }}>
+            {focusedMemory ? (
+              <View
+                style={{
+                  alignSelf: 'center',
+                  width: '100%',
+                  gap: theme.spacing.sm,
+                  padding: theme.spacing.md,
+                  borderRadius: theme.radius.xl,
+                  borderWidth: 1.5,
+                  borderColor: theme.colors.primary,
+                  backgroundColor: glass.backgroundColor,
+                }}
+              >
+                <AppText variant="caption" color={glassMuted}>
+                  {t('wishlist.openMemory')}
+                </AppText>
+                {focusedMemory.snap?.photoUrl ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={focusedMemory.title}
+                    onPress={() =>
+                      setFullPhotoUri(focusedMemory.snap?.photoUrl ?? null)
+                    }
+                  >
+                    <Image
+                      source={{ uri: focusedMemory.snap.photoUrl }}
+                      style={{
+                        width: '100%',
+                        height: 220,
+                        borderRadius: theme.radius.lg,
+                      }}
+                    />
+                  </Pressable>
+                ) : (
+                  <AppText color={glassInk}>{focusedMemory.title}</AppText>
+                )}
+                {focusedMemory.note ? (
+                  <AppText color={glassInk}>{focusedMemory.note}</AppText>
+                ) : null}
+              </View>
+            ) : focusMemoryId && !snapThreadQuery.isPending ? (
+              <AppText variant="caption" color={glassMuted} align="center">
+                {t('wishlist.memoryMissing')}
+              </AppText>
+            ) : null}
             {snapThreadQuery.isPending ? (
               <AppText variant="caption" color={glassMuted} align="center">
                 {t('vault.loading')}

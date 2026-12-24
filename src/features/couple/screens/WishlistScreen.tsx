@@ -1,12 +1,5 @@
-import { useMemo, useRef, useState } from 'react';
-import {
-  Image,
-  Pressable,
-  RefreshControl,
-  ScrollView,
-  View,
-  type ScrollViewInstance,
-} from 'react-native';
+import { useMemo, useState } from 'react';
+import { Pressable, RefreshControl, ScrollView, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
@@ -14,44 +7,36 @@ import { useQueryClient } from '@tanstack/react-query';
 
 import {
   AppButton,
-  AppDatePicker,
-  AppEmptyState,
   AppErrorState,
-  AppInput,
-  AppModal,
+  AppSkeleton,
   AppText,
-  AppTextArea,
+  Screen,
   useToast,
 } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
-import { AppError, toUserMessage } from '../../../core/errors/AppError';
-import { formatNumber } from '../../../localization/formatting';
 import type { CoupleStackParamList } from '../../../app/navigation/CoupleNavigator';
-import { PlayFrame } from '../components/PlayFrame';
-import { SoftCard } from '../components/SoftCard';
-import { uploadSnapPhoto } from '../api/coupleApi';
+import { QaBackdrop } from '../components/QaBackdrop';
+import { AddDreamComposer } from '../components/wishlist/AddDreamComposer';
+import { DreamCard } from '../components/wishlist/DreamCard';
+import { DreamCategorySelector } from '../components/wishlist/DreamCategorySelector';
+import { JourneyProgress } from '../components/wishlist/JourneyProgress';
+import { MutualDreamCard } from '../components/wishlist/MutualDreamCard';
+import { RandomDreamReveal } from '../components/wishlist/RandomDreamReveal';
+import { WishlistFilterSheet } from '../components/wishlist/WishlistFilterSheet';
+import { WishlistHeader } from '../components/wishlist/WishlistHeader';
+import { wishlistErrorText } from '../components/wishlist/wishlistUi';
 import {
   confirmWishMatch,
-  createWish,
   dismissWishMatch,
   pickRandomWish,
 } from '../api/wishlistApi';
-import { pickPhoto, type PickedPhoto } from '../../vinyl/media/pickPhoto';
 import {
-  WISH_CATEGORIES,
-  WISH_OWNERSHIPS,
-  WISH_PRIORITIES,
-  WISH_VISIBILITIES,
   filterWishes,
   sortWishes,
-  wishDaysUntil,
   type WishCategory,
   type WishFilter,
-  type WishOwnership,
-  type WishPriority,
   type WishSort,
   type WishView,
-  type WishVisibility,
   type WishlistView,
 } from '../model/wishlist';
 import {
@@ -60,35 +45,6 @@ import {
   writeWishlist,
 } from '../hooks/useWishlist';
 import { usePartnerHome } from '../../vinyl/hooks/useVinylRecords';
-
-const FILTERS: WishFilter[] = [
-  'all',
-  'mine',
-  'partner',
-  'shared',
-  'mutual',
-  'completed',
-];
-const SORTS: WishSort[] = ['recent', 'oldest', 'priority', 'target'];
-
-const CATEGORY_TINT: Record<WishCategory, { light: string; dark: string }> = {
-  places: { light: '#E7F3EA', dark: '#24382C' },
-  experiences: { light: '#FDEBD8', dark: '#4A3220' },
-  things: { light: '#FAE0E4', dark: '#46262E' },
-  future: { light: '#E8E4FB', dark: '#2E2A4A' },
-};
-
-function errorText(error: unknown): string {
-  return error instanceof AppError
-    ? toUserMessage(error)
-    : 'Could not reach the server. Try again.';
-}
-
-function ymd(date: Date): string {
-  const month = `${date.getMonth() + 1}`.padStart(2, '0');
-  const day = `${date.getDate()}`.padStart(2, '0');
-  return `${date.getFullYear()}-${month}-${day}`;
-}
 
 export function WishlistScreen() {
   const theme = useTheme();
@@ -99,7 +55,6 @@ export function WishlistScreen() {
     useNavigation<NativeStackNavigationProp<CoupleStackParamList>>();
   const { home } = usePartnerHome();
   const partnerName = home.data?.partnerName ?? t('wishlist.partnerFallback');
-  const scrollRef = useRef<ScrollViewInstance | null>(null);
 
   useWishlistSync();
   const viewQuery = useWishlistView();
@@ -107,8 +62,11 @@ export function WishlistScreen() {
 
   const [filter, setFilter] = useState<WishFilter>('all');
   const [sort, setSort] = useState<WishSort>('recent');
+  const [category, setCategory] = useState<WishCategory | null>(null);
   const [adding, setAdding] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [picking, setPicking] = useState(false);
+  const [pickLoading, setPickLoading] = useState(false);
   const [pickedWish, setPickedWish] = useState<WishView | null>(null);
   const [seenPicks, setSeenPicks] = useState<string[]>([]);
 
@@ -116,16 +74,22 @@ export function WishlistScreen() {
     if (!view) {
       return [];
     }
-    return sortWishes(filterWishes(view.wishes, filter), sort);
-  }, [filter, sort, view]);
+    const next = sortWishes(filterWishes(view.wishes, filter), sort);
+    return category ? next.filter(wish => wish.category === category) : next;
+  }, [category, filter, sort, view]);
 
   const pendingMatch = view?.matches.find(match => match.status === 'pending');
+  const boardEmpty = Boolean(view && view.wishes.length === 0);
+  const filteredEmpty = Boolean(
+    view && view.wishes.length > 0 && wishes.length === 0,
+  );
 
   const saveBoard = (next: WishlistView) => {
     writeWishlist(queryClient, next);
   };
 
   const reroll = async () => {
+    setPickLoading(true);
     try {
       const wish = await pickRandomWish(seenPicks);
       setPickedWish(wish);
@@ -133,14 +97,26 @@ export function WishlistScreen() {
         setSeenPicks(current => [...current, wish.id]);
       }
     } catch (error) {
-      toast.show(errorText(error));
+      setPickedWish(null);
+      toast.show(wishlistErrorText(error, t('wishlist.networkError')));
+    } finally {
+      setPickLoading(false);
     }
   };
 
   return (
-    <PlayFrame kicker={t('wishlist.kicker')} title={t('wishlist.title')}>
+    <Screen
+      scroll={false}
+      edges={['top', 'left', 'right']}
+      backdrop={<QaBackdrop />}
+    >
+      <WishlistHeader
+        eyebrow={t('wishlist.kicker')}
+        title={t('wishlist.title')}
+        subtitle={t('wishlist.subtitle')}
+        onClose={() => navigation.goBack()}
+      />
       <ScrollView
-        ref={scrollRef}
         refreshControl={
           <RefreshControl
             refreshing={viewQuery.isRefetching}
@@ -149,11 +125,10 @@ export function WishlistScreen() {
             }}
           />
         }
+        style={{ flex: 1 }}
         contentContainerStyle={{ gap: theme.spacing.lg, paddingBottom: 48 }}
+        showsVerticalScrollIndicator={false}
       >
-        <AppText color={theme.colors.textSecondary}>
-          {t('wishlist.subtitle')}
-        </AppText>
         {home.data?.status !== 'linked' ? (
           <AppText color={theme.colors.textSecondary}>
             {t('wishlist.needPartner')}
@@ -161,14 +136,20 @@ export function WishlistScreen() {
         ) : null}
 
         {viewQuery.isLoading ? (
-          <AppText color={theme.colors.textSecondary}>
-            {t('wishlist.loading')}
-          </AppText>
+          <View style={{ gap: theme.spacing.md }}>
+            <AppSkeleton height={18} width="46%" />
+            <AppSkeleton height={72} />
+            <AppSkeleton height={180} />
+          </View>
         ) : null}
+
         {viewQuery.isError ? (
           <AppErrorState
             title={t('wishlist.errorTitle')}
-            message={errorText(viewQuery.error)}
+            message={wishlistErrorText(
+              viewQuery.error,
+              t('wishlist.networkError'),
+            )}
             actionLabel={t('common.retry')}
             onAction={() => {
               void viewQuery.refetch();
@@ -176,174 +157,134 @@ export function WishlistScreen() {
           />
         ) : null}
 
-        {view ? (
-          <SoftCard>
-            <AppText variant="label">{t('wishlist.journey')}</AppText>
-            <AppText variant="title">
-              {t('wishlist.journeyCount', {
-                done: formatNumber(view.statistics.completed),
-                total: formatNumber(view.statistics.total),
-              })}
-            </AppText>
-            <View
-              style={{
-                height: 8,
-                borderRadius: 8,
-                backgroundColor: theme.colors.border,
-                overflow: 'hidden',
-              }}
-            >
-              <View
-                style={{
-                  width: `${view.statistics.percent}%`,
-                  height: 8,
-                  backgroundColor: theme.colors.primary,
-                }}
-              />
-            </View>
-            <AppText variant="caption" color={theme.colors.textSecondary}>
-              {t('wishlist.journeyMeta', {
-                pending: formatNumber(view.statistics.pending),
-                percent: formatNumber(view.statistics.percent),
-              })}
-            </AppText>
-          </SoftCard>
+        {view ? <JourneyProgress stats={view.statistics} /> : null}
+
+        {pendingMatch && view ? (
+          <MutualDreamCard
+            match={pendingMatch}
+            wishes={view.wishes}
+            onConfirm={() => {
+              void confirmWishMatch(pendingMatch.id)
+                .then(saveBoard)
+                .catch(error =>
+                  toast.show(
+                    wishlistErrorText(error, t('wishlist.networkError')),
+                  ),
+                );
+            }}
+            onDismiss={() => {
+              void dismissWishMatch(pendingMatch.id)
+                .then(saveBoard)
+                .catch(error =>
+                  toast.show(
+                    wishlistErrorText(error, t('wishlist.networkError')),
+                  ),
+                );
+            }}
+          />
         ) : null}
 
         {view ? (
+          <DreamCategorySelector
+            stats={view.statistics}
+            selected={category}
+            onSelect={setCategory}
+          />
+        ) : null}
+
+        <AppButton
+          label={t('wishlist.addWish')}
+          onPress={() => setAdding(true)}
+        />
+
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('wishlist.spontaneousBody')}
+          onPress={() => {
+            setPicking(true);
+            setSeenPicks([]);
+            setPickedWish(null);
+            void reroll();
+          }}
+          style={{
+            paddingVertical: theme.spacing.md,
+            gap: 2,
+          }}
+        >
+          <AppText variant="caption" color={theme.colors.textSecondary}>
+            {t('wishlist.spontaneousTitle')}
+          </AppText>
+          <AppText variant="label" color={theme.colors.primary}>
+            {t('wishlist.spontaneousBody')}
+          </AppText>
+        </Pressable>
+
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('wishlist.filterSort')}
+          onPress={() => setFiltersOpen(true)}
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            minHeight: 44,
+          }}
+        >
+          <AppText variant="caption" color={theme.colors.textSecondary}>
+            {`${t(`wishlist.filters.${filter}`)} · ${t(
+              `wishlist.sorts.${sort}`,
+            )}`}
+          </AppText>
+          <AppText variant="label" color={theme.colors.primary}>
+            {t('wishlist.filterSort')}
+          </AppText>
+        </Pressable>
+
+        {boardEmpty && !viewQuery.isLoading ? (
           <View
             style={{
-              flexDirection: 'row',
-              flexWrap: 'wrap',
+              alignItems: 'center',
+              paddingVertical: theme.spacing.xxl,
+              gap: theme.spacing.md,
+            }}
+          >
+            <AppText variant="title" align="center">
+              {t('wishlist.emptyTitle')}
+            </AppText>
+            <AppText color={theme.colors.textSecondary} align="center">
+              {t('wishlist.emptyBody')}
+            </AppText>
+            <AppButton
+              label={t('wishlist.plantFirst')}
+              fullWidth={false}
+              onPress={() => setAdding(true)}
+            />
+          </View>
+        ) : null}
+
+        {filteredEmpty ? (
+          <View
+            style={{
+              alignItems: 'center',
+              paddingVertical: theme.spacing.xl,
               gap: theme.spacing.sm,
             }}
           >
-            {WISH_CATEGORIES.map(category => {
-              const stats = view.statistics.categories[category];
-              return (
-                <View
-                  key={category}
-                  style={{
-                    width: '48%',
-                    padding: theme.spacing.md,
-                    borderRadius: theme.radius.xl,
-                    backgroundColor:
-                      theme.mode === 'dark'
-                        ? CATEGORY_TINT[category].dark
-                        : CATEGORY_TINT[category].light,
-                    gap: theme.spacing.xs,
-                  }}
-                >
-                  <AppText variant="label">
-                    {t(`wishlist.categories.${category}`)}
-                  </AppText>
-                  <AppText variant="caption" color={theme.colors.textSecondary}>
-                    {t('wishlist.categoryCount', {
-                      done: formatNumber(stats.completed),
-                      total: formatNumber(stats.total),
-                    })}
-                  </AppText>
-                </View>
-              );
-            })}
-          </View>
-        ) : null}
-
-        {pendingMatch ? (
-          <SoftCard>
-            <AppText variant="title">{t('wishlist.mutualTitle')}</AppText>
-            <AppText color={theme.colors.textSecondary}>
-              {t('wishlist.mutualBody')}
+            <AppText variant="title" align="center">
+              {t('wishlist.emptyFilteredTitle')}
             </AppText>
-            <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
-              <AppButton
-                label={t('wishlist.confirmMatch')}
-                fullWidth={false}
-                onPress={() => {
-                  void confirmWishMatch(pendingMatch.id)
-                    .then(saveBoard)
-                    .catch(error => toast.show(errorText(error)));
-                }}
-              />
-              <AppButton
-                label={t('wishlist.dismissMatch')}
-                variant="outline"
-                fullWidth={false}
-                onPress={() => {
-                  void dismissWishMatch(pendingMatch.id)
-                    .then(saveBoard)
-                    .catch(error => toast.show(errorText(error)));
-                }}
-              />
-            </View>
-          </SoftCard>
+            <AppText color={theme.colors.textSecondary} align="center">
+              {t('wishlist.emptyFilteredBody')}
+            </AppText>
+          </View>
         ) : null}
 
-        <View
-          style={{
-            flexDirection: 'row',
-            flexWrap: 'wrap',
-            gap: theme.spacing.sm,
-          }}
-        >
-          <AppButton
-            label={t('wishlist.addWish')}
-            fullWidth={false}
-            onPress={() => setAdding(true)}
-          />
-          <AppButton
-            label={t('wishlist.pickAdventure')}
-            variant="outline"
-            fullWidth={false}
-            onPress={() => {
-              setPicking(true);
-              setSeenPicks([]);
-              void reroll();
-            }}
-          />
-        </View>
-
-        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-          <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
-            {FILTERS.map(option => (
-              <AppButton
-                key={option}
-                label={t(`wishlist.filters.${option}`)}
-                variant={filter === option ? 'primary' : 'outline'}
-                fullWidth={false}
-                onPress={() => setFilter(option)}
-              />
-            ))}
-          </View>
-        </ScrollView>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-          <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
-            {SORTS.map(option => (
-              <AppButton
-                key={option}
-                label={t(`wishlist.sorts.${option}`)}
-                variant={sort === option ? 'primary' : 'ghost'}
-                fullWidth={false}
-                onPress={() => setSort(option)}
-              />
-            ))}
-          </View>
-        </ScrollView>
-
-        {view && wishes.length === 0 && !viewQuery.isLoading ? (
-          <AppEmptyState
-            title={t('wishlist.emptyTitle')}
-            message={t('wishlist.emptyBody')}
-            actionLabel={t('wishlist.addWish')}
-            onAction={() => setAdding(true)}
-          />
-        ) : null}
-
-        {wishes.map(wish => (
-          <WishCard
+        {wishes.map((wish, index) => (
+          <DreamCard
             key={wish.id}
             wish={wish}
             partnerName={partnerName}
+            index={index}
             onPress={() =>
               navigation.navigate('WishDetail', { wishId: wish.id })
             }
@@ -351,7 +292,7 @@ export function WishlistScreen() {
         ))}
       </ScrollView>
 
-      <AddWishModal
+      <AddDreamComposer
         visible={adding}
         onClose={() => setAdding(false)}
         onSaved={next => {
@@ -360,319 +301,31 @@ export function WishlistScreen() {
         }}
       />
 
-      <AppModal
+      <WishlistFilterSheet
+        visible={filtersOpen}
+        filter={filter}
+        sort={sort}
+        onClose={() => setFiltersOpen(false)}
+        onFilter={setFilter}
+        onSort={setSort}
+      />
+
+      <RandomDreamReveal
         visible={picking}
-        title={t('wishlist.pickAdventure')}
+        wish={pickedWish}
+        loading={pickLoading}
         onClose={() => setPicking(false)}
-      >
-        {pickedWish ? (
-          <>
-            <AppText variant="title">{pickedWish.title}</AppText>
-            {pickedWish.description ? (
-              <AppText color={theme.colors.textSecondary}>
-                {pickedWish.description}
-              </AppText>
-            ) : null}
-            <AppButton
-              label={t('wishlist.openWish')}
-              onPress={() => {
-                setPicking(false);
-                navigation.navigate('WishDetail', { wishId: pickedWish.id });
-              }}
-            />
-            <AppButton
-              label={t('wishlist.reroll')}
-              variant="outline"
-              onPress={() => {
-                void reroll();
-              }}
-            />
-          </>
-        ) : (
-          <AppText color={theme.colors.textSecondary}>
-            {t('wishlist.pickEmpty')}
-          </AppText>
-        )}
-      </AppModal>
-    </PlayFrame>
-  );
-}
-
-function WishCard({
-  wish,
-  partnerName,
-  onPress,
-}: {
-  wish: WishView;
-  partnerName: string;
-  onPress: () => void;
-}) {
-  const theme = useTheme();
-  const { t } = useTranslation();
-  const days = wish.targetDate
-    ? wishDaysUntil(wish.targetDate, new Date())
-    : null;
-  return (
-    <Pressable onPress={onPress} accessibilityRole="button">
-      <SoftCard>
-        {wish.coverUrl ? (
-          <Image
-            source={{ uri: wish.coverUrl }}
-            style={{
-              width: '100%',
-              height: 140,
-              borderRadius: theme.radius.lg,
-            }}
-          />
-        ) : null}
-        <AppText variant="title">{wish.title}</AppText>
-        {wish.description ? (
-          <AppText color={theme.colors.textSecondary} numberOfLines={2}>
-            {wish.description}
-          </AppText>
-        ) : null}
-        <AppText variant="caption" color={theme.colors.textSecondary}>
-          {t(`wishlist.categories.${wish.category}`)} ·{' '}
-          {wish.addedBy === 'both'
-            ? t('wishlist.addedBoth')
-            : wish.addedBy === 'me'
-            ? t('wishlist.addedMe')
-            : t('wishlist.addedPartner', { partner: partnerName })}{' '}
-          · {t(`wishlist.priorities.${wish.priority}`)} ·{' '}
-          {t(`wishlist.statuses.${wish.status}`)}
-        </AppText>
-        {wish.mutual ? (
-          <AppText variant="label" color={theme.colors.primary}>
-            {t('wishlist.mutualBadge')}
-          </AppText>
-        ) : null}
-        {days !== null ? (
-          <AppText variant="caption">
-            {days > 0
-              ? t('wishlist.countdown', { count: days, title: wish.title })
-              : days === 0
-              ? t('wishlist.countdownToday', { title: wish.title })
-              : t('wishlist.countdownPast', { title: wish.title })}
-          </AppText>
-        ) : null}
-        {wish.reactions.length > 0 ? (
-          <AppText variant="caption">
-            {wish.reactions
-              .map(item => t(`wishlist.reactions.${item.reaction}`))
-              .join('  ')}
-          </AppText>
-        ) : null}
-      </SoftCard>
-    </Pressable>
-  );
-}
-
-function AddWishModal({
-  visible,
-  onClose,
-  onSaved,
-}: {
-  visible: boolean;
-  onClose: () => void;
-  onSaved: (view: WishlistView) => void;
-}) {
-  const theme = useTheme();
-  const { t } = useTranslation();
-  const toast = useToast();
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
-  const [category, setCategory] = useState<WishCategory>('experiences');
-  const [ownership, setOwnership] = useState<WishOwnership>('both');
-  const [visibility, setVisibility] = useState<WishVisibility>('shared');
-  const [priority, setPriority] = useState<WishPriority>('soon');
-  const [location, setLocation] = useState('');
-  const [note, setNote] = useState('');
-  const [budget, setBudget] = useState('');
-  const [target, setTarget] = useState<Date | null>(null);
-  const [photos, setPhotos] = useState<PickedPhoto[]>([]);
-  const [saving, setSaving] = useState(false);
-
-  const reset = () => {
-    setTitle('');
-    setDescription('');
-    setPhotos([]);
-    setLocation('');
-    setNote('');
-    setBudget('');
-    setTarget(null);
-  };
-
-  const save = async () => {
-    if (title.trim().length === 0) {
-      toast.show(t('wishlist.titleRequired'));
-      return;
-    }
-    setSaving(true);
-    try {
-      const mediaKeys: string[] = [];
-      for (const photo of photos) {
-        mediaKeys.push(
-          await uploadSnapPhoto({
-            fileUri: photo.uri,
-            contentType: photo.contentType,
-          }),
-        );
-      }
-      const budgetValue = budget.trim() ? Number(budget.trim()) : undefined;
-      const next = await createWish({
-        title: title.trim(),
-        description: description.trim() || undefined,
-        category,
-        ownership,
-        visibility,
-        priority,
-        location: location.trim() || undefined,
-        personalNote: note.trim() || undefined,
-        estimatedBudget:
-          budgetValue !== undefined && Number.isInteger(budgetValue)
-            ? budgetValue
-            : undefined,
-        currency: budgetValue !== undefined ? 'INR' : undefined,
-        targetDate: target ? ymd(target) : undefined,
-        coverKey: mediaKeys[0],
-        mediaKeys: mediaKeys.slice(1),
-      });
-      reset();
-      onSaved(next);
-    } catch (error) {
-      toast.show(errorText(error));
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  return (
-    <AppModal visible={visible} title={t('wishlist.addWish')} onClose={onClose}>
-      <ScrollView contentContainerStyle={{ gap: theme.spacing.md }}>
-        <AppInput
-          label={t('common.title')}
-          value={title}
-          onChangeText={setTitle}
-        />
-        <AppTextArea
-          label={t('wishlist.description')}
-          value={description}
-          onChangeText={setDescription}
-        />
-        <ChipRow
-          options={WISH_CATEGORIES}
-          value={category}
-          labelFor={option => t(`wishlist.categories.${option}`)}
-          onChange={setCategory}
-        />
-        <ChipRow
-          options={WISH_OWNERSHIPS}
-          value={ownership}
-          labelFor={option => t(`wishlist.ownership.${option}`)}
-          onChange={setOwnership}
-        />
-        <ChipRow
-          options={WISH_VISIBILITIES}
-          value={visibility}
-          labelFor={option => t(`wishlist.visibility.${option}`)}
-          onChange={setVisibility}
-        />
-        <ChipRow
-          options={WISH_PRIORITIES}
-          value={priority}
-          labelFor={option => t(`wishlist.priorities.${option}`)}
-          onChange={setPriority}
-        />
-        <AppInput
-          label={t('wishlist.location')}
-          value={location}
-          onChangeText={setLocation}
-        />
-        <AppInput
-          label={t('wishlist.budget')}
-          value={budget}
-          onChangeText={setBudget}
-          keyboardType="number-pad"
-        />
-        <AppInput
-          label={t('wishlist.personalNote')}
-          value={note}
-          onChangeText={setNote}
-        />
-        <AppDatePicker
-          label={t('wishlist.targetDate')}
-          value={target ?? new Date()}
-          onChange={setTarget}
-        />
-        <AppButton
-          label={t('wishlist.addPhoto')}
-          variant="outline"
-          onPress={() => {
-            void pickPhoto()
-              .then(photo => {
-                if (photo) {
-                  setPhotos(current => [...current, photo].slice(0, 6));
-                }
-              })
-              .catch(error => toast.show(errorText(error)));
-          }}
-        />
-        {photos.map(photo => (
-          <Pressable
-            key={photo.uri}
-            onPress={() =>
-              setPhotos(current =>
-                current.filter(item => item.uri !== photo.uri),
-              )
-            }
-          >
-            <Image
-              source={{ uri: photo.uri }}
-              style={{
-                width: '100%',
-                height: 120,
-                borderRadius: theme.radius.lg,
-              }}
-            />
-            <AppText variant="caption">{t('wishlist.removePhoto')}</AppText>
-          </Pressable>
-        ))}
-        <AppButton
-          label={saving ? t('wishlist.saving') : t('common.save')}
-          onPress={() => {
-            void save();
-          }}
-        />
-      </ScrollView>
-    </AppModal>
-  );
-}
-
-function ChipRow<T extends string>({
-  options,
-  value,
-  labelFor,
-  onChange,
-}: {
-  options: readonly T[];
-  value: T;
-  labelFor: (option: T) => string;
-  onChange: (option: T) => void;
-}) {
-  const theme = useTheme();
-  return (
-    <View
-      style={{ flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.sm }}
-    >
-      {options.map(option => (
-        <AppButton
-          key={option}
-          label={labelFor(option)}
-          variant={value === option ? 'primary' : 'outline'}
-          fullWidth={false}
-          onPress={() => onChange(option)}
-        />
-      ))}
-    </View>
+        onOpen={() => {
+          if (!pickedWish) {
+            return;
+          }
+          setPicking(false);
+          navigation.navigate('WishDetail', { wishId: pickedWish.id });
+        }}
+        onReroll={() => {
+          void reroll();
+        }}
+      />
+    </Screen>
   );
 }

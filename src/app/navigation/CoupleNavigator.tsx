@@ -77,7 +77,7 @@ export type CoupleStackParamList = {
   ThemeStudio: undefined;
   Questions: undefined;
   Draw: undefined;
-  Snap: undefined;
+  Snap: { memoryId?: string } | undefined;
   SnapCamera: undefined;
   SetMood: undefined;
   Mixtape: undefined;
