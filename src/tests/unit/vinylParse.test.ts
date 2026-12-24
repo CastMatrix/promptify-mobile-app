@@ -200,6 +200,8 @@ describe('app config flags', () => {
       batteryTogether: false,
       walkieTalkie: false,
       coupleTrivia: false,
+      telepathy: false,
+      scratchOff: false,
     });
     expect(config.vinyl).toBeNull();
   });

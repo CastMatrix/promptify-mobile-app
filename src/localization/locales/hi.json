@@ -560,7 +560,11 @@
       },
       "splitSnap": {
         "title": "स्प्लिट-स्नैप",
-        "caption": "दो-मिनट विंडो और फ़ॉइल"
+        "caption": "दो मिनट की विंडो"
+      },
+      "scratchOff": {
+        "title": "स्क्रैच ऑफ़",
+        "caption": "एक सरप्राइज़ खोलें"
       },
       "telepathy": {
         "title": "टेलीपैथी",
@@ -922,7 +926,7 @@
     "dragA11y": "खोलने के लिए सील ऊपर खींचें",
     "yoursSignoff": "आपका",
     "albumLine": "एल्बम · {{date}}",
-    "playWord": "PLAY",
+    "playWord": "प्ले",
     "tapeWord": "टेप",
     "standby": "● तैयार",
     "playingClock": "● {{clock}}",
@@ -937,15 +941,15 @@
     "showPlaceholder": "क्राइम थ्रिलर एपिसोड",
     "partnerReady": "{{partner}} चलाने के लिए तैयार हैं",
     "markReady": "{{partner}} को तैयार चिह्नित करें",
-    "playHeadline": "PLAY!",
+    "playHeadline": "प्ले!",
     "readyHeadline": "तैयार",
-    "startButton": "शुरू करें 3... 2... 1... Play",
+    "startButton": "शुरू करें 3... 2... 1... प्ले",
     "replayButton": "फिर चलाएँ",
-    "markSelfReady": "Main taiyaar hoon",
-    "selfReady": "Aap taiyaar hain",
-    "waitingForPartner": "{{partner}} ka intezaar hai…",
-    "bothReady": "Dono taiyaar hain — jab chaahen shuru karein",
-    "errorFallback": "Watch party update nahi ho payi. Dobara koshish karein."
+    "markSelfReady": "मैं तैयार हूँ",
+    "selfReady": "आप तैयार हैं",
+    "waitingForPartner": "{{partner}} का इंतज़ार है…",
+    "bothReady": "दोनों तैयार हैं — जब चाहें शुरू करें",
+    "errorFallback": "वॉच पार्टी अपडेट नहीं हो पाई। दोबारा कोशिश करें।"
   },
   "wrapped": {
     "cardTopMood": "शीर्ष मूड",
@@ -1166,13 +1170,13 @@
     "previewIncoming": "आने वाली का पूर्वावलोकन",
     "ringerOn": "रिंगर चालू",
     "silentBannerButton": "साइलेंट बैनर",
-    "connecting": "Connect ho raha hai…",
-    "live": "Live",
-    "partnerSpeaking": "{{partner}} bol rahe hain",
-    "soundOn": "Sound on",
-    "soundOff": "Sound off",
-    "micDenied": "Walkie-talkie ke liye microphone ki anumati chahiye.",
-    "genericError": "Walkie-talkie shuru nahi ho paya. Dobara koshish karein."
+    "connecting": "कनेक्ट हो रहा है…",
+    "live": "लाइव",
+    "partnerSpeaking": "{{partner}} बोल रहे हैं",
+    "soundOn": "साउंड चालू",
+    "soundOff": "साउंड बंद",
+    "micDenied": "वॉकी-टॉकी के लिए माइक्रोफ़ोन की अनुमति ज़रूरी है।",
+    "genericError": "वॉकी-टॉकी शुरू नहीं हो पाया। दोबारा कोशिश करें।"
   },
   "suitcase": {
     "title": "सूटकेस लॉक-आउट और देखभाल पैकेज",
@@ -1225,14 +1229,17 @@
     "partnerEatingSuffix": " · पार्टनर खा रहे हैं"
   },
   "splitSnap": {
-    "title": "स्प्लिट-स्नैप और स्क्रैच-ऑफ़",
+    "title": "स्प्लिट-स्नैप",
     "windowLine": "चैलेंज विंडो {{time}}",
     "windowClosed": "विंडो बंद। 2-मिनट BeReal जैसी तस्वीर शुरू करें।",
     "startButton": "2-मिनट विंडो शुरू करें",
     "frontA11y": "सामने का कैमरा कैप्चर करें",
     "rearA11y": "पीछे का कैमरा कैप्चर करें",
     "partnerSnapped": "पार्टनर ने तस्वीर ली",
-    "markPartnerSnapped": "पार्टनर ने तस्वीर ली चिह्नित करें",
+    "markPartnerSnapped": "पार्टनर ने तस्वीर ली चिह्नित करें"
+  },
+  "scratchOff": {
+    "title": "स्क्रैच-ऑफ़ फ़ॉइल",
     "foils": {
       "gold": "सोना",
       "silver": "चाँदी",
@@ -1240,10 +1247,19 @@
     },
     "scratchA11y": "फ़ॉइल खरोंचें",
     "keepScratching": "खरोंचते रहें",
-    "resetButton": "फ़ॉइल रीसेट करें"
+    "resetButton": "फ़ॉइल रीसेट करें",
+    "dealButton": "एक सरप्राइज़ छिपाएँ",
+    "dealHint": "अपने पार्टनर के लिए फ़ॉइल के नीचे एक छोटा सरप्राइज़ छिपाएँ, जिसे वे उँगली से रगड़कर खोलें।",
+    "newSurpriseButton": "नया सरप्राइज़",
+    "scratchHint": "उँगली से फ़ॉइल रगड़ें",
+    "noPartner": "सरप्राइज़ छिपाने के लिए अपने पार्टनर से जुड़ें।",
+    "surprisesLine": "{{count}} सरप्राइज़ खुल चुके",
+    "dealtByYou": "यह सरप्राइज़ आपने छिपाया",
+    "dealtByPartner": "{{partner}} ने यह सरप्राइज़ छिपाया",
+    "errorFallback": "स्क्रैच कार्ड अपडेट नहीं हो सका। फिर कोशिश करें।"
   },
   "telepathy": {
-    "title": "टेलीपैथी और स्टिकर निर्माता",
+    "title": "टेलीपैथी",
     "answerField": "आपका जवाब",
     "answerPlaceholder": "आम",
     "startButton": "10-सेकंड सिंक शुरू करें",
@@ -1253,7 +1269,21 @@
     "matchBadge": "मेल बैज खुला",
     "notMatch": "मेल नहीं",
     "hiddenLine": "टाइमर ख़त्म होने तक पार्टनर का जवाब छिपा रहता है।",
-    "cutoutButton": "मज़ेदार सेल्फ़ी काटें"
+    "cutoutButton": "मज़ेदार सेल्फ़ी काटें",
+    "yourTurn": "अपना जवाब लिखें — मन में आया पहला शब्द",
+    "answeredWaiting": "लॉक हो गया — {{partner}} का इंतज़ार है…",
+    "partnerAnswered": "{{partner}} ने जवाब दे दिया है…",
+    "timerUp": "समय ख़त्म — अपना सबसे अच्छा अनुमान भेजें",
+    "submitAnswer": "जवाब भेजें",
+    "startHint": "एक सवाल, दस सेकंड, दो दिमाग़। मन में आया पहला शब्द लिखें — दोनों के भेजने पर जवाब सामने आएँगे।",
+    "noPartner": "टेलीपैथी खेलने के लिए अपने पार्टनर से जुड़ें।",
+    "nextQuestion": "अगला सवाल",
+    "nextWaiting": "तैयार — {{partner}} का इंतज़ार है…",
+    "resetRound": "रिसेट",
+    "errorFallback": "टेलीपैथी अपडेट नहीं हो पाई। दोबारा कोशिश करें।",
+    "matchesLine": "मैच: {{count}}",
+    "streakLine": "मौजूदा स्ट्रीक: {{count}}",
+    "roundsPlayed": "खेले गए राउंड: {{count}}"
   },
   "widgets": {
     "drawingCanvasA11y": "ड्राइंग कैनवस",

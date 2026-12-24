@@ -560,7 +560,11 @@
       },
       "splitSnap": {
         "title": "பிரி-படம்",
-        "caption": "இரண்டு நிமிட சாளரமும் பாயிலும்"
+        "caption": "இரண்டு நிமிட சாளரம்"
+      },
+      "scratchOff": {
+        "title": "ஸ்கிராட்ச் ஆஃப்",
+        "caption": "ஒரு ஆச்சரியத்தை வெளிப்படுத்தவும்"
       },
       "telepathy": {
         "title": "மனஉணர்வு",
@@ -922,7 +926,7 @@
     "dragA11y": "திறக்க முத்திரையை மேலே இழுக்கவும்",
     "yoursSignoff": "உங்களுடையது",
     "albumLine": "ஆல்பம் · {{date}}",
-    "playWord": "PLAY",
+    "playWord": "பிளே",
     "tapeWord": "டேப்",
     "standby": "● காத்திருக்கிறது",
     "playingClock": "● {{clock}}",
@@ -937,15 +941,15 @@
     "showPlaceholder": "குற்றப் பரபரப்பு அத்தியாயம்",
     "partnerReady": "{{partner}} இயக்கத் தயாராக உள்ளார்",
     "markReady": "{{partner}} ஐத் தயாராகக் குறியுங்கள்",
-    "playHeadline": "PLAY!",
+    "playHeadline": "பிளே!",
     "readyHeadline": "தயார்",
-    "startButton": "தொடங்குங்கள் 3... 2... 1... Play",
+    "startButton": "தொடங்குங்கள் 3... 2... 1... பிளே",
     "replayButton": "மீண்டும் இயக்கு",
-    "markSelfReady": "Naan thayar",
-    "selfReady": "Neenga thayar",
-    "waitingForPartner": "{{partner}} kku kaathirukkirom…",
-    "bothReady": "Iruvarum thayar — eppo venalum thodangalam",
-    "errorFallback": "Watch party-yai pudhuppikka mudiyala. Meendum muyarchi seiyavum."
+    "markSelfReady": "நான் தயார்",
+    "selfReady": "நீங்கள் தயார்",
+    "waitingForPartner": "{{partner}}க்காக காத்திருக்கிறோம்…",
+    "bothReady": "இருவரும் தயார் — எப்போ வேணும்னாலும் தொடங்கலாம்",
+    "errorFallback": "வாட்ச் பார்ட்டியைப் புதுப்பிக்க முடியவில்லை. மீண்டும் முயற்சி செய்யவும்."
   },
   "wrapped": {
     "cardTopMood": "சிறந்த மனநிலை",
@@ -1166,13 +1170,13 @@
     "previewIncoming": "வருவதை முன்னோட்டமிடு",
     "ringerOn": "ஒலி ஆன்",
     "silentBannerButton": "அமைதி பேனர்",
-    "connecting": "Inaikkapadugiradhu…",
-    "live": "Live",
-    "partnerSpeaking": "{{partner}} pesugirar",
-    "soundOn": "Oli on",
-    "soundOff": "Oli off",
-    "micDenied": "Walkie-talkie kullan microphon anumathi thevai.",
-    "genericError": "Walkie-talkie thodanga mudiyala. Meendum muyarchi sei."
+    "connecting": "இணைக்கப்படுகிறது…",
+    "live": "லைவ்",
+    "partnerSpeaking": "{{partner}} பேசுகிறார்",
+    "soundOn": "ஒலி ஆன்",
+    "soundOff": "ஒலி ஆஃப்",
+    "micDenied": "வாக்கி-டாக்கியைப் பயன்படுத்த மைக்ரோஃபோன் அனுமதி தேவை.",
+    "genericError": "வாக்கி-டாக்கியைத் தொடங்க முடியவில்லை. மீண்டும் முயற்சி செய்யவும்."
   },
   "suitcase": {
     "title": "சூட்கேஸ் பூட்டுதலும் பராமரிப்புத் தொகுப்பும்",
@@ -1225,14 +1229,17 @@
     "partnerEatingSuffix": " · துணை சாப்பிடுகிறார்"
   },
   "splitSnap": {
-    "title": "பிரி-படமும் சுரண்டும் பாயிலும்",
+    "title": "பிரிப்பு ஸ்னாப்",
     "windowLine": "சவால் சாளரம் {{time}}",
     "windowClosed": "சாளரம் மூடப்பட்டது. 2 நிமிட BeReal பாணிப் படத்தைத் தொடங்குங்கள்.",
     "startButton": "2 நிமிட சாளரத்தைத் தொடங்குங்கள்",
     "frontA11y": "முன் கேமராவைப் பிடியுங்கள்",
     "rearA11y": "பின் கேமராவைப் பிடியுங்கள்",
     "partnerSnapped": "துணை படம் எடுத்தார்",
-    "markPartnerSnapped": "துணை படம் எடுத்ததைக் குறியுங்கள்",
+    "markPartnerSnapped": "துணை படம் எடுத்ததைக் குறியுங்கள்"
+  },
+  "scratchOff": {
+    "title": "ஸ்கிராட்ச்-ஆஃப் பாயில்",
     "foils": {
       "gold": "தங்கம்",
       "silver": "வெள்ளி",
@@ -1240,10 +1247,19 @@
     },
     "scratchA11y": "பாயிலைச் சுரண்டவும்",
     "keepScratching": "சுரண்டிக் கொண்டே இருங்கள்",
-    "resetButton": "பாயிலை மீட்டமை"
+    "resetButton": "பாயிலை மீட்டமை",
+    "dealButton": "ஒரு ஆச்சரியத்தை வைக்கவும்",
+    "dealHint": "உங்கள் துணையின் விரலால் தேய்த்து வெளிப்படுத்த ஒரு சிறிய ஆச்சரியத்தை ஃபாயிலின் கீழ் மறைக்கவும்.",
+    "newSurpriseButton": "புதிய ஆச்சரியம்",
+    "scratchHint": "உங்கள் விரலால் ஃபாயிலை தேய்க்கவும்",
+    "noPartner": "ஒரு ஆச்சரியத்தை வைக்க உங்கள் துணையுடன் இணைக்கவும்.",
+    "surprisesLine": "{{count}} ஆச்சரியங்கள் வெளிப்பட்டன",
+    "dealtByYou": "இந்த ஆச்சரியத்தை நீங்கள் வைத்தீர்கள்",
+    "dealtByPartner": "{{partner}} இந்த ஆச்சரியத்தை வைத்தார்",
+    "errorFallback": "ஸ்கிராட்ச் கார்டை புதுப்பிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
   },
   "telepathy": {
-    "title": "மனஉணர்வும் ஸ்டிக்கர் உருவாக்கியும்",
+    "title": "டெலிபதி",
     "answerField": "உங்கள் பதில்",
     "answerPlaceholder": "மாம்பழம்",
     "startButton": "10 வினாடி ஒத்திசைவைத் தொடங்குங்கள்",
@@ -1253,7 +1269,21 @@
     "matchBadge": "பொருத்தப் பேட்ஜ் திறக்கப்பட்டது",
     "notMatch": "பொருத்தமில்லை",
     "hiddenLine": "நேரம் முடியும் வரை துணையின் பதில் மறைந்திருக்கும்.",
-    "cutoutButton": "வேடிக்கை செல்ஃபியை வெட்டுங்கள்"
+    "cutoutButton": "வேடிக்கை செல்ஃபியை வெட்டுங்கள்",
+    "yourTurn": "உங்கள் பதிலைத் தட்டச்சு செய்யவும் — மனதில் தோன்றும் முதல் சொல்",
+    "answeredWaiting": "பூட்டப்பட்டது — {{partner}}க்காகக் காத்திருக்கிறோம்…",
+    "partnerAnswered": "{{partner}} பதிலளித்துவிட்டார்…",
+    "timerUp": "நேரம் முடிந்தது — உங்கள் சிறந்த ஊகத்தை அனுப்பவும்",
+    "submitAnswer": "பதிலை அனுப்பவும்",
+    "startHint": "ஒரு கேள்வி, பத்து வினாடிகள், இரண்டு மனங்கள். மனதில் தோன்றும் முதல் சொல்லைத் தட்டச்சு செய்யவும் — இருவரும் அனுப்பியதும் பதில்கள் வெளிப்படும்.",
+    "noPartner": "டெலிபதி விளையாட உங்கள் துணையுடன் இணைக்கவும்.",
+    "nextQuestion": "அடுத்த கேள்வி",
+    "nextWaiting": "தயார் — {{partner}}க்காகக் காத்திருக்கிறோம்…",
+    "resetRound": "மீட்டமை",
+    "errorFallback": "டெலிபதியைப் புதுப்பிக்க முடியவில்லை. மீண்டும் முயற்சி செய்யவும்.",
+    "matchesLine": "பொருத்தங்கள்: {{count}}",
+    "streakLine": "தற்போதைய தொடர்: {{count}}",
+    "roundsPlayed": "விளையாடிய சுற்றுகள்: {{count}}"
   },
   "widgets": {
     "drawingCanvasA11y": "வரைபடத் திரை",

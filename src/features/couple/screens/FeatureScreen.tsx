@@ -10,8 +10,7 @@ import { FlightTrackerCard } from '../components/FlightTrackerCard';
 import { HapticPulseCard } from '../components/HapticPulseCard';
 import { MixtapeVinyl } from '../components/MixtapeVinyl';
 import { ThrowbackCard } from '../components/ThrowbackCard';
-import { SplitSnapScratchCard } from '../components/viral/SplitSnapScratchCard';
-import { TelepathyStickerCard } from '../components/viral/TelepathyStickerCard';
+import { SplitSnapCard } from '../components/viral/SplitSnapCard';
 
 const FEATURE_COPY: Record<FeatureId, { kickerKey: string; titleKey: string }> =
   {
@@ -34,10 +33,6 @@ const FEATURE_COPY: Record<FeatureId, { kickerKey: string; titleKey: string }> =
     'split-snap': {
       kickerKey: 'play.groups.fun',
       titleKey: 'play.tiles.splitSnap.title',
-    },
-    telepathy: {
-      kickerKey: 'play.groups.fun',
-      titleKey: 'play.tiles.telepathy.title',
     },
   };
 
@@ -68,7 +63,7 @@ function FeatureBody({ feature }: { feature: FeatureId }) {
     return <HapticPulseCard />;
   }
   if (feature === 'split-snap') {
-    return <SplitSnapScratchCard />;
+    return <SplitSnapCard />;
   }
-  return <TelepathyStickerCard />;
+  return null;
 }

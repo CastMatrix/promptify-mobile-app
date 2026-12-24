@@ -560,7 +560,11 @@
       },
       "splitSnap": {
         "title": "Split-snap",
-        "caption": "Two-minute window and foil"
+        "caption": "Two-minute window"
+      },
+      "scratchOff": {
+        "title": "Scratch Off",
+        "caption": "Reveal a surprise"
       },
       "telepathy": {
         "title": "Telepathy",
@@ -1225,14 +1229,17 @@
     "partnerEatingSuffix": " · partner eating"
   },
   "splitSnap": {
-    "title": "Split-snap & scratch-off",
+    "title": "Split-snap",
     "windowLine": "Challenge window {{time}}",
     "windowClosed": "Window closed. Start a 2-minute BeReal-style snap.",
     "startButton": "Start 2-minute window",
     "frontA11y": "Capture front camera",
     "rearA11y": "Capture rear camera",
     "partnerSnapped": "Partner snapped",
-    "markPartnerSnapped": "Mark partner snapped",
+    "markPartnerSnapped": "Mark partner snapped"
+  },
+  "scratchOff": {
+    "title": "Scratch-off foil",
     "foils": {
       "gold": "gold",
       "silver": "silver",
@@ -1240,10 +1247,19 @@
     },
     "scratchA11y": "Scratch the foil",
     "keepScratching": "Keep scratching",
-    "resetButton": "Reset foil"
+    "resetButton": "Reset foil",
+    "dealButton": "Deal a surprise",
+    "dealHint": "Hide a little surprise under the foil for your partner to rub away.",
+    "newSurpriseButton": "New surprise",
+    "scratchHint": "Rub the foil with your finger",
+    "noPartner": "Link with your partner to deal a surprise.",
+    "surprisesLine": "{{count}} surprises revealed",
+    "dealtByYou": "You dealt this surprise",
+    "dealtByPartner": "{{partner}} dealt this surprise",
+    "errorFallback": "Could not update the scratch card. Try again."
   },
   "telepathy": {
-    "title": "Telepathy & sticker maker",
+    "title": "Telepathy",
     "answerField": "Your answer",
     "answerPlaceholder": "Mango",
     "startButton": "Start 10-second sync",
@@ -1253,7 +1269,21 @@
     "matchBadge": "Match badge unlocked",
     "notMatch": "Not a match",
     "hiddenLine": "Partner answer stays hidden until the timer ends.",
-    "cutoutButton": "Cut Out Goofy Selfie"
+    "cutoutButton": "Cut Out Goofy Selfie",
+    "yourTurn": "Type your answer — first word that comes to mind",
+    "answeredWaiting": "Locked in — waiting for {{partner}}…",
+    "partnerAnswered": "{{partner}} has answered…",
+    "timerUp": "Time's up — send your best guess",
+    "submitAnswer": "Send answer",
+    "startHint": "One prompt, ten seconds, two minds. Type the first word that comes to mind — answers reveal when you both sent yours.",
+    "noPartner": "Link with your partner to play telepathy together.",
+    "nextQuestion": "Next prompt",
+    "nextWaiting": "Ready — waiting for {{partner}}…",
+    "resetRound": "Reset",
+    "errorFallback": "Couldn't update telepathy. Try again.",
+    "matchesLine": "Matches: {{count}}",
+    "streakLine": "Current streak: {{count}}",
+    "roundsPlayed": "Rounds played: {{count}}"
   },
   "widgets": {
     "drawingCanvasA11y": "Drawing canvas",

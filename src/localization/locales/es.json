@@ -560,7 +560,11 @@
       },
       "splitSnap": {
         "title": "Split-snap",
-        "caption": "Ventana de dos minutos y papel aluminio"
+        "caption": "Ventana de dos minutos"
+      },
+      "scratchOff": {
+        "title": "Rasca y gana",
+        "caption": "Revela una sorpresa"
       },
       "telepathy": {
         "title": "Telepatía",
@@ -1225,14 +1229,17 @@
     "partnerEatingSuffix": " · tu pareja está comiendo"
   },
   "splitSnap": {
-    "title": "Split-snap y raspa",
+    "title": "Split-snap",
     "windowLine": "Ventana del reto {{time}}",
     "windowClosed": "Ventana cerrada. Inicia una foto estilo BeReal de 2 minutos.",
     "startButton": "Iniciar ventana de 2 minutos",
     "frontA11y": "Capturar cámara frontal",
     "rearA11y": "Capturar cámara trasera",
     "partnerSnapped": "Tu pareja tomó la foto",
-    "markPartnerSnapped": "Marcar foto de tu pareja",
+    "markPartnerSnapped": "Marcar foto de tu pareja"
+  },
+  "scratchOff": {
+    "title": "Lámina para rascar",
     "foils": {
       "gold": "dorado",
       "silver": "plateado",
@@ -1240,10 +1247,19 @@
     },
     "scratchA11y": "Raspa el papel aluminio",
     "keepScratching": "Sigue raspando",
-    "resetButton": "Reiniciar papel aluminio"
+    "resetButton": "Reiniciar papel aluminio",
+    "dealButton": "Ocultar una sorpresa",
+    "dealHint": "Esconde una pequeña sorpresa bajo la lámina para que tu pareja la revele frotando con el dedo.",
+    "newSurpriseButton": "Nueva sorpresa",
+    "scratchHint": "Frota la lámina con el dedo",
+    "noPartner": "Vincula con tu pareja para ocultar una sorpresa.",
+    "surprisesLine": "{{count}} sorpresas reveladas",
+    "dealtByYou": "Tú ocultaste esta sorpresa",
+    "dealtByPartner": "{{partner}} ocultó esta sorpresa",
+    "errorFallback": "No se pudo actualizar la tarjeta para rascar. Inténtalo de nuevo."
   },
   "telepathy": {
-    "title": "Telepatía y creador de etiquetas",
+    "title": "Telepatía",
     "answerField": "Tu respuesta",
     "answerPlaceholder": "Mango",
     "startButton": "Iniciar sincronía de 10 segundos",
@@ -1253,7 +1269,21 @@
     "matchBadge": "Insignia de coincidencia desbloqueada",
     "notMatch": "Sin coincidencia",
     "hiddenLine": "La respuesta de tu pareja permanece oculta hasta que termine el temporizador.",
-    "cutoutButton": "Recortar Selfie Divertida"
+    "cutoutButton": "Recortar Selfie Divertida",
+    "yourTurn": "Escribe tu respuesta: la primera palabra que te venga a la mente",
+    "answeredWaiting": "Registrado — esperando a {{partner}}…",
+    "partnerAnswered": "{{partner}} ya ha respondido…",
+    "timerUp": "Se acabó el tiempo: envía tu mejor intento",
+    "submitAnswer": "Enviar respuesta",
+    "startHint": "Una pregunta, diez segundos, dos mentes. Escribe la primera palabra que te venga a la mente: las respuestas se revelan cuando ambos las enviéis.",
+    "noPartner": "Vincula con tu pareja para jugar a la telepatía juntos.",
+    "nextQuestion": "Siguiente pregunta",
+    "nextWaiting": "Listo — esperando a {{partner}}…",
+    "resetRound": "Reiniciar",
+    "errorFallback": "No se pudo actualizar la telepatía. Inténtalo de nuevo.",
+    "matchesLine": "Coincidencias: {{count}}",
+    "streakLine": "Racha actual: {{count}}",
+    "roundsPlayed": "Rondas jugadas: {{count}}"
   },
   "widgets": {
     "drawingCanvasA11y": "Lienzo de dibujo",

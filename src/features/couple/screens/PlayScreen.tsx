@@ -45,6 +45,7 @@ type TileSlug =
   | 'telepathy'
   | 'trivia'
   | 'splitSnap'
+  | 'scratchOff'
   | 'timeCapsules'
   | 'specialMoment'
   | 'flight'
@@ -97,8 +98,8 @@ const GROUPS: Group[] = [
       {
         icon: 'telepathy',
         slug: 'telepathy',
-        kind: 'feature',
-        feature: 'telepathy',
+        kind: 'screen',
+        screen: 'Telepathy',
         image: telepathyArt,
         tint: '#E6DFFA',
         tintDark: '#2E2A4E',
@@ -120,6 +121,14 @@ const GROUPS: Group[] = [
         image: splitSnapArt,
         tint: '#EFE3F8',
         tintDark: '#35254E',
+      },
+      {
+        icon: 'scratch',
+        slug: 'scratchOff',
+        kind: 'screen',
+        screen: 'ScratchOff',
+        tint: '#F7E8C9',
+        tintDark: '#3D3220',
       },
     ],
   },

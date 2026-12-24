@@ -560,7 +560,11 @@
       },
       "splitSnap": {
         "title": "സ്പ്ലിറ്റ്-സ്നാപ്പ്",
-        "caption": "രണ്ട് മിനിറ്റ് ജാലകവും ഫോയിലും"
+        "caption": "രണ്ടു മിനിറ്റ് വിൻഡോ"
+      },
+      "scratchOff": {
+        "title": "സ്‌ക്രാച്ച് ഓഫ്",
+        "caption": "ഒരു സർപ്രൈസ് വെളിപ്പെടുത്തുക"
       },
       "telepathy": {
         "title": "ടെലിപതി",
@@ -922,7 +926,7 @@
     "dragA11y": "തുറക്കാൻ സീൽ മുകളിലേക്ക് വലിച്ചിടുക",
     "yoursSignoff": "നിങ്ങളുടേത്",
     "albumLine": "ആൽബം · {{date}}",
-    "playWord": "PLAY",
+    "playWord": "പ്ലേ",
     "tapeWord": "ടേപ്പ്",
     "standby": "● സ്റ്റാൻഡ്‌ബൈ",
     "playingClock": "● {{clock}}",
@@ -941,11 +945,11 @@
     "readyHeadline": "തയ്യാർ",
     "startButton": "തുടങ്ങുക 3... 2... 1... പ്ലേ",
     "replayButton": "വീണ്ടും കളിക്കുക",
-    "markSelfReady": "Njaan thayar aanu",
-    "selfReady": "Neenga thayar aayirikkunnu",
-    "waitingForPartner": "{{partner}} ne kaathirikkunnu…",
-    "bothReady": "Rendum thayar — eppol venelum thudangam",
-    "errorFallback": "Watch party pudhukkaan kazhinjilla. Veendum shramikkuka."
+    "markSelfReady": "ഞാൻ തയ്യാറാണ്",
+    "selfReady": "നിങ്ങൾ തയ്യാറാണ്",
+    "waitingForPartner": "{{partner}}നെ കാത്തിരിക്കുന്നു…",
+    "bothReady": "രണ്ടുപേരും തയ്യാർ — എപ്പോൾ വേണമെങ്കിലും തുടങ്ങാം",
+    "errorFallback": "വാച്ച് പാർട്ടി പുതുക്കാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക."
   },
   "wrapped": {
     "cardTopMood": "ഏറ്റവും മികച്ച മൂഡ്",
@@ -1166,13 +1170,13 @@
     "previewIncoming": "വരുന്നത് പ്രിവ്യൂ ചെയ്യുക",
     "ringerOn": "റിംഗർ ഓണാണ്",
     "silentBannerButton": "സൈലന്റ് ബാനർ",
-    "connecting": "Connect cheyyunnu…",
-    "live": "Live",
-    "partnerSpeaking": "{{partner}} samsarikkunnu",
-    "soundOn": "Sound on",
-    "soundOff": "Sound off",
-    "micDenied": "Walkie-talkie upayogikka microphone anumathi venam.",
-    "genericError": "Walkie-talkie thudangaan kazhinjilla. Veendum shramikkuka."
+    "connecting": "കണക്റ്റ് ചെയ്യുന്നു…",
+    "live": "ലൈവ്",
+    "partnerSpeaking": "{{partner}} സംസാരിക്കുന്നു",
+    "soundOn": "ശബ്ദം ഓൺ",
+    "soundOff": "ശബ്ദം ഓഫ്",
+    "micDenied": "വാക്കി-ടോക്കി ഉപയോഗിക്കാൻ മൈക്രോഫോൺ അനുമതി വേണം.",
+    "genericError": "വാക്കി-ടോക്കി തുടങ്ങാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക."
   },
   "suitcase": {
     "title": "സൂട്ട്‌കേസ് ലോക്ക്-ഔട്ടും പരിചരണ പാക്കേജും",
@@ -1225,14 +1229,17 @@
     "partnerEatingSuffix": " · പങ്കാളി ഭക്ഷണം കഴിക്കുന്നു"
   },
   "splitSnap": {
-    "title": "സ്പ്ലിറ്റ്-സ്നാപ്പും സ്ക്രാച്ച്-ഓഫും",
+    "title": "സ്പ്ലിറ്റ്-സ്നാപ്പ്",
     "windowLine": "ചലഞ്ച് ജാലകം {{time}}",
     "windowClosed": "ജാലകം അടഞ്ഞു. 2 മിനിറ്റ് BeReal-സ്റ്റൈൽ ഫോട്ടോ തുടങ്ങുക.",
     "startButton": "2 മിനിറ്റ് ജാലകം തുടങ്ങുക",
     "frontA11y": "മുൻ ക്യാമറ പകർത്തുക",
     "rearA11y": "പിൻ ക്യാമറ പകർത്തുക",
     "partnerSnapped": "പങ്കാളി ഫോട്ടോ എടുത്തു",
-    "markPartnerSnapped": "പങ്കാളി ഫോട്ടോ എടുത്തെന്ന് അടയാളപ്പെടുത്തുക",
+    "markPartnerSnapped": "പങ്കാളി ഫോട്ടോ എടുത്തെന്ന് അടയാളപ്പെടുത്തുക"
+  },
+  "scratchOff": {
+    "title": "സ്‌ക്രാച്ച്-ഓഫ് ഫോയിൽ",
     "foils": {
       "gold": "സ്വർണ്ണം",
       "silver": "വെള്ളി",
@@ -1240,10 +1247,19 @@
     },
     "scratchA11y": "ഫോയിൽ ചുരണ്ടുക",
     "keepScratching": "ചുരണ്ടിക്കൊണ്ടിരിക്കുക",
-    "resetButton": "ഫോയിൽ പുനഃക്രമീകരിക്കുക"
+    "resetButton": "ഫോയിൽ പുനഃക്രമീകരിക്കുക",
+    "dealButton": "ഒരു സർപ്രൈസ് ഒളിപ്പിക്കുക",
+    "dealHint": "നിങ്ങളുടെ പങ്കാളിക്ക് വിരൽകൊണ്ട് ഉരച്ച് കണ്ടെത്താൻ ഒരു ചെറിയ സർപ്രൈസ് ഫോയിലിനടിയിൽ ഒളിപ്പിക്കുക.",
+    "newSurpriseButton": "പുതിയ സർപ്രൈസ്",
+    "scratchHint": "വിരൽകൊണ്ട് ഫോയിൽ ഉരയ്ക്കുക",
+    "noPartner": "ഒരു സർപ്രൈസ് ഒളിപ്പിക്കാൻ നിങ്ങളുടെ പങ്കാളിയുമായി ലിങ്ക് ചെയ്യുക.",
+    "surprisesLine": "{{count}} സർപ്രൈസുകൾ വെളിപ്പെട്ടു",
+    "dealtByYou": "ഈ സർപ്രൈസ് നിങ്ങൾ ഒളിപ്പിച്ചു",
+    "dealtByPartner": "{{partner}} ഈ സർപ്രൈസ് ഒളിപ്പിച്ചു",
+    "errorFallback": "സ്ക്രാച്ച് കാർഡ് അപ്‌ഡേറ്റ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക."
   },
   "telepathy": {
-    "title": "ടെലിപതിയും സ്റ്റിക്കർ നിർമ്മാതാവും",
+    "title": "ടെലിപതി",
     "answerField": "നിങ്ങളുടെ ഉത്തരം",
     "answerPlaceholder": "മാങ്ങ",
     "startButton": "10 സെക്കൻഡ് സിങ്ക് തുടങ്ങുക",
@@ -1253,7 +1269,21 @@
     "matchBadge": "പൊരുത്ത ബാഡ്ജ് അൺലോക്ക് ചെയ്തു",
     "notMatch": "പൊരുത്തമല്ല",
     "hiddenLine": "ടൈമർ അവസാനിക്കുന്നത് വരെ പങ്കാളിയുടെ ഉത്തരം മറഞ്ഞിരിക്കുന്നു.",
-    "cutoutButton": "രസകരമായ സെൽഫി മുറിച്ചെടുക്കുക"
+    "cutoutButton": "രസകരമായ സെൽഫി മുറിച്ചെടുക്കുക",
+    "yourTurn": "നിങ്ങളുടെ ഉത്തരം ടൈപ്പ് ചെയ്യുക — മനസ്സിൽ വരുന്ന ആദ്യ വാക്ക്",
+    "answeredWaiting": "ലോക്ക് ചെയ്തു — {{partner}}നെ കാത്തിരിക്കുന്നു…",
+    "partnerAnswered": "{{partner}} ഉത്തരം നൽകി കഴിഞ്ഞു…",
+    "timerUp": "സമയം കഴിഞ്ഞു — നിങ്ങളുടെ ഏറ്റവും നല്ല ഊഹം അയയ്ക്കുക",
+    "submitAnswer": "ഉത്തരം അയയ്ക്കുക",
+    "startHint": "ഒരു ചോദ്യം, പത്തു നിമിഷം, രണ്ടു മനസ്സുകൾ. മനസ്സിൽ വരുന്ന ആദ്യ വാക്ക് ടൈപ്പ് ചെയ്യുക — രണ്ടുപേരും അയച്ചാൽ ഉത്തരങ്ങൾ വെളിപ്പെടും.",
+    "noPartner": "ടെലിപതി കളിക്കാൻ നിങ്ങളുടെ പങ്കാളിയുമായി ലിങ്ക് ചെയ്യുക.",
+    "nextQuestion": "അടുത്ത ചോദ്യം",
+    "nextWaiting": "തയ്യാർ — {{partner}}നെ കാത്തിരിക്കുന്നു…",
+    "resetRound": "റീസെറ്റ്",
+    "errorFallback": "ടെലിപതി പുതുക്കാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക.",
+    "matchesLine": "പൊരുത്തങ്ങൾ: {{count}}",
+    "streakLine": "നിലവിലെ സ്ട്രീക്ക്: {{count}}",
+    "roundsPlayed": "കളിച്ച റൗണ്ടുകൾ: {{count}}"
   },
   "widgets": {
     "drawingCanvasA11y": "വരയ്ക്കൽ ക്യാൻവാസ്",

@@ -118,13 +118,17 @@ class RealtimeClient {
       batteryTogether,
       walkieTalkie,
       coupleTrivia,
+      telepathy,
+      scratchOff,
     } = useFeatureFlagStore.getState().features;
     return (
       (vinylRecords ||
         locationSharing ||
         batteryTogether ||
         walkieTalkie ||
-        coupleTrivia) &&
+        coupleTrivia ||
+        telepathy ||
+        scratchOff) &&
       hasServerSession()
     );
   }

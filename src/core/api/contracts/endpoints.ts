@@ -284,6 +284,61 @@ export const apiContract = {
       path: '/api/v1/couples/current/trivia/reset',
       confirmed: true,
     },
+    telepathyView: {
+      method: 'GET',
+      path: '/api/v1/couples/current/telepathy',
+      confirmed: true,
+    },
+    telepathyStart: {
+      method: 'POST',
+      path: '/api/v1/couples/current/telepathy/start',
+      confirmed: true,
+    },
+    telepathySubmit: {
+      method: 'POST',
+      path: '/api/v1/couples/current/telepathy/submit',
+      confirmed: true,
+    },
+    telepathyNext: {
+      method: 'POST',
+      path: '/api/v1/couples/current/telepathy/next',
+      confirmed: true,
+    },
+    telepathyReset: {
+      method: 'POST',
+      path: '/api/v1/couples/current/telepathy/reset',
+      confirmed: true,
+    },
+    scratchView: {
+      method: 'GET',
+      path: '/api/v1/couples/current/scratch',
+      confirmed: true,
+    },
+    scratchDeal: {
+      method: 'POST',
+      path: '/api/v1/couples/current/scratch/deal',
+      confirmed: true,
+    },
+    scratchProgress: {
+      method: 'POST',
+      path: '/api/v1/couples/current/scratch/progress',
+      confirmed: true,
+    },
+    scratchReveal: {
+      method: 'POST',
+      path: '/api/v1/couples/current/scratch/reveal',
+      confirmed: true,
+    },
+    scratchFoil: {
+      method: 'POST',
+      path: '/api/v1/couples/current/scratch/foil',
+      confirmed: true,
+    },
+    scratchReset: {
+      method: 'POST',
+      path: '/api/v1/couples/current/scratch/reset',
+      confirmed: true,
+    },
     mood: {
       method: 'PUT',
       path: '/api/v1/couples/current/mood',

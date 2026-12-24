@@ -16,6 +16,8 @@ import { OnboardingInviteScreen } from '../../features/couple/screens/Onboarding
 import { TimeCapsuleScreen } from '../../features/couple/screens/TimeCapsuleScreen';
 import { WishlistScreen } from '../../features/couple/screens/WishlistScreen';
 import { TriviaQuizScreen } from '../../features/couple/screens/TriviaQuizScreen';
+import { TelepathyScreen } from '../../features/couple/screens/TelepathyScreen';
+import { ScratchOffScreen } from '../../features/couple/screens/ScratchOffScreen';
 import { FeatureScreen } from '../../features/couple/screens/FeatureScreen';
 import { QuestionsScreen } from '../../features/couple/screens/QuestionsScreen';
 import { DrawScreen } from '../../features/couple/screens/DrawScreen';
@@ -49,6 +51,8 @@ export type CoupleStackParamList = {
   CoDraw: undefined;
   DecisionRoulette: undefined;
   TriviaQuiz: undefined;
+  Telepathy: undefined;
+  ScratchOff: undefined;
   TimeCapsule: undefined;
   WatchParty: undefined;
   WalkieTalkie: undefined;
@@ -76,8 +80,7 @@ export type FeatureId =
   | 'throwback'
   | 'now-playing'
   | 'haptics'
-  | 'split-snap'
-  | 'telepathy';
+  | 'split-snap';
 
 const Stack = createNativeStackNavigator<CoupleStackParamList>();
 
@@ -125,6 +128,8 @@ export function CoupleNavigator() {
               component={DecisionRouletteScreen}
             />
             <Stack.Screen name="TriviaQuiz" component={TriviaQuizScreen} />
+            <Stack.Screen name="Telepathy" component={TelepathyScreen} />
+            <Stack.Screen name="ScratchOff" component={ScratchOffScreen} />
             <Stack.Screen name="TimeCapsule" component={TimeCapsuleScreen} />
             <Stack.Screen name="Wishlist" component={WishlistScreen} />
             <Stack.Screen name="MemoryMap" component={MemoryMapScreen} />

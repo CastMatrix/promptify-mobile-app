@@ -560,7 +560,11 @@
       },
       "splitSnap": {
         "title": "分屏快拍",
-        "caption": "两分钟窗口加刮刮膜"
+        "caption": "两分钟窗口"
+      },
+      "scratchOff": {
+        "title": "刮刮乐",
+        "caption": "揭开一个惊喜"
       },
       "telepathy": {
         "title": "心电感应",
@@ -922,7 +926,7 @@
     "dragA11y": "向上拉封口打开",
     "yoursSignoff": "你的",
     "albumLine": "专辑 · {{date}}",
-    "playWord": "PLAY",
+    "playWord": "播放",
     "tapeWord": "磁带",
     "standby": "● 待机",
     "playingClock": "● {{clock}}",
@@ -1225,14 +1229,17 @@
     "partnerEatingSuffix": " · 伴侣正在吃饭"
   },
   "splitSnap": {
-    "title": "分屏快拍与刮刮膜",
+    "title": "双拼快照",
     "windowLine": "挑战窗口 {{time}}",
     "windowClosed": "窗口已关闭。开始 2 分钟 BeReal 风快拍吧。",
     "startButton": "开始 2 分钟窗口",
     "frontA11y": "拍前置画面",
     "rearA11y": "拍后置画面",
     "partnerSnapped": "伴侣已经拍过了",
-    "markPartnerSnapped": "标记伴侣已拍",
+    "markPartnerSnapped": "标记伴侣已拍"
+  },
+  "scratchOff": {
+    "title": "刮刮乐涂层",
     "foils": {
       "gold": "金色",
       "silver": "银色",
@@ -1240,10 +1247,19 @@
     },
     "scratchA11y": "刮开箔膜",
     "keepScratching": "继续刮",
-    "resetButton": "重置箔膜"
+    "resetButton": "重置箔膜",
+    "dealButton": "藏一个惊喜",
+    "dealHint": "把一个小惊喜藏在涂层下面，让你的伴侣用手指刮开。",
+    "newSurpriseButton": "新惊喜",
+    "scratchHint": "用手指刮涂层",
+    "noPartner": "与伴侣链接后即可藏惊喜。",
+    "surprisesLine": "已揭开 {{count}} 个惊喜",
+    "dealtByYou": "这个惊喜是你藏的",
+    "dealtByPartner": "{{partner}} 藏了这个惊喜",
+    "errorFallback": "无法更新刮刮卡，请重试。"
   },
   "telepathy": {
-    "title": "心电感应与贴纸工坊",
+    "title": "心灵感应",
     "answerField": "你的答案",
     "answerPlaceholder": "芒果",
     "startButton": "开始 10 秒同步",
@@ -1253,7 +1269,21 @@
     "matchBadge": "默契徽章已解锁",
     "notMatch": "没对上",
     "hiddenLine": "计时结束前，伴侣的答案是藏着的。",
-    "cutoutButton": "抠一张搞怪自拍"
+    "cutoutButton": "抠一张搞怪自拍",
+    "yourTurn": "输入你的答案——脑海中蹦出的第一个词",
+    "answeredWaiting": "已锁定——正在等待{{partner}}…",
+    "partnerAnswered": "{{partner}}已经答完了…",
+    "timerUp": "时间到——发送你最好的猜测吧",
+    "submitAnswer": "发送答案",
+    "startHint": "一个问题、十秒、两颗心。写下脑海中蹦出的第一个词——双方都提交后答案才会揭晓。",
+    "noPartner": "与你的伴侣关联，一起玩心灵感应。",
+    "nextQuestion": "下一题",
+    "nextWaiting": "准备好了——正在等待{{partner}}…",
+    "resetRound": "重置",
+    "errorFallback": "心灵感应更新失败，请重试。",
+    "matchesLine": "匹配次数：{{count}}",
+    "streakLine": "当前连胜：{{count}}",
+    "roundsPlayed": "已玩轮次：{{count}}"
   },
   "widgets": {
     "drawingCanvasA11y": "涂鸦画布",

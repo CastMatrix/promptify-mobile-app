@@ -560,7 +560,11 @@
       },
       "splitSnap": {
         "title": "スプリット・スナップ",
-        "caption": "2分ウィンドウとホイル"
+        "caption": "2分ウィンドウ"
+      },
+      "scratchOff": {
+        "title": "スクラッチオフ",
+        "caption": "サプライズを開けてみよう"
       },
       "telepathy": {
         "title": "テレパシー",
@@ -922,7 +926,7 @@
     "dragA11y": "開くにはシールを上にドラッグ",
     "yoursSignoff": "あなたの",
     "albumLine": "アルバム · {{date}}",
-    "playWord": "PLAY",
+    "playWord": "再生",
     "tapeWord": "テープ",
     "standby": "● スタンバイ",
     "playingClock": "● {{clock}}",
@@ -1225,14 +1229,17 @@
     "partnerEatingSuffix": " · パートナーは食事中"
   },
   "splitSnap": {
-    "title": "スプリット・スナップ＆スクラッチオフ",
+    "title": "スプリットスナップ",
     "windowLine": "チャレンジウィンドウ {{time}}",
     "windowClosed": "ウィンドウは閉じました。2分の BeReal 風スナップを始めましょう。",
     "startButton": "2分ウィンドウを開始",
     "frontA11y": "前面カメラを撮る",
     "rearA11y": "背面カメラを撮る",
     "partnerSnapped": "パートナーは撮影済み",
-    "markPartnerSnapped": "パートナーが撮影済みとマーク",
+    "markPartnerSnapped": "パートナーが撮影済みとマーク"
+  },
+  "scratchOff": {
+    "title": "スクラッチオフホイル",
     "foils": {
       "gold": "ゴールド",
       "silver": "シルバー",
@@ -1240,10 +1247,19 @@
     },
     "scratchA11y": "ホイルをこする",
     "keepScratching": "こすり続けて",
-    "resetButton": "ホイルをリセット"
+    "resetButton": "ホイルをリセット",
+    "dealButton": "サプライズを隠す",
+    "dealHint": "パートナーが指でこすって見つけられるよう、小さなサプライズをホイルの下に隠しましょう。",
+    "newSurpriseButton": "新しいサプライズ",
+    "scratchHint": "指でホイルをこすってください",
+    "noPartner": "サプライズを隠すにはパートナーとリンクしてください。",
+    "surprisesLine": "{{count}} 件のサプライズが開きました",
+    "dealtByYou": "このサプライズはあなたが隠しました",
+    "dealtByPartner": "{{partner}} がこのサプライズを隠しました",
+    "errorFallback": "スクラッチカードを更新できませんでした。再試行してください。"
   },
   "telepathy": {
-    "title": "テレパシー＆ステッカーメーカー",
+    "title": "テレパシー",
     "answerField": "あなたの答え",
     "answerPlaceholder": "マンゴー",
     "startButton": "10秒シンクを開始",
@@ -1253,7 +1269,21 @@
     "matchBadge": "マッチバッジをロック解除",
     "notMatch": "マッチしませんでした",
     "hiddenLine": "タイマーが終わるまでパートナーの答えは隠れています。",
-    "cutoutButton": "面白い自撮りを切り抜く"
+    "cutoutButton": "面白い自撮りを切り抜く",
+    "yourTurn": "答えを入力してください——思いついた最初の言葉を",
+    "answeredWaiting": "ロックしました——{{partner}}をお待ちしています…",
+    "partnerAnswered": "{{partner}}はもう答えました…",
+    "timerUp": "時間切れです——ベストな答えを送ってください",
+    "submitAnswer": "答えを送る",
+    "startHint": "質問1つ、10秒、二人の心。思いついた最初の言葉を入力してください——二人とも送ると答えが明かされます。",
+    "noPartner": "テレパシーを一緒に遊ぶにはパートナーと連携してください。",
+    "nextQuestion": "次の質問",
+    "nextWaiting": "準備完了——{{partner}}をお待ちしています…",
+    "resetRound": "リセット",
+    "errorFallback": "テレパシーを更新できませんでした。もう一度お試しください。",
+    "matchesLine": "マッチ数：{{count}}",
+    "streakLine": "現在の連続マッチ：{{count}}",
+    "roundsPlayed": "プレイしたラウンド数：{{count}}"
   },
   "widgets": {
     "drawingCanvasA11y": "描画キャンバス",

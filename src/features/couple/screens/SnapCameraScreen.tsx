@@ -422,7 +422,11 @@ export function SnapCameraScreen() {
         torchMode={flashOn && flashAvailable ? 'on' : 'off'}
         style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
         resizeMode="cover"
-        onError={() => setCameraError(true)}
+        onStarted={() => setCameraError(false)}
+        onError={error => {
+          console.warn('[SnapCamera] camera session error', error);
+          setCameraError(true);
+        }}
       />
       {flashPulse ? (
         <View
