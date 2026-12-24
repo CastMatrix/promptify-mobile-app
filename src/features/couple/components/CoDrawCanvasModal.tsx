@@ -1,19 +1,31 @@
-import { useEffect, useRef, useState } from 'react';
-import { Animated, Pressable, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { Animated, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { AppButton, AppText } from '../../../design-system/components';
 import { useToast } from '../../../design-system/components/AppToast';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { useReducedMotion } from '../../../shared/hooks/useReducedMotion';
 import { useResponsive } from '../../../shared/hooks/useResponsive';
+import { AppError, toUserMessage } from '../../../core/errors/AppError';
+import { realtimeClient } from '../../../core/realtime/socketClient';
 import { DoodleCanvas } from './DoodleCanvas';
 import { PlayFrame } from './PlayFrame';
 import { DrawTools } from './DrawTools';
-import { DOODLE_COLORS, createStroke } from '../model/doodle';
+import { DOODLE_COLORS } from '../model/doodle';
+import { clipLivePoints, type CoDrawView } from '../model/codraw';
 import type { Point, Stroke } from '../model/types';
+import { downsampleStrokes } from '../model/memoryParse';
+import {
+  addCoDrawStroke,
+  clearCoDraw,
+  undoCoDrawStroke,
+} from '../api/codrawApi';
+import { coDrawKeys, useCoDrawSync, useCoDrawView } from '../hooks/useCoDraw';
 import { useCreateDoodle } from '../hooks/useMemories';
+import { usePartnerHome } from '../../vinyl/hooks/useVinylRecords';
 import { useCoupleStore } from '../store/useCoupleStore';
 
 export function CoDrawCanvasModal() {
@@ -23,95 +35,85 @@ export function CoDrawCanvasModal() {
   const navigation = useNavigation();
   const responsive = useResponsive();
   const reducedMotion = useReducedMotion();
+  const queryClient = useQueryClient();
   const partner = useCoupleStore(state => state.partner);
-  const session = useCoupleStore(state => state.coDrawSession);
-  const setPartnerDrawing = useCoupleStore(state => state.setPartnerDrawing);
-  const setPartnerCursor = useCoupleStore(state => state.setPartnerCursor);
-  const addPartnerStroke = useCoupleStore(state => state.addPartnerStroke);
-  const undoPartnerStroke = useCoupleStore(state => state.undoPartnerStroke);
-  const clearCoDraw = useCoupleStore(state => state.clearCoDraw);
-  const setCoDrawMode = useCoupleStore(state => state.setCoDrawMode);
+  const { home } = usePartnerHome();
+  const displayPartner = home.data?.partnerName ?? partner;
   const createDoodle = useCreateDoodle();
+  const viewQuery = useCoDrawView();
+  const { live } = useCoDrawSync();
+  const view = viewQuery.data ?? null;
+
   const [color, setColor] = useState<string>(DOODLE_COLORS[0] ?? '#FF6B6B');
   const [brush, setBrush] = useState(6);
-  const [localStrokes, setLocalStrokes] = useState<Stroke[]>([]);
   const pulse = useRef(new Animated.Value(1)).current;
-  const pointsRef = useRef<Point[]>([]);
+  const lastLiveAt = useRef(0);
+  const liveId = useRef(`live-${Date.now()}`);
 
   const canvasHeight = responsive.isLandscape
     ? Math.min(280, Math.round(responsive.height * 0.42))
     : Math.min(420, Math.round(responsive.size(320)));
 
-  useEffect(() => {
-    setCoDrawMode('codraw');
-    return () => setCoDrawMode('solo');
-  }, [setCoDrawMode]);
-
-  useEffect(() => {
-    if (!session.isPartnerActive || reducedMotion) {
-      pulse.setValue(1);
-      return undefined;
-    }
-    const loop = Animated.loop(
-      Animated.sequence([
-        Animated.timing(pulse, {
-          toValue: 0.35,
-          duration: 700,
-          useNativeDriver: true,
-        }),
-        Animated.timing(pulse, {
-          toValue: 1,
-          duration: 700,
-          useNativeDriver: true,
-        }),
-      ]),
+  const applyView = (next: CoDrawView) =>
+    queryClient.setQueryData(coDrawKeys.view, next);
+  const onMutationError = (error: unknown) => {
+    void queryClient.invalidateQueries({ queryKey: coDrawKeys.view });
+    toast.show(
+      error instanceof AppError
+        ? toUserMessage(error)
+        : t('coDraw.errorFallback'),
     );
-    loop.start();
-    return () => loop.stop();
-  }, [pulse, reducedMotion, session.isPartnerActive]);
-
-  useEffect(() => {
-    if (!session.isPartnerActive) {
-      pointsRef.current = [];
-      return undefined;
-    }
-    let frame = 0;
-    const timer = setInterval(() => {
-      frame += 1;
-      const turn = frame / 8;
-      const x = 150 + Math.cos(turn) * 78;
-      const y = 120 + Math.sin(turn * 1.6) * 48;
-      setPartnerCursor({ x, y, color: '#8E54F8' });
-      pointsRef.current = [...pointsRef.current, { x, y }];
-      if (pointsRef.current.length >= 16) {
-        addPartnerStroke(createStroke('#8E54F8', 6, pointsRef.current));
-        pointsRef.current = [];
-      }
-    }, 90);
-    return () => {
-      clearInterval(timer);
-      if (pointsRef.current.length > 1) {
-        addPartnerStroke(createStroke('#8E54F8', 6, pointsRef.current));
-        pointsRef.current = [];
-      }
-    };
-  }, [addPartnerStroke, session.isPartnerActive, setPartnerCursor]);
-
-  const undo = () => {
-    if (localStrokes.length > 0) {
-      setLocalStrokes(strokes => strokes.slice(0, -1));
-      return;
-    }
-    undoPartnerStroke();
   };
 
-  const clear = () => {
-    setLocalStrokes([]);
-    clearCoDraw();
+  const strokeMutation = useMutation({
+    mutationFn: addCoDrawStroke,
+    onSuccess: applyView,
+    onError: onMutationError,
+  });
+  const undoMutation = useMutation({
+    mutationFn: undoCoDrawStroke,
+    onSuccess: applyView,
+    onError: onMutationError,
+  });
+  const clearMutation = useMutation({
+    mutationFn: clearCoDraw,
+    onSuccess: applyView,
+    onError: onMutationError,
+  });
+
+  const partnerPresent = view?.partnerPresent === true;
+
+  if (partnerPresent && !reducedMotion) {
+    pulse.setValue(1);
+  }
+
+  const sendLive = (points: Point[]) => {
+    const now = Date.now();
+    if (now - lastLiveAt.current < 80) {
+      return;
+    }
+    lastLiveAt.current = now;
+    realtimeClient.emit('codraw:live', {
+      id: liveId.current,
+      color,
+      width: brush,
+      points: clipLivePoints(points),
+    });
+  };
+
+  const finishStroke = (stroke: Stroke) => {
+    realtimeClient.emit('codraw:live-end');
+    liveId.current = `live-${Date.now()}`;
+    const [ready] = downsampleStrokes([stroke]);
+    if (ready) {
+      strokeMutation.mutate(ready);
+    }
   };
 
   const save = async () => {
-    const strokes = [...session.partnerStrokes, ...localStrokes];
+    const strokes = (view?.strokes ?? []).map(
+      ({ mine: _mine, ...stroke }) => stroke,
+    );
     if (strokes.length === 0) {
       toast.show(t('coDraw.drawTogetherToast'));
       return;
@@ -126,15 +128,17 @@ export function CoDrawCanvasModal() {
     navigation.goBack();
   };
 
+  const pendingAny =
+    strokeMutation.isPending ||
+    undoMutation.isPending ||
+    clearMutation.isPending;
+
   return (
     <PlayFrame
       kicker={t('play.segments.sync')}
       title={t('play.tiles.coDraw.title')}
     >
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ selected: session.isPartnerActive }}
-        onPress={() => setPartnerDrawing(!session.isPartnerActive)}
+      <View
         style={{
           flexDirection: 'row',
           alignItems: 'center',
@@ -143,7 +147,7 @@ export function CoDrawCanvasModal() {
           minHeight: 44,
           paddingHorizontal: theme.spacing.lg,
           borderRadius: theme.radius.pill,
-          backgroundColor: session.isPartnerActive
+          backgroundColor: partnerPresent
             ? theme.colors.secondary
             : 'rgba(255,255,255,0.55)',
           borderWidth: 1,
@@ -156,61 +160,62 @@ export function CoDrawCanvasModal() {
             height: 10,
             borderRadius: 5,
             opacity: pulse,
-            backgroundColor: session.isPartnerActive
+            backgroundColor: partnerPresent
               ? theme.colors.success
               : theme.colors.border,
           }}
         />
         <AppText variant="label">
-          {session.isPartnerActive
-            ? t('coDraw.drawingWithYou', { partner })
-            : t('coDraw.inviteToDraw', { partner })}
+          {partnerPresent
+            ? t('coDraw.drawingWithYou', { partner: displayPartner })
+            : t('coDraw.waitingPartner', { partner: displayPartner })}
         </AppText>
-      </Pressable>
+      </View>
+      {!view?.hasPartner ? (
+        <AppText color={theme.colors.textSecondary}>
+          {t('coDraw.noPartner')}
+        </AppText>
+      ) : null}
       <View style={{ height: canvasHeight }}>
         <DoodleCanvas
-          strokes={[...session.partnerStrokes, ...localStrokes]}
+          strokes={view?.strokes ?? []}
           color={color}
           brush={brush}
           height={canvasHeight}
-          onStrokeEnd={stroke =>
-            setLocalStrokes(strokes => [...strokes, stroke])
+          board
+          partnerLive={
+            live
+              ? {
+                  id: 'partner-live',
+                  color: live.color,
+                  width: live.width,
+                  points: live.points,
+                }
+              : null
           }
+          onStrokeMove={sendLive}
+          onStrokeEnd={finishStroke}
         />
-        <View
-          pointerEvents="none"
-          style={{
-            position: 'absolute',
-            left: session.partnerCursor.x,
-            top: session.partnerCursor.y,
-          }}
-        >
-          <View
-            style={{
-              marginLeft: -28,
-              marginTop: -28,
-              paddingHorizontal: theme.spacing.sm,
-              paddingVertical: theme.spacing.xs,
-              borderRadius: theme.radius.pill,
-              backgroundColor: theme.colors.lavender,
-            }}
-          >
-            <AppText variant="caption" color="#2C2420">
-              {partner}
-            </AppText>
-          </View>
-        </View>
       </View>
       <DrawTools
         color={color}
         brush={brush}
         onColor={setColor}
         onBrush={setBrush}
-        onUndo={undo}
-        onClear={clear}
+        onUndo={() => {
+          if (!pendingAny) {
+            undoMutation.mutate();
+          }
+        }}
+        onClear={() => {
+          if (!pendingAny) {
+            clearMutation.mutate();
+          }
+        }}
       />
       <AppButton
         label={t('coDraw.saveButton')}
+        disabled={pendingAny}
         onPress={() => {
           void save();
         }}

@@ -974,7 +974,10 @@
     "memoryTitle": "Co-doodle with {{partner}}",
     "drawingWithYou": "{{partner}} is drawing with you",
     "inviteToDraw": "Invite {{partner}} to draw",
-    "saveButton": "Save Co-Doodle to Vault & Widget"
+    "saveButton": "Save Co-Doodle to Vault & Widget",
+    "waitingPartner": "Waiting for {{partner}} to open the board",
+    "noPartner": "Link with your partner to draw together.",
+    "errorFallback": "Could not update the shared canvas. Try again."
   },
   "widgetStack": {
     "headline": "Widget stack",

@@ -974,7 +974,10 @@
     "memoryTitle": "和 {{partner}} 一起涂鸦",
     "drawingWithYou": "{{partner}} 正在和你一起画",
     "inviteToDraw": "邀请 {{partner}} 一起画",
-    "saveButton": "把一起涂鸦存入珍藏和小组件"
+    "saveButton": "把一起涂鸦存入珍藏和小组件",
+    "waitingPartner": "正在等待 {{partner}} 打开画板",
+    "noPartner": "与伴侣链接后即可一起画画。",
+    "errorFallback": "无法更新共享画布，请重试。"
   },
   "widgetStack": {
     "headline": "小组件堆叠",

@@ -974,7 +974,10 @@
     "memoryTitle": "{{partner}} के साथ सह-डूडल",
     "drawingWithYou": "{{partner}} आपके साथ बना रहे हैं",
     "inviteToDraw": "{{partner}} को बनाने के लिए आमंत्रित करें",
-    "saveButton": "सह-डूडल वॉल्ट और विजेट में सहेजें"
+    "saveButton": "सह-डूडल वॉल्ट और विजेट में सहेजें",
+    "waitingPartner": "{{partner}} के बोर्ड खोलने का इंतज़ार",
+    "noPartner": "साथ में बनाने के लिए अपने पार्टनर से जुड़ें।",
+    "errorFallback": "साझा कैनवास अपडेट नहीं हो सका। फिर कोशिश करें।"
   },
   "widgetStack": {
     "headline": "विजेट स्टैक",

@@ -359,6 +359,26 @@ export const apiContract = {
       path: '/api/v1/couples/current/split-snap/reset',
       confirmed: true,
     },
+    coDrawView: {
+      method: 'GET',
+      path: '/api/v1/couples/current/codraw',
+      confirmed: true,
+    },
+    coDrawStroke: {
+      method: 'POST',
+      path: '/api/v1/couples/current/codraw/stroke',
+      confirmed: true,
+    },
+    coDrawUndo: {
+      method: 'POST',
+      path: '/api/v1/couples/current/codraw/undo',
+      confirmed: true,
+    },
+    coDrawClear: {
+      method: 'POST',
+      path: '/api/v1/couples/current/codraw/clear',
+      confirmed: true,
+    },
     mood: {
       method: 'PUT',
       path: '/api/v1/couples/current/mood',

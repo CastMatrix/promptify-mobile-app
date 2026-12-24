@@ -974,7 +974,10 @@
     "memoryTitle": "{{partner}} との共同落書き",
     "drawingWithYou": "{{partner}} は一緒に描いています",
     "inviteToDraw": "{{partner}} を描くことに招待",
-    "saveButton": "共同落書きを保管庫とウィジェットに保存"
+    "saveButton": "共同落書きを保管庫とウィジェットに保存",
+    "waitingPartner": "{{partner}} がボードを開くのを待っています",
+    "noPartner": "一緒に描くにはパートナーとリンクしてください。",
+    "errorFallback": "共有キャンバスを更新できませんでした。再試行してください。"
   },
   "widgetStack": {
     "headline": "ウィジェットスタック",

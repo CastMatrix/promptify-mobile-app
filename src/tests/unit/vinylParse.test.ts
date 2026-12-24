@@ -203,6 +203,7 @@ describe('app config flags', () => {
       telepathy: false,
       scratchOff: false,
       splitSnap: false,
+      coDraw: false,
     });
     expect(config.vinyl).toBeNull();
   });

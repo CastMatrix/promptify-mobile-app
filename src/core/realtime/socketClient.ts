@@ -99,6 +99,19 @@ class RealtimeClient {
     };
   }
 
+  /** Fire-and-forget emit for high-frequency live events such as co-draw points. */
+  emit(event: string, payload?: unknown): void {
+    const socket = this.socket;
+    if (!socket?.connected) {
+      return;
+    }
+    if (payload === undefined) {
+      socket.emit(event);
+      return;
+    }
+    socket.emit(event, payload);
+  }
+
   async request<T>(event: string, payload?: unknown): Promise<T> {
     const socket = this.socket;
     if (!socket?.connected) {
@@ -121,6 +134,7 @@ class RealtimeClient {
       telepathy,
       scratchOff,
       splitSnap,
+      coDraw,
     } = useFeatureFlagStore.getState().features;
     return (
       (vinylRecords ||
@@ -130,7 +144,8 @@ class RealtimeClient {
         coupleTrivia ||
         telepathy ||
         scratchOff ||
-        splitSnap) &&
+        splitSnap ||
+        coDraw) &&
       hasServerSession()
     );
   }

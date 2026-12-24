@@ -974,7 +974,10 @@
     "memoryTitle": "Garabato en pareja con {{partner}}",
     "drawingWithYou": "{{partner}} está dibujando contigo",
     "inviteToDraw": "Invitar a {{partner}} a dibujar",
-    "saveButton": "Guardar Garabato en Pareja en Bóveda y Widget"
+    "saveButton": "Guardar Garabato en Pareja en Bóveda y Widget",
+    "waitingPartner": "Esperando a que {{partner}} abra el tablero",
+    "noPartner": "Vincula con tu pareja para dibujar juntos.",
+    "errorFallback": "No se pudo actualizar el lienzo compartido. Inténtalo de nuevo."
   },
   "widgetStack": {
     "headline": "Pila de widgets",
