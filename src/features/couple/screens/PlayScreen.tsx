@@ -14,20 +14,22 @@ import { useResponsive } from '../../../shared/hooks/useResponsive';
 import { PlayTileIcon, type PlayIconName } from '../components/PlayTileIcon';
 import { QaBackdrop } from '../components/QaBackdrop';
 
-import decideArt from '../../../assets/images/play-decide.png';
-import telepathyArt from '../../../assets/images/play-telepathy.png';
-import triviaArt from '../../../assets/images/play-trivia.png';
-import splitSnapArt from '../../../assets/images/play-split-snap.png';
-import timeCapsulesArt from '../../../assets/images/play-time-capsules.png';
-import specialMomentArt from '../../../assets/images/play-special-moment.png';
-import flightArt from '../../../assets/images/play-flight.png';
-import watchPartyArt from '../../../assets/images/play-watch-party.png';
-import walkieArt from '../../../assets/images/play-walkie.png';
-import coDrawArt from '../../../assets/images/play-co-draw.png';
-import onThisDayArt from '../../../assets/images/play-on-this-day.png';
-import memoryMapArt from '../../../assets/images/play-memory-map.png';
-import wrappedArt from '../../../assets/images/play-wrapped.png';
-import wishlistsArt from '../../../assets/images/play-wishlists.png';
+import decideArt from '../../../assets/images/play-decide1.png';
+import telepathyArt from '../../../assets/images/play-telepathy1.png';
+import triviaArt from '../../../assets/images/play-trivia1.png';
+import splitSnapArt from '../../../assets/images/play-split-snap1.png';
+import scratchOffArt from '../../../assets/images/play-scratchoff1.png';
+import hapticsArt from '../../../assets/images/play-haptics1.png';
+import timeCapsulesArt from '../../../assets/images/play-time-capsules1.png';
+import specialMomentArt from '../../../assets/images/play-special-moment1.png';
+import flightArt from '../../../assets/images/play-flight1.png';
+import watchPartyArt from '../../../assets/images/play-watch-party1.png';
+import walkieArt from '../../../assets/images/play-walkie1.png';
+import coDrawArt from '../../../assets/images/play-co-draw1.png';
+import onThisDayArt from '../../../assets/images/play-on-this-day1.png';
+import memoryMapArt from '../../../assets/images/play-memory-map1.png';
+import wrappedArt from '../../../assets/images/play-wrapped1.png';
+import wishlistsArt from '../../../assets/images/play-wishlist1.png';
 
 type GroupId = 'fun' | 'dates' | 'trip' | 'live';
 
@@ -134,6 +136,7 @@ const GROUPS: Group[] = [
         slug: 'scratchOff',
         kind: 'screen',
         screen: 'ScratchOff',
+        image: scratchOffArt,
         tint: '#F7E8C9',
         tintDark: '#3D3220',
       },
@@ -213,6 +216,7 @@ const GROUPS: Group[] = [
         slug: 'haptics',
         kind: 'feature',
         feature: 'haptics',
+        image: hapticsArt,
         tint: '#FBE3E8',
         tintDark: '#452732',
       },

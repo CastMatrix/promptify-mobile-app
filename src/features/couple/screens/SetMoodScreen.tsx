@@ -1,5 +1,6 @@
 import { ScrollView, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 
@@ -13,13 +14,15 @@ import { MoodSelector, moodDisplayLabel } from '../components/MoodSelector';
 import { MOOD_CHIPS, useCoupleStore } from '../store/useCoupleStore';
 import { updateMood } from '../../vinyl/api/vinylApi';
 import { usePartnerHome, vinylKeys } from '../../vinyl/hooks/useVinylRecords';
+import type { CoupleStackParamList } from '../../../app/navigation/CoupleNavigator';
 
 export function SetMoodScreen() {
   const theme = useTheme();
   const { t } = useTranslation();
   const toast = useToast();
   const responsive = useResponsive();
-  const navigation = useNavigation();
+  const navigation =
+    useNavigation<NativeStackNavigationProp<CoupleStackParamList>>();
   const queryClient = useQueryClient();
   const partner = useCoupleStore(state => state.partner);
   const draftMood = useCoupleStore(state => state.draftMood);
@@ -45,6 +48,14 @@ export function SetMoodScreen() {
     ? Math.max(160, Math.min(280, Math.round(responsive.height * 0.45)))
     : Math.max(220, Math.min(420, Math.round(responsive.height * 0.42)));
 
+  const leaveMood = () => {
+    if (navigation.canGoBack()) {
+      navigation.goBack();
+      return;
+    }
+    navigation.navigate('MainTabs');
+  };
+
   const sendMood = async () => {
     try {
       const updated = await updateMood({
@@ -58,7 +69,7 @@ export function SetMoodScreen() {
       return;
     }
     toast.show(t('today.sentToHome', { partner: displayPartner }));
-    navigation.goBack();
+    leaveMood();
   };
 
   return (
@@ -66,7 +77,7 @@ export function SetMoodScreen() {
       <SafeAreaView edges={['top', 'left', 'right']} style={{ flex: 1 }}>
         <ComposeHeader
           title={t('modes.setMood')}
-          onBack={() => navigation.goBack()}
+          onBack={leaveMood}
           onSend={() => {
             void sendMood();
           }}

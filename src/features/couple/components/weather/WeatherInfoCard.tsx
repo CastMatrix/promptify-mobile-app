@@ -23,6 +23,7 @@ import {
 import { formatNumber } from '../../../../localization/formatting';
 import { SkyBackdrop } from './SkyBackdrop';
 import { WeatherEffects } from './WeatherEffects';
+import { WEATHER_CAT_OVERHANG, WeatherSleepCat } from './WeatherSleepCat';
 import { PlayTileIcon } from '../PlayTileIcon';
 
 const PARTNER_SKY_FALLBACK = require('../../../../assets/images/partner-sky-fallback.jpg');
@@ -178,117 +179,129 @@ export function WeatherInfoCard({
 
   if (showFallback) {
     return (
-      <View
-        style={{
-          borderRadius: theme.radius.xl,
-          overflow: 'hidden',
-          backgroundColor: '#0D1330',
-          borderWidth: 1,
-          borderColor: 'rgba(255,255,255,0.18)',
-        }}
-      >
-        <Image
-          source={PARTNER_SKY_FALLBACK}
-          style={{ width: '100%', height: 152 }}
-          resizeMode="cover"
-          accessibilityLabel={t('weather.connectPartnerSky')}
-        />
-        <Pressable
-          accessibilityRole={onConnectPress ? 'button' : undefined}
-          accessibilityLabel={t('weather.connectPartnerSkyA11y')}
-          onPress={onConnectPress}
+      <View style={{ paddingTop: WEATHER_CAT_OVERHANG, marginTop: -20 }}>
+        <View
           style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: theme.spacing.sm,
-            paddingHorizontal: theme.spacing.lg,
-            paddingVertical: theme.spacing.md,
+            borderRadius: theme.radius.xl,
+            overflow: 'hidden',
+            backgroundColor: '#0D1330',
+            borderWidth: 1,
+            borderColor: 'rgba(255,255,255,0.18)',
           }}
         >
-          <PlayTileIcon name="pin" size={22} color="#C4B5FD" />
-          <AppText variant="label" color="#FAF7F2" style={{ flexShrink: 1 }}>
-            {t('weather.connectPartnerSky')}
-          </AppText>
-        </Pressable>
+          <Image
+            source={PARTNER_SKY_FALLBACK}
+            style={{ width: '100%', height: 152 }}
+            resizeMode="cover"
+            accessibilityLabel={t('weather.connectPartnerSky')}
+          />
+          <Pressable
+            accessibilityRole={onConnectPress ? 'button' : undefined}
+            accessibilityLabel={t('weather.connectPartnerSkyA11y')}
+            onPress={onConnectPress}
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: theme.spacing.sm,
+              paddingHorizontal: theme.spacing.lg,
+              paddingVertical: theme.spacing.md,
+            }}
+          >
+            <PlayTileIcon name="pin" size={22} color="#C4B5FD" />
+            <AppText variant="label" color="#FAF7F2" style={{ flexShrink: 1 }}>
+              {t('weather.connectPartnerSky')}
+            </AppText>
+          </Pressable>
+        </View>
+        <WeatherSleepCat />
       </View>
     );
   }
 
   return (
-    <View
-      style={{
-        borderRadius: theme.radius.xl,
-        padding: theme.spacing.lg,
-        gap: theme.spacing.md,
-        overflow: 'hidden',
-        backgroundColor: light
-          ? 'rgba(12,16,28,0.38)'
-          : 'rgba(255,255,255,0.62)',
-        borderWidth: 1,
-        borderColor: light ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.7)',
-      }}
-    >
-      <SkyBackdrop compact condition={skyCondition} moonPhase={skyMoonPhase} />
-      <WeatherEffects compact condition={skyCondition} />
+    <View style={{ paddingTop: WEATHER_CAT_OVERHANG, marginTop: -12 }}>
       <View
         style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: theme.spacing.sm,
+          borderRadius: theme.radius.xl,
+          padding: theme.spacing.lg,
+          gap: theme.spacing.md,
+          overflow: 'hidden',
+          backgroundColor: light
+            ? 'rgba(12,16,28,0.38)'
+            : 'rgba(255,255,255,0.62)',
+          borderWidth: 1,
+          borderColor: light
+            ? 'rgba(255,255,255,0.18)'
+            : 'rgba(255,255,255,0.7)',
         }}
       >
-        <AppText
-          variant="label"
-          color={muted}
-          style={{ flex: 1, flexShrink: 1 }}
+        <SkyBackdrop
+          compact
+          condition={skyCondition}
+          moonPhase={skyMoonPhase}
+        />
+        <WeatherEffects compact condition={skyCondition} />
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: theme.spacing.sm,
+          }}
         >
-          {titleText}
-        </AppText>
-        {previewInfo ? (
-          <View
-            style={{
-              paddingHorizontal: theme.spacing.sm,
-              paddingVertical: 2,
-              borderRadius: theme.radius.pill,
-              backgroundColor: light
-                ? 'rgba(255,255,255,0.22)'
-                : 'rgba(44,36,32,0.12)',
-            }}
+          <AppText
+            variant="label"
+            color={muted}
+            style={{ flex: 1, flexShrink: 1 }}
           >
-            <AppText variant="label" color={ink}>
-              {t('weather.preview')}
+            {titleText}
+          </AppText>
+          {previewInfo ? (
+            <View
+              style={{
+                paddingHorizontal: theme.spacing.sm,
+                paddingVertical: 2,
+                borderRadius: theme.radius.pill,
+                backgroundColor: light
+                  ? 'rgba(255,255,255,0.22)'
+                  : 'rgba(44,36,32,0.12)',
+              }}
+            >
+              <AppText variant="label" color={ink}>
+                {t('weather.preview')}
+              </AppText>
+            </View>
+          ) : null}
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={accessibilityLabel}
+          onPress={onCycle}
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: theme.spacing.md,
+          }}
+        >
+          <AppText variant="display" color={ink}>
+            {`${formatNumber(temperature)}°`}
+          </AppText>
+          <View style={{ flex: 1, gap: theme.spacing.xs }}>
+            <AppText variant="title" color={ink}>
+              {`${emoji}  ${label}`}
+            </AppText>
+            <AppText variant="caption" color={muted}>
+              {subline}
             </AppText>
           </View>
+        </Pressable>
+        {moonLine ? (
+          <AppText variant="caption" color={muted}>
+            {moonLine}
+          </AppText>
         ) : null}
       </View>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={accessibilityLabel}
-        onPress={onCycle}
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: theme.spacing.md,
-        }}
-      >
-        <AppText variant="display" color={ink}>
-          {`${formatNumber(temperature)}°`}
-        </AppText>
-        <View style={{ flex: 1, gap: theme.spacing.xs }}>
-          <AppText variant="title" color={ink}>
-            {`${emoji}  ${label}`}
-          </AppText>
-          <AppText variant="caption" color={muted}>
-            {subline}
-          </AppText>
-        </View>
-      </Pressable>
-      {moonLine ? (
-        <AppText variant="caption" color={muted}>
-          {moonLine}
-        </AppText>
-      ) : null}
+      <WeatherSleepCat />
     </View>
   );
 }
