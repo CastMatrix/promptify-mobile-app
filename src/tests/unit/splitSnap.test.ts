@@ -1,41 +1,44 @@
 import {
+  readSplitSnapTimeline,
   readSplitSnapView,
-  secondsUntil,
+  splitSnapWeekKey,
 } from '../../features/couple/model/splitSnap';
 
 describe('readSplitSnapView', () => {
-  it('reads a revealed view and absolutizes photo urls', () => {
+  it('reads a revealed split and absolutizes photo urls', () => {
     const view = readSplitSnapView({
       phase: 'revealed',
       hasPartner: true,
-      secondsLeft: 0,
-      windowEndsAt: '2026-12-24T10:02:00.000Z',
+      themeId: 'currentView',
+      challengeDate: '2026-12-25',
       youSubmitted: true,
       partnerSubmitted: true,
-      yourFrontUrl: '/media/front.jpg',
-      yourBackUrl: 'https://cdn.test/back.jpg',
-      partnerFrontUrl: '/media/p-front.jpg',
-      partnerBackUrl: '/media/p-back.jpg',
+      yourPhotoUrl: '/media/you.jpg',
+      yourCamera: 'back',
+      partnerPhotoUrl: 'https://cdn.test/partner.jpg',
+      partnerCamera: 'front',
       startedByMe: true,
-      partnerMissed: false,
       roundsPlayed: 2,
+      latestMemoryId: 'memory-1',
+      latestFavorited: true,
+      vaultCount: 1,
     });
     expect(view.phase).toBe('revealed');
-    expect(view.yourFrontUrl).toMatch(/front\.jpg$/);
-    expect(view.yourBackUrl).toBe('https://cdn.test/back.jpg');
-    expect(view.partnerFrontUrl).toMatch(/p-front\.jpg$/);
-    expect(view.roundsPlayed).toBe(2);
+    expect(view.yourPhotoUrl).toMatch(/you\.jpg$/);
+    expect(view.partnerPhotoUrl).toBe('https://cdn.test/partner.jpg');
+    expect(view.themeId).toBe('currentView');
+    expect(view.latestFavorited).toBe(true);
   });
 
   it('falls back to idle for malformed fields', () => {
     const view = readSplitSnapView({
       phase: 'nope',
-      secondsLeft: -3,
-      yourFrontUrl: 12,
+      themeId: 'unknown',
+      yourPhotoUrl: 12,
     });
     expect(view.phase).toBe('idle');
-    expect(view.secondsLeft).toBe(0);
-    expect(view.yourFrontUrl).toBeNull();
+    expect(view.themeId).toBe('smile');
+    expect(view.yourPhotoUrl).toBeNull();
     expect(view.hasPartner).toBe(false);
   });
 
@@ -44,12 +47,25 @@ describe('readSplitSnapView', () => {
   });
 });
 
-describe('secondsUntil', () => {
-  it('counts down from the server deadline', () => {
-    const ends = '2026-12-24T10:02:00.000Z';
-    const now = Date.parse('2026-12-24T10:00:30.000Z');
-    expect(secondsUntil(ends, now)).toBe(90);
-    expect(secondsUntil(ends, Date.parse(ends))).toBe(0);
-    expect(secondsUntil(null, now)).toBe(0);
+describe('split snap timeline', () => {
+  it('reads memories and groups them by week', () => {
+    const timeline = readSplitSnapTimeline({
+      items: [
+        {
+          id: 'memory-1',
+          themeId: 'smile',
+          challengeDate: '2026-12-25',
+          revealedAt: '2026-12-25T18:00:00.000Z',
+          yourPhotoUrl: '/media/you.jpg',
+          yourCamera: 'front',
+          partnerPhotoUrl: '/media/partner.jpg',
+          partnerCamera: 'back',
+          favorited: false,
+          anniversary: true,
+        },
+      ],
+    });
+    expect(timeline.items[0]?.anniversary).toBe(true);
+    expect(splitSnapWeekKey('2026-12-25')).toBe('2026-12-21');
   });
 });

@@ -42,6 +42,9 @@ type HubScreen = Exclude<
   | 'MemoryMapAdd'
   | 'MemoryMapDetail'
   | 'MemoryMapJourney'
+  | 'SplitSnapCamera'
+  | 'SplitSnapTimeline'
+  | 'SplitSnapVault'
 >;
 
 type TileSlug =

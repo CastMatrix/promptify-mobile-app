@@ -359,6 +359,21 @@ export const apiContract = {
       path: '/api/v1/couples/current/split-snap/reset',
       confirmed: true,
     },
+    splitSnapTimeline: {
+      method: 'GET',
+      path: '/api/v1/couples/current/split-snap/timeline',
+      confirmed: true,
+    },
+    splitSnapVault: {
+      method: 'GET',
+      path: '/api/v1/couples/current/split-snap/vault',
+      confirmed: true,
+    },
+    splitSnapVaultSave: {
+      method: 'POST',
+      path: '/api/v1/couples/current/split-snap/memories/:memoryId/vault',
+      confirmed: true,
+    },
     coDrawView: {
       method: 'GET',
       path: '/api/v1/couples/current/codraw',

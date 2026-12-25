@@ -24,6 +24,7 @@ import { TelepathyScreen } from '../../features/couple/screens/TelepathyScreen';
 import { ScratchOffScreen } from '../../features/couple/screens/ScratchOffScreen';
 import { SplitSnapScreen } from '../../features/couple/screens/SplitSnapScreen';
 import { SplitSnapCameraScreen } from '../../features/couple/screens/SplitSnapCameraScreen';
+import { SplitSnapTimelineScreen } from '../../features/couple/screens/SplitSnapTimelineScreen';
 import { FeatureScreen } from '../../features/couple/screens/FeatureScreen';
 import { QuestionsScreen } from '../../features/couple/screens/QuestionsScreen';
 import { DrawScreen } from '../../features/couple/screens/DrawScreen';
@@ -61,6 +62,8 @@ export type CoupleStackParamList = {
   ScratchOff: undefined;
   SplitSnap: undefined;
   SplitSnapCamera: undefined;
+  SplitSnapTimeline: undefined;
+  SplitSnapVault: undefined;
   TimeCapsule: undefined;
   WatchParty: undefined;
   WalkieTalkie: undefined;
@@ -142,6 +145,14 @@ export function CoupleNavigator() {
               name="SplitSnapCamera"
               component={SplitSnapCameraScreen}
               options={{ presentation: 'modal' }}
+            />
+            <Stack.Screen
+              name="SplitSnapTimeline"
+              component={SplitSnapTimelineScreen}
+            />
+            <Stack.Screen
+              name="SplitSnapVault"
+              component={SplitSnapTimelineScreen}
             />
             <Stack.Screen name="TimeCapsule" component={TimeCapsuleScreen} />
             <Stack.Screen name="Wishlist" component={WishlistScreen} />

@@ -25,16 +25,15 @@ import { AppError, toUserMessage } from '../../../core/errors/AppError';
 import { uploadSnapPhoto } from '../api/coupleApi';
 import { submitSplitSnap } from '../api/splitSnapApi';
 import { splitSnapKeys } from '../hooks/useSplitSnap';
-
-type CaptureStep = 'back' | 'front' | 'preview';
+import type { SplitSnapCamera } from '../model/splitSnap';
 
 function fileUri(path: string): string {
   return path.startsWith('file://') ? path : `file://${path}`;
 }
 
 /**
- * Dual capture for split-snap: rear camera first (what you see), then the
- * front selfie, then a preview that uploads both photos and posts them.
+ * One photo for Split Snap. The partner chooses front or back, then posts
+ * that single frame. The other half stays hidden until both have posted.
  */
 export function SplitSnapCameraScreen() {
   const theme = useTheme();
@@ -47,9 +46,8 @@ export function SplitSnapCameraScreen() {
     useNavigation<NativeStackNavigationProp<CoupleStackParamList>>();
 
   const permission = useCameraPermission();
-  const [step, setStep] = useState<CaptureStep>('back');
-  const position = step === 'front' ? 'front' : 'back';
-  const device = useCameraDevice(position);
+  const [camera, setCamera] = useState<SplitSnapCamera>('back');
+  const device = useCameraDevice(camera);
   const photoOutput = usePhotoOutput({
     targetResolution: { width: 1600, height: 1600 },
     containerFormat: 'jpeg',
@@ -57,8 +55,7 @@ export function SplitSnapCameraScreen() {
   });
   const previewOutput = usePreviewOutput();
 
-  const [backUri, setBackUri] = useState<string | null>(null);
-  const [frontUri, setFrontUri] = useState<string | null>(null);
+  const [photoUri, setPhotoUri] = useState<string | null>(null);
   const [capturing, setCapturing] = useState(false);
   const [sending, setSending] = useState(false);
   const [cameraError, setCameraError] = useState(false);
@@ -70,7 +67,7 @@ export function SplitSnapCameraScreen() {
   }, [permission.hasPermission, permission.canRequestPermission, permission]);
 
   const takePhoto = async () => {
-    if (capturing || step === 'preview') {
+    if (capturing || photoUri) {
       return;
     }
     setCapturing(true);
@@ -79,14 +76,7 @@ export function SplitSnapCameraScreen() {
         { flashMode: 'off' },
         {},
       );
-      const uri = fileUri(file.filePath);
-      if (step === 'back') {
-        setBackUri(uri);
-        setStep('front');
-      } else {
-        setFrontUri(uri);
-        setStep('preview');
-      }
+      setPhotoUri(fileUri(file.filePath));
     } catch {
       toast.show(t('errors.snapPhotoFailed'));
     } finally {
@@ -94,28 +84,19 @@ export function SplitSnapCameraScreen() {
     }
   };
 
-  const retake = () => {
-    setBackUri(null);
-    setFrontUri(null);
-    setStep('back');
-  };
-
   const send = async () => {
-    if (!backUri || !frontUri || sending) {
+    if (!photoUri || sending) {
       return;
     }
     setSending(true);
     try {
-      const backKey = await uploadSnapPhoto({
-        fileUri: backUri,
+      const mediaKey = await uploadSnapPhoto({
+        fileUri: photoUri,
         contentType: 'image/jpeg',
       });
-      const frontKey = await uploadSnapPhoto({
-        fileUri: frontUri,
-        contentType: 'image/jpeg',
-      });
-      const view = await submitSplitSnap({ frontKey, backKey });
+      const view = await submitSplitSnap({ mediaKey, camera });
       queryClient.setQueryData(splitSnapKeys.view, view);
+      void queryClient.invalidateQueries({ queryKey: splitSnapKeys.timeline });
       navigation.goBack();
     } catch (error) {
       toast.show(
@@ -168,7 +149,7 @@ export function SplitSnapCameraScreen() {
     );
   }
 
-  if (step === 'preview' && backUri && frontUri) {
+  if (photoUri) {
     return (
       <View
         style={{
@@ -183,16 +164,13 @@ export function SplitSnapCameraScreen() {
         <AppText variant="title" color="#FFFFFF">
           {t('splitSnap.previewTitle')}
         </AppText>
-        <View style={{ flexDirection: 'row', gap: theme.spacing.sm, flex: 1 }}>
-          <Image
-            source={{ uri: backUri }}
-            style={{ flex: 1, borderRadius: theme.radius.lg }}
-          />
-          <Image
-            source={{ uri: frontUri }}
-            style={{ flex: 1, borderRadius: theme.radius.lg }}
-          />
-        </View>
+        <AppText color="rgba(255,255,255,0.75)">
+          {t('splitSnap.previewHint')}
+        </AppText>
+        <Image
+          source={{ uri: photoUri }}
+          style={{ flex: 1, borderRadius: theme.radius.lg }}
+        />
         <AppButton
           label={t('splitSnap.sendButton')}
           disabled={sending}
@@ -204,7 +182,7 @@ export function SplitSnapCameraScreen() {
           label={t('snapCapture.retake')}
           variant="ghost"
           disabled={sending}
-          onPress={retake}
+          onPress={() => setPhotoUri(null)}
         />
       </View>
     );
@@ -213,8 +191,8 @@ export function SplitSnapCameraScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: '#000000' }}>
       <Camera
-        isActive={isFocused && step !== 'preview'}
-        device={device ?? position}
+        isActive={isFocused && !photoUri}
+        device={device ?? camera}
         outputs={[photoOutput, previewOutput]}
         style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
         resizeMode="cover"
@@ -269,11 +247,24 @@ export function SplitSnapCameraScreen() {
         >
           <AppIcon name="close" color="#FFFFFF" />
         </Pressable>
-        <AppText color="#FFFFFF">
-          {step === 'back'
-            ? t('splitSnap.captureBackHint')
-            : t('splitSnap.captureFrontHint')}
-        </AppText>
+        <AppText color="#FFFFFF">{t('splitSnap.captureHint')}</AppText>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('splitSnap.flipCamera')}
+          onPress={() =>
+            setCamera(current => (current === 'back' ? 'front' : 'back'))
+          }
+          style={{
+            width: 44,
+            height: 44,
+            borderRadius: 22,
+            backgroundColor: 'rgba(0,0,0,0.45)',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <AppIcon name="flip" color="#FFFFFF" />
+        </Pressable>
       </View>
       <View
         style={{
@@ -286,9 +277,7 @@ export function SplitSnapCameraScreen() {
       >
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={
-            step === 'back' ? t('splitSnap.rearA11y') : t('splitSnap.frontA11y')
-          }
+          accessibilityLabel={t('splitSnap.captureButton')}
           disabled={capturing}
           onPress={() => {
             void takePhoto();
