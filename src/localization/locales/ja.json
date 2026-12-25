@@ -1388,7 +1388,14 @@
     "soundOn": "サウンドON",
     "soundOff": "サウンドOFF",
     "micDenied": "ウォーキートーキーにはマイクの許可が必要です。",
-    "genericError": "ウォーキートーキーを起動できませんでした。もう一度お試しください。"
+    "genericError": "ウォーキートーキーを起動できませんでした。もう一度お試しください。",
+    "subtitle": "話して、聞いて、もっと近く。",
+    "waitingFor": "{{partner}} を待っています…",
+    "waiting": "待機中",
+    "waitingHint": "ふたりがそろうとつながります。",
+    "partnerListening": "{{partner}} が聞いています",
+    "connected": "接続済み",
+    "pressAndHold": "長押しして話す"
   },
   "suitcase": {
     "title": "スーツケースのロックアウト＆ケアパッケージ",

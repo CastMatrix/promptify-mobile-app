@@ -1388,7 +1388,14 @@
     "soundOn": "Sonido activado",
     "soundOff": "Sonido desactivado",
     "micDenied": "Se necesita permiso del micrófono para usar el walkie-talkie.",
-    "genericError": "No se pudo iniciar el walkie-talkie. Inténtalo de nuevo."
+    "genericError": "No se pudo iniciar el walkie-talkie. Inténtalo de nuevo.",
+    "subtitle": "Habla. Escucha. Siéntete más cerca.",
+    "waitingFor": "Esperando a {{partner}}…",
+    "waiting": "En espera",
+    "waitingHint": "El canal se abre cuando estáis los dos.",
+    "partnerListening": "{{partner}} está escuchando",
+    "connected": "Conectado",
+    "pressAndHold": "Mantén pulsado para hablar"
   },
   "suitcase": {
     "title": "Bloqueo de maleta y paquete de cuidado",

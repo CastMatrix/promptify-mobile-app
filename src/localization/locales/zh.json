@@ -1388,7 +1388,14 @@
     "soundOn": "声音开",
     "soundOff": "声音关",
     "micDenied": "使用对讲机需要麦克风权限。",
-    "genericError": "对讲机无法启动，请重试。"
+    "genericError": "对讲机无法启动，请重试。",
+    "subtitle": "说。听。更靠近一点。",
+    "waitingFor": "正在等待 {{partner}}…",
+    "waiting": "等待中",
+    "waitingHint": "你们都在时，频道就会打开。",
+    "partnerListening": "{{partner}} 正在听",
+    "connected": "已连接",
+    "pressAndHold": "按住说话"
   },
   "suitcase": {
     "title": "行李箱锁行与关怀包",
