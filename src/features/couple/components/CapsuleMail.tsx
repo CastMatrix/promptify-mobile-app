@@ -18,7 +18,11 @@ import {
 import { AppText } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { useReducedMotion } from '../../../shared/hooks/useReducedMotion';
+import { useResponsive } from '../../../shared/hooks/useResponsive';
 import type { CapsuleViewItem } from '../model/capsule';
+
+const HAND_REGULAR = 'Caveat-Regular';
+const HAND_BOLD = 'Caveat-Bold';
 
 const PAPER = '#F6E7C1';
 const FLAP = '#E7D3A1';
@@ -52,17 +56,19 @@ export function CapsuleMail({
 
   if (!broken) {
     return (
-      <Envelope
-        capsule={capsule}
-        partner={partner}
-        unlockDateLabel={unlockDateLabel}
-        daysRemaining={daysRemaining}
-        canRead={canRead}
-        onOpen={() => {
-          onOpened?.();
-          setBroken(true);
-        }}
-      />
+      <View style={{ flexGrow: 1, justifyContent: 'center' }}>
+        <Envelope
+          capsule={capsule}
+          partner={partner}
+          unlockDateLabel={unlockDateLabel}
+          daysRemaining={daysRemaining}
+          canRead={canRead}
+          onOpen={() => {
+            onOpened?.();
+            setBroken(true);
+          }}
+        />
+      </View>
     );
   }
   if (capsule.mediaType === 'photo') {
@@ -290,53 +296,63 @@ function HandwrittenLetter({
   unlockDateLabel: string;
 }) {
   const theme = useTheme();
+  const responsive = useResponsive();
   const { t } = useTranslation();
+  const titleSize = responsive.fontSize(34);
+  const bodySize = responsive.fontSize(26);
+  const dateSize = responsive.fontSize(20);
   return (
     <View
       style={{
-        minHeight: 280,
-        borderRadius: 4,
-        backgroundColor: '#FBF6EA',
-        padding: theme.spacing.xl,
-        gap: theme.spacing.md,
-        borderWidth: 1,
-        borderColor: '#E7DCC8',
-        ...theme.shadows.sm,
+        width: '100%',
+        paddingTop: theme.spacing.md,
+        paddingBottom: theme.spacing.xl,
+        gap: theme.spacing.lg,
       }}
     >
-      <AppText variant="caption" color="#8A7568">
+      <AppText
+        color={theme.colors.textSecondary}
+        style={{
+          fontFamily: HAND_REGULAR,
+          fontWeight: '400',
+          fontSize: dateSize,
+          lineHeight: Math.round(dateSize * 1.3),
+        }}
+      >
         {unlockDateLabel}
       </AppText>
       <AppText
-        variant="title"
-        color={INK}
-        style={{ fontFamily: 'serif', fontStyle: 'italic' }}
+        color={theme.colors.text}
+        style={{
+          fontFamily: HAND_BOLD,
+          fontWeight: '400',
+          fontSize: titleSize,
+          lineHeight: Math.round(titleSize * 1.2),
+        }}
       >
         {capsule.title}
       </AppText>
-      <View
+      <AppText
+        color={theme.colors.text}
         style={{
-          borderTopWidth: 1,
-          borderTopColor: '#E7D3B0',
-          paddingTop: theme.spacing.md,
+          fontFamily: HAND_REGULAR,
+          fontWeight: '400',
+          fontSize: bodySize,
+          lineHeight: Math.round(bodySize * 1.4),
         }}
       >
-        <AppText
-          color={INK}
-          style={{
-            fontFamily: 'serif',
-            fontStyle: 'italic',
-            lineHeight: 32,
-          }}
-        >
-          {capsule.body ?? t('capsule.defaultPreview')}
-        </AppText>
-      </View>
+        {capsule.body ?? t('capsule.defaultPreview')}
+      </AppText>
       <AppText
-        variant="label"
-        color={INK}
+        color={theme.colors.text}
         align="right"
-        style={{ fontFamily: 'serif', fontStyle: 'italic' }}
+        style={{
+          fontFamily: HAND_REGULAR,
+          fontWeight: '400',
+          fontSize: bodySize,
+          lineHeight: Math.round(bodySize * 1.3),
+          marginTop: theme.spacing.md,
+        }}
       >
         {t('capsuleMail.yoursSignoff')}
       </AppText>
