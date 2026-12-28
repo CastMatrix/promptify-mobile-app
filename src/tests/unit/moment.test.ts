@@ -1,4 +1,63 @@
-import { readMomentsView } from '../../features/couple/model/moment';
+import {
+  pickFeatured,
+  readMomentsView,
+  reliveFrames,
+  storyLines,
+} from '../../features/couple/model/moment';
+
+describe('keepsake helpers', () => {
+  const read = (moments: object[]) => readMomentsView({ moments }).moments;
+
+  it('files older moments by occasion and lifts their single attachment', () => {
+    const [trip, rain] = read([
+      {
+        id: 'a',
+        occasionRef: 'trip',
+        mediaType: 'photo',
+        mediaUrl: '/a.jpg',
+      },
+      { id: 'b', occasionRef: 'rain' },
+    ]);
+    expect(trip).toMatchObject({
+      category: 'adventure',
+      template: 'polaroid',
+      media: [{ mediaType: 'photo', url: '/a.jpg' }],
+    });
+    expect(rain?.category).toBe('little');
+  });
+
+  it('features a favourite before a newer photo', () => {
+    const moments = read([
+      { id: 'new', mediaType: 'photo', mediaUrl: '/n.jpg' },
+      { id: 'loved', partnerFavorite: true },
+    ]);
+    expect(pickFeatured(moments)?.id).toBe('loved');
+    expect(pickFeatured([])).toBeNull();
+  });
+
+  it('spreads photos and story lines over one sequence', () => {
+    const [moment] = read([
+      {
+        id: 'a',
+        note: 'We got lost. We laughed!\nThen it rained.',
+        media: [
+          { mediaType: 'photo', url: '1' },
+          { mediaType: 'video', url: 'v' },
+          { mediaType: 'photo', url: '2' },
+        ],
+      },
+    ]);
+    expect(storyLines(moment!.note)).toHaveLength(3);
+    expect(reliveFrames(moment!)).toEqual([
+      { photo: '1', line: 'We got lost.' },
+      { photo: '1', line: 'We laughed!' },
+      { photo: '2', line: 'Then it rained.' },
+    ]);
+    expect(reliveFrames(read([{ id: 'b' }])[0]!)).toEqual([
+      { photo: null, line: null },
+    ]);
+  });
+});
 
 describe('readMomentsView', () => {
   it('reads moments with photo/video and custom occasions', () => {

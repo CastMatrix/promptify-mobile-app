@@ -30,8 +30,11 @@ async function allowMediaLocation(): Promise<void> {
 /** Original files so EXIF GPS is still present; resize would strip it. */
 export async function pickMemoryMedia(
   limit: number = 6,
+  needsLocation: boolean = true,
 ): Promise<PickedMemoryMedia[]> {
-  await allowMediaLocation();
+  if (needsLocation) {
+    await allowMediaLocation();
+  }
   const result = await launchImageLibrary({
     mediaType: 'mixed',
     selectionLimit: limit,

@@ -838,7 +838,161 @@
     "deleteMoment": "Delete moment",
     "deleteMomentMessage": "This moment will be removed for both of you.",
     "empty": "No moments saved yet — save your first one above.",
-    "alreadyKept": "Already kept"
+    "alreadyKept": "Already kept",
+    "title": "Special Moments",
+    "subtitle": "Every little moment deserves to be remembered.",
+    "favourite": "Our favourite",
+    "latest": "Our latest chapter",
+    "addFavourite": "Add to favourites",
+    "removeFavourite": "Remove from favourites",
+    "actions": {
+      "create": "Create a moment",
+      "createHint": "Save something beautiful.",
+      "memory": "Add a memory",
+      "memoryHint": "Photos and little stories.",
+      "celebrate": "Celebrate a date",
+      "celebrateHint": "Remember important days.",
+      "surprise": "Surprise your partner",
+      "surpriseHint": "Leave something unexpected."
+    },
+    "chapters": "The chapters of your story",
+    "collection": "Your scrapbook",
+    "showAll": "Show all",
+    "emptyTitle": "Your first page is waiting.",
+    "emptyBody": "Save one moment you both still smile about.",
+    "emptyCategory": "Nothing in this chapter yet.",
+    "gone": "This moment is no longer in your scrapbook.",
+    "categories": {
+      "first": {
+        "title": "Firsts",
+        "pick": "Our first",
+        "hint": "Celebrate the milestones that started your story."
+      },
+      "celebration": {
+        "title": "Celebrations",
+        "pick": "A celebration",
+        "hint": "Celebrate the days that deserve something extra."
+      },
+      "little": {
+        "title": "Little Things",
+        "pick": "A little happiness",
+        "hint": "Because not every special moment needs a special occasion."
+      },
+      "adventure": {
+        "title": "Adventures",
+        "pick": "An adventure",
+        "hint": "Keep your adventures alive."
+      },
+      "loveNote": {
+        "title": "Love Notes",
+        "pick": "A love note",
+        "hint": "Save words that you never want to forget."
+      },
+      "unexpected": {
+        "title": "Unexpected Moments",
+        "pick": "Something unexpected",
+        "hint": "The beautiful surprises in your story."
+      }
+    },
+    "ideas": {
+      "first": {
+        "one": "Our first date",
+        "two": "Our first kiss",
+        "three": "Our first trip",
+        "four": "The first \"I love you\""
+      },
+      "celebration": {
+        "one": "Our anniversary",
+        "two": "A birthday to remember",
+        "three": "A milestone for us",
+        "four": "We did it!"
+      },
+      "little": {
+        "one": "We couldn't stop laughing",
+        "two": "An unexpected hug",
+        "three": "A very silly conversation",
+        "four": "An ordinary beautiful day"
+      },
+      "adventure": {
+        "one": "Our trip together",
+        "two": "A perfect date night",
+        "three": "We tried something new",
+        "four": "A place we found together"
+      },
+      "loveNote": {
+        "one": "A letter to you",
+        "two": "Thank you for being you",
+        "three": "Something I never said",
+        "four": "Reasons why I love you"
+      },
+      "unexpected": {
+        "one": "A surprise gift",
+        "two": "You showed up at my door",
+        "three": "The sweetest gesture",
+        "four": "The moment I teared up"
+      }
+    },
+    "create": {
+      "step": "Step {{step}} of {{total}}",
+      "one": "What kind of moment was it?",
+      "two": "Tell the story",
+      "three": "Make it beautiful",
+      "four": "Save it together",
+      "ownOccasions": "Your own occasions",
+      "addMedia": "Add photos or videos",
+      "addMediaHint": "Up to {{count}}. The first photo becomes the cover.",
+      "removeMedia": "Remove attachment {{index}}",
+      "titleField": "Give it a title",
+      "needTitle": "Every memory needs a title.",
+      "location": "Where were you?",
+      "locationPlaceholder": "A beach, a café, our sofa",
+      "stickers": "Stickers and decorations",
+      "stickerA11y": "Sticker {{sticker}}",
+      "stickerLimit": "That card is full. Remove a sticker first.",
+      "next": "Next",
+      "save": "Save together",
+      "saving": "Saving {{current}} of {{total}}…",
+      "sharedWith": "{{partner}} will see this in your shared scrapbook.",
+      "discardTitle": "Leave this memory?",
+      "discardMessage": "What you added so far will be lost.",
+      "discard": "Leave"
+    },
+    "templates": {
+      "polaroid": "Polaroid",
+      "polaroidHint": "Clean & nostalgic",
+      "vintage": "Vintage",
+      "vintageHint": "Old journal style",
+      "dreamy": "Dreamy",
+      "dreamyHint": "Soft & romantic"
+    },
+    "saved": {
+      "title": "Another beautiful chapter added to your story. ❤️",
+      "open": "Open this memory",
+      "done": "Back to our scrapbook"
+    },
+    "detail": {
+      "gallery": "More from this day",
+      "showMedia": "Show attachment {{index}}",
+      "createdByYou": "Saved by you",
+      "createdBy": "Saved by {{partner}}",
+      "react": "How does this make you feel?",
+      "partnerReacted": "{{partner}} felt {{emoji}}",
+      "comments": "Little notes",
+      "you": "You",
+      "commentLabel": "Leave a little note",
+      "commentPlaceholder": "I still remember…",
+      "saveComment": "Save note",
+      "loveA11y": "Double tap to love this moment"
+    },
+    "relive": {
+      "button": "Relive this moment",
+      "next": "Next part of this memory",
+      "music": "Background music",
+      "musicOn": "Music on",
+      "musicOff": "Music off",
+      "closing": "And I would choose every second of it with {{partner}} again.",
+      "again": "Relive it again"
+    }
   },
   "wishlist": {
     "kicker": "OUR LITTLE DREAMS",

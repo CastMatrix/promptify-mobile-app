@@ -224,6 +224,11 @@ export const apiContract = {
       path: '/api/v1/couples/current/moments/{momentId}',
       confirmed: true,
     },
+    momentRespond: {
+      method: 'PUT',
+      path: '/api/v1/couples/current/moments/{momentId}/response',
+      confirmed: true,
+    },
     occasionCreate: {
       method: 'POST',
       path: '/api/v1/couples/current/moments/occasions',

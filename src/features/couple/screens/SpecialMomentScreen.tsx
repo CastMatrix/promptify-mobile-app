@@ -1,323 +1,185 @@
 import { useState } from 'react';
-import { Image, Pressable, View } from 'react-native';
-import { useTranslation } from 'react-i18next';
+import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import Video from 'react-native-video';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useTranslation } from 'react-i18next';
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
+import Animated, {
+  FadeInDown,
+  LinearTransition,
+} from 'react-native-reanimated';
 
+import type { CoupleStackParamList } from '../../../app/navigation/CoupleNavigator';
 import {
   AppButton,
-  AppDatePicker,
   AppIcon,
-  AppInput,
-  AppModal,
   AppText,
-  AppTextArea,
   Screen,
-  useConfirm,
   useToast,
 } from '../../../design-system/components';
+import type { IconName } from '../../../design-system/components/AppIcon';
 import { Dimensions } from '../../../design-system/tokens/dimensions';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { AppError, toUserMessage } from '../../../core/errors/AppError';
+import { usePartnerHome } from '../../vinyl/hooks/useVinylRecords';
+import { CouplePortrait } from '../components/CouplePortrait';
 import { QaBackdrop } from '../components/QaBackdrop';
 import { SoftCard } from '../components/SoftCard';
-import { formatMemoryDate } from '../model/time';
+import { CategoryArt } from '../components/moments/CategoryArt';
+import { KeepsakeCard } from '../components/moments/KeepsakeCard';
+import { BeatingHeart, PressScale } from '../components/moments/motion';
+import { CATEGORY_LOOK, HAND_REGULAR } from '../components/moments/momentUi';
 import {
-  EMOJI_CHOICES,
-  PRESET_OCCASIONS,
-  type CustomOccasionView,
-  type MomentViewItem,
-  type MomentsView,
-  type PresetOccasion,
-} from '../model/moment';
-import {
-  createCustomOccasion,
-  createMoment,
-  deleteCustomOccasion,
-  deleteMoment,
-} from '../api/momentApi';
-import {
-  momentsKeys,
-  useMomentSync,
   useMomentsView,
+  useMomentSync,
+  useRespondToMoment,
 } from '../hooks/useMoments';
-import { uploadMedia } from '../../vinyl/api/vinylApi';
-import { pickPhoto, type PickedPhoto } from '../../vinyl/media/pickPhoto';
-import { pickVideo, type PickedVideo } from '../../vinyl/media/pickVideo';
+import { coupleName } from '../model/googleWeather';
+import {
+  firstPhoto,
+  MOMENT_CATEGORIES,
+  pickFeatured,
+  type MomentCategory,
+  type MomentViewItem,
+} from '../model/moment';
+import { formatMemoryDate } from '../model/time';
 import { useCoupleStore } from '../store/useCoupleStore';
 
-type SelectedOccasion =
-  | { kind: 'preset'; key: string; emoji: string; labelKey: string }
-  | { kind: 'custom'; id: string; emoji: string; label: string };
+const ACTIONS: {
+  id: 'create' | 'memory' | 'celebrate' | 'surprise';
+  icon: IconName;
+  tint: string;
+  ink: string;
+  category?: MomentCategory;
+}[] = [
+  { id: 'create', icon: 'spark', tint: '#EDE1FF', ink: '#7A3FF0' },
+  {
+    id: 'memory',
+    icon: 'layers',
+    tint: '#DDF1FB',
+    ink: '#24789F',
+    category: 'little',
+  },
+  {
+    id: 'celebrate',
+    icon: 'calendar',
+    tint: '#FFF0CC',
+    ink: '#A8660C',
+    category: 'celebration',
+  },
+  {
+    id: 'surprise',
+    icon: 'mail',
+    tint: '#FFE1E6',
+    ink: '#C93A57',
+    category: 'unexpected',
+  },
+];
 
-function presetSelection(preset: PresetOccasion): SelectedOccasion {
-  return {
-    kind: 'preset',
-    key: preset.key,
-    emoji: preset.emoji,
-    labelKey: preset.labelKey,
-  };
-}
-
-function errorText(error: unknown): string {
-  return error instanceof AppError
-    ? toUserMessage(error)
-    : 'Could not reach the server. Try again.';
+function detailLine(item: MomentViewItem): string {
+  return [formatMemoryDate(item.occurredAt), item.locationName]
+    .filter(Boolean)
+    .join(' · ');
 }
 
 export function SpecialMomentScreen() {
   const theme = useTheme();
   const { t } = useTranslation();
-  const navigation = useNavigation();
   const toast = useToast();
-  const { confirm } = useConfirm();
-  const queryClient = useQueryClient();
+  const navigation =
+    useNavigation<NativeStackNavigationProp<CoupleStackParamList>>();
+  const you = useCoupleStore(state => state.you);
   const partner = useCoupleStore(state => state.partner);
+  const portraits = useCoupleStore(state => state.portraits);
+  const { home } = usePartnerHome();
+  const [filter, setFilter] = useState<MomentCategory | null>(null);
 
   useMomentSync();
   const viewQuery = useMomentsView();
-  const view = viewQuery.data ?? null;
+  const view = viewQuery.data;
   const moments = view?.moments ?? [];
-  const customOccasions = view?.occasions ?? [];
-
-  const applyView = (next: MomentsView) =>
-    queryClient.setQueryData(momentsKeys.view, next);
-  const invalidate = () =>
-    void queryClient.invalidateQueries({ queryKey: momentsKeys.view });
-  const onMutationError = (error: unknown) => {
-    invalidate();
-    toast.show(errorText(error));
-  };
-
-  const firstPreset = PRESET_OCCASIONS[0];
-  const [selected, setSelected] = useState<SelectedOccasion>(() =>
-    firstPreset
-      ? presetSelection(firstPreset)
-      : {
-          kind: 'preset',
-          key: 'us',
-          emoji: '✨',
-          labelKey: 'specialMoment.occasions.us',
-        },
+  const featured = pickFeatured(moments);
+  const visible = filter
+    ? moments.filter(item => item.category === filter)
+    : moments;
+  const respond = useRespondToMoment(error =>
+    toast.show(
+      error instanceof AppError ? toUserMessage(error) : t('errors.generic'),
+    ),
   );
-  const [title, setTitle] = useState('');
-  const [note, setNote] = useState('');
-  const [when, setWhen] = useState(() => new Date());
-  const [picked, setPicked] = useState<PickedPhoto | null>(null);
-  const [pickedVideo, setPickedVideo] = useState<PickedVideo | null>(null);
-  const [uploading, setUploading] = useState(false);
-  const [showCustomCreate, setShowCustomCreate] = useState(false);
-  const [customEmoji, setCustomEmoji] = useState<string>(
-    EMOJI_CHOICES[0] ?? '✨',
-  );
-  const [customLabel, setCustomLabel] = useState('');
-  const [openMomentId, setOpenMomentId] = useState<string | null>(null);
 
-  const createMomentMutation = useMutation({
-    mutationFn: createMoment,
-    onSuccess: next => {
-      applyView(next);
-      toast.show(t('specialMoment.savedToast', { partner }));
-    },
-    onError: onMutationError,
-  });
-  const deleteMomentMutation = useMutation({
-    mutationFn: deleteMoment,
-    onSuccess: next => {
-      applyView(next);
-      setOpenMomentId(null);
-    },
-    onError: onMutationError,
-  });
-  const createOccasionMutation = useMutation({
-    mutationFn: createCustomOccasion,
-    onSuccess: next => {
-      applyView(next);
-      const label = customLabel.trim();
-      const created = next.occasions.find(occasion => occasion.label === label);
-      if (created) {
-        setSelected({
-          kind: 'custom',
-          id: created.id,
-          emoji: created.emoji,
-          label: created.label,
-        });
-      }
-      setCustomLabel('');
-      setShowCustomCreate(false);
-    },
-    onError: onMutationError,
-  });
-  const deleteOccasionMutation = useMutation({
-    mutationFn: deleteCustomOccasion,
-    onSuccess: next => {
-      applyView(next);
-      if (firstPreset) {
-        setSelected(presetSelection(firstPreset));
-      }
-    },
-    onError: onMutationError,
-  });
-
-  const busy =
-    uploading ||
-    createMomentMutation.isPending ||
-    createOccasionMutation.isPending;
-  const wash = theme.mode === 'dark' ? '#3A2A24' : '#FFF4EA';
-
-  const selectedLabel =
-    selected.kind === 'preset' ? t(selected.labelKey) : selected.label;
-  const selectedRef = selected.kind === 'preset' ? selected.key : selected.id;
-  const selectedCustomView: CustomOccasionView | null =
-    selected.kind === 'custom'
-      ? customOccasions.find(occasion => occasion.id === selected.id) ?? null
-      : null;
-  const effectiveTitle = title.trim() || selectedLabel;
-  const openedMoment: MomentViewItem | null =
-    moments.find(item => item.id === openMomentId) ?? null;
-
-  const pickAndRemember = async () => {
-    try {
-      const next = await pickPhoto();
-      if (next) {
-        setPicked(next);
-        setPickedVideo(null);
-      }
-    } catch (error) {
-      toast.show(errorText(error));
-    }
-  };
-
-  const pickVideoAndRemember = async () => {
-    try {
-      const next = await pickVideo();
-      if (next) {
-        setPickedVideo(next);
-        setPicked(null);
-      }
-    } catch (error) {
-      toast.show(errorText(error));
-    }
-  };
-
-  const save = async () => {
-    if (busy) {
-      return;
-    }
-    setUploading(true);
-    try {
-      let mediaKey: string | undefined;
-      let mediaType: 'photo' | 'video' | undefined;
-      if (picked) {
-        mediaType = 'photo';
-        mediaKey = await uploadMedia({
-          purpose: 'reveal-photo',
-          fileUri: picked.uri,
-          contentType: picked.contentType,
-        });
-      } else if (pickedVideo) {
-        mediaType = 'video';
-        mediaKey = await uploadMedia({
-          purpose: 'capsule-video',
-          fileUri: pickedVideo.uri,
-          contentType: pickedVideo.contentType,
-        });
-      }
-      createMomentMutation.mutate(
-        {
-          emoji: selected.emoji,
-          title: effectiveTitle,
-          note: note.trim().length > 0 ? note.trim() : undefined,
-          occasionRef: selectedRef,
-          occasionLabel: selectedLabel,
-          occurredAt: when.toISOString(),
-          mediaType,
-          mediaKey,
-        },
-        {
-          onSuccess: () => {
-            setTitle('');
-            setNote('');
-            setPicked(null);
-            setPickedVideo(null);
-          },
-        },
-      );
-    } catch (error) {
-      toast.show(errorText(error));
-    } finally {
-      setUploading(false);
-    }
-  };
-
-  const confirmDeleteMoment = async (item: MomentViewItem) => {
-    const agreed = await confirm({
-      title: t('specialMoment.deleteMoment'),
-      message: t('specialMoment.deleteMomentMessage'),
-      confirmLabel: t('specialMoment.deleteMoment'),
-      destructive: true,
-    });
-    if (agreed) {
-      deleteMomentMutation.mutate(item.id);
-    }
-  };
-
-  const confirmDeleteOccasion = async (occasion: CustomOccasionView) => {
-    const agreed = await confirm({
-      title: t('specialMoment.deleteOccasion'),
-      message: t('specialMoment.deleteOccasionMessage'),
-      confirmLabel: t('specialMoment.deleteOccasion'),
-      destructive: true,
-    });
-    if (agreed) {
-      deleteOccasionMutation.mutate(occasion.id);
-    }
-  };
-
-  const chipStyle = (isSelected: boolean) => ({
-    minHeight: Dimensions.touchTarget,
-    minWidth: Dimensions.touchTarget,
-    paddingHorizontal: theme.spacing.md,
-    borderRadius: theme.radius.pill,
-    borderWidth: 1,
-    borderColor: isSelected ? theme.colors.primary : 'rgba(255,255,255,0.7)',
-    backgroundColor: isSelected
-      ? theme.colors.primary
-      : 'rgba(255,255,255,0.55)',
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-  });
+  const open = (momentId: string) =>
+    navigation.navigate('SpecialMomentDetail', { momentId });
+  const create = (category?: MomentCategory) =>
+    navigation.navigate(
+      'SpecialMomentCreate',
+      category ? { category } : undefined,
+    );
 
   return (
-    <Screen edges={['top', 'left', 'right']} backdrop={<QaBackdrop />}>
-      <View
-        style={{
-          flexDirection: 'row',
-          alignItems: 'flex-start',
-          justifyContent: 'space-between',
-          gap: theme.spacing.md,
-        }}
-      >
-        <View style={{ flex: 1, gap: theme.spacing.xs }}>
-          <AppText variant="caption" color={theme.colors.textSecondary}>
-            {t('specialMoment.kicker')}
-          </AppText>
-          <AppText variant="headline">
-            {t('play.tiles.specialMoment.title')}
-          </AppText>
+    <Screen
+      edges={['top', 'left', 'right']}
+      backdrop={<QaBackdrop />}
+      style={{ gap: theme.spacing.xxl, paddingBottom: theme.spacing.huge }}
+    >
+      <View style={{ gap: theme.spacing.sm }}>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}
+        >
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('common.goBack')}
+            onPress={() => navigation.goBack()}
+            style={{
+              width: Dimensions.touchTarget,
+              height: Dimensions.touchTarget,
+              marginLeft: -theme.spacing.md,
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <AppIcon name="chevronLeft" size="lg" />
+          </Pressable>
+          <View>
+            <CouplePortrait
+              you={home.data?.youName ?? you}
+              partner={home.data?.partnerName ?? partner}
+              yourPortrait={portraits[coupleName(you)]}
+              partnerPortrait={portraits[coupleName(partner)]}
+              yourImageUrl={home.data?.youAvatarUrl}
+              partnerImageUrl={home.data?.partnerAvatarUrl}
+              showEditBadge={false}
+              size={40}
+              ringColor={theme.colors.background}
+            />
+            <View
+              pointerEvents="none"
+              style={{
+                position: 'absolute',
+                bottom: -9,
+                left: 0,
+                right: 0,
+                zIndex: 3,
+                alignItems: 'center',
+              }}
+            >
+              <BeatingHeart size={15} />
+            </View>
+          </View>
         </View>
-        <AppButton
-          label={t('common.close')}
-          variant="ghost"
-          fullWidth={false}
-          onPress={() => navigation.goBack()}
-        />
+        <AppText variant="headline">{t('specialMoment.title')}</AppText>
+        <AppText>{t('specialMoment.subtitle')}</AppText>
       </View>
 
       {!view ? (
         <SoftCard>
-          <AppText variant="label">{t('common.loading')}</AppText>
+          <AppText variant="label">
+            {viewQuery.isError ? t('errors.generic') : t('common.loading')}
+          </AppText>
           {viewQuery.isError ? (
             <AppButton
               label={t('common.retry')}
@@ -330,392 +192,359 @@ export function SpecialMomentScreen() {
         </SoftCard>
       ) : (
         <>
-          <SoftCard style={{ backgroundColor: wash, alignItems: 'center' }}>
-            <AppText variant="headline">{selected.emoji}</AppText>
-            <AppText variant="title">{selectedLabel}</AppText>
-            <AppText
-              variant="caption"
-              color={theme.colors.textSecondary}
-              align="center"
+          {featured ? (
+            <Animated.View entering={FadeInDown.duration(500)}>
+              <FeaturedMoment
+                item={featured}
+                onPress={() => open(featured.id)}
+                onFavorite={() =>
+                  respond.mutate({
+                    momentId: featured.id,
+                    favorite: !featured.favorite,
+                  })
+                }
+              />
+            </Animated.View>
+          ) : (
+            <Animated.View
+              entering={FadeInDown.duration(500)}
+              style={{ alignItems: 'center', gap: theme.spacing.sm }}
             >
-              {t('specialMoment.staysInVault', { partner })}
-            </AppText>
-            {selectedCustomView?.mine ? (
-              <Pressable
-                accessibilityRole="button"
-                disabled={deleteOccasionMutation.isPending}
-                onPress={() => {
-                  void confirmDeleteOccasion(selectedCustomView);
+              <View
+                style={{
+                  width: '78%',
+                  paddingBottom: theme.spacing.md,
+                  transform: [{ rotate: '-3deg' }],
                 }}
               >
-                <AppText variant="caption" color="#DC2626">
-                  {t('specialMoment.deleteOccasion')}
-                </AppText>
-              </Pressable>
-            ) : null}
-          </SoftCard>
+                <KeepsakeCard
+                  template="polaroid"
+                  category="first"
+                  title={t('specialMoment.ideas.first.one')}
+                  detail={t('specialMoment.categories.first.title')}
+                  photoUrl={null}
+                  stickers={['✨']}
+                />
+              </View>
+              <AppText variant="title" align="center">
+                {t('specialMoment.emptyTitle')}
+              </AppText>
+              <AppText align="center">{t('specialMoment.emptyBody')}</AppText>
+            </Animated.View>
+          )}
 
           <View
             style={{
               flexDirection: 'row',
               flexWrap: 'wrap',
-              gap: theme.spacing.sm,
+              gap: theme.spacing.md,
             }}
           >
-            {PRESET_OCCASIONS.map(preset => {
-              const isSelected =
-                selected.kind === 'preset' && selected.key === preset.key;
-              return (
-                <Pressable
-                  key={preset.key}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: isSelected }}
-                  accessibilityLabel={t(preset.labelKey)}
-                  onPress={() => setSelected(presetSelection(preset))}
-                  style={chipStyle(isSelected)}
+            {ACTIONS.map((action, index) => (
+              <Animated.View
+                key={action.id}
+                entering={FadeInDown.delay(120 + index * 70).duration(420)}
+                style={{ width: '47%', flexGrow: 1 }}
+              >
+                <PressScale
+                  accessibilityLabel={`${t(
+                    `specialMoment.actions.${action.id}`,
+                  )}. ${t(`specialMoment.actions.${action.id}Hint`)}`}
+                  onPress={() => create(action.category)}
+                  style={{
+                    minHeight: 150,
+                    padding: theme.spacing.lg,
+                    gap: theme.spacing.xs,
+                    borderRadius: theme.radius.xl,
+                    backgroundColor: theme.colors.surface,
+                    ...theme.shadows.sm,
+                  }}
                 >
-                  <AppText variant="label">{preset.emoji}</AppText>
-                </Pressable>
-              );
-            })}
-            {customOccasions.map(occasion => {
-              const isSelected =
-                selected.kind === 'custom' && selected.id === occasion.id;
-              return (
-                <Pressable
-                  key={occasion.id}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: isSelected }}
-                  accessibilityLabel={occasion.label}
-                  onPress={() =>
-                    setSelected({
-                      kind: 'custom',
-                      id: occasion.id,
-                      emoji: occasion.emoji,
-                      label: occasion.label,
-                    })
-                  }
-                  style={chipStyle(isSelected)}
-                >
-                  <AppText variant="label">{occasion.emoji}</AppText>
-                </Pressable>
-              );
-            })}
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t('specialMoment.createOccasion')}
-              onPress={() => setShowCustomCreate(current => !current)}
-              style={chipStyle(false)}
-            >
-              <AppText variant="label" color={theme.colors.primary}>
-                +
-              </AppText>
-            </Pressable>
+                  <View
+                    style={{
+                      width: 42,
+                      height: 42,
+                      borderRadius: 21,
+                      marginBottom: theme.spacing.xs,
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      backgroundColor: action.tint,
+                    }}
+                  >
+                    <AppIcon name={action.icon} color={action.ink} />
+                  </View>
+                  <AppText variant="label">
+                    {t(`specialMoment.actions.${action.id}`)}
+                  </AppText>
+                  <AppText variant="caption" color={theme.colors.textSecondary}>
+                    {t(`specialMoment.actions.${action.id}Hint`)}
+                  </AppText>
+                </PressScale>
+              </Animated.View>
+            ))}
           </View>
 
-          {showCustomCreate ? (
-            <SoftCard style={{ gap: theme.spacing.md }}>
-              <AppText variant="label">
-                {t('specialMoment.customOccasionTitle')}
-              </AppText>
-              <AppInput
-                label={t('specialMoment.emojiField')}
-                value={customEmoji}
-                onChangeText={setCustomEmoji}
-                maxLength={32}
-                placeholder="✨"
-              />
+          <View style={{ gap: theme.spacing.md }}>
+            <AppText variant="title">{t('specialMoment.chapters')}</AppText>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              style={{ marginHorizontal: -theme.spacing.xl }}
+              contentContainerStyle={{
+                gap: theme.spacing.md,
+                paddingHorizontal: theme.spacing.xl,
+                paddingVertical: theme.spacing.xs,
+              }}
+            >
+              {MOMENT_CATEGORIES.map(category => {
+                const selected = filter === category;
+                const count = moments.filter(
+                  item => item.category === category,
+                ).length;
+                const look = CATEGORY_LOOK[category];
+                return (
+                  <PressScale
+                    key={category}
+                    accessibilityState={{ selected }}
+                    accessibilityLabel={`${t(
+                      `specialMoment.categories.${category}.title`,
+                    )}, ${count}`}
+                    onPress={() => {
+                      if (count === 0) {
+                        create(category);
+                      } else {
+                        setFilter(selected ? null : category);
+                      }
+                    }}
+                    style={{
+                      width: 172,
+                      height: 212,
+                      borderRadius: theme.radius.xl,
+                      overflow: 'hidden',
+                      backgroundColor: look.sky,
+                      borderWidth: 2.5,
+                      borderColor: selected ? look.accent : 'transparent',
+                    }}
+                  >
+                    <CategoryArt category={category} height={112} />
+                    <View style={{ padding: theme.spacing.md, gap: 2 }}>
+                      <View
+                        style={{
+                          flexDirection: 'row',
+                          justifyContent: 'space-between',
+                        }}
+                      >
+                        <AppText
+                          variant="label"
+                          color={look.ink}
+                          numberOfLines={1}
+                          style={{ flex: 1 }}
+                        >
+                          {t(`specialMoment.categories.${category}.title`)}
+                        </AppText>
+                        {count > 0 ? (
+                          <AppText variant="label" color={look.ink}>
+                            {count}
+                          </AppText>
+                        ) : null}
+                      </View>
+                      <AppText
+                        variant="caption"
+                        color={look.ink}
+                        numberOfLines={3}
+                      >
+                        {t(`specialMoment.categories.${category}.hint`)}
+                      </AppText>
+                    </View>
+                  </PressScale>
+                );
+              })}
+            </ScrollView>
+          </View>
+
+          {moments.length > 0 ? (
+            <View style={{ gap: theme.spacing.lg }}>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                }}
+              >
+                <AppText variant="title">
+                  {filter
+                    ? t(`specialMoment.categories.${filter}.title`)
+                    : t('specialMoment.collection')}
+                </AppText>
+                {filter ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    onPress={() => setFilter(null)}
+                    style={{ minHeight: 44, justifyContent: 'center' }}
+                  >
+                    <AppText variant="label" color={theme.colors.primary}>
+                      {t('specialMoment.showAll')}
+                    </AppText>
+                  </Pressable>
+                ) : null}
+              </View>
+              {visible.length === 0 && filter ? (
+                <View style={{ gap: theme.spacing.md }}>
+                  <AppText>{t('specialMoment.emptyCategory')}</AppText>
+                  <AppButton
+                    label={t('specialMoment.actions.create')}
+                    onPress={() => create(filter)}
+                  />
+                </View>
+              ) : null}
               <View
                 style={{
                   flexDirection: 'row',
                   flexWrap: 'wrap',
-                  gap: theme.spacing.sm,
+                  justifyContent: 'space-between',
+                  rowGap: theme.spacing.xl,
                 }}
               >
-                {EMOJI_CHOICES.map(emoji => {
-                  const isPicked = emoji === customEmoji;
-                  return (
-                    <Pressable
-                      key={emoji}
-                      accessibilityRole="button"
-                      accessibilityState={{ selected: isPicked }}
-                      accessibilityLabel={emoji}
-                      onPress={() => setCustomEmoji(emoji)}
-                      style={chipStyle(isPicked)}
-                    >
-                      <AppText variant="label">{emoji}</AppText>
-                    </Pressable>
-                  );
-                })}
-              </View>
-              <AppInput
-                label={t('specialMoment.occasionNameField')}
-                value={customLabel}
-                onChangeText={setCustomLabel}
-                maxLength={40}
-              />
-              <AppButton
-                label={t('specialMoment.createOccasion')}
-                disabled={
-                  createOccasionMutation.isPending ||
-                  customLabel.trim().length === 0 ||
-                  customEmoji.trim().length === 0
-                }
-                onPress={() =>
-                  createOccasionMutation.mutate({
-                    emoji: customEmoji,
-                    label: customLabel.trim(),
-                  })
-                }
-              />
-            </SoftCard>
-          ) : null}
-
-          <AppInput
-            label={t('specialMoment.nameField')}
-            value={title}
-            onChangeText={setTitle}
-            placeholder={selectedLabel}
-            helperText={t('specialMoment.nameHelper')}
-            maxLength={60}
-          />
-          <AppTextArea
-            label={t('specialMoment.whatHappened')}
-            value={note}
-            onChangeText={setNote}
-            placeholder={t('specialMoment.notePlaceholder')}
-            maxLength={1000}
-          />
-          <AppDatePicker
-            label={t('specialMoment.whenField')}
-            value={when}
-            onChange={setWhen}
-          />
-
-          <View style={{ gap: theme.spacing.sm }}>
-            <AppText variant="label">{t('specialMoment.mediaHeading')}</AppText>
-            <View
-              style={{
-                flexDirection: 'row',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                gap: theme.spacing.sm,
-              }}
-            >
-              <AppButton
-                label={t('capsule.pickPhoto')}
-                variant="outline"
-                fullWidth={false}
-                disabled={uploading}
-                onPress={() => {
-                  void pickAndRemember();
-                }}
-              />
-              <AppButton
-                label={t('capsule.pickVideo')}
-                variant="outline"
-                fullWidth={false}
-                disabled={uploading}
-                onPress={() => {
-                  void pickVideoAndRemember();
-                }}
-              />
-              {picked ? (
-                <>
-                  <Image
-                    source={{ uri: picked.uri }}
-                    accessibilityLabel={t('capsule.media.photo')}
-                    style={{
-                      width: 44,
-                      height: 44,
-                      borderRadius: theme.radius.sm,
-                    }}
-                  />
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={t('capsule.changePhoto')}
-                    hitSlop={8}
-                    onPress={() => setPicked(null)}
+                {visible.map((item, index) => (
+                  <Animated.View
+                    key={item.id}
+                    layout={LinearTransition.duration(260)}
+                    entering={FadeInDown.delay(
+                      Math.min(index, 6) * 60,
+                    ).duration(380)}
+                    style={{ width: '47%' }}
                   >
-                    <AppIcon name="close" size="sm" color={theme.colors.text} />
-                  </Pressable>
-                </>
-              ) : null}
-              {pickedVideo ? (
-                <>
-                  <AppText variant="caption" color={theme.colors.textSecondary}>
-                    {pickedVideo.fileName ?? t('capsule.videoAttached')}
-                  </AppText>
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={t('capsule.changeVideo')}
-                    hitSlop={8}
-                    onPress={() => setPickedVideo(null)}
-                  >
-                    <AppIcon name="close" size="sm" color={theme.colors.text} />
-                  </Pressable>
-                </>
-              ) : null}
-            </View>
-          </View>
-
-          <AppButton
-            label={t('specialMoment.saveMoment')}
-            disabled={busy}
-            onPress={() => {
-              void save();
-            }}
-          />
-
-          {moments.length > 0 ? (
-            <View style={{ gap: theme.spacing.sm }}>
-              <AppText variant="title">
-                {t('specialMoment.alreadyKept')}
-              </AppText>
-              {moments.map(item => (
-                <Pressable
-                  key={item.id}
-                  accessibilityRole="button"
-                  onPress={() => setOpenMomentId(item.id)}
-                >
-                  <SoftCard>
-                    <AppText variant="label">
-                      {`${item.emoji}  ${item.title}`}
-                    </AppText>
-                    {item.note ? (
-                      <AppText
-                        variant="caption"
-                        color={theme.colors.textSecondary}
-                      >
-                        {item.note}
-                      </AppText>
-                    ) : null}
-                    <AppText
-                      variant="caption"
-                      color={theme.colors.textSecondary}
+                    <PressScale
+                      accessibilityLabel={`${item.title}, ${detailLine(item)}`}
+                      onPress={() => open(item.id)}
                     >
-                      {formatMemoryDate(item.occurredAt)}
-                    </AppText>
-                    {item.mediaType === 'photo' && item.mediaUrl ? (
-                      <Image
-                        source={{ uri: item.mediaUrl }}
-                        accessibilityLabel={item.title}
-                        resizeMode="cover"
-                        style={{
-                          width: '100%',
-                          height: 160,
-                          borderRadius: theme.radius.md,
-                        }}
-                      />
-                    ) : item.mediaType === 'video' ? (
                       <View
                         style={{
-                          height: 120,
-                          borderRadius: theme.radius.md,
-                          backgroundColor: '#1C1917',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          gap: theme.spacing.xs,
+                          transform: [
+                            { rotate: index % 2 === 0 ? '-2deg' : '1.6deg' },
+                          ],
                         }}
                       >
-                        <AppText variant="headline" color="#F6E7C1">
-                          ▶
-                        </AppText>
-                        <AppText variant="caption" color="#F6E7C1">
-                          {t('capsule.media.video')}
-                        </AppText>
+                        <KeepsakeCard
+                          compact
+                          template={item.template}
+                          category={item.category}
+                          title={item.title}
+                          detail={detailLine(item)}
+                          photoUrl={firstPhoto(item)}
+                          stickers={item.stickers.slice(0, 2)}
+                        />
                       </View>
-                    ) : null}
-                  </SoftCard>
-                </Pressable>
-              ))}
+                    </PressScale>
+                  </Animated.View>
+                ))}
+              </View>
             </View>
-          ) : (
-            <SoftCard>
-              <AppText color={theme.colors.textSecondary}>
-                {t('specialMoment.empty')}
-              </AppText>
-            </SoftCard>
-          )}
+          ) : null}
         </>
       )}
-
-      <AppModal
-        visible={openedMoment !== null}
-        title={openedMoment?.title ?? t('specialMoment.alreadyKept')}
-        onClose={() => setOpenMomentId(null)}
-      >
-        {openedMoment ? (
-          <View style={{ gap: theme.spacing.md }}>
-            <AppText variant="label">{`${openedMoment.emoji}  ${openedMoment.occasionLabel}`}</AppText>
-            <AppText variant="caption" color={theme.colors.textSecondary}>
-              {formatMemoryDate(openedMoment.occurredAt)}
-            </AppText>
-            {openedMoment.note ? <AppText>{openedMoment.note}</AppText> : null}
-            {openedMoment.mediaType === 'photo' && openedMoment.mediaUrl ? (
-              <Image
-                source={{ uri: openedMoment.mediaUrl }}
-                accessibilityLabel={openedMoment.title}
-                resizeMode="cover"
-                style={{
-                  width: '100%',
-                  height: 220,
-                  borderRadius: theme.radius.md,
-                }}
-              />
-            ) : openedMoment.mediaType === 'video' && openedMoment.mediaUrl ? (
-              <MomentVideo uri={openedMoment.mediaUrl} />
-            ) : null}
-            {openedMoment.mine ? (
-              <AppButton
-                label={t('specialMoment.deleteMoment')}
-                variant="outline"
-                disabled={deleteMomentMutation.isPending}
-                onPress={() => {
-                  void confirmDeleteMoment(openedMoment);
-                }}
-              />
-            ) : null}
-          </View>
-        ) : null}
-      </AppModal>
     </Screen>
   );
 }
 
-function MomentVideo({ uri }: { uri: string }) {
+function FeaturedMoment({
+  item,
+  onPress,
+  onFavorite,
+}: {
+  item: MomentViewItem;
+  onPress: () => void;
+  onFavorite: () => void;
+}) {
   const theme = useTheme();
   const { t } = useTranslation();
-  const [playing, setPlaying] = useState(false);
+  const photo = firstPhoto(item);
+  const loved = item.favorite || item.partnerFavorite;
   return (
-    <View style={{ gap: theme.spacing.sm }}>
-      <View
+    <View>
+      <PressScale
+        accessibilityLabel={`${item.title}, ${detailLine(item)}`}
+        onPress={onPress}
         style={{
-          height: 220,
-          borderRadius: theme.radius.md,
+          height: 380,
+          borderRadius: 28,
           overflow: 'hidden',
-          backgroundColor: '#000000',
+          backgroundColor: CATEGORY_LOOK[item.category].ground,
+          justifyContent: 'flex-end',
         }}
       >
-        <Video
-          source={{ uri }}
-          resizeMode="contain"
-          paused={!playing}
-          repeat={false}
-          playInBackground={false}
-          style={{ width: '100%', height: '100%' }}
-          onEnd={() => setPlaying(false)}
-          onError={() => setPlaying(false)}
+        <View style={StyleSheet.absoluteFill}>
+          {photo ? (
+            <Image
+              source={{ uri: photo }}
+              resizeMode="cover"
+              style={{ width: '100%', height: '100%' }}
+            />
+          ) : (
+            <CategoryArt category={item.category} height={380} />
+          )}
+        </View>
+        <View style={StyleSheet.absoluteFill}>
+          <Svg width="100%" height="100%">
+            <Defs>
+              <LinearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+                <Stop offset="0.25" stopColor="#1B1024" stopOpacity="0" />
+                <Stop offset="1" stopColor="#1B1024" stopOpacity="0.88" />
+              </LinearGradient>
+            </Defs>
+            <Rect width="100%" height="100%" fill="url(#shade)" />
+          </Svg>
+        </View>
+        <View style={{ padding: theme.spacing.xl, gap: theme.spacing.xs }}>
+          <AppText variant="label" color="#FFD9E4">
+            {t(loved ? 'specialMoment.favourite' : 'specialMoment.latest')}
+          </AppText>
+          <AppText variant="title" color="#FFFFFF" numberOfLines={2}>
+            {item.title}
+          </AppText>
+          <AppText variant="caption" color="#F3E8F7">
+            {detailLine(item)}
+          </AppText>
+          {item.note ? (
+            <AppText
+              color="#FFFFFF"
+              numberOfLines={2}
+              style={{
+                fontFamily: HAND_REGULAR,
+                fontSize: 23,
+                lineHeight: 27,
+              }}
+            >
+              {`“${item.note}”`}
+            </AppText>
+          ) : null}
+        </View>
+      </PressScale>
+      <PressScale
+        accessibilityLabel={t(
+          item.favorite
+            ? 'specialMoment.removeFavourite'
+            : 'specialMoment.addFavourite',
+        )}
+        accessibilityState={{ selected: item.favorite }}
+        onPress={onFavorite}
+        containerStyle={{ position: 'absolute', top: 14, right: 14 }}
+        style={{
+          width: 46,
+          height: 46,
+          borderRadius: 23,
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: 'rgba(255,255,255,0.92)',
+        }}
+      >
+        <AppIcon
+          name="today"
+          size="lg"
+          filled={item.favorite}
+          color="#E8476A"
         />
-      </View>
-      <AppButton
-        label={
-          playing ? t('capsuleMail.pauseButton') : t('capsuleMail.playButton')
-        }
-        variant="outline"
-        fullWidth={false}
-        onPress={() => setPlaying(current => !current)}
-      />
+      </PressScale>
     </View>
   );
 }

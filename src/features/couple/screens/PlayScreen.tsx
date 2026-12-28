@@ -35,6 +35,8 @@ type GroupId = 'fun' | 'dates' | 'trip' | 'live';
 
 type HubScreen = Exclude<
   keyof CoupleStackParamList,
+  | 'SpecialMomentCreate'
+  | 'SpecialMomentDetail'
   | 'Feature'
   | 'OnboardingInvite'
   | 'MainTabs'

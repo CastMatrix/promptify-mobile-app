@@ -14,6 +14,9 @@ import { MemoryMapAddScreen } from '../../features/couple/screens/MemoryMapAddSc
 import { MemoryMapDetailScreen } from '../../features/couple/screens/MemoryMapDetailScreen';
 import { MemoryMapJourneyScreen } from '../../features/couple/screens/MemoryMapJourneyScreen';
 import { SpecialMomentScreen } from '../../features/couple/screens/SpecialMomentScreen';
+import { SpecialMomentCreateScreen } from '../../features/couple/screens/SpecialMomentCreateScreen';
+import { SpecialMomentDetailScreen } from '../../features/couple/screens/SpecialMomentDetailScreen';
+import type { MomentCategory } from '../../features/couple/model/moment';
 import { MultiWidgetStackScreen } from '../../features/couple/screens/MultiWidgetStackScreen';
 import { OnboardingInviteScreen } from '../../features/couple/screens/OnboardingInviteScreen';
 import { TimeCapsuleScreen } from '../../features/couple/screens/TimeCapsuleScreen';
@@ -76,6 +79,8 @@ export type CoupleStackParamList = {
   WrappedRecap: undefined;
   KeepsakeBook: undefined;
   SpecialMoment: undefined;
+  SpecialMomentCreate: { category?: MomentCategory } | undefined;
+  SpecialMomentDetail: { momentId: string };
   WidgetStack: undefined;
   ThemeStudio: undefined;
   Questions: undefined;
@@ -171,6 +176,19 @@ export function CoupleNavigator() {
             <Stack.Screen
               name="SpecialMoment"
               component={SpecialMomentScreen}
+            />
+            <Stack.Screen
+              name="SpecialMomentCreate"
+              component={SpecialMomentCreateScreen}
+              options={{
+                animation: 'slide_from_bottom',
+                gestureEnabled: false,
+              }}
+            />
+            <Stack.Screen
+              name="SpecialMomentDetail"
+              component={SpecialMomentDetailScreen}
+              options={{ animation: 'fade' }}
             />
             <Stack.Screen
               name="WidgetStack"

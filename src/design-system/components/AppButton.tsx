@@ -61,7 +61,13 @@ export function AppButton({
       {loading ? (
         <ActivityIndicator color={palette.label} />
       ) : (
-        <AppText variant="button" color={palette.label}>
+        // Full width, or Android can measure the label too narrow and wrap it.
+        <AppText
+          variant="button"
+          align="center"
+          color={palette.label}
+          style={fullWidth ? { alignSelf: 'stretch' } : undefined}
+        >
           {label}
         </AppText>
       )}
