@@ -1,75 +1,54 @@
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import Animated, {
-  useAnimatedStyle,
-  withTiming,
-} from 'react-native-reanimated';
+import Svg, { Path } from 'react-native-svg';
 
 import { AppText } from '../../../../design-system/components';
-import { useTheme } from '../../../../design-system/themes/ThemeContext';
-import { useReducedMotion } from '../../../../shared/hooks/useReducedMotion';
 import { formatNumber } from '../../../../localization/formatting';
 import type { WishlistStatistics } from '../../model/wishlist';
 
-export function JourneyProgress({ stats }: { stats: WishlistStatistics }) {
-  const theme = useTheme();
-  const { t } = useTranslation();
-  const reducedMotion = useReducedMotion();
-  const width = Math.max(0, Math.min(100, stats.percent));
-  const fillStyle = useAnimatedStyle(() => ({
-    width: reducedMotion
-      ? `${width}%`
-      : withTiming(`${width}%`, { duration: 280 }),
-  }));
+const MAX_STARS = 10;
+const STAR =
+  'M12 2.6l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z';
 
-  const waitingCopy =
-    stats.pending === 0
-      ? t('wishlist.journeyComplete')
-      : stats.pending === 1
-      ? t('wishlist.journeyWaitingOne')
-      : t('wishlist.journeyWaiting', { count: formatNumber(stats.pending) });
+/** One star per dream, lit once the dream is lived. Sits on the night sky. */
+export function JourneyProgress({ stats }: { stats: WishlistStatistics }) {
+  const { t } = useTranslation();
+  const count = Math.min(stats.total, MAX_STARS);
+  const lit =
+    stats.total <= MAX_STARS
+      ? stats.completed
+      : Math.floor((stats.completed / stats.total) * MAX_STARS);
+  const label = t('wishlist.journeyCount', {
+    done: formatNumber(stats.completed),
+    total: formatNumber(stats.total),
+  });
 
   return (
-    <View style={{ gap: theme.spacing.sm }}>
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'baseline',
-          gap: theme.spacing.md,
-        }}
-      >
-        <AppText variant="label">{t('wishlist.journey')}</AppText>
-        <AppText variant="caption" color={theme.colors.textSecondary}>
-          {t('wishlist.journeyCount', {
-            done: formatNumber(stats.completed),
-            total: formatNumber(stats.total),
-          })}
-        </AppText>
+    <View
+      accessible
+      accessibilityLabel={label}
+      style={{
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        gap: 8,
+      }}
+    >
+      <View style={{ flexDirection: 'row', gap: 3 }}>
+        {Array.from({ length: count }, (_, index) => (
+          <Svg key={index} width={17} height={17} viewBox="0 0 24 24">
+            <Path
+              d={STAR}
+              fill={index < lit ? '#FFD66B' : 'rgba(255,255,255,0.12)'}
+              stroke={index < lit ? '#FFD66B' : 'rgba(255,255,255,0.7)'}
+              strokeWidth={1.6}
+              strokeLinejoin="round"
+            />
+          </Svg>
+        ))}
       </View>
-      <View
-        style={{
-          height: 4,
-          borderRadius: 4,
-          backgroundColor:
-            theme.mode === 'dark'
-              ? theme.colors.border
-              : 'rgba(255,255,255,0.7)',
-          overflow: 'hidden',
-        }}
-      >
-        <Animated.View
-          style={[
-            {
-              height: 4,
-              backgroundColor: theme.colors.primary,
-            },
-            fillStyle,
-          ]}
-        />
-      </View>
-      <AppText variant="caption" color={theme.colors.textSecondary}>
-        {waitingCopy}
+      <AppText variant="caption" color="rgba(255,255,255,0.88)">
+        {label}
       </AppText>
     </View>
   );

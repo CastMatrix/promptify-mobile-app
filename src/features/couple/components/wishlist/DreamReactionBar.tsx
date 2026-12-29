@@ -29,10 +29,12 @@ export function DreamReactionBar({
         style={{
           flexDirection: 'row',
           justifyContent: 'space-between',
-          backgroundColor: theme.colors.surface,
-          borderRadius: theme.radius.xl,
-          paddingVertical: theme.spacing.sm,
-          paddingHorizontal: theme.spacing.sm,
+          padding: 6,
+          borderRadius: 32,
+          backgroundColor:
+            theme.mode === 'dark'
+              ? 'rgba(255,255,255,0.08)'
+              : 'rgba(255,255,255,0.55)',
         }}
       >
         {WISH_REACTIONS.map(reaction => {
@@ -56,9 +58,9 @@ export function DreamReactionBar({
                 backgroundColor: active
                   ? theme.mode === 'dark'
                     ? '#3A2A55'
-                    : '#EDE4FC'
+                    : '#FFFFFF'
                   : 'transparent',
-                borderWidth: active ? 1.5 : 0,
+                borderWidth: active ? 2 : 0,
                 borderColor: theme.colors.primary,
               }}
             >

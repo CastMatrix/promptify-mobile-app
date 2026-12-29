@@ -8,13 +8,40 @@ import type {
 
 export const CATEGORY_TINT: Record<
   WishCategory,
-  { light: string; dark: string }
+  { light: string; dark: string; accent: string; ink: string; emoji: string }
 > = {
-  places: { light: '#E7F3EA', dark: '#24382C' },
-  experiences: { light: '#FDEBD8', dark: '#4A3220' },
-  things: { light: '#FAE0E4', dark: '#46262E' },
-  future: { light: '#E8E4FB', dark: '#2E2A4A' },
+  places: {
+    light: '#E7F3EA',
+    dark: '#24382C',
+    accent: '#4F9D70',
+    ink: '#215438',
+    emoji: '🗺️',
+  },
+  experiences: {
+    light: '#FDEBD8',
+    dark: '#4A3220',
+    accent: '#E8834A',
+    ink: '#7D3B14',
+    emoji: '✨',
+  },
+  things: {
+    light: '#FAE0E4',
+    dark: '#46262E',
+    accent: '#E5688C',
+    ink: '#7D2743',
+    emoji: '🎁',
+  },
+  future: {
+    light: '#E8E4FB',
+    dark: '#2E2A4A',
+    accent: '#7D5CE0',
+    ink: '#3C277A',
+    emoji: '🏡',
+  },
 };
+
+/** Title ideas each category has under wishlist.ideas. */
+export const DREAM_IDEA_KEYS = ['one', 'two', 'three', 'four'] as const;
 
 export const REACTION_GLYPH: Record<WishReaction, string> = {
   love: '❤️',

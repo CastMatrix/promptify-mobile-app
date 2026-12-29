@@ -4,6 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { AppButton, AppText } from '../../../../design-system/components';
 import { useTheme } from '../../../../design-system/themes/ThemeContext';
 import type { WishMatchView, WishView } from '../../model/wishlist';
+import { HAND_BOLD } from '../moments/momentUi';
+import { BeatingHeart } from '../moments/motion';
+import { DreamCategoryArt } from './DreamCategoryArt';
 
 export function MutualDreamCard({
   match,
@@ -24,21 +27,32 @@ export function MutualDreamCard({
   return (
     <View
       style={{
-        backgroundColor: theme.colors.surface,
-        borderRadius: theme.radius.xl,
-        padding: theme.spacing.lg,
+        backgroundColor: theme.mode === 'dark' ? '#46262E' : '#FFE4EA',
+        borderRadius: 28,
+        padding: theme.spacing.xl,
         gap: theme.spacing.md,
         ...theme.shadows.sm,
       }}
     >
-      <AppText variant="title">{t('wishlist.mutualTitle')}</AppText>
-      <AppText color={theme.colors.textSecondary}>
+      <View
+        style={{
+          flexDirection: 'row',
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}
+      >
+        <MatchWish wish={first} tilt={-6} />
+        <View style={{ zIndex: 2, marginHorizontal: -14 }}>
+          <BeatingHeart size={34} />
+        </View>
+        <MatchWish wish={second} tilt={6} />
+      </View>
+      <AppText variant="title" align="center">
+        {t('wishlist.mutualTitle')}
+      </AppText>
+      <AppText color={theme.colors.textSecondary} align="center">
         {t('wishlist.mutualBody')}
       </AppText>
-      <View style={{ flexDirection: 'row', gap: theme.spacing.sm }}>
-        <MatchWish wish={first} />
-        <MatchWish wish={second} />
-      </View>
       <AppButton label={t('wishlist.confirmMatch')} onPress={onConfirm} />
       <AppButton
         label={t('wishlist.dismissMatch')}
@@ -49,32 +63,49 @@ export function MutualDreamCard({
   );
 }
 
-function MatchWish({ wish }: { wish: WishView | undefined }) {
+function MatchWish({
+  wish,
+  tilt,
+}: {
+  wish: WishView | undefined;
+  tilt: number;
+}) {
   const theme = useTheme();
   if (!wish) {
-    return <View style={{ flex: 1 }} />;
+    return null;
   }
   return (
-    <View style={{ flex: 1, gap: theme.spacing.xs }}>
+    <View
+      style={{
+        width: 128,
+        padding: 7,
+        paddingBottom: 10,
+        borderRadius: 6,
+        backgroundColor: '#FFFDF8',
+        transform: [{ rotate: `${tilt}deg` }],
+        ...theme.shadows.md,
+      }}
+    >
       {wish.coverUrl ? (
         <Image
           source={{ uri: wish.coverUrl }}
-          style={{
-            width: '100%',
-            height: 88,
-            borderRadius: theme.radius.lg,
-          }}
+          style={{ width: '100%', height: 92, borderRadius: 3 }}
         />
       ) : (
-        <View
-          style={{
-            height: 88,
-            borderRadius: theme.radius.lg,
-            backgroundColor: theme.colors.lavender,
-          }}
-        />
+        <DreamCategoryArt category={wish.category} height={92} />
       )}
-      <AppText variant="label" numberOfLines={2}>
+      <AppText
+        align="center"
+        color="#2C2420"
+        numberOfLines={2}
+        style={{
+          fontFamily: HAND_BOLD,
+          fontWeight: 'normal',
+          fontSize: 20,
+          lineHeight: 23,
+          paddingTop: 6,
+        }}
+      >
         {wish.title}
       </AppText>
     </View>

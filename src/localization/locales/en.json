@@ -1164,7 +1164,79 @@
     "editDream": "Edit dream",
     "deleteWish": "Delete dream",
     "deleteConfirm": "This dream will leave your shared list.",
-    "createdAt": "Added {{date}}"
+    "createdAt": "Added {{date}}",
+    "sky": {
+      "title": "Our little dreams",
+      "first": "Your first dream",
+      "firstHint": "Tap to light it",
+      "add": "Light a new dream",
+      "surprise": "Surprise us"
+    },
+    "board": {
+      "title": "Our dream board",
+      "blank": "What's our next dream?",
+      "lived": "We did it!"
+    },
+    "phases": {
+      "dreamed": {
+        "hint": "A little wish waiting for its moment.",
+        "next": "Start planning"
+      },
+      "planning": {
+        "hint": "Picking the when, where, and little details.",
+        "next": "Make it happen"
+      },
+      "in_progress": {
+        "hint": "You’re making this dream happen right now.",
+        "next": "We did it 🎉"
+      },
+      "completed": {
+        "hint": "A dream you both turned into a memory."
+      }
+    },
+    "composer": {
+      "stepCategory": "What kind of dream is it?",
+      "stepPicture": "Picture the dream",
+      "stepReal": "Make it real",
+      "next": "Next",
+      "more": "+ Add budget or a personal note",
+      "less": "Hide extra details"
+    },
+    "ideas": {
+      "places": {
+        "one": "Watch the sunset by the sea",
+        "two": "A weekend in the hills",
+        "three": "Road trip with no map",
+        "four": "Stargazing under clear skies"
+      },
+      "experiences": {
+        "one": "Cook a 3-course meal together",
+        "two": "Midnight ice cream walk",
+        "three": "Take a pottery class",
+        "four": "Go to a live concert"
+      },
+      "things": {
+        "one": "Matching Polaroid camera",
+        "two": "A cozy reading corner",
+        "three": "Handwritten recipe book",
+        "four": "Vinyl player for our room"
+      },
+      "future": {
+        "one": "Adopt a pet together",
+        "two": "Build our cozy home",
+        "three": "Plant a little balcony garden",
+        "four": "Celebrate our 10th anniversary abroad"
+      }
+    },
+    "detail": {
+      "daysToGo_one": "day to go",
+      "daysToGo_other": "days to go",
+      "targetDay": "our day",
+      "budget": "budget",
+      "added": "added",
+      "showAll": "Show the whole story",
+      "showLess": "Show less"
+    }
   },
   "vault": {
     "kicker": "Kept for both of you",
