@@ -131,6 +131,16 @@ export function MemoryMapScreen() {
     };
   }, [board.data?.memories, board.data?.nearbyReminders]);
 
+  const openMemory = (memory: MapMemoryView) => {
+    if (memory.source === 'moment' || memory.momentId) {
+      navigation.navigate('SpecialMomentDetail', {
+        momentId: memory.momentId ?? memory.id,
+      });
+      return;
+    }
+    navigation.navigate('MemoryMapDetail', { memoryId: memory.id });
+  };
+
   const focusMemory = (memory: MapMemoryView) => {
     if (memory.latitude !== null && memory.longitude !== null) {
       setCamera({
@@ -140,7 +150,7 @@ export function MemoryMapScreen() {
       });
       setMode('map');
     }
-    navigation.navigate('MemoryMapDetail', { memoryId: memory.id });
+    openMemory(memory);
   };
 
   const toggleNearby = async (enabled: boolean) => {
@@ -296,9 +306,14 @@ export function MemoryMapScreen() {
               memories={pins}
               camera={camera}
               onCamera={setCamera}
-              onPressMemory={memoryId =>
-                navigation.navigate('MemoryMapDetail', { memoryId })
-              }
+              onPressMemory={memoryId => {
+                const hit = pins.find(item => item.id === memoryId);
+                if (hit) {
+                  openMemory(hit);
+                } else {
+                  navigation.navigate('MemoryMapDetail', { memoryId });
+                }
+              }}
             />
           ) : (
             <ScrollView

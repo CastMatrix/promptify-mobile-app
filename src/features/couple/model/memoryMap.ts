@@ -48,6 +48,8 @@ export interface MapMemoryView {
   media: MapMediaView[];
   voiceUrl: string | null;
   voiceDurationMs: number | null;
+  source?: 'map' | 'moment';
+  momentId?: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -193,6 +195,8 @@ export function readMapMemory(value: unknown): MapMemoryView {
     media: Array.isArray(value.media) ? value.media.map(readMedia) : [],
     voiceUrl: optionalText(value.voiceUrl),
     voiceDurationMs: optionalNumber(value.voiceDurationMs),
+    source: value.source === 'moment' ? 'moment' : 'map',
+    momentId: optionalText(value.momentId),
     createdAt: text(value.createdAt, 'map memory'),
     updatedAt: text(value.updatedAt, 'map memory'),
   };

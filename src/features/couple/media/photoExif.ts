@@ -114,11 +114,13 @@ function readTiff(bytes: Uint8Array, tiff: number): PhotoExif {
   const width = asNumber(exifTags.get(0xa002) ?? tags.get(0x0100));
   const height = asNumber(exifTags.get(0xa003) ?? tags.get(0x0101));
   const capturedAt = captured ? exifDateToIso(captured) : null;
-  const hasGps = lat !== null && lon !== null;
+  // Android's Photo Picker redacts EXIF GPS by zeroing the bytes to (0, 0).
+  const redacted = lat === 0 && lon === 0;
+  const hasGps = lat !== null && lon !== null && !redacted;
   return {
-    latitude: lat,
-    longitude: lon,
-    altitude: altitude,
+    latitude: hasGps ? lat : null,
+    longitude: hasGps ? lon : null,
+    altitude: hasGps ? altitude : null,
     capturedAt,
     width,
     height,

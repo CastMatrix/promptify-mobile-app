@@ -20,8 +20,22 @@ export interface CreateMomentInput {
   category: MomentCategory;
   template: MomentTemplate;
   locationName?: string;
+  latitude?: number | null;
+  longitude?: number | null;
+  capturedAt?: string | null;
+  locationSource?:
+    | 'photo_exif'
+    | 'manual_selection'
+    | 'current_location'
+    | null;
   stickers: string[];
-  media: { mediaKey: string; mediaType: MomentMediaType }[];
+  media: {
+    mediaKey: string;
+    mediaType: MomentMediaType;
+    capturedAt?: string | null;
+    latitude?: number | null;
+    longitude?: number | null;
+  }[];
 }
 
 export interface MomentResponseInput {

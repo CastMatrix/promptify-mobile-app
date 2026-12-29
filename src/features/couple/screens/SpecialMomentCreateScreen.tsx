@@ -26,6 +26,7 @@ import { Dimensions } from '../../../design-system/tokens/dimensions';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { AppError, toUserMessage } from '../../../core/errors/AppError';
 import { uploadSnapMedia } from '../api/coupleApi';
+import { reverseMapPlace, searchMapPlaces } from '../api/memoryMapApi';
 import {
   createCustomOccasion,
   createMoment,
@@ -57,6 +58,7 @@ import {
   type MomentCategory,
   type MomentTemplate,
 } from '../model/moment';
+import type { PlaceHit } from '../model/memoryMap';
 import { formatMemoryDate } from '../model/time';
 import { useCoupleStore } from '../store/useCoupleStore';
 
@@ -85,6 +87,11 @@ export function SpecialMomentCreateScreen() {
   const [when, setWhen] = useState(() => new Date());
   const [dateTouched, setDateTouched] = useState(false);
   const [location, setLocation] = useState('');
+  /** A place picked from search suggestions; its coordinates pin on Memory Map. */
+  const [pickedPlace, setPickedPlace] = useState<PlaceHit | null>(null);
+  const [placeHits, setPlaceHits] = useState<PlaceHit[]>([]);
+  const [searchingPlaces, setSearchingPlaces] = useState(false);
+  const [searchedFor, setSearchedFor] = useState('');
   const [stickers, setStickers] = useState<string[]>([]);
   const [template, setTemplate] = useState<MomentTemplate>('polaroid');
   const [attempted, setAttempted] = useState(false);
@@ -92,6 +99,8 @@ export function SpecialMomentCreateScreen() {
   const [savedId, setSavedId] = useState<string | null>(null);
   /** Finished uploads survive a failed save, so a retry only sends the rest. */
   const uploaded = useRef(new Map<string, string>());
+  const placeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const placeRun = useRef(0);
 
   const showError = (error: unknown) =>
     toast.show(
@@ -99,7 +108,12 @@ export function SpecialMomentCreateScreen() {
     );
   const createMutation = useMutation({
     mutationFn: createMoment,
-    onSuccess: view => queryClient.setQueryData(momentsKeys.view, view),
+    onSuccess: view => {
+      queryClient.setQueryData(momentsKeys.view, view);
+      void queryClient.invalidateQueries({
+        queryKey: ['couple', 'memory-map'],
+      });
+    },
   });
 
   const saving = progress !== null;
@@ -107,6 +121,7 @@ export function SpecialMomentCreateScreen() {
     title.trim() !== '' ||
     story.trim() !== '' ||
     location.trim() !== '' ||
+    pickedPlace !== null ||
     media.length > 0 ||
     stickers.length > 0;
   const cover = media.find(item => item.mediaType === 'photo')?.uri ?? null;
@@ -141,6 +156,16 @@ export function SpecialMomentCreateScreen() {
     }
   }, [leave, navigation, savedId, saving, step]);
 
+  useEffect(
+    () => () => {
+      if (placeTimer.current) {
+        clearTimeout(placeTimer.current);
+      }
+      placeRun.current += 1;
+    },
+    [],
+  );
+
   useEffect(() => {
     const subscription = BackHandler.addEventListener(
       'hardwareBackPress',
@@ -156,7 +181,7 @@ export function SpecialMomentCreateScreen() {
     try {
       const picked = await pickMemoryMedia(
         MAX_MOMENT_MEDIA - media.length,
-        false,
+        true,
       );
       setMedia(current =>
         [
@@ -170,9 +195,87 @@ export function SpecialMomentCreateScreen() {
       if (!dateTouched && taken.getTime() <= Date.now()) {
         setWhen(taken);
       }
+      const located = picked.find(
+        item =>
+          item.exif.hasGps &&
+          item.exif.latitude !== null &&
+          item.exif.longitude !== null,
+      );
+      if (
+        located &&
+        location.trim() === '' &&
+        located.exif.latitude !== null &&
+        located.exif.longitude !== null
+      ) {
+        reverseMapPlace(located.exif.latitude, located.exif.longitude)
+          .then(place => {
+            const name =
+              place?.placeName ?? place?.city ?? place?.formattedAddress;
+            if (name) {
+              setLocation(current => (current.trim() === '' ? name : current));
+            }
+          })
+          .catch(() => undefined);
+      }
     } catch (error) {
       showError(error);
     }
+  };
+
+  /**
+   * Typing in "Where were you?" searches real places (Memory Map's search);
+   * picking one saves place name + coordinates so the moment pins on the map.
+   * Free text still works — it is saved as the place name without a pin.
+   * Editing the text after picking drops the picked coordinates again.
+   */
+  const changeLocation = (text: string) => {
+    setLocation(text);
+    if (placeTimer.current) {
+      clearTimeout(placeTimer.current);
+    }
+    const chosen =
+      pickedPlace?.placeName ?? pickedPlace?.formattedAddress ?? null;
+    if (pickedPlace && text !== chosen) {
+      setPickedPlace(null);
+    }
+    const query = text.trim();
+    if (query.length < 3 || query === chosen) {
+      placeRun.current += 1;
+      setPlaceHits([]);
+      setSearchingPlaces(false);
+      return;
+    }
+    const run = ++placeRun.current;
+    setSearchingPlaces(true);
+    placeTimer.current = setTimeout(() => {
+      searchMapPlaces(query)
+        .then(hits => {
+          if (placeRun.current === run) {
+            setPlaceHits(hits);
+            setSearchedFor(query);
+            setSearchingPlaces(false);
+          }
+        })
+        .catch(() => {
+          if (placeRun.current === run) {
+            setPlaceHits([]);
+            setSearchedFor(query);
+            setSearchingPlaces(false);
+          }
+        });
+    }, 400);
+  };
+
+  const choosePlace = (hit: PlaceHit) => {
+    if (placeTimer.current) {
+      clearTimeout(placeTimer.current);
+    }
+    placeRun.current += 1;
+    setSearchingPlaces(false);
+    setPlaceHits([]);
+    setSearchedFor('');
+    setPickedPlace(hit);
+    setLocation(hit.placeName ?? hit.formattedAddress ?? hit.city ?? location);
   };
 
   const toggleSticker = (sticker: string) => {
@@ -211,8 +314,24 @@ export function SpecialMomentCreateScreen() {
               item.mediaType === 'video' ? 'capsule-video' : 'snap-photo',
           }));
         uploaded.current.set(item.uri, mediaKey);
-        attachments.push({ mediaKey, mediaType: item.mediaType });
+        attachments.push({
+          mediaKey,
+          mediaType: item.mediaType,
+          capturedAt: item.exif.capturedAt ?? undefined,
+          latitude: item.exif.hasGps ? item.exif.latitude : undefined,
+          longitude: item.exif.hasGps ? item.exif.longitude : undefined,
+        });
       }
+      const primaryGeo = media.find(
+        item =>
+          item.exif.hasGps &&
+          item.exif.latitude !== null &&
+          item.exif.longitude !== null,
+      );
+      const capturedDates = media
+        .map(item => item.exif.capturedAt)
+        .filter((value): value is string => typeof value === 'string')
+        .sort();
       const known = new Set(
         queryClient
           .getQueryData<Awaited<ReturnType<typeof createMoment>>>(
@@ -231,6 +350,16 @@ export function SpecialMomentCreateScreen() {
         category,
         template,
         locationName: location.trim() || undefined,
+        latitude:
+          pickedPlace?.latitude ?? primaryGeo?.exif.latitude ?? undefined,
+        longitude:
+          pickedPlace?.longitude ?? primaryGeo?.exif.longitude ?? undefined,
+        capturedAt: capturedDates[0] ?? undefined,
+        locationSource: pickedPlace
+          ? 'manual_selection'
+          : primaryGeo
+          ? 'photo_exif'
+          : undefined,
         stickers,
         media: attachments,
       });
@@ -555,10 +684,74 @@ export function SpecialMomentCreateScreen() {
             <AppInput
               label={t('specialMoment.create.location')}
               value={location}
-              onChangeText={setLocation}
+              onChangeText={changeLocation}
               placeholder={t('specialMoment.create.locationPlaceholder')}
               maxLength={80}
             />
+            {pickedPlace ? (
+              <AppText variant="caption" color={theme.colors.textSecondary}>
+                {t('specialMoment.create.placePin')}
+              </AppText>
+            ) : searchingPlaces ? (
+              <AppText variant="caption" color={theme.colors.textSecondary}>
+                {t('specialMoment.create.searchingPlaces')}
+              </AppText>
+            ) : !pickedPlace &&
+              placeHits.length === 0 &&
+              searchedFor !== '' &&
+              searchedFor === location.trim() ? (
+              <AppText variant="caption" color={theme.colors.textSecondary}>
+                {t('specialMoment.create.noPlaces')}
+              </AppText>
+            ) : null}
+            {placeHits.length > 0 ? (
+              <View style={{ gap: theme.spacing.sm }}>
+                {placeHits.map(hit => {
+                  const primary =
+                    hit.placeName ?? hit.formattedAddress ?? hit.city ?? '';
+                  const secondary =
+                    hit.formattedAddress && hit.formattedAddress !== primary
+                      ? hit.formattedAddress
+                      : [hit.city, hit.country]
+                          .filter(
+                            (value, index, all): value is string =>
+                              Boolean(value) && all.indexOf(value) === index,
+                          )
+                          .join(', ');
+                  return (
+                    <PressScale
+                      key={`${hit.latitude}-${hit.longitude}-${
+                        hit.placeName ?? ''
+                      }`}
+                      accessibilityLabel={primary}
+                      onPress={() => choosePlace(hit)}
+                      style={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        gap: theme.spacing.md,
+                        padding: theme.spacing.lg,
+                        borderRadius: theme.radius.lg,
+                        backgroundColor: theme.colors.surface,
+                        ...theme.shadows.sm,
+                      }}
+                    >
+                      <AppIcon name="pin" color={theme.colors.primary} />
+                      <View style={{ flex: 1, gap: 2 }}>
+                        <AppText variant="label">{primary}</AppText>
+                        {secondary ? (
+                          <AppText
+                            variant="caption"
+                            color={theme.colors.textSecondary}
+                          >
+                            {secondary}
+                          </AppText>
+                        ) : null}
+                      </View>
+                    </PressScale>
+                  );
+                })}
+              </View>
+            ) : null}
             <StickerTray selected={stickers} onToggle={toggleSticker} />
           </>
         ) : null}
