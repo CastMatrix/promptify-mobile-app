@@ -145,3 +145,100 @@ export function makeClientId(nowMs: number = Date.now()): string {
   const random = Math.random().toString(36).slice(2, 10);
   return `${nowMs.toString(36)}-${random}`;
 }
+
+const GROUP_GAP_MS = 5 * 60_000;
+
+export interface GroupedMessageRow {
+  kind: 'message';
+  key: string;
+  message: ChatMessage;
+  startsGroup: boolean;
+  endsGroup: boolean;
+  /** Time and ticks show once per group, or where the ticks change. */
+  showMeta: boolean;
+}
+
+export type GroupedChatRow =
+  | Extract<ChatRow, { kind: 'day' }>
+  | GroupedMessageRow;
+
+function sameGroup(a: ChatRow | undefined, b: ChatRow | undefined): boolean {
+  return (
+    a?.kind === 'message' &&
+    b?.kind === 'message' &&
+    a.message.senderId === b.message.senderId &&
+    messageCreatedAtOrNow(b.message.createdAt).getTime() -
+      messageCreatedAtOrNow(a.message.createdAt).getTime() <=
+      GROUP_GAP_MS
+  );
+}
+
+/** Marks runs of quick messages from one person so they read as one thought. */
+export function groupRows(
+  rows: readonly ChatRow[],
+  viewerId: string | null,
+): GroupedChatRow[] {
+  return rows.map((row, index) => {
+    if (row.kind === 'day') {
+      return row;
+    }
+    const next = rows[index + 1];
+    const endsGroup = !sameGroup(row, next);
+    return {
+      ...row,
+      startsGroup: !sameGroup(rows[index - 1], row),
+      endsGroup,
+      showMeta:
+        endsGroup ||
+        row.message.edited ||
+        (next?.kind === 'message' &&
+          tickState(row.message, viewerId) !==
+            tickState(next.message, viewerId)),
+    };
+  });
+}
+
+function isEmojiJoiner(code: number): boolean {
+  return (
+    code === 0x200d ||
+    code === 0xfe0f ||
+    code === 0x20e3 ||
+    (code >= 0x1f3fb && code <= 0x1f3ff) ||
+    (code >= 0xe0020 && code <= 0xe007f)
+  );
+}
+
+function isEmojiBase(code: number): boolean {
+  return (
+    (code >= 0x1f000 && code <= 0x1faff) ||
+    (code >= 0x2600 && code <= 0x27bf) ||
+    (code >= 0x2b00 && code <= 0x2bff) ||
+    (code >= 0x2300 && code <= 0x23ff)
+  );
+}
+
+/** One to three emoji and nothing else: shown large, without a bubble. */
+export function isBigEmoji(body: string): boolean {
+  const codes = Array.from(body.replace(/\s/g, ''), char =>
+    char.codePointAt(0),
+  );
+  let count = 0;
+  let joined = false;
+  for (const code of codes) {
+    if (code === undefined) {
+      return false;
+    }
+    if (isEmojiJoiner(code)) {
+      joined = code === 0x200d;
+      continue;
+    }
+    if (!isEmojiBase(code)) {
+      return false;
+    }
+    if (!joined) {
+      count += 1;
+    }
+    joined = false;
+  }
+  return count >= 1 && count <= 3;
+}

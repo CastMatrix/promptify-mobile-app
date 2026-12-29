@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import {
   ActivityIndicator,
   FlatList,
-  Image,
   Keyboard,
   KeyboardAvoidingView,
   PanResponder,
@@ -27,8 +26,12 @@ import {
 } from '../../../design-system/components';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { AppError, toUserMessage } from '../../../core/errors/AppError';
-import { formatClockTime } from '../../../localization/formatting';
-import { initials } from '../../couple/model/initials';
+import { QaBackdrop } from '../../couple/components/QaBackdrop';
+import { HAND_BOLD } from '../../couple/components/moments/momentUi';
+import {
+  BeatingHeart,
+  PressScale,
+} from '../../couple/components/moments/motion';
 import { usePartnerHome } from '../../vinyl/hooks/useVinylRecords';
 import {
   emitChatTyping,
@@ -37,23 +40,29 @@ import {
 } from '../hooks/useChat';
 import { captureSnapPhoto } from '../../couple/media/pickSnap';
 import { uploadSnapMedia } from '../../couple/api/coupleApi';
-import { SnapVoicePill } from '../../couple/components/SnapVoicePill';
 import { pickPhoto } from '../../vinyl/media/pickPhoto';
 import {
   voiceRecorder,
   VOICE_CONTENT_TYPE,
 } from '../../vinyl/audio/voiceRecorder';
 import {
+  DayDivider,
+  MessageBubble,
+  PartnerAvatar,
+  TypingBubble,
+  useWallpaperInk,
+} from '../components/ChatPieces';
+import {
   canEditMessage,
-  tickState,
+  groupRows,
   withDateSeparators,
-  type ChatRow,
+  type GroupedChatRow,
 } from '../model/chat';
 import type { ChatMessage } from '../model/types';
 
-type DisplayRow = ChatRow | { kind: 'typing'; key: string };
+type DisplayRow = GroupedChatRow | { kind: 'typing'; key: string };
 
-const READ_TICK_COLOR = '#53BDEB';
+const HELLO_EMOJI = ['👋', '❤️', '🥰', '😘'] as const;
 
 function formatRecordClock(ms: number): string {
   const totalSeconds = Math.max(0, Math.floor(ms / 1000));
@@ -64,6 +73,7 @@ function formatRecordClock(ms: number): string {
 
 export function ChatScreen() {
   const theme = useTheme();
+  const ink = useWallpaperInk();
   const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
   const navigation =
@@ -108,6 +118,11 @@ export function ChatScreen() {
 
   const partnerName =
     summary?.partnerName ?? home.data?.partnerName ?? 'Your partner';
+  const partnerAvatarUrl = home.data?.partnerAvatarUrl ?? null;
+  const partnerOnline = summary?.partnerOnline ?? false;
+  const hasDraft = draft.trim().length > 0;
+  // One button at the end: send once there is text, otherwise the mic.
+  const showSend = (hasDraft || editing !== null) && !recording;
   const subtitle = partnerTyping
     ? t('chat.typing')
     : summary?.partnerOnline
@@ -167,13 +182,16 @@ export function ChatScreen() {
   // formats day labels in the active locale, so the memoized rows must
   // recompute when the user switches language.
   const rows = useMemo<DisplayRow[]>(() => {
-    const display = withDateSeparators(messages) as DisplayRow[];
+    const display: DisplayRow[] = groupRows(
+      withDateSeparators(messages),
+      youId,
+    );
     if (partnerTyping) {
       display.push({ kind: 'typing', key: 'typing' });
     }
     return display.reverse();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- locale-reactive memo, see above
-  }, [messages, partnerTyping, i18n.language]);
+  }, [messages, partnerTyping, youId, i18n.language]);
 
   const signalTyping = (text: string) => {
     setDraft(text);
@@ -426,240 +444,87 @@ export function ChatScreen() {
 
   const renderRow = ({ item }: { item: DisplayRow }) => {
     if (item.kind === 'day') {
-      return (
-        <View
-          style={{ alignItems: 'center', marginVertical: theme.spacing.sm }}
-        >
-          <View
-            style={{
-              backgroundColor: theme.colors.surface,
-              borderRadius: theme.radius.md,
-              paddingHorizontal: theme.spacing.md,
-              paddingVertical: theme.spacing.xs,
-            }}
-          >
-            <AppText variant="caption" color={theme.colors.textSecondary}>
-              {item.label}
-            </AppText>
-          </View>
-        </View>
-      );
+      return <DayDivider label={item.label} />;
     }
     if (item.kind === 'typing') {
-      return (
-        <View
-          style={{
-            paddingHorizontal: theme.spacing.md,
-            marginBottom: theme.spacing.xs,
-          }}
-        >
-          <View
-            style={{
-              alignSelf: 'flex-start',
-              backgroundColor: theme.colors.surface,
-              borderWidth: 1,
-              borderColor: theme.colors.border,
-              borderRadius: theme.radius.lg,
-              borderBottomLeftRadius: 4,
-              paddingHorizontal: theme.spacing.md,
-              paddingVertical: theme.spacing.sm,
-            }}
-          >
-            <AppText variant="body" color={theme.colors.textSecondary}>
-              …
-            </AppText>
-          </View>
-        </View>
-      );
+      return <TypingBubble name={partnerName} avatarUrl={partnerAvatarUrl} />;
     }
-    const message = item.message;
-    const mine = message.senderId === youId;
-    const ticks = tickState(message, youId);
-    const spokenBody =
-      message.mediaType === 'photo'
-        ? t('chat.photoMessage')
-        : message.mediaType === 'voice'
-        ? t('chat.voiceMessage')
-        : message.body;
     return (
-      <View
-        style={{
-          alignItems: mine ? 'flex-end' : 'flex-start',
-          paddingHorizontal: theme.spacing.md,
-          marginBottom: theme.spacing.xs,
+      <MessageBubble
+        row={item}
+        youId={youId}
+        partnerName={partnerName}
+        partnerAvatarUrl={partnerAvatarUrl}
+        onOpenMenu={openMenu}
+        onRetry={message => {
+          void resend(message);
         }}
-      >
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={
-            message.deleted
-              ? t('chat.deletedLabel')
-              : mine
-              ? t('chat.youSaid', { body: spokenBody })
-              : t('chat.partnerSaid', { name: partnerName, body: spokenBody })
-          }
-          disabled={!mine || message.deleted}
-          onLongPress={() => openMenu(message)}
-          onPress={() => {
-            if (message.failed) {
-              void resend(message);
-            }
-          }}
-          style={{
-            maxWidth: '80%',
-            backgroundColor: mine ? theme.colors.primary : theme.colors.surface,
-            borderWidth: mine ? 0 : 1,
-            borderColor: theme.colors.border,
-            borderRadius: theme.radius.lg,
-            borderBottomRightRadius: mine ? 4 : theme.radius.lg,
-            borderBottomLeftRadius: mine ? theme.radius.lg : 4,
-            paddingHorizontal: theme.spacing.md,
-            paddingVertical: theme.spacing.sm,
-            gap: 2,
-          }}
-        >
-          {message.deleted ? (
-            <AppText
-              variant="body"
-              color={theme.colors.textSecondary}
-              style={{ fontStyle: 'italic' }}
-            >
-              {t('chat.deletedMessage')}
-            </AppText>
-          ) : (
-            <>
-              {message.mediaType === 'photo' && message.mediaUrl ? (
-                <Image
-                  source={{ uri: message.mediaUrl }}
-                  style={{
-                    width: 200,
-                    height: 200,
-                    borderRadius: theme.radius.md,
-                    marginBottom: message.body ? theme.spacing.sm : 0,
-                  }}
-                  resizeMode="cover"
-                />
-              ) : null}
-              {message.mediaType === 'voice' && message.mediaUrl ? (
-                <View
-                  style={{
-                    width: 210,
-                    marginBottom: message.body ? theme.spacing.sm : 0,
-                  }}
-                >
-                  <SnapVoicePill
-                    uri={message.mediaUrl}
-                    durationMs={message.voiceDurationMs ?? 0}
-                    waveform={[]}
-                    inkColor={mine ? theme.colors.onPrimary : theme.colors.text}
-                  />
-                </View>
-              ) : null}
-              {message.body ? (
-                <AppText
-                  variant="body"
-                  color={mine ? theme.colors.onPrimary : theme.colors.text}
-                >
-                  {message.body}
-                </AppText>
-              ) : null}
-            </>
-          )}
-          <View
-            style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              gap: 4,
-              alignSelf: mine ? 'flex-end' : 'flex-start',
-            }}
-          >
-            {message.edited && !message.deleted ? (
-              <AppText
-                variant="caption"
-                color={
-                  mine ? 'rgba(255,255,255,0.75)' : theme.colors.textSecondary
-                }
-              >
-                {t('chat.edited')}
-              </AppText>
-            ) : null}
-            <AppText
-              variant="caption"
-              color={
-                mine ? 'rgba(255,255,255,0.75)' : theme.colors.textSecondary
-              }
-            >
-              {formatClockTime(message.createdAt)}
-            </AppText>
-            {mine && !message.deleted ? (
-              <AppText
-                variant="caption"
-                color={
-                  ticks === 'read' ? READ_TICK_COLOR : 'rgba(255,255,255,0.75)'
-                }
-              >
-                {ticks === 'read' || ticks === 'delivered' ? '✓✓' : '✓'}
-              </AppText>
-            ) : null}
-          </View>
-        </Pressable>
-        {message.failed ? (
-          <AppText
-            variant="caption"
-            color={theme.colors.error}
-            style={{ marginTop: 2 }}
-          >
-            {t('chat.failedRetry')}
-          </AppText>
-        ) : null}
-      </View>
+      />
     );
   };
 
   return (
     <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
+      <QaBackdrop />
       <View
         style={{
-          paddingTop: insets.top + theme.spacing.sm,
+          paddingTop: insets.top + theme.spacing.xs,
           paddingHorizontal: theme.spacing.md,
-          paddingBottom: theme.spacing.sm,
+          paddingBottom: theme.spacing.md,
           flexDirection: 'row',
           alignItems: 'center',
-          gap: theme.spacing.md,
+          gap: theme.spacing.sm,
           backgroundColor: theme.colors.surface,
-          borderBottomWidth: 1,
-          borderBottomColor: theme.colors.border,
+          borderBottomLeftRadius: 28,
+          borderBottomRightRadius: 28,
+          ...theme.shadows.md,
         }}
       >
-        <Pressable
-          accessibilityRole="button"
+        <PressScale
           accessibilityLabel={t('chat.backLabel')}
           onPress={() => navigation.navigate('Today')}
-          hitSlop={12}
-        >
-          <AppText variant="title">←</AppText>
-        </Pressable>
-        <View
           style={{
-            width: 40,
-            height: 40,
-            borderRadius: 20,
-            backgroundColor: theme.colors.primary,
+            width: 44,
+            height: 44,
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
-          <AppText variant="label" color={theme.colors.onPrimary}>
-            {initials(partnerName)}
-          </AppText>
-        </View>
-        <View style={{ flex: 1 }}>
-          <AppText variant="title" numberOfLines={1}>
+          <AppIcon name="chevronLeft" size="lg" color={theme.colors.text} />
+        </PressScale>
+        <PartnerAvatar
+          name={partnerName}
+          uri={partnerAvatarUrl}
+          size={46}
+          online={partnerOnline}
+        />
+        <View style={{ flex: 1, paddingLeft: theme.spacing.xs }}>
+          <AppText
+            variant="bodyLarge"
+            numberOfLines={1}
+            style={{ fontWeight: '700' }}
+          >
             {partnerName}
           </AppText>
-          <AppText variant="caption" color={theme.colors.textSecondary}>
+          <AppText
+            variant="caption"
+            color={
+              partnerTyping
+                ? theme.colors.primary
+                : partnerOnline
+                ? theme.colors.success
+                : theme.colors.textSecondary
+            }
+          >
             {subtitle}
           </AppText>
+        </View>
+        <View
+          importantForAccessibility="no-hide-descendants"
+          accessibilityElementsHidden
+          style={{ paddingRight: theme.spacing.sm }}
+        >
+          <BeatingHeart size={20} />
         </View>
       </View>
 
@@ -673,6 +538,7 @@ export function ChatScreen() {
         ) : (
           <FlatList
             ref={listRef}
+            style={{ flex: 1 }}
             data={rows}
             keyExtractor={item => item.key}
             renderItem={renderRow}
@@ -682,6 +548,7 @@ export function ChatScreen() {
             }}
             scrollEventThrottle={16}
             keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
             maintainVisibleContentPosition={{ minIndexForVisible: 0 }}
             onEndReached={() => {
               if (hasOlder) {
@@ -689,7 +556,8 @@ export function ChatScreen() {
               }
             }}
             onEndReachedThreshold={0.1}
-            ListHeaderComponent={
+            // The list is inverted, so its footer is the top of the history.
+            ListFooterComponent={
               isFetchingOlder ? (
                 <View
                   style={{ padding: theme.spacing.md, alignItems: 'center' }}
@@ -705,144 +573,141 @@ export function ChatScreen() {
                   alignItems: 'center',
                   justifyContent: 'center',
                   padding: theme.spacing.xl,
-                  gap: theme.spacing.sm,
+                  gap: theme.spacing.md,
                 }}
               >
-                <AppText variant="title" align="center">
+                <PartnerAvatar
+                  name={partnerName}
+                  uri={partnerAvatarUrl}
+                  size={96}
+                />
+                <AppText
+                  align="center"
+                  style={{
+                    alignSelf: 'stretch',
+                    fontFamily: HAND_BOLD,
+                    fontWeight: 'normal',
+                    fontSize: 34,
+                    lineHeight: 40,
+                  }}
+                >
                   {t('chat.emptyTitle', { name: partnerName })}
                 </AppText>
-                <AppText
-                  variant="body"
-                  color={theme.colors.textSecondary}
-                  align="center"
-                >
+                <AppText color={ink.soft} align="center">
                   {t('chat.emptyBody')}
                 </AppText>
+                <View style={{ flexDirection: 'row', gap: theme.spacing.md }}>
+                  {HELLO_EMOJI.map(emoji => (
+                    <PressScale
+                      key={emoji}
+                      accessibilityLabel={emoji}
+                      onPress={() => signalTyping(emoji)}
+                      style={{
+                        width: 54,
+                        height: 54,
+                        borderRadius: 27,
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        backgroundColor: ink.glass,
+                      }}
+                    >
+                      <AppText style={{ fontSize: 25, lineHeight: 32 }}>
+                        {emoji}
+                      </AppText>
+                    </PressScale>
+                  ))}
+                </View>
               </View>
             }
-            contentContainerStyle={{ paddingVertical: theme.spacing.md }}
+            contentContainerStyle={{
+              flexGrow: 1,
+              paddingVertical: theme.spacing.md,
+            }}
           />
         )}
 
-        {editing ? (
-          <View
-            style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              paddingHorizontal: theme.spacing.md,
-              paddingVertical: theme.spacing.xs,
-              gap: theme.spacing.sm,
-            }}
-          >
-            <AppText
-              variant="caption"
-              color={theme.colors.textSecondary}
-              style={{ flex: 1 }}
-            >
-              {t('chat.editingMessage')}
-            </AppText>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t('chat.cancelEditing')}
-              hitSlop={8}
-              onPress={() => {
-                setEditing(null);
-                setDraft('');
-              }}
-            >
-              <AppText variant="label">✕</AppText>
-            </Pressable>
-          </View>
-        ) : null}
-
-        {recording ? (
-          <View
-            style={{
-              paddingHorizontal: theme.spacing.md,
-              paddingBottom: theme.spacing.sm,
-            }}
-          >
+        <View
+          style={{
+            marginHorizontal: theme.spacing.md,
+            marginTop: theme.spacing.xs,
+            marginBottom: insets.bottom + theme.spacing.sm,
+            borderRadius: 29,
+            backgroundColor: theme.colors.surface,
+            ...theme.shadows.md,
+          }}
+        >
+          {editing ? (
             <View
               style={{
                 flexDirection: 'row',
                 alignItems: 'center',
-                gap: theme.spacing.sm,
-                backgroundColor: recordingCancel
-                  ? theme.colors.error
-                  : theme.colors.surface,
-                borderWidth: 1,
-                borderColor: theme.colors.border,
-                borderRadius: theme.radius.xl,
+                gap: theme.spacing.md,
+                paddingTop: theme.spacing.md,
                 paddingHorizontal: theme.spacing.lg,
-                paddingVertical: theme.spacing.sm,
               }}
             >
               <View
                 style={{
-                  width: 10,
-                  height: 10,
-                  borderRadius: 5,
-                  backgroundColor: recordingCancel
-                    ? theme.colors.onPrimary
-                    : theme.colors.error,
+                  width: 3,
+                  alignSelf: 'stretch',
+                  borderRadius: 2,
+                  backgroundColor: theme.colors.primary,
                 }}
               />
-              <AppText
-                variant="body"
-                color={
-                  recordingCancel ? theme.colors.onPrimary : theme.colors.text
-                }
-                style={{ fontVariant: ['tabular-nums'] }}
+              <View style={{ flex: 1 }}>
+                <AppText variant="caption" color={theme.colors.primary}>
+                  {t('chat.editingMessage')}
+                </AppText>
+                <AppText
+                  variant="caption"
+                  numberOfLines={1}
+                  color={theme.colors.textSecondary}
+                >
+                  {editing.body}
+                </AppText>
+              </View>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t('chat.cancelEditing')}
+                hitSlop={12}
+                onPress={() => {
+                  setEditing(null);
+                  setDraft('');
+                }}
               >
-                {formatRecordClock(elapsedMs)}
-              </AppText>
-              <AppText
-                variant="caption"
-                color={
-                  recordingCancel
-                    ? theme.colors.onPrimary
-                    : theme.colors.textSecondary
-                }
-                style={{ flex: 1 }}
-              >
-                {recordingCancel
-                  ? t('chat.recordingCancel')
-                  : t('chat.recordingHint')}
-              </AppText>
+                <AppIcon
+                  name="close"
+                  size="sm"
+                  color={theme.colors.textSecondary}
+                />
+              </Pressable>
             </View>
-          </View>
-        ) : null}
+          ) : null}
 
-        <View
-          style={{
-            flexDirection: 'row',
-            alignItems: 'flex-end',
-            gap: theme.spacing.sm,
-            paddingHorizontal: theme.spacing.md,
-            paddingTop: theme.spacing.sm,
-            paddingBottom: insets.bottom + theme.spacing.sm,
-          }}
-        >
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('chat.attachLabel')}
-            disabled={sendingMedia || recording}
-            onPress={() => setAttachOpen(true)}
+          <View
             style={{
-              width: 46,
-              height: 46,
-              borderRadius: 23,
-              backgroundColor: theme.colors.surface,
-              borderWidth: 1,
-              borderColor: theme.colors.border,
-              alignItems: 'center',
-              justifyContent: 'center',
-              opacity: sendingMedia || recording ? 0.45 : 1,
+              flexDirection: 'row',
+              alignItems: 'flex-end',
+              padding: 6,
+              gap: 4,
             }}
           >
-            <AppIcon name="plus" color={theme.colors.text} size="md" />
-          </Pressable>
-          <View style={{ flex: 1, position: 'relative' }}>
+            <PressScale
+              accessibilityLabel={t('chat.attachLabel')}
+              disabled={sendingMedia || recording}
+              onPress={() => setAttachOpen(true)}
+              style={{
+                width: 46,
+                height: 46,
+                borderRadius: 23,
+                backgroundColor: theme.mode === 'dark' ? '#3A2A55' : '#F0E7FF',
+                alignItems: 'center',
+                justifyContent: 'center',
+                opacity: sendingMedia ? 0.5 : 1,
+              }}
+            >
+              <AppIcon name="plus" color={theme.colors.primary} size="md" />
+            </PressScale>
             <TextInput
               ref={inputRef}
               accessibilityLabel={t('chat.inputLabel')}
@@ -855,76 +720,131 @@ export function ChatScreen() {
               style={[
                 theme.typography.body,
                 {
-                  maxHeight: 120,
+                  flex: 1,
+                  minHeight: 46,
+                  maxHeight: 126,
                   color: theme.colors.text,
-                  backgroundColor: theme.colors.inputBackground,
-                  borderWidth: 1,
-                  borderColor: theme.colors.border,
-                  borderRadius: theme.radius.xl,
-                  paddingHorizontal: theme.spacing.lg,
-                  paddingRight: 54,
-                  paddingVertical: theme.spacing.sm,
+                  paddingHorizontal: theme.spacing.sm,
+                  paddingVertical: 11,
+                  textAlignVertical: 'center',
                 },
               ]}
             />
-            <View
-              {...micPanResponder.panHandlers}
-              accessibilityRole="button"
-              accessibilityLabel={t('chat.voiceLabel')}
-              style={{
-                position: 'absolute',
-                right: 6,
-                bottom: 6,
-                width: 38,
-                height: 38,
-                borderRadius: 19,
-                alignItems: 'center',
-                justifyContent: 'center',
-                backgroundColor: recording ? theme.colors.error : 'transparent',
-              }}
-            >
-              <AppIcon
-                name="mic"
-                color={
-                  recording
-                    ? theme.colors.onPrimary
-                    : theme.colors.textSecondary
-                }
-                size="md"
-              />
-              {sendingMedia ? (
-                <ActivityIndicator
-                  size="small"
-                  color={theme.colors.primary}
-                  style={{ position: 'absolute' }}
+            {/* Covers the input while recording, so the keyboard stays put. */}
+            {recording ? (
+              <View
+                style={{
+                  position: 'absolute',
+                  left: 6,
+                  right: 58,
+                  top: 6,
+                  bottom: 6,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: theme.spacing.sm,
+                  paddingHorizontal: theme.spacing.md,
+                  borderRadius: 23,
+                  backgroundColor: recordingCancel
+                    ? theme.colors.error
+                    : theme.mode === 'dark'
+                    ? '#3A2A55'
+                    : '#F0E7FF',
+                }}
+              >
+                <View
+                  style={{
+                    width: 10,
+                    height: 10,
+                    borderRadius: 5,
+                    backgroundColor: recordingCancel
+                      ? theme.colors.onPrimary
+                      : theme.colors.error,
+                  }}
                 />
-              ) : null}
-            </View>
+                <AppText
+                  variant="label"
+                  color={
+                    recordingCancel ? theme.colors.onPrimary : theme.colors.text
+                  }
+                  style={{ fontVariant: ['tabular-nums'] }}
+                >
+                  {formatRecordClock(elapsedMs)}
+                </AppText>
+                <AppText
+                  variant="caption"
+                  numberOfLines={2}
+                  color={
+                    recordingCancel
+                      ? theme.colors.onPrimary
+                      : theme.colors.textSecondary
+                  }
+                  style={{ flex: 1 }}
+                >
+                  {recordingCancel
+                    ? t('chat.recordingCancel')
+                    : t('chat.recordingHint')}
+                </AppText>
+              </View>
+            ) : null}
+            {showSend ? (
+              <PressScale
+                key="send"
+                accessibilityLabel={
+                  editing ? t('chat.saveEditLabel') : t('chat.sendLabel')
+                }
+                disabled={!hasDraft}
+                onPress={submit}
+                style={{
+                  width: 46,
+                  height: 46,
+                  borderRadius: 23,
+                  backgroundColor: theme.colors.primary,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  opacity: hasDraft ? 1 : 0.45,
+                }}
+              >
+                <AppIcon
+                  name={editing ? 'check' : 'send'}
+                  color={theme.colors.onPrimary}
+                  size="md"
+                  filled={!editing}
+                />
+              </PressScale>
+            ) : (
+              <View
+                key="mic"
+                {...micPanResponder.panHandlers}
+                accessible
+                accessibilityRole="button"
+                accessibilityLabel={t('chat.voiceLabel')}
+                style={{
+                  width: 46,
+                  height: 46,
+                  borderRadius: 23,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  backgroundColor: recording
+                    ? theme.colors.error
+                    : theme.colors.primary,
+                  transform: [{ scale: recording ? 1.15 : 1 }],
+                }}
+              >
+                {sendingMedia ? (
+                  <ActivityIndicator
+                    size="small"
+                    color={theme.colors.onPrimary}
+                  />
+                ) : (
+                  <AppIcon
+                    name="mic"
+                    color={theme.colors.onPrimary}
+                    size="md"
+                  />
+                )}
+              </View>
+            )}
           </View>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={
-              editing ? t('chat.saveEditLabel') : t('chat.sendLabel')
-            }
-            disabled={draft.trim().length === 0}
-            onPress={submit}
-            style={{
-              width: 46,
-              height: 46,
-              borderRadius: 23,
-              backgroundColor: theme.colors.primary,
-              alignItems: 'center',
-              justifyContent: 'center',
-              opacity: draft.trim().length === 0 ? 0.45 : 1,
-            }}
-          >
-            <AppIcon
-              name="send"
-              color={theme.colors.onPrimary}
-              size="md"
-              filled
-            />
-          </Pressable>
         </View>
       </KeyboardAvoidingView>
 
@@ -975,18 +895,46 @@ export function ChatScreen() {
         onClose={() => setAttachOpen(false)}
       >
         <View style={{ gap: theme.spacing.md }}>
-          <AppButton
-            label={t('snapCapture.takePhoto')}
-            variant="secondary"
-            disabled={sendingMedia}
-            onPress={onTakePhoto}
-          />
-          <AppButton
-            label={t('snapCapture.choosePhoto')}
-            variant="secondary"
-            disabled={sendingMedia}
-            onPress={onPickGalleryPhoto}
-          />
+          <View style={{ flexDirection: 'row', gap: theme.spacing.md }}>
+            {[
+              {
+                emoji: '📷',
+                label: t('snapCapture.takePhoto'),
+                tint: theme.mode === 'dark' ? '#4A3220' : '#FFE9CF',
+                onPress: onTakePhoto,
+              },
+              {
+                emoji: '🖼️',
+                label: t('snapCapture.choosePhoto'),
+                tint: theme.mode === 'dark' ? '#3A2A55' : '#EFE5FF',
+                onPress: onPickGalleryPhoto,
+              },
+            ].map(option => (
+              <PressScale
+                key={option.emoji}
+                accessibilityLabel={option.label}
+                disabled={sendingMedia}
+                onPress={option.onPress}
+                containerStyle={{ flex: 1 }}
+                style={{
+                  minHeight: 116,
+                  borderRadius: 24,
+                  padding: theme.spacing.md,
+                  gap: theme.spacing.sm,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  backgroundColor: option.tint,
+                }}
+              >
+                <AppText style={{ fontSize: 32, lineHeight: 42 }}>
+                  {option.emoji}
+                </AppText>
+                <AppText variant="label" align="center">
+                  {option.label}
+                </AppText>
+              </PressScale>
+            ))}
+          </View>
           <AppButton
             label={t('common.cancel')}
             variant="outline"

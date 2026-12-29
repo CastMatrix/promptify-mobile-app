@@ -15,6 +15,9 @@ interface SnapVoicePillProps {
   waveform: number[];
   /** Ink for bars/duration; pass the bubble's text color for contrast. */
   inkColor?: string;
+  /** Play button colours, for bubbles that are already the primary colour. */
+  buttonColor?: string;
+  buttonInkColor?: string;
 }
 
 const FALLBACK_BARS = 24;
@@ -36,6 +39,8 @@ export function SnapVoicePill({
   durationMs,
   waveform,
   inkColor,
+  buttonColor,
+  buttonInkColor,
 }: SnapVoicePillProps) {
   const theme = useTheme();
   const { t } = useTranslation();
@@ -92,6 +97,7 @@ export function SnapVoicePill({
   };
 
   const ink = inkColor ?? theme.colors.text;
+  const buttonInk = buttonInkColor ?? theme.colors.onPrimary;
   const totalMs = durationMs > 0 ? durationMs : 1;
   const playedFraction = Math.min(1, positionMs / totalMs);
   const bars =
@@ -120,7 +126,7 @@ export function SnapVoicePill({
           borderRadius: 19,
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: theme.colors.primary,
+          backgroundColor: buttonColor ?? theme.colors.primary,
         }}
       >
         {playing ? (
@@ -130,7 +136,7 @@ export function SnapVoicePill({
                 width: 4,
                 height: 14,
                 borderRadius: 2,
-                backgroundColor: theme.colors.onPrimary,
+                backgroundColor: buttonInk,
               }}
             />
             <View
@@ -138,15 +144,12 @@ export function SnapVoicePill({
                 width: 4,
                 height: 14,
                 borderRadius: 2,
-                backgroundColor: theme.colors.onPrimary,
+                backgroundColor: buttonInk,
               }}
             />
           </View>
         ) : (
-          <AppText
-            color={theme.colors.onPrimary}
-            style={{ fontSize: 15, lineHeight: 18 }}
-          >
+          <AppText color={buttonInk} style={{ fontSize: 15, lineHeight: 18 }}>
             {'▶'}
           </AppText>
         )}
