@@ -1,6 +1,6 @@
 # API integration
 
-The app talks to the Promptify Backend API through Axios. The contract comes from the local OpenAPI document at `http://localhost:3000/api-docs`.
+The app talks to the Luvdale Backend API through Axios. The contract comes from the local OpenAPI document at `http://localhost:3000/api-docs`.
 
 Development builds use `API_BASE_URL=http://10.0.2.2:3000` so the Android emulator can reach that server on the host machine. The base URL is the origin only. Paths below already include `/api/v1`.
 

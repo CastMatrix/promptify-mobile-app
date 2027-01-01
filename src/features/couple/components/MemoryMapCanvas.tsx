@@ -89,7 +89,7 @@ export function MemoryMapCanvas({
           key={`${tile.z}-${tile.x}-${tile.y}`}
           source={{
             uri: `${TILE_URL}/${tile.z}/${tile.x}/${tile.y}.png`,
-            headers: { 'User-Agent': 'Promptify/1.0 (couple-app)' },
+            headers: { 'User-Agent': 'Luvdale/1.0 (couple-app)' },
           }}
           style={{
             position: 'absolute',

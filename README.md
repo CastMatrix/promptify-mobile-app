@@ -1,8 +1,8 @@
-# Promptify
+# Luvdale
 
 React Native CLI application for Android and iOS. The app uses TypeScript, a feature-based layout, a shared design system, and a typed API layer for an existing Node.js backend.
 
-The Android application id and iOS bundle id are `com.castmatrix.promptify`.
+The Android application id and iOS bundle id are `com.castmatrix.luvdale`.
 
 ## Current status
 

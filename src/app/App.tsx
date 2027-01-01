@@ -48,7 +48,7 @@ function AppGate() {
   if (status === 'error') {
     return (
       <AppErrorState
-        title="Promptify cannot start"
+        title="Luvdale cannot start"
         message={
           message ?? 'Check the environment configuration and try again.'
         }
@@ -61,7 +61,7 @@ function AppGate() {
   }
 
   if (status !== 'ready') {
-    return <AppLoader label="Starting Promptify" />;
+    return <AppLoader label="Starting Luvdale" />;
   }
 
   return <RootNavigator />;

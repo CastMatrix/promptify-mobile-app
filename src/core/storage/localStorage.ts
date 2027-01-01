@@ -27,7 +27,7 @@ function memoryStore(): KeyValueStore {
 
 function createLocalStore(): KeyValueStore {
   try {
-    const mmkv = createMMKV({ id: 'promptify.preferences' });
+    const mmkv = createMMKV({ id: 'luvdale.preferences' });
     return {
       getString: key => mmkv.getString(key),
       setString: (key, value) => {

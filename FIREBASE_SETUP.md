@@ -9,7 +9,7 @@ Do not put a Firebase Admin service account, private key, or server credential i
 Create one Firebase project, or one project per environment. Download:
 
 - `android/app/google-services.json`
-- `ios/Promptify/GoogleService-Info.plist`
+- `ios/Luvdale/GoogleService-Info.plist`
 
 Install the native packages that match React Native 0.88. The versions verified as current while this app was created:
 

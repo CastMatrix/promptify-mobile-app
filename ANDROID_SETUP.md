@@ -1,8 +1,8 @@
 # Android setup
 
-Application id: `com.castmatrix.promptify`.
+Application id: `com.castmatrix.luvdale`.
 
-The React Native template initially placed Kotlin sources under `java/com/com.castmatrix.promptify` while the package declaration was `com.castmatrix.promptify`. The sources now live in `android/app/src/main/java/com/castmatrix/promptify`.
+The React Native template initially placed Kotlin sources under `java/com/com.castmatrix.luvdale` while the package declaration was `com.castmatrix.luvdale`. The sources now live in `android/app/src/main/java/com/castmatrix/luvdale`.
 
 ## Build
 
@@ -37,20 +37,20 @@ Release builds disable cleartext through the React Native Gradle plugin. `src/ma
 
 `assembleRelease` is unsigned unless these Gradle properties are set:
 
-- `PROMPTIFY_UPLOAD_STORE_FILE`
-- `PROMPTIFY_UPLOAD_STORE_PASSWORD`
-- `PROMPTIFY_UPLOAD_KEY_ALIAS`
-- `PROMPTIFY_UPLOAD_KEY_PASSWORD`
+- `LUVDALE_UPLOAD_STORE_FILE`
+- `LUVDALE_UPLOAD_STORE_PASSWORD`
+- `LUVDALE_UPLOAD_KEY_ALIAS`
+- `LUVDALE_UPLOAD_KEY_PASSWORD`
 
 ```powershell
-.\gradlew.bat assembleRelease -PPROMPTIFY_UPLOAD_STORE_FILE=upload.keystore -PPROMPTIFY_UPLOAD_STORE_PASSWORD=... -PPROMPTIFY_UPLOAD_KEY_ALIAS=upload -PPROMPTIFY_UPLOAD_KEY_PASSWORD=...
+.\gradlew.bat assembleRelease -PLUVDALE_UPLOAD_STORE_FILE=upload.keystore -PLUVDALE_UPLOAD_STORE_PASSWORD=... -PLUVDALE_UPLOAD_KEY_ALIAS=upload -PLUVDALE_UPLOAD_KEY_PASSWORD=...
 ```
 
 Release enables R8 and resource shrinking. `-PallowDebugSigningForRelease=true` signs a release smoke build with the debug keystore. Do not upload that artifact.
 
 ## Deep links
 
-The debug and release manifests register the `promptify://` scheme. Android App Links need a verified host and `assetlinks.json`, which are not configured.
+The debug and release manifests register the `luvdale://` scheme. Android App Links need a verified host and `assetlinks.json`, which are not configured.
 
 ## Notifications
 

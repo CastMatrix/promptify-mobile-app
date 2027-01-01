@@ -9,7 +9,7 @@ import {
 import { AppError } from '../../../core/errors/AppError';
 import { isFeatureEnabled } from '../../../core/features/featureFlags';
 
-export const SPOTIFY_REDIRECT_URI = 'promptify://spotify-callback';
+export const SPOTIFY_REDIRECT_URI = 'luvdale://spotify-callback';
 
 export interface SpotifyRemoteState {
   title: string;

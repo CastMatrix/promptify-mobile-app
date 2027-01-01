@@ -25,7 +25,7 @@ export class SpotifyDisabledError extends AppError {
   }
 }
 
-function assertPromptifySession(): void {
+function assertLuvdaleSession(): void {
   if (!isFeatureEnabled('spotify')) {
     throw new SpotifyDisabledError();
   }
@@ -33,7 +33,7 @@ function assertPromptifySession(): void {
   if (!token || token === 'local') {
     throw new AppError(
       'spotify_session',
-      'Sign in to Promptify before connecting Spotify.',
+      'Sign in to Luvdale before connecting Spotify.',
     );
   }
 }
@@ -50,7 +50,7 @@ export async function callSpotifyCatalog(
     body?: unknown;
   },
 ): Promise<unknown> {
-  assertPromptifySession();
+  assertLuvdaleSession();
   if (
     !spotifyPath.startsWith('/') ||
     spotifyPath.includes('..') ||
@@ -69,26 +69,26 @@ export async function callSpotifyCatalog(
 }
 
 export async function fetchSpotifyLink(): Promise<SpotifyLink> {
-  assertPromptifySession();
+  assertLuvdaleSession();
   const response = await apiClient.get(apiContract.spotify.connection.path);
   return readSpotifyLink(readSuccessData(response.data));
 }
 
 export async function connectSpotify(): Promise<string> {
-  assertPromptifySession();
+  assertLuvdaleSession();
   const response = await apiClient.post(apiContract.spotify.connect.path);
   return readAuthorizationUrl(readSuccessData(response.data));
 }
 
 export async function disconnectSpotify(): Promise<void> {
-  assertPromptifySession();
+  assertLuvdaleSession();
   await apiClient.delete(apiContract.spotify.disconnect.path);
 }
 
 export async function searchSpotifyTracks(
   query: string,
 ): Promise<SpotifyTrackMatch[]> {
-  assertPromptifySession();
+  assertLuvdaleSession();
   const q = query.trim();
   if (q.length === 0) {
     return [];
@@ -104,14 +104,14 @@ export async function searchSpotifyTracks(
 }
 
 export async function saveSpotifyTrack(uri: string): Promise<void> {
-  assertPromptifySession();
+  assertLuvdaleSession();
   await apiClient.put(apiContract.spotify.library.path, null, {
     params: { uris: uri },
   });
 }
 
 export async function fetchSpotifyDevices() {
-  assertPromptifySession();
+  assertLuvdaleSession();
   const response = await apiClient.get(apiContract.spotify.devices.path);
   return readSpotifyDevices(readSuccessData(response.data));
 }
@@ -121,7 +121,7 @@ export async function fetchSpotifyDevices() {
  * same call returns 404, so an available device id is sent explicitly.
  */
 export async function startSpotifyPlayback(uri: string): Promise<void> {
-  assertPromptifySession();
+  assertLuvdaleSession();
   const devices = await fetchSpotifyDevices();
   const device = devices.find(item => item.isActive) ?? devices[0];
   if (!device) {
@@ -138,12 +138,12 @@ export async function startSpotifyPlayback(uri: string): Promise<void> {
 }
 
 export async function pauseSpotifyPlayback(): Promise<void> {
-  assertPromptifySession();
+  assertLuvdaleSession();
   await apiClient.put(apiContract.spotify.pause.path);
 }
 
 export async function fetchSpotifyNowPlaying(): Promise<SpotifyPlayback | null> {
-  assertPromptifySession();
+  assertLuvdaleSession();
   const response = await apiClient.get(
     apiContract.spotify.currentlyPlaying.path,
   );

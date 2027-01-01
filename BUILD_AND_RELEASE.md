@@ -17,7 +17,7 @@ The APK is under `android/app/build/outputs/apk/debug/`.
 
 1. Replace `API_BASE_URL` in `.env.production` with the real HTTPS API. The placeholder host ends in `.invalid` and the app will not start.
 2. Create an upload keystore outside the repository.
-3. Pass the `PROMPTIFY_UPLOAD_*` Gradle properties from `ANDROID_SETUP.md`.
+3. Pass the `LUVDALE_UPLOAD_*` Gradle properties from `ANDROID_SETUP.md`.
 4. Run `.\gradlew.bat bundleRelease`.
 
 Play App Signing should use the upload key. Do not commit the keystore.

@@ -45,11 +45,11 @@
             <action android:name="android.intent.action.VIEW" />
             <category android:name="android.intent.category.DEFAULT" />
             <category android:name="android.intent.category.BROWSABLE" />
-            <data android:scheme="promptify" />
+            <data android:scheme="luvdale" />
         </intent-filter>
       </activity>
       <receiver
-        android:name=".PromptifyWidgetProvider"
+        android:name=".LuvdaleWidgetProvider"
         android:exported="true"
         android:label="@string/widget_name">
         <intent-filter>
@@ -57,7 +57,7 @@
         </intent-filter>
         <meta-data
           android:name="android.appwidget.provider"
-          android:resource="@xml/promptify_widget_info" />
+          android:resource="@xml/luvdale_widget_info" />
       </receiver>
     </application>
 </manifest>

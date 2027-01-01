@@ -49,7 +49,7 @@ export function LoginScreen({ onRegister }: { onRegister: () => void }) {
 
   return (
     <Screen>
-      <AppText variant="display">Promptify</AppText>
+      <AppText variant="display">Luvdale</AppText>
       <AppText color={theme.colors.textSecondary}>{t('auth.tagline')}</AppText>
       <Controller
         control={control}

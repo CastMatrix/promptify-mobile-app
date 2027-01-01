@@ -1,5 +1,5 @@
 /**
- * Promptify Backend API 1.0.0.
+ * Luvdale Backend API 1.0.0.
  * Source: http://localhost:3000/api-docs
  *
  * Paths that are not in that specification stay `confirmed: false`.

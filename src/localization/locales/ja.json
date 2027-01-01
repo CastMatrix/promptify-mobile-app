@@ -31,16 +31,16 @@
     "conflict": "すでに更新されています。更新して再試行してください。",
     "timeout": "時間がかかりすぎました。再試行してください。",
     "storage": "このデバイスで問題が発生しました。",
-    "configuration": "このデバイスで Promptify の設定が間違っています。",
+    "configuration": "このデバイスで Luvdale の設定が間違っています。",
     "boundaryTitle": "問題が発生しました",
     "boundaryMessage": "画面を表示できませんでした。この表示を再開して再試行してください。",
     "boundaryAction": "再試行",
     "spotifyLink": "Spotify を接続して、アームを下ろしてください。",
     "spotifyUnavailable": "Spotify はこの曲を再生できませんでした。",
     "maintenanceTitle": "メンテナンス中",
-    "maintenanceBody": "Promptify は一時的に利用できません。",
+    "maintenanceBody": "Luvdale は一時的に利用できません。",
     "updateRequiredTitle": "更新が必要です",
-    "updateRequiredBody": "続けるには Promptify の最新版をインストールしてください。"
+    "updateRequiredBody": "続けるには Luvdale の最新版をインストールしてください。"
   },
   "tabs": {
     "today": "今日",
@@ -89,13 +89,13 @@
     "footer": "パートナーは自分のアカウントでサインインし、あなたのコードで参加します。"
   },
   "partnerLink": {
-    "inviteShareMessage": "コード {{code}} で私の Promptify ホームに参加してください。入ったら、バイナルに刻んだ音声レコードを送り合えます。",
+    "inviteShareMessage": "コード {{code}} で私の Luvdale ホームに参加してください。入ったら、バイナルに刻んだ音声レコードを送り合えます。",
     "linkedTitle": "ホームがリンクされました",
     "linkedBodyWithName": "あなたと {{partner}} はホームを共有しています。送る音声レコードは相手のターンテーブルへ直接届きます。",
     "linkedBody": "送る音声レコードは相手のターンテーブルへ直接届きます。",
     "shareTitle": "このコードをパートナーに共有",
     "waitingCode": "パートナーを待っています",
-    "shareHint": "パートナーは Promptify を開いて「コードを持っている」を選び、入力します。参加した瞬間、この画面は自動で共有ホームになります。",
+    "shareHint": "パートナーは Luvdale を開いて「コードを持っている」を選び、入力します。参加した瞬間、この画面は自動で共有ホームになります。",
     "shareCode": "招待コードを共有",
     "whatsapp": "WhatsApp で送信",
     "waitingJoin": "パートナーの参加を待っています…",
@@ -231,7 +231,7 @@
     "microNoteLabel": "一言メモ",
     "microNotePlaceholder": "一言メモ（40字まで）",
     "sendToHomeScreen": "{{partner}} のホーム画面へ送信",
-    "widgetCaption": "スマホのホーム画面を長押し →「ウィジェット」→ Promptify",
+    "widgetCaption": "スマホのホーム画面を長押し →「ウィジェット」→ Luvdale",
     "lastKnownFrom": "{{partner}} の最後の位置",
     "partnerInCity": "{{partner}} は {{city}} にいます",
     "partnerLastLocation": "{{partner}} の最後の位置",
@@ -1262,7 +1262,7 @@
     "flipCamera": "カメラを切り替える",
     "toggleFlash": "フラッシュを切り替える",
     "cameraPermissionTitle": "カメラの許可が必要です",
-    "cameraPermissionBody": "Promptify はパートナー向けのスナップを撮影するためにカメラを使用します。",
+    "cameraPermissionBody": "Luvdale はパートナー向けのスナップを撮影するためにカメラを使用します。",
     "enableCamera": "カメラを許可する",
     "openSettings": "設定を開く",
     "cameraUnavailable": "このデバイスにはカメラがありません。"
@@ -1475,7 +1475,7 @@
     "errorFallback": "スプリットスナップを更新できませんでした。再試行してください。",
     "frontLabel": "前面",
     "backLabel": "背面",
-    "cameraPermissionBody": "Promptify はスプリットスナップの両面を撮るためにカメラを使います。"
+    "cameraPermissionBody": "Luvdale はスプリットスナップの両面を撮るためにカメラを使います。"
   },
   "scratchOff": {
     "title": "スクラッチオフホイル",

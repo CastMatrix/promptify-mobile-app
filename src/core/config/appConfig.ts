@@ -9,11 +9,11 @@ import {
 } from './env';
 
 export const appConfig = {
-  name: 'Promptify',
+  name: 'Luvdale',
   version: '1.0.0',
-  androidApplicationId: 'com.castmatrix.promptify',
-  iosBundleId: 'com.castmatrix.promptify',
-  deepLinkScheme: 'promptify',
+  androidApplicationId: 'com.castmatrix.luvdale',
+  iosBundleId: 'com.castmatrix.luvdale',
+  deepLinkScheme: 'luvdale',
 } as const;
 
 let cachedEnv: AppEnv | null = null;

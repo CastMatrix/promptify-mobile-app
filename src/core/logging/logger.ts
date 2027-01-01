@@ -24,7 +24,7 @@ function write(level: LogLevel, message: string, details?: unknown): void {
   }
   const payload = details === undefined ? '' : sanitizeForLog(details);
   const method = level === 'debug' ? 'debug' : level;
-  console[method](`[promptify] ${message}`, payload);
+  console[method](`[luvdale] ${message}`, payload);
 }
 
 export const logger = {

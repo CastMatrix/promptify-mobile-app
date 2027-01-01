@@ -7,6 +7,6 @@ extensions.configure(com.facebook.react.ReactSettingsExtension){ ex ->
         repoRoot,
     )
 }
-rootProject.name = 'com.castmatrix.promptify'
+rootProject.name = 'com.castmatrix.luvdale'
 include ':app'
 includeBuild('../node_modules/@react-native/gradle-plugin')

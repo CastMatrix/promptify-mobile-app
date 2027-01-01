@@ -17,7 +17,7 @@ export async function captureSnapPhoto(): Promise<SnapPhoto | null> {
       PermissionsAndroid.PERMISSIONS.CAMERA,
       {
         title: 'Camera access',
-        message: 'Promptify uses the camera to capture snaps for your partner.',
+        message: 'Luvdale uses the camera to capture snaps for your partner.',
         buttonPositive: 'OK',
       },
     );

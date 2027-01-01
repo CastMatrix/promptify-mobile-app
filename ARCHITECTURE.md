@@ -1,6 +1,6 @@
 # Architecture
 
-Promptify keeps UI, navigation, server state, and device infrastructure apart.
+Luvdale keeps UI, navigation, server state, and device infrastructure apart.
 
 ## Layout
 
@@ -22,7 +22,7 @@ Theme preference is stored in MMKV. Access and refresh tokens are stored only in
 
 `src/core/api/apiClient.ts` attaches the access token, refreshes it once after a 401, and shares one refresh across concurrent failures. The refresh call uses a separate Axios instance so a failed refresh cannot loop.
 
-`src/core/api/contracts/endpoints.ts` lists the Promptify Backend API routes from the local OpenAPI document. Auth, users, roles, and permissions are confirmed. Push-token routes stay unconfirmed and are not called. Auth methods still refuse to send credentials when a route is unconfirmed.
+`src/core/api/contracts/endpoints.ts` lists the Luvdale Backend API routes from the local OpenAPI document. Auth, users, roles, and permissions are confirmed. Push-token routes stay unconfirmed and are not called. Auth methods still refuse to send credentials when a route is unconfirmed.
 
 ## Startup
 

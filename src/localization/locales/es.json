@@ -31,16 +31,16 @@
     "conflict": "Eso ya se actualizó. Actualiza e inténtalo de nuevo.",
     "timeout": "Eso tardó demasiado. Inténtalo de nuevo.",
     "storage": "Algo salió mal en este dispositivo.",
-    "configuration": "Promptify está mal configurado en este dispositivo.",
+    "configuration": "Luvdale está mal configurado en este dispositivo.",
     "boundaryTitle": "Algo salió mal",
     "boundaryMessage": "No se pudo mostrar la pantalla. Reinicia esta vista e inténtalo de nuevo.",
     "boundaryAction": "Intentar de nuevo",
     "spotifyLink": "Conecta Spotify y vuelve a bajar el brazo.",
     "spotifyUnavailable": "Spotify no pudo reproducir esta canción.",
     "maintenanceTitle": "Mantenimiento",
-    "maintenanceBody": "Promptify no está disponible temporalmente.",
+    "maintenanceBody": "Luvdale no está disponible temporalmente.",
     "updateRequiredTitle": "Actualización necesaria",
-    "updateRequiredBody": "Instala la versión más reciente de Promptify para continuar."
+    "updateRequiredBody": "Instala la versión más reciente de Luvdale para continuar."
   },
   "tabs": {
     "today": "Hoy",
@@ -89,13 +89,13 @@
     "footer": "Tu pareja inicia sesión con su propia cuenta y luego se une con tu código."
   },
   "partnerLink": {
-    "inviteShareMessage": "Únete a mi hogar en Promptify con el código {{code}}. Cuando estés dentro, podremos enviarnos discos de voz prensados en vinilo.",
+    "inviteShareMessage": "Únete a mi hogar en Luvdale con el código {{code}}. Cuando estés dentro, podremos enviarnos discos de voz prensados en vinilo.",
     "linkedTitle": "Tu hogar ya está vinculado",
     "linkedBodyWithName": "Tú y {{partner}} ya comparten un hogar. Los discos de voz que envíes viajan directo al tocadiscos del otro.",
     "linkedBody": "Los discos de voz que envíes viajan directo al tocadiscos del otro.",
     "shareTitle": "Comparte este código con tu pareja",
     "waitingCode": "Esperando a tu pareja",
-    "shareHint": "Tu pareja abre Promptify, elige “Ya tengo un código” e ingrésalo. Esta pantalla pasa a tu hogar compartido por sí sola en el momento en que se una.",
+    "shareHint": "Tu pareja abre Luvdale, elige “Ya tengo un código” e ingrésalo. Esta pantalla pasa a tu hogar compartido por sí sola en el momento en que se una.",
     "shareCode": "Compartir código de invitación",
     "whatsapp": "Enviar por WhatsApp",
     "waitingJoin": "Esperando a que tu pareja se una…",
@@ -231,7 +231,7 @@
     "microNoteLabel": "Nota breve",
     "microNotePlaceholder": "Una nota pequeña, 40 caracteres",
     "sendToHomeScreen": "Enviar a la pantalla de inicio de {{partner}}",
-    "widgetCaption": "Mantén presionada la pantalla de inicio del teléfono, luego Widgets y luego Promptify",
+    "widgetCaption": "Mantén presionada la pantalla de inicio del teléfono, luego Widgets y luego Luvdale",
     "lastKnownFrom": "Última conocida de {{partner}}",
     "partnerInCity": "{{partner}} está en {{city}}",
     "partnerLastLocation": "Última ubicación de {{partner}}",
@@ -1046,7 +1046,7 @@
     "reliveToday": "Recuerdos de este día",
     "settings": "Ajustes del mapa",
     "nearbyTitle": "Recuerdos cercanos",
-    "nearbyBody": "Con el mapa abierto, Promptify puede recordarte un recuerdo de este lugar. La ubicación solo se usa con la app abierta. Los recuerdos privados siguen siendo privados.",
+    "nearbyBody": "Con el mapa abierto, Luvdale puede recordarte un recuerdo de este lugar. La ubicación solo se usa con la app abierta. Los recuerdos privados siguen siendo privados.",
     "nearbyOn": "Avisos cercanos activados",
     "nearbyOff": "Activar avisos cercanos",
     "nearbyHere": "Creasteis un recuerdo aquí.",
@@ -1262,7 +1262,7 @@
     "flipCamera": "Cambiar cámara",
     "toggleFlash": "Activar flash",
     "cameraPermissionTitle": "Se necesita acceso a la cámara",
-    "cameraPermissionBody": "Promptify usa tu cámara para capturar snaps para tu pareja.",
+    "cameraPermissionBody": "Luvdale usa tu cámara para capturar snaps para tu pareja.",
     "enableCamera": "Permitir cámara",
     "openSettings": "Abrir ajustes",
     "cameraUnavailable": "No hay cámara disponible en este dispositivo."
@@ -1475,7 +1475,7 @@
     "errorFallback": "No se pudo actualizar el split-snap. Inténtalo de nuevo.",
     "frontLabel": "Frente",
     "backLabel": "Atrás",
-    "cameraPermissionBody": "Promptify usa tu cámara para capturar ambos lados de un split-snap."
+    "cameraPermissionBody": "Luvdale usa tu cámara para capturar ambos lados de un split-snap."
   },
   "scratchOff": {
     "title": "Lámina para rascar",

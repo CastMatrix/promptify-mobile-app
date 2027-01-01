@@ -43,29 +43,29 @@ for %%i in ("%APP_HOME%") do set APP_HOME=%%~fi
 @rem Ninja rejects object paths longer than 260 characters. CMake follows a
 @rem directory junction back to the real path, so map a subst drive instead.
 @rem The relaunched script sees a short root and continues normally.
-for %%i in ("%APP_HOME%\..") do set PROMPTIFY_ROOT=%%~fi
-if not "%PROMPTIFY_ROOT:~40,1%"=="" goto mapShortDrive
+for %%i in ("%APP_HOME%\..") do set LUVDALE_ROOT=%%~fi
+if not "%LUVDALE_ROOT:~40,1%"=="" goto mapShortDrive
 goto shortDriveReady
 
 :mapShortDrive
-set "PROMPTIFY_DRIVE="
-for /f "tokens=1 delims=:" %%A in ('subst ^| findstr /I /C:"%PROMPTIFY_ROOT%"') do set "PROMPTIFY_DRIVE=%%A"
-if not "%PROMPTIFY_DRIVE%"=="" goto launchOnShortDrive
+set "LUVDALE_DRIVE="
+for /f "tokens=1 delims=:" %%A in ('subst ^| findstr /I /C:"%LUVDALE_ROOT%"') do set "LUVDALE_DRIVE=%%A"
+if not "%LUVDALE_DRIVE%"=="" goto launchOnShortDrive
 for %%D in (S T U V W X Y Z) do call :createMappedDrive %%D
-if "%PROMPTIFY_DRIVE%"=="" (
+if "%LUVDALE_DRIVE%"=="" (
     echo Could not map a short drive letter for the Android build. 1>&2
     goto fail
 )
 
 :launchOnShortDrive
-cd /d %PROMPTIFY_DRIVE%:\android
+cd /d %LUVDALE_DRIVE%:\android
 call gradlew.bat %*
 exit /b %ERRORLEVEL%
 
 :createMappedDrive
-if not "%PROMPTIFY_DRIVE%"=="" goto :eof
-subst %1: "%PROMPTIFY_ROOT%" >nul 2>&1
-if not errorlevel 1 set "PROMPTIFY_DRIVE=%1"
+if not "%LUVDALE_DRIVE%"=="" goto :eof
+subst %1: "%LUVDALE_ROOT%" >nul 2>&1
+if not errorlevel 1 set "LUVDALE_DRIVE=%1"
 goto :eof
 
 :shortDriveReady

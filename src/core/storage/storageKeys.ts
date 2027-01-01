@@ -9,5 +9,5 @@ export const StorageKeys = {
 } as const;
 
 export const KeychainServices = {
-  session: 'com.castmatrix.promptify.session',
+  session: 'com.castmatrix.luvdale.session',
 } as const;

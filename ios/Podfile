@@ -14,7 +14,7 @@ if linkage != nil
   use_frameworks! :linkage => linkage.to_sym
 end
 
-target 'Promptify' do
+target 'Luvdale' do
   config = use_native_modules!
 
   pod 'SpotifyiOS', :podspec => './SpotifyiOS.podspec'

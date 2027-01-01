@@ -1,6 +1,6 @@
 # iOS setup
 
-Bundle id: `com.castmatrix.promptify`. Display name: Promptify.
+Bundle id: `com.castmatrix.luvdale`. Display name: Luvdale.
 
 This project was created on Windows. CocoaPods and Xcode were not run here. Finish these steps on a Mac before the first iOS build.
 
@@ -18,14 +18,14 @@ bundle install
 bundle exec pod install
 ```
 
-Open `Promptify.xcworkspace` if CocoaPods created it.
+Open `Luvdale.xcworkspace` if CocoaPods created it.
 
 ## Project settings already in the repo
 
 - Portrait and landscape are enabled on iPhone and iPad.
 - Arbitrary HTTP loads are disabled. Local network loads stay allowed for development.
 - The empty location permission string from the template was removed. Add a purpose string only when a feature requests that permission.
-- The `promptify` URL scheme is registered for deep links.
+- The `luvdale` URL scheme is registered for deep links.
 - Universal Links are not configured. Add the associated domain and the apple-app-site-association file when the production domain exists.
 
 ## Signing

@@ -1,5 +1,5 @@
 # Keep React Native native modules and the generated build config.
--keep class com.castmatrix.promptify.BuildConfig { *; }
+-keep class com.castmatrix.luvdale.BuildConfig { *; }
 -keep class com.facebook.react.bridge.** { *; }
 -keep class com.facebook.hermes.** { *; }
 -keep class com.facebook.jni.** { *; }
@@ -10,6 +10,6 @@
 -dontwarn com.chuckerteam.chucker.**
 
 # react-native-config exposes env values through BuildConfig.
--keepclassmembers class com.castmatrix.promptify.BuildConfig {
+-keepclassmembers class com.castmatrix.luvdale.BuildConfig {
     public static <fields>;
 }

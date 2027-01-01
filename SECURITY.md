@@ -27,4 +27,4 @@ The app cannot hide bundled configuration. Authorization is enforced by the Node
 
 Screenshot blocking for the password screen is not enabled. It needs a native flag per screen and should be added with the login feature once the API is connected.
 
-Deep links accept the `promptify` scheme only. Notification routes are an allow-list.
+Deep links accept the `luvdale` scheme only. Notification routes are an allow-list.
