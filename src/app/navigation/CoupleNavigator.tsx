@@ -22,6 +22,10 @@ import { OnboardingInviteScreen } from '../../features/couple/screens/Onboarding
 import { TimeCapsuleScreen } from '../../features/couple/screens/TimeCapsuleScreen';
 import { WishlistScreen } from '../../features/couple/screens/WishlistScreen';
 import { WishDetailScreen } from '../../features/couple/screens/WishDetailScreen';
+import { TriviaHomeScreen } from '../../features/couple/screens/TriviaHomeScreen';
+import { TriviaModesScreen } from '../../features/couple/screens/TriviaModesScreen';
+import { TriviaCreateScreen } from '../../features/couple/screens/TriviaCreateScreen';
+import { TriviaQuestionsScreen } from '../../features/couple/screens/TriviaQuestionsScreen';
 import { TriviaQuizScreen } from '../../features/couple/screens/TriviaQuizScreen';
 import { TelepathyScreen } from '../../features/couple/screens/TelepathyScreen';
 import { ScratchOffScreen } from '../../features/couple/screens/ScratchOffScreen';
@@ -60,6 +64,10 @@ export type CoupleStackParamList = {
   MainTabs: undefined;
   CoDraw: undefined;
   DecisionRoulette: undefined;
+  TriviaHome: undefined;
+  TriviaModes: undefined;
+  TriviaQuestions: undefined;
+  TriviaCreate: undefined;
   TriviaQuiz: undefined;
   Telepathy: undefined;
   ScratchOff: undefined;
@@ -142,6 +150,13 @@ export function CoupleNavigator() {
               name="DecisionRoulette"
               component={DecisionRouletteScreen}
             />
+            <Stack.Screen name="TriviaHome" component={TriviaHomeScreen} />
+            <Stack.Screen name="TriviaModes" component={TriviaModesScreen} />
+            <Stack.Screen
+              name="TriviaQuestions"
+              component={TriviaQuestionsScreen}
+            />
+            <Stack.Screen name="TriviaCreate" component={TriviaCreateScreen} />
             <Stack.Screen name="TriviaQuiz" component={TriviaQuizScreen} />
             <Stack.Screen name="Telepathy" component={TelepathyScreen} />
             <Stack.Screen name="ScratchOff" component={ScratchOffScreen} />

@@ -289,6 +289,11 @@ export const apiContract = {
       path: '/api/v1/couples/current/trivia/reset',
       confirmed: true,
     },
+    triviaQuestion: {
+      method: 'POST',
+      path: '/api/v1/couples/current/trivia/questions',
+      confirmed: true,
+    },
     telepathyView: {
       method: 'GET',
       path: '/api/v1/couples/current/telepathy',

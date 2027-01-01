@@ -30,6 +30,8 @@ describe('readTriviaView', () => {
       prompt: 'Capital of Australia?',
       category: 'Geography',
       options: ['Sydney', 'Canberra', 'Melbourne', 'Perth'],
+      kind: 'shared',
+      role: 'shared',
     });
     expect(view.correctIndex).toBe(1);
     expect(view.yourAnswer).toBe(1);
@@ -88,6 +90,8 @@ describe('readTriviaView', () => {
       prompt: '',
       category: '',
       options: ['A', 'B'],
+      kind: 'shared',
+      role: 'shared',
     });
     expect(view.correctIndex).toBeNull();
     expect(view.yourAnswer).toBeNull();
@@ -102,6 +106,7 @@ describe('readTriviaView', () => {
     expect(view.phase).toBe('idle');
     expect(view.question).toBeNull();
     expect(view.roundsPlayed).toBe(0);
+    expect(view.customQuestions).toEqual([]);
   });
 
   it('throws for non-record payloads', () => {

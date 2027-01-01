@@ -113,7 +113,7 @@ const GROUPS: Record<GroupId, Tile[]> = {
     {
       slug: 'trivia',
       kind: 'screen',
-      screen: 'TriviaQuiz',
+      screen: 'TriviaHome',
       image: triviaArt,
       tint: '#BFCBFF',
       tintDark: '#252C4E',
