@@ -13,14 +13,12 @@ import {
 import { useTranslation } from 'react-i18next';
 
 import { AppText } from '../../../design-system/components';
-import { Dimensions } from '../../../design-system/tokens/dimensions';
+import { AppIcon } from '../../../design-system/components/AppIcon';
 import { useTheme } from '../../../design-system/themes/ThemeContext';
 import { useResponsive } from '../../../shared/hooks/useResponsive';
 import { CouplePortrait } from '../components/CouplePortrait';
 import { WeatherInfoCard } from '../components/weather/WeatherInfoCard';
 import { QaBackdrop } from '../components/QaBackdrop';
-import { WidgetBloomPopup } from '../components/WidgetBloomPopup';
-import { WidgetPreviewCard } from '../components/WidgetPreviewCard';
 import { moodDisplayLabel } from '../components/MoodSelector';
 import { PlayTileIcon } from '../components/PlayTileIcon';
 import drawIllustration from '../../../assets/images/today-draw1.png';
@@ -33,7 +31,6 @@ import { useCoupleStore } from '../store/useCoupleStore';
 import type { MainTabParamList } from '../../../app/navigation/navigationTypes';
 import type { CoupleStackParamList } from '../../../app/navigation/CoupleNavigator';
 import { usePartnerHome } from '../../vinyl/hooks/useVinylRecords';
-import { useLatestReceivedMemory } from '../hooks/useMemories';
 import { useActiveSky } from '../hooks/useActiveSky';
 import {
   useDistanceView,
@@ -66,8 +63,6 @@ export function TodayScreen() {
     state => state.skies[coupleName(state.partner)] ?? 'LIGHT_RAIN',
   );
   const partnerMood = useCoupleStore(state => state.partnerMood);
-  const strokes = useCoupleStore(state => state.strokes);
-  const [widgetOpen, setWidgetOpen] = useState(false);
   const [drawMenuOpen, setDrawMenuOpen] = useState(false);
   const navigation =
     useNavigation<
@@ -77,17 +72,6 @@ export function TodayScreen() {
       >
     >();
   const { home } = usePartnerHome();
-  const latestDoodle = useLatestReceivedMemory('doodle', home.data?.youId);
-  const latestSnap = useLatestReceivedMemory('snap', home.data?.youId);
-  const snapPhotoUrl = latestSnap?.snap?.photoUrl ?? null;
-  const showReceivedSnap =
-    snapPhotoUrl != null &&
-    (latestDoodle == null ||
-      (latestSnap != null && latestSnap.createdAt > latestDoodle.createdAt));
-  const receivedDoodleStrokes =
-    !showReceivedSnap && latestDoodle && latestDoodle.strokes.length > 0
-      ? latestDoodle.strokes
-      : null;
   // Real account names from the backend home; the demo names stay as the
   // fallback for the offline/local session.
   const displayYou = home.data?.youName ?? you;
@@ -243,8 +227,9 @@ export function TodayScreen() {
                 partnerImageUrl={home.data?.partnerAvatarUrl}
                 onEditOwn={() => navigation.navigate('Settings')}
                 showEditBadge={false}
-                size={40}
-                ringColor="#FFF8F2"
+                size={64}
+                partnerOnline={partnerOnline}
+                partnerOnlineLabel={t('today.partnerOnlineLabel')}
               />
               <View
                 accessibilityLabel={`${t('today.fromPartner', {
@@ -252,14 +237,6 @@ export function TodayScreen() {
                 })}: ${partnerMoodText}`}
                 style={{ flexShrink: 1 }}
               >
-                <AppText
-                  variant="caption"
-                  color={glassMuted}
-                  numberOfLines={1}
-                  style={{ fontSize: 10, lineHeight: 12 }}
-                >
-                  {t('today.fromPartner', { partner: displayPartner })}
-                </AppText>
                 <AppText numberOfLines={1} color={glassInk}>
                   {headerMoodText}
                 </AppText>
@@ -269,10 +246,14 @@ export function TodayScreen() {
               accessibilityRole="button"
               accessibilityState={{ selected: together }}
               onPress={() => setTogether(!together)}
+              hitSlop={8}
               style={{
-                minHeight: Dimensions.touchTarget,
-                justifyContent: 'center',
-                paddingHorizontal: theme.spacing.lg,
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 4,
+                minHeight: 30,
+                paddingHorizontal: theme.spacing.sm,
+                paddingVertical: 4,
                 borderRadius: theme.radius.pill,
                 borderWidth: 1,
                 borderColor: together
@@ -283,65 +264,17 @@ export function TodayScreen() {
                   : glass.backgroundColor,
               }}
             >
-              <AppText color={together ? theme.colors.onSecondary : glassInk}>
-                {distanceLabel}
-              </AppText>
-            </Pressable>
-          </View>
-          <View
-            style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              gap: theme.spacing.sm,
-            }}
-          >
-            <View
-              accessibilityLabel={
-                partnerOnline
-                  ? t('today.partnerOnlineLabel')
-                  : t('today.partnerOfflineLabel')
-              }
-              style={{
-                width: 10,
-                height: 10,
-                borderRadius: 5,
-                backgroundColor: partnerOnline
-                  ? theme.colors.success
-                  : theme.colors.border,
-              }}
-            />
-            <AppText
-              variant="headline"
-              color={theme.colors.text}
-              style={{ flex: 1 }}
-            >
-              {`${displayYou} & ${displayPartner}`}
-            </AppText>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={
-                widgetOpen
-                  ? t('today.closeWidgetLabel')
-                  : t('today.openWidgetLabel')
-              }
-              accessibilityState={{ expanded: widgetOpen }}
-              onPress={() => setWidgetOpen(open => !open)}
-              style={{
-                minHeight: Dimensions.touchTarget,
-                justifyContent: 'center',
-                paddingHorizontal: theme.spacing.md,
-                borderRadius: theme.radius.pill,
-                backgroundColor: widgetOpen
-                  ? theme.colors.primary
-                  : theme.colors.surface,
-                zIndex: 2,
-              }}
-            >
+              <AppIcon
+                name="pin"
+                size="sm"
+                color={together ? theme.colors.onSecondary : glassInk}
+              />
               <AppText
-                variant="label"
-                color={widgetOpen ? theme.colors.onPrimary : theme.colors.text}
+                variant="caption"
+                color={together ? theme.colors.onSecondary : glassInk}
+                numberOfLines={1}
               >
-                {widgetOpen ? t('common.close') : t('today.widgetButton')}
+                {distanceLabel}
               </AppText>
             </Pressable>
           </View>
@@ -359,7 +292,7 @@ export function TodayScreen() {
               maxWidth: responsive.contentMaxWidth,
               alignSelf: 'center',
               paddingHorizontal: responsive.horizontalPadding,
-              paddingVertical: theme.spacing.lg,
+              paddingTop: theme.spacing.xs,
               // Clear the floating tab bar overlay (74dp pill + bottom margin).
               paddingBottom:
                 insets.bottom + theme.spacing.sm + 74 + theme.spacing.lg,
@@ -553,20 +486,6 @@ export function TodayScreen() {
             </View>
           </ScrollView>
         </View>
-        <WidgetBloomPopup
-          visible={widgetOpen}
-          onClose={() => setWidgetOpen(false)}
-        >
-          <WidgetPreviewCard
-            strokes={showReceivedSnap ? [] : receivedDoodleStrokes ?? strokes}
-            snap={null}
-            photoUrl={showReceivedSnap ? snapPhotoUrl : null}
-            moodLabel={partnerMoodText}
-            popover
-            height={responsive.isLandscape ? 84 : 96}
-            caption={t('today.widgetCaption')}
-          />
-        </WidgetBloomPopup>
       </SafeAreaView>
     </View>
   );
